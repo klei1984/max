@@ -825,9 +825,10 @@ void Access_UpdateMapStatus(UnitInfo* unit, bool mode) {
                 }
 
                 if (enemy_target_class != TARGET_CLASS_NONE &&
-                    (UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_PLAYER ||
-                     UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_COMPUTER) &&
-                    unit->GetOrder() != ORDER_AWAIT && ResourceManager_GetSettings()->GetNumericValue("enemy_halt")) {
+                    (UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_COMPUTER ||
+                     (UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_PLAYER &&
+                      UnitsManager_TeamInfo[unit->team].enemy_halt)) &&
+                    unit->GetOrder() != ORDER_AWAIT) {
                     uint32_t friendly_target_class = Access_GetTargetClass(unit);
 
                     if (unit->GetUnitList()) {

@@ -550,7 +550,6 @@ bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save
             int32_t fast_movement = settings->GetNumericValue("fast_movement");
             int32_t follow_unit = settings->GetNumericValue("follow_unit");
             int32_t auto_select = settings->GetNumericValue("auto_select");
-            int32_t enemy_halt = settings->GetNumericValue("enemy_halt");
 
             file.Write(world);
             file.Write(timer);
@@ -570,7 +569,6 @@ bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save
             file.Write(fast_movement);
             file.Write(follow_unit);
             file.Write(auto_select);
-            file.Write(enemy_halt);
         }
 
         // surface map (pass table)
@@ -631,6 +629,7 @@ bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save
                 file.Write(team_info->stats_units_built);
                 file.Write(team_info->casualties);
                 file.Write(team_info->stats_gold_spent_on_upgrades);
+                file.Write(team_info->enemy_halt);
             }
         }
 
@@ -934,7 +933,10 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory mission
         settings->SetNumericValue("fast_movement", fast_movement);
         settings->SetNumericValue("follow_unit", follow_unit);
         settings->SetNumericValue("auto_select", auto_select);
-        settings->SetNumericValue("enemy_halt", enemy_halt);
+
+        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
+            UnitsManager_TeamInfo[team].enemy_halt = enemy_halt != 0;
+        }
     }
 
     ResourceManager_TeamUnitsRed.FileLoad(file);
@@ -1150,7 +1152,6 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory mission
         int32_t fast_movement{0};
         int32_t follow_unit{0};
         int32_t auto_select{0};
-        int32_t enemy_halt{0};
 
         file.Read(effects);
         file.Read(click_scroll);
@@ -1158,7 +1159,6 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory mission
         file.Read(fast_movement);
         file.Read(follow_unit);
         file.Read(auto_select);
-        file.Read(enemy_halt);
 
         settings->SetNumericValue("effects", effects);
         settings->SetNumericValue("click_scroll", click_scroll);
@@ -1166,7 +1166,6 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory mission
         settings->SetNumericValue("fast_movement", fast_movement);
         settings->SetNumericValue("follow_unit", follow_unit);
         settings->SetNumericValue("auto_select", auto_select);
-        settings->SetNumericValue("enemy_halt", enemy_halt);
     }
 
     if (mission_category == MISSION_CATEGORY_TRAINING || mission_category == MISSION_CATEGORY_CAMPAIGN ||
@@ -1224,6 +1223,7 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory mission
         file.Read(team_info->stats_units_built);
         file.Read(team_info->casualties);
         file.Read(team_info->stats_gold_spent_on_upgrades);
+        file.Read(team_info->enemy_halt);
     }
 
     {

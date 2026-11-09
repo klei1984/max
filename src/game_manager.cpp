@@ -3067,6 +3067,11 @@ bool GameManager_InitGame() {
     for (int32_t i = PLAYER_TEAM_RED; i < PLAYER_TEAM_MAX - 1; ++i) {
         UnitsManager_TeamInfo[i].team_type =
             ResourceManager_GetSettings()->GetNumericValue(menu_team_player_setting[i]);
+
+        if (UnitsManager_TeamInfo[i].team_type != TEAM_TYPE_REMOTE) {
+            UnitsManager_TeamInfo[i].enemy_halt = ResourceManager_GetSettings()->GetNumericValue("enemy_halt") != 0;
+        }
+
         ResourceManager_InitHeatMaps(i);
     }
 
@@ -3920,7 +3925,20 @@ void GameManager_MenuClickPreferencesButton() {
 
     GameManager_DisableMainMenu();
 
+    ResourceManager_GetSettings()->SetNumericValue("enemy_halt",
+                                                   UnitsManager_TeamInfo[GameManager_PlayerTeam].enemy_halt);
+
     menu_preferences_window(GameManager_PlayerTeam);
+
+    const bool enemy_halt = ResourceManager_GetSettings()->GetNumericValue("enemy_halt") != 0;
+
+    if (UnitsManager_TeamInfo[GameManager_PlayerTeam].enemy_halt != enemy_halt) {
+        UnitsManager_TeamInfo[GameManager_PlayerTeam].enemy_halt = enemy_halt;
+
+        if (Remote_IsNetworkGame) {
+            Remote_SendNetPacket_09(GameManager_PlayerTeam);
+        }
+    }
 
     GameManager_RealTime = ResourceManager_GetSettings()->GetNumericValue("real_time");
     GameManager_FastMovement = ResourceManager_GetSettings()->GetNumericValue("fast_movement");

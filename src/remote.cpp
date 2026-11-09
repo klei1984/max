@@ -2073,6 +2073,7 @@ void Remote_SendNetPacket_09(int32_t team) {
     packet << UnitsManager_TeamInfo[team].team_units->GetGold();
     packet << UnitsManager_TeamInfo[team].stats_gold_spent_on_upgrades;
     packet << UnitsManager_TeamInfo[team].research_topics;
+    packet << UnitsManager_TeamInfo[team].enemy_halt;
 
     const auto team_name = ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]);
 
@@ -2101,6 +2102,7 @@ void Remote_ReceiveNetPacket_09(NetPacket& packet) {
 
     packet >> UnitsManager_TeamInfo[entity_id].stats_gold_spent_on_upgrades;
     packet >> UnitsManager_TeamInfo[entity_id].research_topics;
+    packet >> UnitsManager_TeamInfo[entity_id].enemy_halt;
     packet >> team_name;
 
     ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[entity_id], team_name.GetCStr());
@@ -2237,6 +2239,7 @@ void Remote_SendNetPacket_12(int32_t team) {
     packet << UnitsManager_TeamInfo[team].stats_gold_spent_on_upgrades;
     packet << supplies->starting_position;
     packet << supplies->proximity_alert_ack;
+    packet << UnitsManager_TeamInfo[team].enemy_halt;
 
     for (uint32_t i = 0; i < unit_count; ++i) {
         packet << *supplies->units[i];
@@ -2268,6 +2271,7 @@ void Remote_ReceiveNetPacket_12(NetPacket& packet) {
     packet >> UnitsManager_TeamInfo[entity_id].stats_gold_spent_on_upgrades;
     packet >> supplies->starting_position;
     packet >> supplies->proximity_alert_ack;
+    packet >> UnitsManager_TeamInfo[entity_id].enemy_halt;
 
     for (uint32_t i = 0; i < unit_count; ++i) {
         ResourceID unit_type;

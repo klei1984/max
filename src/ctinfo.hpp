@@ -87,6 +87,8 @@ struct CTInfo {
         stats_units_built = 0;
         stats_gold_spent_on_upgrades = 0;
 
+        enemy_halt = true;
+
         for (auto& item : score_graph) {
             item = 0;
         }
@@ -125,6 +127,7 @@ struct CTInfo {
     int16_t stats_buildings_built;
     int16_t stats_units_built;
     uint32_t stats_gold_spent_on_upgrades;
+    bool enemy_halt;
     int16_t score_graph[50];
     uint32_t casualties[UNIT_END];
     std::unique_ptr<HeatMap> heat_map;
