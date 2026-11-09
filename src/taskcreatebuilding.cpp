@@ -73,6 +73,7 @@ TaskCreateBuilding::TaskCreateBuilding(Task* task, uint16_t priority_, ResourceI
     site = site_;
     manager = manager_;
     needs_water_platforms = false;
+    boardwalk = false;
     op_state = CREATE_BUILDING_STATE_INITIALIZING;
 
     AILOG(log, "Task Create Building: {}", WriteStatusLog());
@@ -90,6 +91,7 @@ TaskCreateBuilding::TaskCreateBuilding(UnitInfo* unit_, TaskManageBuildings* man
     }
 
     needs_water_platforms = false;
+    boardwalk = false;
     manager = manager_;
 }
 
@@ -200,7 +202,7 @@ void TaskCreateBuilding::BeginBuilding() {
         if (Task_EstimateTurnsTillMissionEnd() >=
             UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[m_team], unit_type)->GetAttribute(ATTRIB_TURNS)) {
             if (Access_IsAccessible(unit_type, m_team, site.x, site.y, AccessModifier_EnemySameClassBlocks)) {
-                if (!m_parent || m_parent->IsNeeded()) {
+                if (IsWantedByParent()) {
                     if (builder->GetTask() == this) {
                         if (!RequestWaterPlatform()) {
                             if (!RequestMineRemoval()) {
@@ -528,8 +530,38 @@ Rect* TaskCreateBuilding::GetBounds(Rect* bounds) {
 
 uint8_t TaskCreateBuilding::GetType() const { return TaskType_TaskCreateBuilding; }
 
-bool TaskCreateBuilding::IsNeeded() {
-    return op_state < CREATE_BUILDING_STATE_BUILDING && (!m_parent || m_parent->IsNeeded());
+bool TaskCreateBuilding::IsNeeded() { return op_state < CREATE_BUILDING_STATE_BUILDING && IsWantedByParent(); }
+
+// a boardwalk stays wanted after its building is begun or finished, until the building is given up or moves away;
+// other tasks are wanted while their parent needs them
+bool TaskCreateBuilding::IsWantedByParent() {
+    bool result;
+
+    if (!m_parent) {
+        result = true;
+
+    } else if (boardwalk) {
+        TaskCreateBuilding* building_task = dynamic_cast<TaskCreateBuilding*>(m_parent.Get());
+
+        if (building_task->unit_type != INVALID_ID) {
+            Rect bounds;
+            Rect ring;
+
+            building_task->GetBounds(&bounds);
+
+            rect_init(&ring, bounds.ulx - 1, bounds.uly - 1, bounds.lrx + 1, bounds.lry + 1);
+
+            result = Access_IsInsideBounds(&ring, &site);
+
+        } else {
+            result = false;
+        }
+
+    } else {
+        result = m_parent->IsNeeded();
+    }
+
+    return result;
 }
 
 void TaskCreateBuilding::AddUnit(UnitInfo& unit) {
@@ -623,7 +655,7 @@ void TaskCreateBuilding::BeginTurn() {
         op_state = CREATE_BUILDING_STATE_EVALUTING_SITE;
     }
 
-    if (op_state < CREATE_BUILDING_STATE_BUILDING && m_parent && !m_parent->IsNeeded()) {
+    if (op_state < CREATE_BUILDING_STATE_BUILDING && !IsWantedByParent()) {
         Abort();
 
     } else {
@@ -1142,6 +1174,8 @@ void TaskCreateBuilding::BuildBoardwalks() {
                         SmartPointer<TaskCreateBuilding> create_building_task = new (std::nothrow)
                             TaskCreateBuilding(this, TASK_PRIORITY_BRIDGE_BASE | TASK_PRIORITY_OFFSET_HALF_TIER, BRIDGE,
                                                position, &*manager);
+
+                        create_building_task->boardwalk = true;
 
                         if (manager) {
                             manager->AddCreateOrder(&*create_building_task);

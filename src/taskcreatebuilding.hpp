@@ -34,8 +34,10 @@ class TaskCreateBuilding : public TaskCreate {
     uint8_t op_state;
     SmartPointer<Zone> zone;
     bool needs_water_platforms;
+    bool boardwalk;
     SmartList<Task> tasks;
 
+    bool IsWantedByParent();
     void RequestBuilder();
     void AbandonSite();
     bool BuildRoad();
