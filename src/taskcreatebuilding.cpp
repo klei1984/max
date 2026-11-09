@@ -692,13 +692,19 @@ void TaskCreateBuilding::EndTurn() {
     } else if (unit_type != INVALID_ID && op_state != CREATE_BUILDING_STATE_GETTING_BUILDER &&
                op_state < CREATE_BUILDING_STATE_BUILDING && !tasks.GetCount()) {
         RequestBuilder();
+
+    } else if (op_state == CREATE_BUILDING_STATE_BUILDING) {
+        // the construction is lost with its builder
+        Abort();
     }
 }
 
-// without a builder the end turn only asks for one, unless it is already getting one
+// without a builder the end turn only asks for one, unless it is already getting one, or ends a lost construction
 bool TaskCreateBuilding::IsEndTurnNeeded() {
-    return builder || (unit_type != INVALID_ID && op_state != CREATE_BUILDING_STATE_GETTING_BUILDER &&
-                       op_state < CREATE_BUILDING_STATE_BUILDING && !tasks.GetCount());
+    return builder ||
+           (unit_type != INVALID_ID && op_state != CREATE_BUILDING_STATE_GETTING_BUILDER &&
+            op_state < CREATE_BUILDING_STATE_BUILDING && !tasks.GetCount()) ||
+           op_state == CREATE_BUILDING_STATE_BUILDING;
 }
 
 bool TaskCreateBuilding::ExchangeOperator(UnitInfo& unit_) {
