@@ -45,7 +45,6 @@
 #include "ticktimer.hpp"
 #include "transport.hpp"
 #include "unit.hpp"
-#include "unitevents.hpp"
 #include "units_manager.hpp"
 #include "version.hpp"
 #include "waitmenu.hpp"
@@ -218,7 +217,6 @@ static void Remote_ReceiveNetPacket_46(NetPacket& packet);
 static void Remote_ReceiveNetPacket_47(NetPacket& packet);
 static void Remote_ReceiveNetPacket_48(NetPacket& packet);
 static void Remote_ReceiveNetPacket_49(NetPacket& packet);
-static void Remote_ReceiveNetPacket_50(NetPacket& packet);
 static void Remote_ReceiveNetPacket_51(NetPacket& packet);
 static void Remote_ReceiveNetPacket_52(NetPacket& packet);
 
@@ -1248,10 +1246,6 @@ void Remote_ProcessNetPackets() {
 
                 case REMOTE_PACKET_49: {
                     Remote_ReceiveNetPacket_49(packet);
-                } break;
-
-                case REMOTE_PACKET_50: {
-                    Remote_ReceiveNetPacket_50(packet);
                 } break;
 
                 case REMOTE_PACKET_51: {
@@ -3663,32 +3657,6 @@ void Remote_ReceiveNetPacket_49(NetPacket& packet) {
     packet >> entity_id;
 
     Remote_P49_Signal = true;
-}
-
-void Remote_SendNetPacket_50(UnitInfo* unit) {
-    NetPacket packet;
-
-    packet << static_cast<uint8_t>(REMOTE_PACKET_50);
-    packet << unit->GetId();
-
-    Remote_TransmitPacket(packet, REMOTE_MULTICAST);
-}
-
-void Remote_ReceiveNetPacket_50(NetPacket& packet) {
-    uint32_t entity_id;
-
-    packet >> entity_id;
-
-    UnitInfo* unit = Hash_UnitHash[entity_id];
-
-    if (unit) {
-        UnitEventEmergencyStop* unit_event = new (std::nothrow) UnitEventEmergencyStop(unit);
-
-        UnitEvent_UnitEvents.PushBack(*unit_event);
-
-    } else {
-        Remote_NetErrorUnknownUnit(entity_id);
-    }
 }
 
 void Remote_ReceiveNetPacket_51(NetPacket& packet) {

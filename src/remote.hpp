@@ -132,7 +132,6 @@ void Remote_SendNetPacket_41(UnitInfo* unit, bool mode);
 void Remote_SendNetPacket_43(UnitInfo* unit, const char* name);
 void Remote_SendNetPacket_44(NetAddress& address);
 void Remote_SendNetPacket_46(uint16_t team, bool state, uint32_t counter);
-void Remote_SendNetPacket_50(UnitInfo* unit);
 
 extern uint8_t Remote_GameState;
 extern bool Remote_IsHostMode;

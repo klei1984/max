@@ -826,7 +826,8 @@ void Access_UpdateMapStatus(UnitInfo* unit, bool mode) {
 
                 if (enemy_target_class != TARGET_CLASS_NONE &&
                     (UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_COMPUTER ||
-                     (UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_PLAYER &&
+                     ((UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_PLAYER ||
+                       UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_REMOTE) &&
                       UnitsManager_TeamInfo[unit->team].enemy_halt)) &&
                     unit->GetOrder() != ORDER_AWAIT) {
                     uint32_t friendly_target_class = Access_GetTargetClass(unit);
@@ -850,20 +851,12 @@ void Access_UpdateMapStatus(UnitInfo* unit, bool mode) {
                                     new (std::nothrow) UnitEventEmergencyStop(it->Get());
 
                                 UnitEvent_UnitEvents.PushBack(*unit_event);
-
-                                if (Remote_IsNetworkGame) {
-                                    Remote_SendNetPacket_50(it->Get());
-                                }
                             }
 
                         } else {
                             UnitEventEmergencyStop* unit_event = new (std::nothrow) UnitEventEmergencyStop(unit);
 
                             UnitEvent_UnitEvents.PushBack(*unit_event);
-
-                            if (Remote_IsNetworkGame) {
-                                Remote_SendNetPacket_50(unit);
-                            }
                         }
                     }
                 }
