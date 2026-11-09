@@ -1279,6 +1279,11 @@ void TaskCreateBuilding::PopulateMap(AccessMap& map) {
          ++it) {
         if ((*it).GetUnitType() == BRIDGE && (*it).IsVisibleToTeam(m_team)) {
             map((*it).grid_x, (*it).grid_y) = 2;
+
+        } else if ((*it).GetUnitType() == WTRPLTFM && (*it).IsVisibleToTeam(m_team) &&
+                   map((*it).grid_x, (*it).grid_y) == 1) {
+            // a water platform is crossed like a bridge and takes no bridge
+            map((*it).grid_x, (*it).grid_y) = 2;
         }
     }
 
@@ -1289,7 +1294,7 @@ void TaskCreateBuilding::PopulateMap(AccessMap& map) {
 
             create_building_task->GetBounds(&bounds);
 
-            if (create_building_task->GetUnitType() == BRIDGE) {
+            if (create_building_task->GetUnitType() == BRIDGE || create_building_task->GetUnitType() == WTRPLTFM) {
                 if (map(bounds.ulx, bounds.uly) == 1) {
                     map(bounds.ulx, bounds.uly) = 2;
                 }
