@@ -78,6 +78,11 @@ void AirPath::FileLoad(SmartFileReader& file) noexcept {
     file.Read(m_step_y);
     file.Read(m_delta_x);
     file.Read(m_delta_y);
+
+    if (file.GetFormat() != SmartFileFormat::V70) {
+        file.Read(m_halt_x);
+        file.Read(m_halt_y);
+    }
 }
 
 void AirPath::FileSave(SmartFileWriter& file) noexcept {
@@ -91,6 +96,8 @@ void AirPath::FileSave(SmartFileWriter& file) noexcept {
     file.Write(m_step_y);
     file.Write(m_delta_x);
     file.Write(m_delta_y);
+    file.Write(m_halt_x);
+    file.Write(m_halt_y);
 }
 
 Point AirPath::GetPosition(UnitInfo* unit) const {
@@ -356,6 +363,32 @@ void AirPath::Draw(UnitInfo* unit, WindowInfo* window) {
 
         grid_x = (step_x >> 16) + m_start_x;
         grid_y = (step_y >> 16) + m_start_y;
+    }
+}
+
+void AirPath::GetCells(UnitInfo* unit, std::vector<Point>& cells) const {
+    Point position(unit->grid_x, unit->grid_y);
+    const Point end(m_end_x, m_end_y);
+    int32_t step_x = m_step_x;
+    int32_t step_y = m_step_y;
+
+    cells.push_back(position);
+
+    for (int32_t i = 1; i < m_length; ++i) {
+        step_x += m_delta_x;
+        step_y += m_delta_y;
+
+        const Point cell(((step_x >> 16) + m_start_x) >> 6, ((step_y >> 16) + m_start_y) >> 6);
+
+        if (cell != position) {
+            position = cell;
+
+            cells.push_back(position);
+        }
+    }
+
+    if (end != position) {
+        cells.push_back(end);
     }
 }
 

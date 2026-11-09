@@ -4979,6 +4979,35 @@ int32_t UnitsManager_GetAttackDamage(UnitInfo* attacker, UnitInfo* target, int32
     return result;
 }
 
+int32_t UnitsManager_GetReactionDamage(UnitInfo* reactor, UnitInfo* target) {
+    const int32_t shots = std::min(reactor->shots, reactor->ammo);
+
+    if (reactor->team == target->team || shots == 0 || !reactor->IsVisibleToTeam(target->team)) {
+        return 0;
+    }
+
+    if ((reactor->GetUnitType() == SP_FLAK || reactor->GetUnitType() == ANTIAIR ||
+         reactor->GetUnitType() == FASTBOAT) &&
+        !(target->flags & MOBILE_AIR_UNIT)) {
+        return 0;
+    }
+
+    if (reactor->GetOrder() == ORDER_IDLE || reactor->GetOrder() == ORDER_DISABLE ||
+        reactor->GetOrderState() == ORDER_STATE_EXPLODE ||
+        (reactor->HasMoveOrder() && reactor->GetOrderState() != ORDER_STATE_EXECUTING_ORDER)) {
+        return 0;
+    }
+
+    if (UnitsManager_TeamInfo[reactor->team].team_type != TEAM_TYPE_COMPUTER &&
+        GameManager_PlayMode != PLAY_MODE_TURN_BASED && reactor->GetOrder() != ORDER_SENTRY &&
+        !(UnitsManager_TeamInfo[reactor->team].finished_turn && GameManager_PlayMode == PLAY_MODE_UNKNOWN) &&
+        target->shots == 0) {
+        return 0;
+    }
+
+    return shots * UnitsManager_GetAttackDamage(reactor, target, 0);
+}
+
 bool UnitsManager_IsAccessible(uint16_t team, ResourceID unit_type, int32_t grid_x, int32_t grid_y) {
     bool result;
 

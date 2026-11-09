@@ -50,6 +50,7 @@ public:
     int32_t GetMovementCost(UnitInfo* unit);
     bool Execute(UnitInfo* unit);
     void Draw(UnitInfo* unit, WindowInfo* window);
+    void GetCells(UnitInfo* unit, std::vector<Point>& cells) const;
 };
 
 #endif /* AIRPATH_HPP */

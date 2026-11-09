@@ -22,6 +22,7 @@
 #include "access.hpp"
 
 #include <array>
+#include <vector>
 
 #include "ai.hpp"
 #include "ailog.hpp"
@@ -53,6 +54,25 @@ static const SmartList<UnitInfo>* Access_UnitsLists[] = {&UnitsManager_MobileLan
                                                          &UnitsManager_StationaryUnits, &UnitsManager_GroundCoverUnits,
                                                          &UnitsManager_ParticleUnits};
 
+static SmartList<UnitInfo>* const Access_ReactorLists[] = {&UnitsManager_MobileLandSeaUnits,
+                                                           &UnitsManager_MobileAirUnits, &UnitsManager_StationaryUnits};
+
+struct AccessHaltReactor {
+    UnitInfo* unit;
+    int32_t range;
+    int32_t damage;
+};
+
+struct AccessHaltMover {
+    UnitInfo* unit;
+    std::vector<Point> cells;
+    std::vector<AccessHaltReactor> reactors;
+};
+
+static void Access_EmergencyStop(UnitInfo* unit);
+static void Access_AddHaltMover(UnitInfo* unit, std::vector<AccessHaltMover>& movers);
+static bool Access_IsDeadlyHaltCell(const AccessHaltMover& mover, Point cell);
+static void Access_HaltOnEnemySight(UnitInfo* unit);
 static bool Access_UpdateGroupSpeed(UnitInfo* unit);
 static bool Access_IsValidAttackTargetTypeEx(ResourceID attacker, ResourceID target, uint32_t target_flags);
 static bool Access_IsValidAttackTargetEx(ResourceID attacker, ResourceID target, uint32_t target_flags, Point point);
@@ -759,6 +779,105 @@ uint32_t Access_GetTargetClass(UnitInfo* unit) {
     return result;
 }
 
+void Access_EmergencyStop(UnitInfo* unit) {
+    UnitEventEmergencyStop* unit_event = new (std::nothrow) UnitEventEmergencyStop(unit);
+
+    UnitEvent_UnitEvents.PushBack(*unit_event);
+}
+
+void Access_AddHaltMover(UnitInfo* unit, std::vector<AccessHaltMover>& movers) {
+    if (unit->GetOrder() == ORDER_MOVE && unit->path != nullptr &&
+        (unit->GetOrderState() == ORDER_STATE_IN_PROGRESS || unit->GetOrderState() == ORDER_STATE_IN_TRANSITION)) {
+        AccessHaltMover mover;
+
+        mover.unit = unit;
+
+        unit->path->GetCells(unit, mover.cells);
+
+        for (SmartList<UnitInfo>* units : Access_ReactorLists) {
+            for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
+                const int32_t damage = UnitsManager_GetReactionDamage(it->Get(), unit);
+
+                if (damage > 0) {
+                    mover.reactors.push_back({it->Get(), (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE), damage});
+                }
+            }
+        }
+
+        movers.push_back(std::move(mover));
+    }
+}
+
+bool Access_IsDeadlyHaltCell(const AccessHaltMover& mover, Point cell) {
+    int32_t damage = 0;
+
+    for (const AccessHaltReactor& reactor : mover.reactors) {
+        if (Access_IsWithinAttackRange(reactor.unit, cell.x, cell.y, reactor.range) &&
+            Access_IsValidAttackTarget(reactor.unit, mover.unit, cell)) {
+            damage += reactor.damage;
+
+            if (damage >= mover.unit->hits) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+void Access_HaltOnEnemySight(UnitInfo* unit) {
+    std::vector<AccessHaltMover> movers;
+    size_t last_index = 0;
+    size_t halt_index = 0;
+
+    if (unit->GetUnitList()) {
+        for (auto it = unit->GetUnitList()->Begin(), it_end = unit->GetUnitList()->End(); it != it_end; ++it) {
+            Access_AddHaltMover(it->Get(), movers);
+        }
+
+    } else {
+        Access_AddHaltMover(unit, movers);
+    }
+
+    for (const AccessHaltMover& mover : movers) {
+        last_index = std::max(last_index, mover.cells.size() - 1);
+    }
+
+    for (size_t index = 0; index <= last_index; ++index) {
+        bool is_safe = true;
+
+        for (const AccessHaltMover& mover : movers) {
+            if (Access_IsDeadlyHaltCell(mover, mover.cells[std::min(index, mover.cells.size() - 1)])) {
+                is_safe = false;
+                break;
+            }
+        }
+
+        if (is_safe) {
+            halt_index = index;
+            break;
+        }
+    }
+
+    for (const AccessHaltMover& mover : movers) {
+        if (halt_index > 0 && halt_index < mover.cells.size() - 1) {
+            AILOG(log, "Access: {} at [{},{}] halts at [{},{}].",
+                  ResourceManager_GetUnit(mover.unit->GetUnitType()).GetSingularName().data(), mover.unit->grid_x + 1,
+                  mover.unit->grid_y + 1, mover.cells[halt_index].x + 1, mover.cells[halt_index].y + 1);
+
+            mover.unit->path->SetHaltCell(mover.cells[halt_index]);
+
+        } else if (halt_index > 0) {
+            mover.unit->path->ClearHaltCell();
+
+        } else {
+            mover.unit->path->ClearHaltCell();
+
+            Access_EmergencyStop(mover.unit);
+        }
+    }
+}
+
 void Access_UpdateMapStatus(UnitInfo* unit, bool mode) {
     if (unit->GetOrder() != ORDER_DISABLE) {
         if ((unit->GetUnitType() == SURVEYOR || unit->GetUnitType() == MINELAYR || unit->GetUnitType() == SEAMNLYR ||
@@ -824,6 +943,8 @@ void Access_UpdateMapStatus(UnitInfo* unit, bool mode) {
                     }
                 }
 
+                bool is_halt_evaluated = false;
+
                 if (enemy_target_class != TARGET_CLASS_NONE &&
                     (UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_COMPUTER ||
                      ((UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_PLAYER ||
@@ -844,21 +965,17 @@ void Access_UpdateMapStatus(UnitInfo* unit, bool mode) {
                               ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
                               unit->grid_y + 1);
 
-                        if (unit->GetUnitList()) {
-                            for (auto it = unit->GetUnitList()->Begin(), it_end = unit->GetUnitList()->End();
-                                 it != it_end; ++it) {
-                                UnitEventEmergencyStop* unit_event =
-                                    new (std::nothrow) UnitEventEmergencyStop(it->Get());
+                        Access_HaltOnEnemySight(unit);
 
-                                UnitEvent_UnitEvents.PushBack(*unit_event);
-                            }
-
-                        } else {
-                            UnitEventEmergencyStop* unit_event = new (std::nothrow) UnitEventEmergencyStop(unit);
-
-                            UnitEvent_UnitEvents.PushBack(*unit_event);
-                        }
+                        is_halt_evaluated = true;
                     }
+                }
+
+                if (!is_halt_evaluated && mode && unit->path != nullptr &&
+                    unit->path->IsHaltCell(Point(unit->grid_x, unit->grid_y))) {
+                    unit->path->ClearHaltCell();
+
+                    Access_EmergencyStop(unit);
                 }
             }
         }

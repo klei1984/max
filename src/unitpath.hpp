@@ -22,6 +22,8 @@
 #ifndef UNITPATH_HPP
 #define UNITPATH_HPP
 
+#include <vector>
+
 #include "gnw.h"
 #include "point.hpp"
 #include "smartfile.hpp"
@@ -36,6 +38,8 @@ protected:
     int32_t m_distance_x;
     int32_t m_distance_y;
     int16_t m_euclidean_distance;
+    int16_t m_halt_x;
+    int16_t m_halt_y;
 
 public:
     UnitPath();
@@ -57,6 +61,11 @@ public:
     virtual void WritePacket(NetPacket& packet);
     virtual void ReadPacket(NetPacket& packet, int32_t steps_count);
     virtual void AppendLinearSteps(int32_t distance_x, int32_t distance_y);
+    virtual void GetCells(UnitInfo* unit, std::vector<Point>& cells) const;
+
+    void SetHaltCell(Point cell);
+    void ClearHaltCell();
+    bool IsHaltCell(Point cell) const;
 
     int16_t GetEndX() const;
     int16_t GetEndY() const;

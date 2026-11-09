@@ -50,6 +50,7 @@ public:
     void WritePacket(NetPacket& packet);
     void ReadPacket(NetPacket& packet, int32_t steps_count);
     void AppendLinearSteps(int32_t distance_x, int32_t distance_y);
+    void GetCells(UnitInfo* unit, std::vector<Point>& cells) const;
 
     void AddStep(int32_t step_x, int32_t step_y);
     SmartObjectArray<PathStep> GetSteps();

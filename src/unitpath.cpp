@@ -23,10 +23,17 @@
 
 #include "unitinfo.hpp"
 
-UnitPath::UnitPath() : m_end_x(0), m_end_y(0), m_distance_x(0), m_distance_y(0), m_euclidean_distance(0) {}
+UnitPath::UnitPath()
+    : m_end_x(0), m_end_y(0), m_distance_x(0), m_distance_y(0), m_euclidean_distance(0), m_halt_x(-1), m_halt_y(-1) {}
 
 UnitPath::UnitPath(int32_t target_x, int32_t target_y)
-    : m_end_x(target_x), m_end_y(target_y), m_distance_x(0), m_distance_y(0), m_euclidean_distance(0) {}
+    : m_end_x(target_x),
+      m_end_y(target_y),
+      m_distance_x(0),
+      m_distance_y(0),
+      m_euclidean_distance(0),
+      m_halt_x(-1),
+      m_halt_y(-1) {}
 
 UnitPath::UnitPath(int32_t distance_x, int32_t distance_y, int32_t euclidean_distance, int32_t target_x,
                    int32_t target_y)
@@ -34,7 +41,9 @@ UnitPath::UnitPath(int32_t distance_x, int32_t distance_y, int32_t euclidean_dis
       m_end_y(target_y),
       m_distance_x(distance_x),
       m_distance_y(distance_y),
-      m_euclidean_distance(euclidean_distance) {}
+      m_euclidean_distance(euclidean_distance),
+      m_halt_x(-1),
+      m_halt_y(-1) {}
 
 UnitPath::~UnitPath() {}
 
@@ -53,6 +62,22 @@ void UnitPath::WritePacket(NetPacket& packet) {}
 void UnitPath::ReadPacket(NetPacket& packet, int32_t steps_count) {}
 
 void UnitPath::AppendLinearSteps(int32_t distance_x, int32_t distance_y) {}
+
+void UnitPath::GetCells(UnitInfo* unit, std::vector<Point>& cells) const {
+    cells.push_back(Point(unit->grid_x, unit->grid_y));
+}
+
+void UnitPath::SetHaltCell(Point cell) {
+    m_halt_x = cell.x;
+    m_halt_y = cell.y;
+}
+
+void UnitPath::ClearHaltCell() {
+    m_halt_x = -1;
+    m_halt_y = -1;
+}
+
+bool UnitPath::IsHaltCell(Point cell) const { return m_halt_x == cell.x && m_halt_y == cell.y; }
 
 int16_t UnitPath::GetEndX() const { return m_end_x; }
 
