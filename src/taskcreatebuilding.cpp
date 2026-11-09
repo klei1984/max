@@ -972,7 +972,7 @@ void TaskCreateBuilding::FindBuildSite() {
 
         op_state = CREATE_BUILDING_STATE_EVALUTING_SITE;
 
-        if (manager && unit_type != CNCT_4W && unit_type != WTRPLTFM) {
+        if (manager && unit_type != CNCT_4W && unit_type != WTRPLTFM && unit_type != BRIDGE) {
             SDL_assert(manager->GetType() == TaskType_TaskManageBuildings);
 
             if (manager->ChangeSite(this, new_site)) {
@@ -1007,7 +1007,7 @@ void TaskCreateBuilding::FindBuildSite() {
             }
 
         } else {
-            AILOG_LOG(log, "Site no longer valid for connector/platform, or no manager.");
+            AILOG_LOG(log, "Site no longer valid for connector/platform/bridge, or no manager.");
 
             Abort();
         }
