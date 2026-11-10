@@ -170,6 +170,7 @@ enum : uint16_t {
 class UnitInfo;
 
 std::string_view Task_GetName(Task* task);
+Task* Task_GetRoot(Task* task);
 void Task_RemindMoveFinished(UnitInfo* unit, bool priority = false);
 bool Task_IsReadyToTakeOrders(UnitInfo* unit);
 void Task_RemoveMovementTasks(UnitInfo* unit);

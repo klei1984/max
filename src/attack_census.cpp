@@ -53,12 +53,7 @@ static void AttackCensus_AddUnits(SmartList<UnitInfo>& units, uint16_t team,
     for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
         if ((*it).team == team && (*it).hits > 0 && (*it).GetBaseValues()->GetAttribute(ATTRIB_ATTACK) > 0) {
             Task* task = (*it).GetTask();
-            Task* root = task;
-
-            while (root && root->GetParent()) {
-                root = root->GetParent();
-            }
-
+            Task* root = Task_GetRoot(task);
             const std::string_view root_name = root ? Task_GetName(root) : std::string_view("None");
             const std::string_view task_name = task ? Task_GetName(task) : std::string_view("None");
             const int32_t value = (*it).GetNormalRateBuildCost();

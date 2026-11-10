@@ -136,6 +136,7 @@ set(LOCAL_GAME_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/ailog.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/logwriter.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/attack_census.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/kill_log.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/order_log.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/reminders.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/unitevents.cpp

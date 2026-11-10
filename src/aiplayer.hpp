@@ -142,6 +142,8 @@ class AiPlayer {
     static void NormalizeThreatMap(ThreatMap* threat_map);
     static bool IsAbleToAttack(UnitInfo* attacker, ResourceID target_type, uint16_t team);
     ThreatMap* GetThreatMap(int32_t risk_level, int32_t caution_level);
+    void BuildThreatMap(ThreatMap* threat_map, int32_t risk_level, int32_t caution_level, bool apply_mask);
+    void MaskByTeamVisibility(ThreatMap* threat_map, int32_t risk_level);
     WeightTable GetWeightTable(ResourceID unit_type);
     void AddThreatToMineMap(int32_t grid_x, int32_t grid_y, int32_t range, int32_t damage_potential, int32_t factor);
     void MineSpotted(UnitInfo* unit);
@@ -188,6 +190,8 @@ public:
     int16_t** GetDamagePotentialMap(UnitInfo* unit, int32_t caution_level);
     int16_t** GetDamagePotentialMap(ResourceID unit_type, int32_t caution_level);
     int32_t GetDamagePotential(UnitInfo* unit, Point site, int32_t caution_level);
+    int32_t GetCachedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const;
+    int32_t GetUnmaskedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level);
     void ClearZone(Zone* zone);
     WeightTable GetFilteredWeightTable(ResourceID unit_type, uint16_t flags);
     void SetInfoMapPoint(Point site);
@@ -198,6 +202,7 @@ public:
     WeightTable GetExtendedWeightTable(UnitInfo* target, uint8_t flags);
     bool ShouldUpgradeUnit(UnitInfo* unit);
     void RemoveUnit(UnitInfo* unit);
+    SpottedUnit* FindSpottedUnit(UnitInfo* unit);
     void UnitSpotted(UnitInfo* unit);
     void UnitHidden(UnitInfo* unit);
     bool MatchPath(TaskPathRequest* request);

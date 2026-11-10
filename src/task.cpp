@@ -96,6 +96,14 @@ std::string_view Task_GetName(Task* task) {
     return task ? std::string_view(Task_TaskNames[task->GetType()]) : std::string_view("");
 }
 
+Task* Task_GetRoot(Task* task) {
+    while (task && task->GetParent()) {
+        task = task->GetParent();
+    }
+
+    return task;
+}
+
 void Task_RemindMoveFinished(UnitInfo* unit, bool priority) {
     if (unit && (unit->GetAiStateBits() & UnitInfo::AI_STATE_MOVE_FINISHED_REMINDER) == 0) {
         TaskManager.AppendReminder(new (std::nothrow) RemindMoveFinished(*unit), priority);

@@ -801,137 +801,7 @@ ThreatMap* AiPlayer::GetThreatMap(int32_t risk_level, int32_t caution_level) {
             ++AiPlayer_ThreatMaps[i].id;
         }
 
-        ThreatMap air_force_threat_map;
-        const ResourceID risk_group[] = {INVALID_ID, TANK, SURVEYOR, FIGHTER, COMMANDO, COMMANDO, SUBMARNE, CLNTRANS};
-        ResourceID risk_group_unit = risk_group[risk_level];
-
-        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-            air_force_threat_map.Init();
-        }
-
-        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-            DetermineDefenses(&air_force, air_force_threat_map.damage_potential_map);
-            DetermineDefenses(&ground_forces, AiPlayer_ThreatMaps[index].damage_potential_map);
-        }
-
-        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-            if (IsAbleToAttack((*it).GetUnit(), risk_group_unit, player_team)) {
-                DetermineThreats((*it).GetUnit(), (*it).GetLastPosition(), caution_level, &air_force_threat_map,
-                                 &AiPlayer_ThreatMaps[index]);
-            }
-        }
-
-        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-            NormalizeThreatMap(&AiPlayer_ThreatMaps[index]);
-            NormalizeThreatMap(&air_force_threat_map);
-            SumUpMaps(AiPlayer_ThreatMaps[index].damage_potential_map, air_force_threat_map.damage_potential_map);
-            SumUpMaps(AiPlayer_ThreatMaps[index].shots_map, air_force_threat_map.shots_map);
-        }
-
-        int32_t team_count = 0;
-        HeatMap* heat_maps[PLAYER_TEAM_MAX];
-
-        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-            if (team != player_team && UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
-                heat_maps[team_count] = UnitsManager_TeamInfo[team].heat_map.get();
-                ++team_count;
-            }
-        }
-
-        if (risk_level == 7) {
-            auto world = ResourceManager_GetActiveWorld();
-
-            for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-                for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-                    if (world->GetSurfaceType(x, y) == SURFACE_TYPE_WATER) {
-                        bool is_found = false;
-
-                        for (int32_t team = 0; team < team_count; ++team) {
-                            if (heat_maps[team] && heat_maps[team]->GetStealthSea(x, y)) {
-                                is_found = true;
-                                break;
-                            }
-                        }
-
-                        if (!is_found) {
-                            AiPlayer_ThreatMaps[index].damage_potential_map[x][y] = 0x00;
-                        }
-                    }
-                }
-            }
-        }
-
-        for (int32_t team = 0; team < team_count; ++team) {
-            for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-                for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-                    bool is_visible = false;
-
-                    if (heat_maps[team]) {
-                        if (risk_level == 6) {
-                            is_visible = heat_maps[team]->GetStealthSea(x, y) > 0;
-                        } else if (risk_level == 5 || risk_level == 4) {
-                            is_visible = heat_maps[team]->GetStealthLand(x, y) > 0;
-                        } else {
-                            is_visible = heat_maps[team]->GetComplete(x, y) > 0;
-                        }
-                    }
-
-                    if (is_visible) {
-                        AiPlayer_ThreatMaps[index].damage_potential_map[x][y] |= 0x8000;
-                    }
-                }
-            }
-        }
-
-        if (risk_level == 4) {
-            int16_t** active_damage_potential_map = AiPlayer_ThreatMaps[index].damage_potential_map;
-
-            for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-                if ((*it).GetUnit()->GetOrder() == ORDER_DISABLE) {
-                    ZoneWalker walker((*it).GetLastPosition(), 4);
-
-                    do {
-                        active_damage_potential_map[walker.GetGridX()][walker.GetGridY()] |= 0x8000;
-
-                    } while (walker.FindNext());
-                }
-            }
-        }
-
-        for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-            for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-                if (AiPlayer_ThreatMaps[index].damage_potential_map[x][y] & 0x8000) {
-                    AiPlayer_ThreatMaps[index].damage_potential_map[x][y] &= ~0x8000;
-
-                } else {
-                    AiPlayer_ThreatMaps[index].damage_potential_map[x][y] = 0x00;
-                }
-            }
-        }
-
-        if (risk_level != 3 && risk_level != 2 && mine_map) {
-            for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-                for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-                    AiPlayer_ThreatMaps[index].damage_potential_map[x][y] += mine_map[x][y];
-
-                    if (mine_map[x][y] > 0) {
-                        ++AiPlayer_ThreatMaps[index].shots_map[x][y];
-                    }
-                }
-            }
-        }
-
-        if (risk_level != 3) {
-            for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-                UnitInfo* unit = (*it).GetUnit();
-
-                if (unit->GetUnitType() == LANDMINE || unit->GetUnitType() == SEAMINE) {
-                    AiPlayer_ThreatMaps[index].damage_potential_map[unit->grid_x][unit->grid_y] +=
-                        unit->GetBaseValues()->GetAttribute(ATTRIB_ATTACK);
-                    ++AiPlayer_ThreatMaps[index].shots_map[unit->grid_x][unit->grid_y];
-                }
-            }
-        }
+        BuildThreatMap(&AiPlayer_ThreatMaps[index], risk_level, caution_level, true);
 
         result = &AiPlayer_ThreatMaps[index];
 
@@ -940,6 +810,146 @@ ThreatMap* AiPlayer::GetThreatMap(int32_t risk_level, int32_t caution_level) {
     }
 
     return result;
+}
+
+void AiPlayer::BuildThreatMap(ThreatMap* threat_map, int32_t risk_level, int32_t caution_level, bool apply_mask) {
+    ThreatMap air_force_threat_map;
+    const ResourceID risk_group[] = {INVALID_ID, TANK, SURVEYOR, FIGHTER, COMMANDO, COMMANDO, SUBMARNE, CLNTRANS};
+    ResourceID risk_group_unit = risk_group[risk_level];
+
+    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
+        air_force_threat_map.Init();
+    }
+
+    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
+        DetermineDefenses(&air_force, air_force_threat_map.damage_potential_map);
+        DetermineDefenses(&ground_forces, threat_map->damage_potential_map);
+    }
+
+    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+        if (IsAbleToAttack((*it).GetUnit(), risk_group_unit, player_team)) {
+            DetermineThreats((*it).GetUnit(), (*it).GetLastPosition(), caution_level, &air_force_threat_map,
+                             threat_map);
+        }
+    }
+
+    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
+        NormalizeThreatMap(threat_map);
+        NormalizeThreatMap(&air_force_threat_map);
+        SumUpMaps(threat_map->damage_potential_map, air_force_threat_map.damage_potential_map);
+        SumUpMaps(threat_map->shots_map, air_force_threat_map.shots_map);
+    }
+
+    if (apply_mask) {
+        MaskByTeamVisibility(threat_map, risk_level);
+    }
+
+    if (risk_level != 3 && risk_level != 2 && mine_map) {
+        for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
+            for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
+                threat_map->damage_potential_map[x][y] += mine_map[x][y];
+
+                if (mine_map[x][y] > 0) {
+                    ++threat_map->shots_map[x][y];
+                }
+            }
+        }
+    }
+
+    if (risk_level != 3) {
+        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+            UnitInfo* unit = (*it).GetUnit();
+
+            if (unit->GetUnitType() == LANDMINE || unit->GetUnitType() == SEAMINE) {
+                threat_map->damage_potential_map[unit->grid_x][unit->grid_y] +=
+                    unit->GetBaseValues()->GetAttribute(ATTRIB_ATTACK);
+                ++threat_map->shots_map[unit->grid_x][unit->grid_y];
+            }
+        }
+    }
+}
+
+void AiPlayer::MaskByTeamVisibility(ThreatMap* threat_map, int32_t risk_level) {
+    int32_t team_count = 0;
+    HeatMap* heat_maps[PLAYER_TEAM_MAX];
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
+        if (team != player_team && UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
+            heat_maps[team_count] = UnitsManager_TeamInfo[team].heat_map.get();
+            ++team_count;
+        }
+    }
+
+    if (risk_level == 7) {
+        auto world = ResourceManager_GetActiveWorld();
+
+        for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
+            for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
+                if (world->GetSurfaceType(x, y) == SURFACE_TYPE_WATER) {
+                    bool is_found = false;
+
+                    for (int32_t team = 0; team < team_count; ++team) {
+                        if (heat_maps[team] && heat_maps[team]->GetStealthSea(x, y)) {
+                            is_found = true;
+                            break;
+                        }
+                    }
+
+                    if (!is_found) {
+                        threat_map->damage_potential_map[x][y] = 0x00;
+                    }
+                }
+            }
+        }
+    }
+
+    for (int32_t team = 0; team < team_count; ++team) {
+        for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
+            for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
+                bool is_visible = false;
+
+                if (heat_maps[team]) {
+                    if (risk_level == 6) {
+                        is_visible = heat_maps[team]->GetStealthSea(x, y) > 0;
+                    } else if (risk_level == 5 || risk_level == 4) {
+                        is_visible = heat_maps[team]->GetStealthLand(x, y) > 0;
+                    } else {
+                        is_visible = heat_maps[team]->GetComplete(x, y) > 0;
+                    }
+                }
+
+                if (is_visible) {
+                    threat_map->damage_potential_map[x][y] |= 0x8000;
+                }
+            }
+        }
+    }
+
+    if (risk_level == 4) {
+        int16_t** active_damage_potential_map = threat_map->damage_potential_map;
+
+        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+            if ((*it).GetUnit()->GetOrder() == ORDER_DISABLE) {
+                ZoneWalker walker((*it).GetLastPosition(), 4);
+
+                do {
+                    active_damage_potential_map[walker.GetGridX()][walker.GetGridY()] |= 0x8000;
+
+                } while (walker.FindNext());
+            }
+        }
+    }
+
+    for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
+        for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
+            if (threat_map->damage_potential_map[x][y] & 0x8000) {
+                threat_map->damage_potential_map[x][y] &= ~0x8000;
+
+            } else {
+                threat_map->damage_potential_map[x][y] = 0x00;
+            }
+        }
+    }
 }
 
 WeightTable AiPlayer::GetWeightTable(ResourceID unit_type) {
@@ -3364,6 +3374,45 @@ int32_t AiPlayer::GetDamagePotential(UnitInfo* unit, Point site, int32_t caution
     return result;
 }
 
+int32_t AiPlayer::GetCachedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const {
+    if (caution_level == CAUTION_LEVEL_NONE) {
+        return 0;
+    }
+
+    const int32_t risk_level = ThreatMap::GetRiskLevel(unit);
+
+    for (const auto& threat_map : AiPlayer_ThreatMaps) {
+        if (threat_map.risk_level == risk_level && threat_map.caution_level == caution_level &&
+            threat_map.team == player_team) {
+            return threat_map.damage_potential_map[site.x][site.y] +
+                   threat_map.shots_map[site.x][site.y] *
+                       (threat_map.armor - unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR));
+        }
+    }
+
+    return -1;
+}
+
+int32_t AiPlayer::GetUnmaskedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) {
+    if (caution_level == CAUTION_LEVEL_NONE) {
+        return 0;
+    }
+
+    if (need_init || ResourceManager_MapSize.x <= 0) {
+        return -1;
+    }
+
+    ThreatMap threat_map;
+
+    threat_map.Init();
+    threat_map.armor = 0;
+
+    BuildThreatMap(&threat_map, ThreatMap::GetRiskLevel(unit), caution_level, false);
+
+    return threat_map.damage_potential_map[site.x][site.y] -
+           threat_map.shots_map[site.x][site.y] * unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR);
+}
+
 void AiPlayer::ClearZone(Zone* zone) {
     if (zone->unit->flags & MOBILE_AIR_UNIT) {
         if (!task_clear_air_zone) {
@@ -3603,21 +3652,25 @@ void AiPlayer::RemoveUnit(UnitInfo* unit) {
     }
 }
 
+SpottedUnit* AiPlayer::FindSpottedUnit(UnitInfo* unit) {
+    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+        if ((*it).GetUnit() == unit) {
+            return it->Get();
+        }
+    }
+
+    return nullptr;
+}
+
 void AiPlayer::UnitSpotted(UnitInfo* unit) {
     if (unit->team != player_team &&
         (!(unit->flags & GROUND_COVER) || unit->GetUnitType() == LANDMINE || unit->GetUnitType() == SEAMINE)) {
-        SmartList<SpottedUnit>::Iterator spotted_unit;
-
         InvalidateThreatMaps();
 
-        for (spotted_unit = spotted_units.Begin(); spotted_unit != spotted_units.End(); ++spotted_unit) {
-            if ((*spotted_unit).GetUnit() == unit) {
-                break;
-            }
-        }
+        SpottedUnit* spotted_unit = FindSpottedUnit(unit);
 
-        if (spotted_unit != spotted_units.End()) {
-            (*spotted_unit).SetVisible(true);
+        if (spotted_unit) {
+            spotted_unit->SetVisible(true);
 
         } else {
             SmartPointer<SpottedUnit> spotted_unit2(new (std::nothrow) SpottedUnit(unit, player_team));
@@ -3648,11 +3701,10 @@ void AiPlayer::UnitSpotted(UnitInfo* unit) {
 void AiPlayer::UnitHidden(UnitInfo* unit) {
     if (unit->team != player_team &&
         (!(unit->flags & GROUND_COVER) || unit->GetUnitType() == LANDMINE || unit->GetUnitType() == SEAMINE)) {
-        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-            if ((*it).GetUnit() == unit) {
-                (*it).SetVisible(false);
-                break;
-            }
+        SpottedUnit* spotted_unit = FindSpottedUnit(unit);
+
+        if (spotted_unit) {
+            spotted_unit->SetVisible(false);
         }
     }
 }
