@@ -296,7 +296,7 @@ bool AirPath::Execute(UnitInfo* unit) {
         }
 
     } while (unit->hits && unit->GetOrderState() == ORDER_STATE_IN_PROGRESS && !Remote_IsNetworkGame &&
-             !team_visibility);
+             !team_visibility && !unit->emergency_stop_queued);
 
     return false;
 }

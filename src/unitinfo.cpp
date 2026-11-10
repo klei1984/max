@@ -169,7 +169,8 @@ UnitInfo::UnitInfo()
       shadow_bounds(),
       image_index(0),
       turret_image_index(0),
-      ai_state_bits(0) {}
+      ai_state_bits(0),
+      emergency_stop_queued(false) {}
 
 UnitInfo::UnitInfo(ResourceID unit_type, uint16_t team, uint32_t id, uint8_t angle)
     : name(nullptr),
@@ -258,7 +259,8 @@ UnitInfo::UnitInfo(ResourceID unit_type, uint16_t team, uint32_t id, uint8_t ang
       shadow_bounds(),
       image_index(0),
       turret_image_index(0),
-      ai_state_bits(0) {
+      ai_state_bits(0),
+      emergency_stop_queued(false) {
     const Unit& unit = ResourceManager_GetUnit(unit_type);
 
     rect_init(&sprite_bounds, 0, 0, 0, 0);
@@ -413,7 +415,8 @@ UnitInfo::UnitInfo(const UnitInfo& other)
       image_index(other.image_index),
       turret_image_index(other.turret_image_index),
       shadow_offset(other.shadow_offset),
-      ai_state_bits(other.ai_state_bits) {
+      ai_state_bits(other.ai_state_bits),
+      emergency_stop_queued(false) {
     memcpy(visible_to_team, other.visible_to_team, sizeof(visible_to_team));
     memcpy(spotted_by_team, other.spotted_by_team, sizeof(spotted_by_team));
 }
@@ -1884,11 +1887,11 @@ void UnitInfo::Move() {
             return;
         }
 
-        if (state == ORDER_STATE_IN_PROGRESS && !team_visibility) {
+        if (state == ORDER_STATE_IN_PROGRESS && !team_visibility && !emergency_stop_queued) {
             ExecuteMove();
         }
 
-    } while (state == ORDER_STATE_IN_TRANSITION && !team_visibility);
+    } while (state == ORDER_STATE_IN_TRANSITION && !team_visibility && !emergency_stop_queued);
 }
 
 void UnitInfo::AllocateUnitList() { unit_list = new SmartList<UnitInfo>(); }

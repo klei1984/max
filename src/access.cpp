@@ -783,6 +783,8 @@ void Access_EmergencyStop(UnitInfo* unit) {
     UnitEventEmergencyStop* unit_event = new (std::nothrow) UnitEventEmergencyStop(unit);
 
     UnitEvent_UnitEvents.PushBack(*unit_event);
+
+    unit->emergency_stop_queued = true;
 }
 
 void Access_AddHaltMover(UnitInfo* unit, std::vector<AccessHaltMover>& movers) {

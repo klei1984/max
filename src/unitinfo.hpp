@@ -492,6 +492,7 @@ public:
     int16_t turret_image_index;
     Point shadow_offset;
     uint32_t ai_state_bits;
+    bool emergency_stop_queued;
 };
 
 #endif /* UNITINFO_HPP */
