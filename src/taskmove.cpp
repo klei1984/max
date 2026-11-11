@@ -1052,6 +1052,8 @@ void TaskMove::MoveAirUnit() {
                                         AiPlayer_Teams[m_team].ClearZone(&*zone);
                                     }
 
+                                    return;
+
                                 } else {
                                     AILOG_LOG(log, "Can't move blocker.");
 
