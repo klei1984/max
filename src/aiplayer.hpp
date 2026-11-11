@@ -24,6 +24,7 @@
 
 #include <vector>
 
+#include "base_circles.hpp"
 #include "spottedunit.hpp"
 #include "taskattackreserve.hpp"
 #include "taskclearzone.hpp"
@@ -78,6 +79,9 @@ class AiPlayer {
 
     SmartList<SpottedUnit> spotted_units;
 
+    std::vector<BaseCircle> own_bases;
+    std::vector<BaseCircle> enemy_bases;
+
     SmartList<UnitInfo> air_force;
     SmartList<UnitInfo> ground_forces;
 
@@ -118,6 +122,7 @@ class AiPlayer {
     Point GetTeamClusterCoordinates(uint16_t team);
     void DetermineAttack(SpottedUnit* spotted_unit, uint16_t task_priority);
     void UpdatePriorityTasks();
+    void UpdateBaseCircles();
     int32_t GetMilitaryValue() const;
     void DetermineTargetLocation(Point position);
     bool IsKeyFacility(ResourceID unit_type);
@@ -176,6 +181,8 @@ public:
     void AddTransportOrder(TransportOrder* transport_order);
     Task* FindManager(Point site);
     SmartList<SpottedUnit>& GetSpottedUnits();
+    const std::vector<BaseCircle>& GetOwnBases() const;
+    const std::vector<BaseCircle>& GetEnemyBases() const;
     int32_t GetAttackValueShare() const;
     void AddMilitaryUnit(UnitInfo* unit);
     bool IsEnemyTeam(const uint8_t team) const;

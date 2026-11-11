@@ -2202,6 +2202,29 @@ Task* AiPlayer::FindManager(Point site) {
 
 SmartList<SpottedUnit>& AiPlayer::GetSpottedUnits() { return spotted_units; }
 
+const std::vector<BaseCircle>& AiPlayer::GetOwnBases() const { return own_bases; }
+
+const std::vector<BaseCircle>& AiPlayer::GetEnemyBases() const { return enemy_bases; }
+
+void AiPlayer::UpdateBaseCircles() {
+    BaseCircles_FindOwnBases(player_team, own_bases);
+    BaseCircles_FindEnemyBases(*this, enemy_bases);
+
+#if !defined(NDEBUG)
+    AILOG(log, "Base circles of team {}: own {}, enemy {}.", player_team, own_bases.size(), enemy_bases.size());
+
+    for (const auto& circle : own_bases) {
+        AILOG_LOG(log, "Own base at [{},{}], radius {}, units {}, value {}.", circle.center.x + 1, circle.center.y + 1,
+                  circle.radius, circle.units, circle.value);
+    }
+
+    for (const auto& circle : enemy_bases) {
+        AILOG_LOG(log, "Enemy base of team {} at [{},{}], radius {}, units {}, value {}.", circle.team,
+                  circle.center.x + 1, circle.center.y + 1, circle.radius, circle.units, circle.value);
+    }
+#endif /* !defined(NDEBUG) */
+}
+
 void AiPlayer::AddMilitaryUnit(UnitInfo* unit) {
     if (Access_IsValidAttackTargetType(unit->GetUnitType(), FIGHTER)) {
         air_force.PushBack(*unit);
@@ -2462,6 +2485,8 @@ void AiPlayer::BeginTurn() {
 
             need_init = false;
         }
+
+        UpdateBaseCircles();
 
         for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
             if (!(*it).GetTask()) {
@@ -2937,6 +2962,8 @@ void AiPlayer::Init(uint16_t team) {
     }
 
     spotted_units.Clear();
+    own_bases.clear();
+    enemy_bases.clear();
     air_force.Clear();
     ground_forces.Clear();
 
@@ -4199,6 +4226,8 @@ void AiPlayer::FileLoad(SmartFileReader& file) {
     item_count = file.ReadObjectCount();
 
     spotted_units.Clear();
+    own_bases.clear();
+    enemy_bases.clear();
     air_force.Clear();
     ground_forces.Clear();
 
