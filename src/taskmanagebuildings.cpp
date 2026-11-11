@@ -307,12 +307,21 @@ void TaskManageBuildings::ClearBuildingAreas(uint16_t** construction_map, TaskCr
 
     for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
          ++it) {
-        if ((*it).team == m_team && (*it).GetUnitType() != CNCT_4W) {
+        if ((*it).team == m_team) {
+            if ((*it).GetUnitType() != CNCT_4W) {
+                Rect bounds;
+
+                (*it).GetBounds(&bounds);
+
+                FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_BUILT_IN);
+            }
+
+        } else if ((*it).IsVisibleToTeam(m_team) || (*it).IsDetectedByTeam(m_team)) {
             Rect bounds;
 
             (*it).GetBounds(&bounds);
 
-            FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_BUILT_IN);
+            FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_OBSTRUCTED);
         }
     }
 }
