@@ -96,8 +96,7 @@ bool TaskRemoveRubble::Execute(UnitInfo& unit_) {
             rubble = Access_GetRemovableRubble(unit_.team, target->grid_x, target->grid_y);
         }
 
-        if (rubble &&
-            !Ai_IsDangerousLocation(&unit_, Point(rubble->grid_x, rubble->grid_y), CAUTION_LEVEL_AVOID_ALL_DAMAGE)) {
+        if (rubble && !IsDangerous(unit_, *rubble)) {
             target = rubble;
 
             AILOG(log, "Remove Rubble: move finished.");
@@ -166,6 +165,10 @@ bool TaskRemoveRubble::Execute(UnitInfo& unit_) {
     }
 
     return result;
+}
+
+bool TaskRemoveRubble::IsDangerous(UnitInfo& unit_, UnitInfo& rubble) {
+    return Ai_IsDangerousLocation(&unit_, Point(rubble.grid_x, rubble.grid_y), CAUTION_LEVEL_AVOID_ALL_DAMAGE);
 }
 
 void TaskRemoveRubble::RemoveSelf() {

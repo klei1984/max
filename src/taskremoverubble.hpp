@@ -50,6 +50,10 @@ public:
     void RemoveUnit(UnitInfo& unit);
 
     virtual void ObtainUnit();
+
+    /* True when the cell of the rubble that the unit would clear is dangerous for it.
+     */
+    static bool IsDangerous(UnitInfo& unit, UnitInfo& rubble);
 };
 
 #endif /* TASKREMOVERUBBLE_HPP */

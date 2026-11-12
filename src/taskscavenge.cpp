@@ -96,15 +96,15 @@ bool TaskScavenge::Execute(UnitInfo& unit) {
         for (auto it = UnitsManager_GroundCoverUnits.Begin(), it_end = UnitsManager_GroundCoverUnits.End();
              it != it_end; ++it) {
             if ((*it).IsVisibleToTeam(m_team) && ((*it).GetUnitType() == SMLRUBLE || (*it).GetUnitType() == LRGRUBLE)) {
-                Point position((*it).grid_x, (*it).grid_y);
-
                 distance = Access_GetSquaredDistance(&unit, it->Get());
 
-                if ((!target || distance < minimum_distance) &&
-                    !Ai_IsDangerousLocation(&unit, position, CAUTION_LEVEL_AVOID_ALL_DAMAGE) &&
-                    Access_GetRemovableRubble(m_team, (*it).grid_x, (*it).grid_y)) {
-                    target = it->Get();
-                    minimum_distance = distance;
+                if (!target || distance < minimum_distance) {
+                    UnitInfo* rubble = Access_GetRemovableRubble(m_team, (*it).grid_x, (*it).grid_y);
+
+                    if (rubble && !TaskRemoveRubble::IsDangerous(unit, *rubble)) {
+                        target = rubble;
+                        minimum_distance = distance;
+                    }
                 }
             }
         }
