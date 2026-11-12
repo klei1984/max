@@ -44,6 +44,8 @@ class TaskMove : public Task {
     Point destination_waypoint;
     ResourceID transporter_unit_type;
     Point passenger_destination;
+    Point landing_zone_site;
+    int32_t landing_zone_turn;
     ObjectArray<Point> planned_path;
     SmartPointer<Zone> zone;
     void (*result_callback)(Task* task, UnitInfo* unit, char result);
@@ -55,6 +57,7 @@ class TaskMove : public Task {
     void AttemptTransport();
     void AttemptTransportType(ResourceID unit_type);
     void FindWaypointUsingTransport();
+    bool FindDropOffNear(Point center, uint32_t flags, const std::vector<Point>& claimed_sites, Point* site);
     void Search(bool mode);
     void Finished(int32_t result);
     void ProcessPath(Point site, GroundPath* path);
@@ -107,6 +110,14 @@ public:
     Point GetTransporterWaypoint() const;
     void RemoveTransport();
     bool IsReadyForTransport();
+
+    /* The drop-off is held by a unit of the team; true once that has lasted since before the previous turn.
+     */
+    bool IsLandingZoneOverdue();
+
+    /* Moves the drop-off to the nearest other cell the passenger can enter; false when there is none.
+     */
+    bool ChangeDropOff();
 
     static UnitInfo* FindUnit(SmartList<UnitInfo>* units, uint16_t team, ResourceID unit_type);
 

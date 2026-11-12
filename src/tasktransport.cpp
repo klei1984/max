@@ -723,7 +723,23 @@ void TaskTransport_FinishTransport(Task* const task, UnitInfo* const transporter
         auto unit_in_the_way = Access_GetTeamUnit(site.x, site.y, task->GetTeam(), MOBILE_SEA_UNIT | MOBILE_LAND_UNIT);
 
         if (unit_in_the_way) {
-            if (Task_IsReadyToTakeOrders(unit_in_the_way)) {
+            SDL_assert(client->GetTask()->GetType() == TaskType_TaskMove);
+
+            TaskMove* const move = dynamic_cast<TaskMove*>(client->GetTask());
+
+            /* a landing zone the clear zone task did not clear within a whole turn holds a unit it cannot move */
+            if (move->IsLandingZoneOverdue()) {
+                if (move->ChangeDropOff()) {
+                    AILOG_LOG(log, "Landing zone [{},{}] not cleared, drop off moved to [{},{}].", site.x + 1,
+                              site.y + 1, move->GetDestination().x + 1, move->GetDestination().y + 1);
+
+                    Task_RemindMoveFinished(transporter);
+
+                } else {
+                    AILOG_LOG(log, "Landing zone [{},{}] not cleared, no other drop off.", site.x + 1, site.y + 1);
+                }
+
+            } else if (Task_IsReadyToTakeOrders(unit_in_the_way)) {
                 SmartPointer<Zone> zone = new (std::nothrow) Zone(client, task);
 
                 AILOG_LOG(log, "Must clear landing zone first.");

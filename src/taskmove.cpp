@@ -68,6 +68,9 @@ TaskMove::TaskMove(UnitInfo* unit, Task* task, uint16_t minimum_distance_, uint8
     passenger_waypoint = destination;
     transport_waypoint = destination;
     passenger_destination = destination;
+    landing_zone_site.x = -1;
+    landing_zone_site.y = -1;
+    landing_zone_turn = 0;
 
     transporter_unit_type = INVALID_ID;
 
@@ -93,6 +96,9 @@ TaskMove::TaskMove(UnitInfo* unit, void (*result_callback_)(Task* task, UnitInfo
     passenger_waypoint.y = -1;
     passenger_destination.x = -1;
     passenger_destination.y = -1;
+    landing_zone_site.x = -1;
+    landing_zone_site.y = -1;
+    landing_zone_turn = 0;
 
     transporter_unit_type = unit->GetParent()->GetUnitType();
 
@@ -422,12 +428,8 @@ void TaskMove::AttemptTransportType(ResourceID unit_type) {
 }
 
 void TaskMove::FindWaypointUsingTransport() {
-    bool keep_searching = true;
     Point site = passenger_destination;
-    Rect bounds;
     const std::vector<Point> claimed_sites = GetClaimedSites(&*passenger);
-
-    rect_init(&bounds, 0, 0, ResourceManager_MapSize.x, ResourceManager_MapSize.y);
 
     if (Access_IsAccessible(passenger->GetUnitType(), m_team, site.x, site.y, AccessModifier_SameClassBlocks) &&
         !Ai_IsDangerousLocation(&*passenger, site, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE) &&
@@ -441,35 +443,78 @@ void TaskMove::FindWaypointUsingTransport() {
         return;
     }
 
+    if (FindDropOffNear(passenger_destination, AccessModifier_EnemySameClassBlocks, claimed_sites, &site)) {
+        passenger_destination = site;
+        destination_waypoint = site;
+
+        AILOG(log, "Drop off site for {} id {} is [{},{}].",
+              ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(), passenger->GetId(),
+              site.x + 1, site.y + 1);
+    }
+}
+
+/* The nearest cell around a center, ring by ring and without the center itself, that the passenger can enter, that is
+ * safe and that no other move of the team claims.
+ */
+bool TaskMove::FindDropOffNear(Point center, uint32_t flags, const std::vector<Point>& claimed_sites, Point* site) {
+    bool keep_searching = true;
+    Point position = center;
+    Rect bounds;
+
+    rect_init(&bounds, 0, 0, ResourceManager_MapSize.x, ResourceManager_MapSize.y);
+
     for (int32_t range_limit = 2; keep_searching; range_limit += 2) {
-        --site.x;
-        ++site.y;
+        --position.x;
+        ++position.y;
         keep_searching = false;
 
         for (int32_t direction = 0; direction < 8; direction += 2) {
             for (int32_t range = 0; range < range_limit; ++range) {
-                site += DIRECTION_OFFSETS[direction];
+                position += DIRECTION_OFFSETS[direction];
 
-                if (Access_IsInsideBounds(&bounds, &site)) {
+                if (Access_IsInsideBounds(&bounds, &position)) {
                     keep_searching = true;
 
-                    if (Access_IsAccessible(passenger->GetUnitType(), m_team, site.x, site.y,
-                                            AccessModifier_EnemySameClassBlocks) &&
-                        !Ai_IsDangerousLocation(&*passenger, site, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE) &&
-                        std::find(claimed_sites.begin(), claimed_sites.end(), site) == claimed_sites.end()) {
-                        passenger_destination = site;
-                        destination_waypoint = site;
+                    if (Access_IsAccessible(passenger->GetUnitType(), m_team, position.x, position.y, flags) &&
+                        !Ai_IsDangerousLocation(&*passenger, position, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE) &&
+                        std::find(claimed_sites.begin(), claimed_sites.end(), position) == claimed_sites.end()) {
+                        *site = position;
 
-                        AILOG(log, "Drop off site for {} id {} is [{},{}].",
-                              ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(),
-                              passenger->GetId(), site.x + 1, site.y + 1);
-
-                        return;
+                        return true;
                     }
                 }
             }
         }
     }
+
+    return false;
+}
+
+bool TaskMove::IsLandingZoneOverdue() {
+    if (landing_zone_site != passenger_destination) {
+        landing_zone_site = passenger_destination;
+        landing_zone_turn = GameManager_TurnCounter;
+    }
+
+    return GameManager_TurnCounter > landing_zone_turn + 1;
+}
+
+bool TaskMove::ChangeDropOff() {
+    Point site;
+    bool result;
+
+    if (FindDropOffNear(passenger_destination, AccessModifier_SameClassBlocks, GetClaimedSites(&*passenger), &site)) {
+        passenger_destination = site;
+
+        result = true;
+
+    } else {
+        landing_zone_turn = GameManager_TurnCounter;
+
+        result = false;
+    }
+
+    return result;
 }
 
 void TaskMove::Search(bool mode) {
