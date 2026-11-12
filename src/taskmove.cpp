@@ -895,9 +895,13 @@ void TaskMove::TranscribeTransportPath(Point site, GroundPath* path) {
     int32_t block_count = 0;
     bool flag1 = false;
     bool needs_transport = false;
+    bool has_drop_off = false;
 
     AILOG(log, "Transcribe transport path.");
 
+    /* the drop-off is the first cell after the last stretch the passenger cannot enter, as long as the transporter can
+     * also cross the cells between the stretches
+     */
     for (uint32_t i = 0; i < steps.GetCount(); ++i) {
         position.x += steps[i]->x;
         position.y += steps[i]->y;
@@ -906,25 +910,29 @@ void TaskMove::TranscribeTransportPath(Point site, GroundPath* path) {
             if (flag1) {
                 passenger_destination = position;
                 flag1 = false;
+                has_drop_off = true;
+            }
 
+            if (has_drop_off && !Access_IsAccessible(transporter_unit_type, m_team, position.x, position.y,
+                                                     AccessModifier_NoModifiers)) {
                 break;
             }
 
         } else {
-            if (!flag1) {
+            if (!needs_transport) {
                 transport_waypoint.x = position.x - steps[i]->x;
                 transport_waypoint.y = position.y - steps[i]->y;
 
-                flag1 = true;
                 needs_transport = true;
             }
 
+            flag1 = true;
             ++block_count;
         }
     }
 
     if (needs_transport) {
-        if (flag1) {
+        if (!has_drop_off) {
             AILOG_LOG(log, "No landing spot.");
 
             if (path_result) {
