@@ -809,7 +809,9 @@ bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode) {
                                     }
                                 }
 
-                                if (!AiAttack_ProcessAttack(unit, target)) {
+                                result = AiAttack_ProcessAttack(unit, target);
+
+                                if (!result) {
                                     AILOG(log,
                                           "Attack by {} id {} at [{},{}] on {} id {} at [{},{}] was not ordered, "
                                           "range {}, target {} sight, last seen at [{},{}].",
@@ -821,8 +823,6 @@ bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode) {
                                           target->IsVisibleToTeam(unit->team) ? "in" : "out of",
                                           spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1);
                                 }
-
-                                result = true;
                             }
 
                         } else {
