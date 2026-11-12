@@ -890,6 +890,36 @@ void TaskMove::TranscribeTransportPath(Point site, GroundPath* path) {
             }
 
         } else {
+#if !defined(NDEBUG)
+            if (AiLog_IsEnabled()) {
+                Point cell = site;
+                int32_t blocked_after_drop_off = 0;
+                bool is_past_drop_off = false;
+
+                for (uint32_t i = 0; i < steps.GetCount(); ++i) {
+                    cell.x += steps[i]->x;
+                    cell.y += steps[i]->y;
+
+                    if (is_past_drop_off && !Access_IsAccessible(passenger->GetUnitType(), m_team, cell.x, cell.y,
+                                                                 AccessModifier_NoModifiers)) {
+                        ++blocked_after_drop_off;
+                    }
+
+                    if (cell == passenger_destination) {
+                        is_past_drop_off = true;
+                    }
+                }
+
+                AILOG_LOG(log,
+                          "Drop off site for {} id {} is [{},{}], boarding at [{},{}], destination [{},{}], {} cells "
+                          "after the drop off it cannot enter.",
+                          ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(),
+                          passenger->GetId(), passenger_destination.x + 1, passenger_destination.y + 1,
+                          transport_waypoint.x + 1, transport_waypoint.y + 1, cell.x + 1, cell.y + 1,
+                          blocked_after_drop_off);
+            }
+#endif /* !defined(NDEBUG) */
+
             if (!path_result) {
                 AiPlayer_Teams[m_team].AddTransportOrder(new (std::nothrow)
                                                              TransportOrder(&*passenger, transporter_unit_type, path));
