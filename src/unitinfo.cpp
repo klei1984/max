@@ -1700,6 +1700,7 @@ void UnitInfo::ClearBuildListAndPath() {
     ORDER_LOG_WRITE(this);
 
     build_list.Clear();
+    build_time = 0;
 }
 
 void UnitInfo::Build() {
