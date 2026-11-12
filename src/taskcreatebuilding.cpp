@@ -56,6 +56,7 @@ enum {
     CREATE_BUILDING_STATE_EVALUTING_SITE,
     CREATE_BUILDING_STATE_SITE_BLOCKED,
     CREATE_BUILDING_STATE_MOVING_TO_SITE,
+    CREATE_BUILDING_STATE_WAITING_FOR_SITE,
     CREATE_BUILDING_STATE_CLEARING_SITE,
     CREATE_BUILDING_STATE_BUILDING,
     CREATE_BUILDING_STATE_MOVING_OFF_SITE,
@@ -518,6 +519,10 @@ std::string TaskCreateBuilding::WriteStatusLog() const {
                 result += ": move to site";
             } break;
 
+            case CREATE_BUILDING_STATE_WAITING_FOR_SITE: {
+                result += ": wait for site";
+            } break;
+
             case CREATE_BUILDING_STATE_CLEARING_SITE: {
                 result += ": clear site";
             } break;
@@ -693,6 +698,11 @@ void TaskCreateBuilding::Init() {
 void TaskCreateBuilding::BeginTurn() {
     if (op_state == CREATE_BUILDING_STATE_SITE_BLOCKED) {
         op_state = CREATE_BUILDING_STATE_EVALUTING_SITE;
+    }
+
+    // the builder that waited a turn on its site tries to clear it again
+    if (op_state == CREATE_BUILDING_STATE_WAITING_FOR_SITE) {
+        op_state = CREATE_BUILDING_STATE_MOVING_TO_SITE;
     }
 
     if (op_state < CREATE_BUILDING_STATE_BUILDING && !IsWantedByParent()) {
@@ -969,9 +979,10 @@ void TaskCreateBuilding::EventZoneCleared(Zone* zone_, bool status) {
                 }
 
             } else {
-                AILOG_LOG(log, "Zone could not be cleared.");
+                // only a team unit that builds something small on the site fails the clear, so the builder keeps it
+                AILOG_LOG(log, "Zone could not be cleared, waiting for the next turn.");
 
-                FindBuildSite();
+                op_state = CREATE_BUILDING_STATE_WAITING_FOR_SITE;
             }
         }
     }
