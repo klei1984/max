@@ -90,12 +90,16 @@ bool TaskRemoveRubble::Execute(UnitInfo& unit_) {
     bool result;
 
     if (unit_.IsReadyForOrders(this)) {
+        UnitInfo* rubble = nullptr;
+
         if (target) {
-            target = Access_GetRemovableRubble(unit_.team, target->grid_x, target->grid_y);
+            rubble = Access_GetRemovableRubble(unit_.team, target->grid_x, target->grid_y);
         }
 
-        if (target &&
-            !Ai_IsDangerousLocation(&unit_, Point(target->grid_x, target->grid_y), CAUTION_LEVEL_AVOID_ALL_DAMAGE)) {
+        if (rubble &&
+            !Ai_IsDangerousLocation(&unit_, Point(rubble->grid_x, rubble->grid_y), CAUTION_LEVEL_AVOID_ALL_DAMAGE)) {
+            target = rubble;
+
             AILOG(log, "Remove Rubble: move finished.");
 
             if (unit_.GetBaseValues()->GetAttribute(ATTRIB_STORAGE) != unit_.storage) {
@@ -133,6 +137,25 @@ bool TaskRemoveRubble::Execute(UnitInfo& unit_) {
             }
 
         } else {
+            if (!target) {
+                AILOG(log, "Remove Rubble: {} id {} gives up, no target.",
+                      ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data(), unit_.GetId());
+
+            } else if (!rubble) {
+                AILOG(log, "Remove Rubble: {} id {} gives up, no removable rubble at [{},{}].",
+                      ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data(), unit_.GetId(),
+                      target->grid_x + 1, target->grid_y + 1);
+
+            } else {
+                AILOG(log,
+                      "Remove Rubble: {} id {} gives up, {} id {} at [{},{}] for {} id {} at [{},{}] is dangerous.",
+                      ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data(), unit_.GetId(),
+                      ResourceManager_GetUnit(rubble->GetUnitType()).GetSingularName().data(), rubble->GetId(),
+                      rubble->grid_x + 1, rubble->grid_y + 1,
+                      ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetId(),
+                      target->grid_x + 1, target->grid_y + 1);
+            }
+
             RemoveTask();
 
             result = true;
@@ -164,17 +187,17 @@ void TaskRemoveRubble::RemoveUnit(UnitInfo& unit_) {
 void TaskRemoveRubble::RemoveTask() {
     SmartPointer<Task> task(this);
 
-    if (unit) {
-        TaskManager.ClearUnitTasksAndRemindAvailable(&*unit);
-        unit = nullptr;
-    }
-
     if (m_parent) {
         m_parent->ChildComplete(this);
     }
 
     target = nullptr;
     m_parent = nullptr;
+
+    if (unit) {
+        TaskManager.ClearUnitTasksAndRemindAvailable(&*unit);
+        unit = nullptr;
+    }
 
     TaskManager.RemoveTask(*this);
 }
