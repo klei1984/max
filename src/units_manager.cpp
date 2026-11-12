@@ -163,7 +163,6 @@ static void UnitsManager_ProcessOrderTransform(UnitInfo* unit);
 static void UnitsManager_ProcessOrderMove(UnitInfo* unit);
 static void UnitsManager_ProcessOrderFire(UnitInfo* unit);
 static void UnitsManager_ProcessOrderBuild(UnitInfo* unit);
-static bool UnitsManager_IsBuildSiteAccessible(UnitInfo* unit);
 static void UnitsManager_ProcessOrderActivate(UnitInfo* unit);
 static void UnitsManager_ProcessOrderNewAllocate(UnitInfo* unit);
 static void UnitsManager_ProcessOrderPowerOn(UnitInfo* unit);
@@ -1226,7 +1225,7 @@ bool UnitsManager_IsMasterBuilderPlaceable(UnitInfo* unit, int32_t grid_x, int32
             Hash_MapHash.Remove(&*GameManager_TempTape);
         }
 
-        result = UnitsManager_IsAccessible(unit->team, MININGST, grid_x, grid_y);
+        result = UnitsManager_IsAccessible(unit->team, MININGST, grid_x, grid_y, AccessModifier_SameClassBlocks);
 
         if (GameManager_TempTape != nullptr) {
             Hash_MapHash.Add(&*GameManager_TempTape);
@@ -1462,7 +1461,7 @@ uint32_t UnitsManager_MoveUnitAndParent(UnitInfo* unit, int32_t grid_x, int32_t 
     }
 
     if (ResourceManager_GetUnit(unit->GetUnitType()).GetFlags() & BUILDING) {
-        result = UnitsManager_IsAccessible(unit->team, unit_type, grid_x, grid_y);
+        result = UnitsManager_IsAccessible(unit->team, unit_type, grid_x, grid_y, AccessModifier_SameClassBlocks);
 
     } else {
         if (Access_GetModifiedSurfaceType(grid_x, grid_y) == SURFACE_TYPE_AIR) {
@@ -2834,17 +2833,15 @@ void UnitsManager_ProcessOrderFire(UnitInfo* unit) {
 
 /* The build menu's test of a mobile builder's site, with the builder itself taken off the map.
  */
-bool UnitsManager_IsBuildSiteAccessible(UnitInfo* unit) {
-    SDL_assert(unit->GetBuildList().GetCount() > 0);
-
+bool UnitsManager_IsBuildSiteAccessible(UnitInfo* builder, ResourceID unit_type, int32_t grid_x, int32_t grid_y,
+                                        uint32_t flags) {
     bool result;
 
-    Hash_MapHash.Remove(unit);
+    Hash_MapHash.Remove(builder);
 
-    result =
-        UnitsManager_IsAccessible(unit->team, *unit->GetBuildList()[0], unit->move_to_grid_x, unit->move_to_grid_y);
+    result = UnitsManager_IsAccessible(builder->team, unit_type, grid_x, grid_y, flags);
 
-    Hash_MapHash.Add(unit);
+    Hash_MapHash.Add(builder);
 
     return result;
 }
@@ -2854,7 +2851,11 @@ void UnitsManager_ProcessOrderBuild(UnitInfo* unit) {
         case ORDER_STATE_INIT: {
             Ai_SetTasksPendingFlag("Build start");
 
-            if ((unit->flags & STATIONARY) || UnitsManager_IsBuildSiteAccessible(unit)) {
+            SDL_assert(unit->GetBuildList().GetCount() > 0);
+
+            if ((unit->flags & STATIONARY) ||
+                UnitsManager_IsBuildSiteAccessible(unit, *unit->GetBuildList()[0], unit->move_to_grid_x,
+                                                   unit->move_to_grid_y, AccessModifier_SameClassBlocks)) {
                 unit->StartBuilding();
 
             } else {
@@ -5039,7 +5040,7 @@ int32_t UnitsManager_GetReactionDamage(UnitInfo* reactor, UnitInfo* target) {
 
 /* Every grid cell of the unit type's footprint at a site, given by its upper left grid cell, is free for the type.
  */
-bool UnitsManager_IsAccessible(uint16_t team, ResourceID unit_type, int32_t grid_x, int32_t grid_y) {
+bool UnitsManager_IsAccessible(uint16_t team, ResourceID unit_type, int32_t grid_x, int32_t grid_y, uint32_t flags) {
     const int32_t unit_size = (ResourceManager_GetUnit(unit_type).GetFlags() & BUILDING) ? 2 : 1;
 
     if (grid_x < 0 || grid_y < 0 || grid_x > ResourceManager_MapSize.x - unit_size ||
@@ -5049,7 +5050,7 @@ bool UnitsManager_IsAccessible(uint16_t team, ResourceID unit_type, int32_t grid
 
     for (int32_t x = grid_x; x < grid_x + unit_size; ++x) {
         for (int32_t y = grid_y; y < grid_y + unit_size; ++y) {
-            if (!Access_IsAccessible(unit_type, team, x, y, AccessModifier_SameClassBlocks)) {
+            if (!Access_IsAccessible(unit_type, team, x, y, flags)) {
                 return false;
             }
         }
@@ -5072,13 +5073,13 @@ bool UnitsManager_IssueBuildOrder(UnitInfo* unit, int16_t* grid_x, int16_t* grid
         Hash_MapHash.Remove(unit);
 
         if (base_unit.GetFlags() & BUILDING) {
-            result = UnitsManager_IsAccessible(team, unit_type, *grid_x, *grid_y) ||
-                     UnitsManager_IsAccessible(team, unit_type, *grid_x, --*grid_y) ||
-                     UnitsManager_IsAccessible(team, unit_type, --*grid_x, *grid_y) ||
-                     UnitsManager_IsAccessible(team, unit_type, *grid_x, ++*grid_y);
+            result = UnitsManager_IsAccessible(team, unit_type, *grid_x, *grid_y, AccessModifier_SameClassBlocks) ||
+                     UnitsManager_IsAccessible(team, unit_type, *grid_x, --*grid_y, AccessModifier_SameClassBlocks) ||
+                     UnitsManager_IsAccessible(team, unit_type, --*grid_x, *grid_y, AccessModifier_SameClassBlocks) ||
+                     UnitsManager_IsAccessible(team, unit_type, *grid_x, ++*grid_y, AccessModifier_SameClassBlocks);
 
         } else {
-            result = UnitsManager_IsAccessible(team, unit_type, *grid_x, *grid_y);
+            result = UnitsManager_IsAccessible(team, unit_type, *grid_x, *grid_y, AccessModifier_SameClassBlocks);
         }
 
         Hash_MapHash.Add(unit);

@@ -41,6 +41,7 @@ class TaskCreateBuilding : public TaskCreate {
     void RequestBuilder();
     void AbandonSite();
     bool BuildRoad();
+    void ClearSite();
     void BeginBuilding();
     void Abort();
     void Finish();

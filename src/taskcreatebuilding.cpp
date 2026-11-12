@@ -149,8 +149,9 @@ bool TaskCreateBuilding::BuildRoad() {
         (builder->grid_x != site.x || builder->grid_y != site.y)) {
         if (ResourceManager_GetSettings()->GetNumericValue("opponent") >= MASTER || builder->storage >= 26) {
             if (GameManager_IsActiveTurn(m_team)) {
-                if (builder->storage >= 2 && Access_IsAccessible(ROAD, m_team, builder->grid_x, builder->grid_y,
-                                                                 AccessModifier_EnemySameClassBlocks)) {
+                if (builder->storage >= 2 &&
+                    UnitsManager_IsBuildSiteAccessible(&*builder, ROAD, builder->grid_x, builder->grid_y,
+                                                       AccessModifier_SameClassBlocks)) {
                     SmartObjectArray<ResourceID> build_list = builder->GetBuildList();
                     ResourceID unit_type_ = ROAD;
 
@@ -191,10 +192,24 @@ bool TaskCreateBuilding::BuildRoad() {
     return result;
 }
 
+void TaskCreateBuilding::ClearSite() {
+    Rect bounds;
+
+    op_state = CREATE_BUILDING_STATE_CLEARING_SITE;
+
+    GetBounds(&bounds);
+
+    zone = new (std::nothrow) Zone(&*builder, this, &bounds);
+
+    AiPlayer_Teams[m_team].ClearZone(&*zone);
+}
+
 void TaskCreateBuilding::BeginBuilding() {
     SmartObjectArray<ResourceID> build_list = builder->GetBuildList();
 
     if (!tasks.GetCount()) {
+        const bool is_site_cleared = op_state == CREATE_BUILDING_STATE_CLEARING_SITE;
+
         AILOG(log, "Task Create Building: Begin Building");
 
         op_state = CREATE_BUILDING_STATE_BUILDING;
@@ -210,34 +225,59 @@ void TaskCreateBuilding::BeginBuilding() {
                                     if (!Ai_IsDangerousLocation(&*builder, site, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
                                         if (CheckMaterials()) {
                                             if (GameManager_IsActiveTurn(m_team)) {
-                                                build_list.Clear();
+                                                if (UnitsManager_IsBuildSiteAccessible(
+                                                        &*builder, unit_type, site.x, site.y,
+                                                        AccessModifier_SameClassBlocks)) {
+                                                    build_list.Clear();
 
-                                                build_list.PushBack(&unit_type);
+                                                    build_list.PushBack(&unit_type);
 
-                                                if (ResourceManager_GetSettings()->GetNumericValue("opponent") >=
-                                                        OPPONENT_TYPE_AVERAGE &&
-                                                    (unit_type == MININGST ||
-                                                     ((builder->storage >=
-                                                       builder->GetBaseValues()->GetAttribute(ATTRIB_STORAGE) - 2) &&
-                                                      !TaskManager_NeedToReserveRawMaterials(m_team)))) {
-                                                    builder->SetBuildRate(2);
+                                                    if (ResourceManager_GetSettings()->GetNumericValue("opponent") >=
+                                                            OPPONENT_TYPE_AVERAGE &&
+                                                        (unit_type == MININGST ||
+                                                         ((builder->storage >=
+                                                           builder->GetBaseValues()->GetAttribute(ATTRIB_STORAGE) -
+                                                               2) &&
+                                                          !TaskManager_NeedToReserveRawMaterials(m_team)))) {
+                                                        builder->SetBuildRate(2);
+
+                                                    } else {
+                                                        builder->SetBuildRate(1);
+                                                    }
+
+                                                    builder->move_to_grid_x = site.x;
+                                                    builder->move_to_grid_y = site.y;
+
+                                                    builder->path = nullptr;
+
+                                                    if (Remote_IsNetworkGame) {
+                                                        Remote_SendNetPacket_38(&*builder);
+                                                    }
+
+                                                    builder->BuildOrder();
+
+                                                    RemindTurnStart(true);
+
+                                                } else if (UnitsManager_IsBuildSiteAccessible(
+                                                               &*builder, unit_type, site.x, site.y,
+                                                               AccessModifier_EnemySameClassBlocks)) {
+                                                    if (is_site_cleared) {
+                                                        /* the clear zone task found nothing left to move */
+                                                        AILOG_LOG(log, "Own units on the cleared site.");
+
+                                                        op_state = CREATE_BUILDING_STATE_SITE_BLOCKED;
+
+                                                    } else {
+                                                        AILOG_LOG(log, "Own units on the site.");
+
+                                                        ClearSite();
+                                                    }
 
                                                 } else {
-                                                    builder->SetBuildRate(1);
+                                                    AILOG_LOG(log, "Site blocked by another unit.");
+
+                                                    op_state = CREATE_BUILDING_STATE_SITE_BLOCKED;
                                                 }
-
-                                                builder->move_to_grid_x = site.x;
-                                                builder->move_to_grid_y = site.y;
-
-                                                builder->path = nullptr;
-
-                                                if (Remote_IsNetworkGame) {
-                                                    Remote_SendNetPacket_38(&*builder);
-                                                }
-
-                                                builder->BuildOrder();
-
-                                                RemindTurnStart(true);
                                             }
                                         }
 
@@ -789,15 +829,7 @@ bool TaskCreateBuilding::Execute(UnitInfo& unit) {
                         if (builder->grid_x == site.x && builder->grid_y == site.y) {
                             if (TaskCreateBuilding_DetermineMapSurfaceRequirements(unit_type, site)) {
                                 if (ResourceManager_GetUnit(unit_type).GetFlags() & BUILDING) {
-                                    Rect bounds;
-
-                                    op_state = CREATE_BUILDING_STATE_CLEARING_SITE;
-
-                                    rect_init(&bounds, site.x, site.y, site.x + 2, site.y + 2);
-
-                                    zone = new (std::nothrow) Zone(&*builder, this, &bounds);
-
-                                    AiPlayer_Teams[m_team].ClearZone(&*zone);
+                                    ClearSite();
 
                                     result = true;
 
