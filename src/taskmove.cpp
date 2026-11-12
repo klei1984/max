@@ -1057,7 +1057,7 @@ void TaskMove::MoveAirUnit() {
                                 } else {
                                     AILOG_LOG(log, "Can't move blocker.");
 
-                                    if (step_index) {
+                                    if (step_index >= 0) {
                                         flag = false;
 
                                         break;
@@ -1080,7 +1080,7 @@ void TaskMove::MoveAirUnit() {
                                       ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(),
                                       (*it).GetId(), (*it).grid_x + 1, (*it).grid_y + 1);
 
-                            if (step_index) {
+                            if (step_index >= 0) {
                                 flag = false;
 
                                 break;
