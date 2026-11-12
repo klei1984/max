@@ -101,6 +101,14 @@ void TaskActivate::Activate() {
                                   ResourceManager_GetUnit(unit_parent->GetUnitType()).GetSingularName().data(),
                                   unit_parent->unit_id, unit_parent->grid_x + 1, unit_parent->grid_y + 1);
 
+                            if (unit_to_activate->GetOrder() == ORDER_IDLE &&
+                                (unit_to_activate->flags & MOBILE_AIR_UNIT) &&
+                                !UnitsManager_IsAircraftReadyToLeave(unit_to_activate.Get())) {
+                                AILOG_LOG(log, "No speed left, waiting for the next turn.");
+
+                                return;
+                            }
+
                             if (unit_to_activate->GetOrder() != ORDER_IDLE || unit_parent->GetOrder() == ORDER_BUILD ||
                                 unit_parent->GetOrder() == ORDER_AWAIT) {
                                 Point position(unit_parent->grid_x - 1, unit_parent->grid_y);
