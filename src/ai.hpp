@@ -40,6 +40,7 @@ void Ai_BeginTurn(uint16_t team);
 void Ai_Init();
 void Ai_CheckEndTurn();
 void Ai_ClearTasksPendingFlags();
+void Ai_LogTurnTimeout();
 void Ai_FileLoad(SmartFileReader& file);
 void Ai_FileSave(SmartFileWriter& file);
 void Ai_SelectStartingPosition(uint16_t team);

@@ -426,6 +426,7 @@ static bool GameManager_IsTickDue();
 static bool GameManager_IsTickRenderDue();
 #if !defined(NDEBUG)
 static void GameManager_ToggleTimerMode();
+static void GameManager_CheckTurnTimeout();
 #endif /* !defined(NDEBUG) */
 static void GameManager_MenuCreateFlic(ResourceID unit_type, int32_t ulx, int32_t uly);
 static void GameManager_DrawFlic(Rect* bounds);
@@ -5064,6 +5065,10 @@ bool GameManager_SyncTurnTimer() {
             GameManager_TurnTimerValue -= seconds_elapsed;
 
             if (GameManager_TurnTimerValue <= 0) {
+#if !defined(NDEBUG)
+                GameManager_CheckTurnTimeout();
+#endif /* !defined(NDEBUG) */
+
                 GameManager_UpdateTurnTimer(false, 0);
                 GameManager_RequestMenuExit = true;
             }
@@ -5156,6 +5161,29 @@ void GameManager_ToggleTimerMode() {
         MessageManager_DrawMessage(GameManager_TimerMode ? "Timer mode now ON." : "Timer mode now OFF.",
                                    MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
     }
+}
+
+/* without the timer mode a turn of computers alone ends within seconds unless a unit or a task keeps them busy, so a
+ * debug run stops at the first turn that runs out of time
+ */
+void GameManager_CheckTurnTimeout() {
+    if (GameManager_TimerMode || Remote_IsNetworkGame ||
+        (GameManager_GameState != GAME_STATE_8_IN_GAME && GameManager_GameState != GAME_STATE_9_END_TURN)) {
+        return;
+    }
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
+        if (UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_PLAYER ||
+            UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_REMOTE) {
+            return;
+        }
+    }
+
+    Ai_LogTurnTimeout();
+
+    const bool is_turn_of_computers_out_of_time = true;
+
+    SDL_assert(!is_turn_of_computers_out_of_time);
 }
 #endif /* !defined(NDEBUG) */
 

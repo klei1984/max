@@ -42,6 +42,9 @@
 
 static AiReactionStateType Ai_AiReactionState = AI_REACTION_STATE_IDLE;
 
+// the last event that kept the computers from ending their turns, for the log of a turn that runs out of time
+static const char* Ai_LastPendingEvent = "none";
+
 static bool Ai_IsValidStartingPosition(Rect* bounds);
 static bool Ai_IsSafeStartingPosition(int32_t grid_x, int32_t grid_y, uint16_t team);
 static bool Ai_AreThereActiveCombatEffects();
@@ -138,6 +141,8 @@ void Ai_UpdateMineMap(Point point, uint16_t team) {
 }
 
 void Ai_SetTasksPendingFlag(const char* event) {
+    Ai_LastPendingEvent = event;
+
     for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
         if (UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_COMPUTER) {
             AiPlayer_Teams[team].ChangeTasksPendingFlag(true);
@@ -273,6 +278,16 @@ void Ai_CheckEndTurn() {
 void Ai_ClearTasksPendingFlags() {
     for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
         AiPlayer_Teams[team].ChangeTasksPendingFlag(false);
+    }
+}
+
+void Ai_LogTurnTimeout() {
+    AILOG(log, "Turn timer ran out, last pending event: {}.", Ai_LastPendingEvent);
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
+        if (UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_COMPUTER) {
+            AiPlayer_Teams[team].LogEndTurnState();
+        }
     }
 }
 

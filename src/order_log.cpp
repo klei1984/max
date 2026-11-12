@@ -251,6 +251,9 @@ struct OrderLogShadow {
     uint32_t turn_lines;
     uintptr_t writer;
     uint32_t step_count;
+    int16_t grid_x;
+    int16_t grid_y;
+    bool in_transit;
     OrderLogStep steps[ORDER_LOG_HISTORY_DEPTH];
 };
 
@@ -460,9 +463,12 @@ static void OrderLog_WriteHistory(const UnitInfo* unit) noexcept {
     }
 }
 
-static void OrderLog_Report(OrderLogAnomaly kind, const UnitInfo* unit, int32_t a, int32_t b, const UnitInfo* partner,
+static bool OrderLog_Report(OrderLogAnomaly kind, const UnitInfo* unit, int32_t a, int32_t b, const UnitInfo* partner,
                             bool is_baseline) noexcept {
-    if (OrderLog_AnomalyCount < ORDER_LOG_ANOMALY_LIMIT && OrderLog_Reports.insert({kind, unit}).second) {
+    const bool is_reported =
+        OrderLog_AnomalyCount < ORDER_LOG_ANOMALY_LIMIT && OrderLog_Reports.insert({kind, unit}).second;
+
+    if (is_reported) {
         ++OrderLog_AnomalyCount;
 
         OrderLog_Line(false, "A\t%u\t%s\t%u\t%u\t%d\t%d\n", OrderLog_Tick, OrderLog_AnomalyNames[kind],
@@ -476,6 +482,71 @@ static void OrderLog_Report(OrderLogAnomaly kind, const UnitInfo* unit, int32_t 
             OrderLog_WriteHistory(partner);
         }
     }
+
+    return is_reported;
+}
+
+/* a map hash entry on a cell the unit does not stand on blocks that cell for good, and the path search does not see
+ * it, so a debug run stops at the first new one
+ */
+static void OrderLog_ReportGhost(OrderLogAnomaly kind, const UnitInfo* unit, int32_t grid_x, int32_t grid_y,
+                                 bool is_baseline) noexcept {
+    const bool is_new_ghost_in_map_hash = OrderLog_Report(kind, unit, grid_x, grid_y, nullptr, is_baseline) &&
+                                          !is_baseline;
+
+    SDL_assert(!is_new_ghost_in_map_hash);
+}
+
+/* a map hash entry of a mobile unit on a cell next to its own, other than the target of a step under way; a diagonal
+ * step that crossed one cell edge already stands between its cells with the target's entry
+ */
+static bool OrderLog_FindGhostCell(const UnitInfo* unit, Point* cell) noexcept {
+    const bool is_stepping = unit->in_transit || unit->GetOrderState() == ORDER_STATE_IN_TRANSITION;
+
+    for (int32_t offset_y = -1; offset_y <= 1; ++offset_y) {
+        for (int32_t offset_x = -1; offset_x <= 1; ++offset_x) {
+            const Point position(unit->grid_x + offset_x, unit->grid_y + offset_y);
+
+            if ((offset_x == 0 && offset_y == 0) || position.x < 0 || position.x >= ResourceManager_MapSize.x ||
+                position.y < 0 || position.y >= ResourceManager_MapSize.y ||
+                (is_stepping && position == unit->last_target)) {
+                continue;
+            }
+
+            const auto units = Hash_MapHash[position];
+
+            if (units) {
+                for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
+                    if (it->Get() == unit) {
+                        *cell = position;
+
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+
+    return false;
+}
+
+/* the cells of a mobile unit are checked in every tick in which it moved, stepped or changed its order, so a ghost
+ * shows in the tick that made it
+ */
+static void OrderLog_CheckCells(const UnitInfo* unit, OrderLogShadow& shadow) noexcept {
+    if ((unit->flags & (MOBILE_LAND_UNIT | MOBILE_SEA_UNIT | MOBILE_AIR_UNIT)) && unit->GetId() != UnitInfo::NO_ID &&
+        (unit->in_transit || shadow.in_transit || shadow.grid_x != unit->grid_x || shadow.grid_y != unit->grid_y ||
+         shadow.changed_tick == OrderLog_Tick)) {
+        Point cell;
+
+        if (OrderLog_FindGhostCell(unit, &cell)) {
+            OrderLog_ReportGhost(ORDER_LOG_GHOST_CELL, unit, cell.x, cell.y, false);
+        }
+    }
+
+    shadow.grid_x = unit->grid_x;
+    shadow.grid_y = unit->grid_y;
+    shadow.in_transit = unit->in_transit;
 }
 
 static OrderLogShadow& OrderLog_Track(const UnitInfo* unit, bool* is_new) noexcept {
@@ -491,6 +562,9 @@ static OrderLogShadow& OrderLog_Track(const UnitInfo* unit, bool* is_new) noexce
         shadow.order = unit->GetOrder();
         shadow.state = unit->GetOrderState();
         shadow.changed_tick = OrderLog_Tick;
+        shadow.grid_x = unit->grid_x;
+        shadow.grid_y = unit->grid_y;
+        shadow.in_transit = unit->in_transit;
     }
 
     return shadow;
@@ -644,7 +718,7 @@ static void OrderLog_CheckMapHash(bool is_baseline) noexcept {
                     }
 
                     if (!OrderLog_IsAlive(unit)) {
-                        OrderLog_Report(ORDER_LOG_GHOST_DEAD, unit, grid_x, grid_y, nullptr, is_baseline);
+                        OrderLog_ReportGhost(ORDER_LOG_GHOST_DEAD, unit, grid_x, grid_y, is_baseline);
 
                     } else if (OrderLog_IsStored(unit) && OrderLog_IsContainer(unit->GetParent()->GetUnitType())) {
                         /* a factory keeps its finished unit on the map, a container takes it off */
@@ -655,7 +729,7 @@ static void OrderLog_CheckMapHash(bool is_baseline) noexcept {
 
                         if (grid_x < unit->grid_x || grid_x >= unit->grid_x + size || grid_y < unit->grid_y ||
                             grid_y >= unit->grid_y + size) {
-                            OrderLog_Report(ORDER_LOG_GHOST_CELL, unit, grid_x, grid_y, nullptr, is_baseline);
+                            OrderLog_ReportGhost(ORDER_LOG_GHOST_CELL, unit, grid_x, grid_y, is_baseline);
 
                         } else if ((unit->flags & MOBILE_AIR_UNIT) && !OrderLog_IsBlockingEndTurn(unit)) {
                             /* aircraft block each other's cells, the partner is the first one at rest there */
@@ -724,6 +798,10 @@ static void OrderLog_Scan(bool is_baseline) noexcept {
             }
 
             OrderLog_CheckUnit(unit, shadow, is_baseline);
+
+            if (!is_baseline) {
+                OrderLog_CheckCells(unit, shadow);
+            }
         }
     }
 

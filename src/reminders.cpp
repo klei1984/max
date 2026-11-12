@@ -21,12 +21,42 @@
 
 #include "reminders.hpp"
 
+#if !defined(NDEBUG)
+#include <unordered_map>
+#endif /* !defined(NDEBUG) */
+
 #include "aiattack.hpp"
 #include "ailog.hpp"
+#include "game_manager.hpp"
 #include "task_manager.hpp"
 #include "taskdebugger.hpp"
 #include "unitinfo.hpp"
 #include "units_manager.hpp"
+
+#if !defined(NDEBUG)
+// a task's reminders run a few hundred times in a turn at most, a busy loop between tasks runs them tens of thousands
+static constexpr uint32_t Reminders_TaskTurnLimit = 10000;
+
+static std::unordered_map<uint32_t, uint32_t> Reminders_TaskCounts;
+static int32_t Reminders_CountedTurn = -1;
+
+/* a busy loop of reminders takes the AI's time in every tick, so a debug run stops at the first one */
+static void Reminders_CountTaskReminder(Task& task) {
+    if (Reminders_CountedTurn != GameManager_TurnCounter) {
+        Reminders_TaskCounts.clear();
+        Reminders_CountedTurn = GameManager_TurnCounter;
+    }
+
+    const uint32_t count = ++Reminders_TaskCounts[task.GetId()];
+    const bool is_reminder_busy_loop = count == Reminders_TaskTurnLimit;
+
+    if (is_reminder_busy_loop) {
+        AILOG(log, "Busy loop: {} reminders in turn {} for {}.", count, GameManager_TurnCounter, task.WriteStatusLog());
+    }
+
+    SDL_assert(!is_reminder_busy_loop);
+}
+#endif /* !defined(NDEBUG) */
 
 Reminder::Reminder() {}
 
@@ -42,6 +72,7 @@ void RemindTurnStart::Execute() {
     task->ChangeIsScheduledForTurnStart(false);
 #if !defined(NDEBUG)
     TaskDebugger_DebugBreak(task->GetId());
+    Reminders_CountTaskReminder(*task);
 #endif /* !defined(NDEBUG) */
     task->BeginTurn();
 }
@@ -58,6 +89,7 @@ void RemindTurnEnd::Execute() {
     task->ChangeIsScheduledForTurnEnd(false);
 #if !defined(NDEBUG)
     TaskDebugger_DebugBreak(task->GetId());
+    Reminders_CountTaskReminder(*task);
 #endif /* !defined(NDEBUG) */
     task->EndTurn();
 }
@@ -91,6 +123,10 @@ void RemindMoveFinished::Execute() {
 
     if (task && unit->hits > 0) {
         AILOG(log, "Move finished reminder for {}", task->WriteStatusLog());
+
+#if !defined(NDEBUG)
+        Reminders_CountTaskReminder(*task);
+#endif /* !defined(NDEBUG) */
 
         task->Execute(*unit);
     }

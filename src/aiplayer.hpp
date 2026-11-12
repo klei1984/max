@@ -191,6 +191,7 @@ public:
     void PlanMinefields();
     void ChangeTasksPendingFlag(bool value);
     bool CheckEndTurn();
+    void LogEndTurnState() const;
     bool CreateBuilding(ResourceID unit_type, Point position, Task* task);
     void Init(uint16_t team);
     int32_t GetPredictedAttack(UnitInfo* unit, int32_t caution_level);

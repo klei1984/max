@@ -2860,6 +2860,11 @@ void AiPlayer::PlanMinefields() {
 
 void AiPlayer::ChangeTasksPendingFlag(bool value) { tasks_pending = value; }
 
+void AiPlayer::LogEndTurnState() const {
+    AILOG(log, "Team {}: finished turn {}, init needed {}, tasks pending {}, end turn checks {}.", player_team,
+          UnitsManager_TeamInfo[player_team].finished_turn, need_init, tasks_pending, end_turn_retry_counter);
+}
+
 bool AiPlayer::CheckEndTurn() {
     bool result;
 
