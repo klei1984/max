@@ -171,6 +171,13 @@ bool TaskRemoveRubble::IsDangerous(UnitInfo& unit_, UnitInfo& rubble) {
     return Ai_IsDangerousLocation(&unit_, Point(rubble.grid_x, rubble.grid_y), CAUTION_LEVEL_AVOID_ALL_DAMAGE);
 }
 
+// the tests a bulldozer of the task would give up on, made before one is asked for
+bool TaskRemoveRubble::IsClearable(UnitInfo& bulldozer, UnitInfo& rubble) {
+    UnitInfo* removable = Access_GetRemovableRubble(bulldozer.team, rubble.grid_x, rubble.grid_y);
+
+    return removable && !IsDangerous(bulldozer, *removable);
+}
+
 void TaskRemoveRubble::RemoveSelf() {
     m_parent = nullptr;
 

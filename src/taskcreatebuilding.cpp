@@ -75,6 +75,8 @@ TaskCreateBuilding::TaskCreateBuilding(Task* task, uint16_t priority_, ResourceI
     manager = manager_;
     needs_water_platforms = false;
     boardwalk = false;
+    rubble_wait_site = Point(-1, -1);
+    rubble_wait_turn = 0;
     op_state = CREATE_BUILDING_STATE_INITIALIZING;
 
     AILOG(log, "Task Create Building: {}", WriteStatusLog());
@@ -93,6 +95,8 @@ TaskCreateBuilding::TaskCreateBuilding(UnitInfo* unit_, TaskManageBuildings* man
 
     needs_water_platforms = false;
     boardwalk = false;
+    rubble_wait_site = Point(-1, -1);
+    rubble_wait_turn = 0;
     manager = manager_;
 }
 
@@ -465,6 +469,32 @@ bool TaskCreateBuilding::RequestRubbleRemoval() {
                 }
 
                 if (unit) {
+                    SmartPointer<UnitInfo> bulldozer(new (std::nothrow) UnitInfo(BULLDOZR, m_team, UnitInfo::NO_ID));
+
+                    // a bulldozer gives up at once on rubble it cannot clear now, and the request would only repeat
+                    if (!TaskRemoveRubble::IsClearable(*bulldozer, *unit)) {
+                        if (rubble_wait_site != site) {
+                            rubble_wait_site = site;
+                            rubble_wait_turn = GameManager_TurnCounter;
+                        }
+
+                        // after a turn of waiting the site search leaves such rubble out
+                        if (GameManager_TurnCounter > rubble_wait_turn) {
+                            AILOG(log, "Rubble at [{},{}] still cannot be cleared, looking for another site.", x + 1,
+                                  y + 1);
+
+                            op_state = CREATE_BUILDING_STATE_SITE_BLOCKED;
+
+                        } else {
+                            AILOG(log, "Rubble at [{},{}] cannot be cleared now, waiting for the next turn.", x + 1,
+                                  y + 1);
+
+                            op_state = CREATE_BUILDING_STATE_WAITING_FOR_SITE;
+                        }
+
+                        return true;
+                    }
+
                     SmartPointer<Task> remove_rubble_task(
                         new (std::nothrow) TaskRemoveRubble(this, unit.Get(), TASK_PRIORITY_REMOVE_RUBBLE));
 
@@ -700,7 +730,7 @@ void TaskCreateBuilding::BeginTurn() {
         op_state = CREATE_BUILDING_STATE_EVALUTING_SITE;
     }
 
-    // the builder that waited a turn on its site tries to clear it again
+    // a builder that waited a turn for its site tries again
     if (op_state == CREATE_BUILDING_STATE_WAITING_FOR_SITE) {
         op_state = CREATE_BUILDING_STATE_MOVING_TO_SITE;
     }

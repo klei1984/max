@@ -41,6 +41,7 @@
 #include "taskhabitatassistant.hpp"
 #include "taskpowerassistant.hpp"
 #include "taskradarassistant.hpp"
+#include "taskremoverubble.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 #include "world.hpp"
@@ -292,10 +293,16 @@ void TaskManageBuildings::ClearBuildingAreas(uint16_t** construction_map, TaskCr
         }
     }
 
-    if (!TaskManageBuildings_IsUnitAvailable(m_team, &UnitsManager_MobileLandSeaUnits, BULLDOZR)) {
+    {
+        const bool has_bulldozers =
+            TaskManageBuildings_IsUnitAvailable(m_team, &UnitsManager_MobileLandSeaUnits, BULLDOZR);
+        SmartPointer<UnitInfo> bulldozer(new (std::nothrow) UnitInfo(BULLDOZR, m_team, UnitInfo::NO_ID));
+
+        // rubble that no bulldozer of the team can clear now is an obstacle, judged anew at every search
         for (auto it = UnitsManager_GroundCoverUnits.Begin(), it_end = UnitsManager_GroundCoverUnits.End();
              it != it_end; ++it) {
-            if ((*it).GetUnitType() == LRGRUBLE || (*it).GetUnitType() == SMLRUBLE) {
+            if (((*it).GetUnitType() == LRGRUBLE || (*it).GetUnitType() == SMLRUBLE) &&
+                (!has_bulldozers || !TaskRemoveRubble::IsClearable(*bulldozer, *it))) {
                 Rect bounds;
 
                 (*it).GetBounds(&bounds);

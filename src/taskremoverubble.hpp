@@ -54,6 +54,10 @@ public:
     /* True when the cell of the rubble that the unit would clear is dangerous for it.
      */
     static bool IsDangerous(UnitInfo& unit, UnitInfo& rubble);
+
+    /* True when the bulldozer could clear the rubble at this rubble's cell now.
+     */
+    static bool IsClearable(UnitInfo& bulldozer, UnitInfo& rubble);
 };
 
 #endif /* TASKREMOVERUBBLE_HPP */
