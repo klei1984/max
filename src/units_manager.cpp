@@ -4109,20 +4109,25 @@ bool UnitsManager_IsUnloadSiteTaken(UnitInfo* unit) {
     // the unit lowered by another air transport occupies the site only once it is placed
     for (auto it = UnitsManager_MobileAirUnits.Begin(), it_end = UnitsManager_MobileAirUnits.End(); it != it_end;
          ++it) {
-        if (it->Get() != unit && (*it).hits > 0 && (*it).grid_x == unit->grid_x && (*it).grid_y == unit->grid_y) {
-            // a disable or a hit animation only suspends the unloading
-            const bool is_suspended =
-                ((*it).GetOrder() == ORDER_DISABLE || (*it).GetOrder() == ORDER_EXPLODE) &&
-                (*it).GetPriorOrder() == ORDER_UNLOAD && (*it).GetPriorOrderState() == ORDER_STATE_UNLOADING_IN_PROGRESS;
-
-            if (((*it).GetOrder() == ORDER_UNLOAD && (*it).GetOrderState() == ORDER_STATE_UNLOADING_IN_PROGRESS) ||
-                is_suspended) {
-                return true;
-            }
+        if (it->Get() != unit && (*it).hits > 0 && (*it).grid_x == unit->grid_x && (*it).grid_y == unit->grid_y &&
+            UnitsManager_IsLoweringUnit(it->Get())) {
+            return true;
         }
     }
 
     return false;
+}
+
+bool UnitsManager_IsLoweringUnit(UnitInfo* unit) {
+    const bool is_unloading =
+        unit->GetOrder() == ORDER_UNLOAD &&
+        (unit->GetOrderState() == ORDER_STATE_INIT || unit->GetOrderState() == ORDER_STATE_UNLOADING_IN_PROGRESS);
+    const bool is_suspended = (unit->GetOrder() == ORDER_DISABLE || unit->GetOrder() == ORDER_EXPLODE) &&
+                              unit->GetPriorOrder() == ORDER_UNLOAD &&
+                              (unit->GetPriorOrderState() == ORDER_STATE_INIT ||
+                               unit->GetPriorOrderState() == ORDER_STATE_UNLOADING_IN_PROGRESS);
+
+    return unit->hits > 0 && (unit->flags & MOBILE_AIR_UNIT) && (is_unloading || is_suspended);
 }
 
 void UnitsManager_StartClearing(UnitInfo* unit) {

@@ -162,8 +162,9 @@ uint32_t Access_IsAccessible(ResourceID unit_type, uint16_t team, int32_t grid_x
                                         return 0;
                                     }
 
-                                    // Block landed air units (not hovering) for land/sea pathfinders
-                                    if (((*it).flags & MOBILE_AIR_UNIT) && !((*it).flags & HOVERING)) {
+                                    // landed air units and air transports lowering a unit block land and sea units
+                                    if (((*it).flags & MOBILE_AIR_UNIT) &&
+                                        (!((*it).flags & HOVERING) || UnitsManager_IsLoweringUnit(it->Get()))) {
                                         return 0;
                                     }
                                 }

@@ -84,8 +84,9 @@ void AccessMap::ProcessMobileUnits(SmartList<UnitInfo>* units, UnitInfo* unit, u
         if ((*it).GetOrder() != ORDER_IDLE && (*it).IsVisibleToTeam(team)) {
             if ((flags & AccessModifier_SameClassBlocks) ||
                 ((flags & AccessModifier_EnemySameClassBlocks) && (*it).team != team)) {
-                // Skip hovering aircraft when building land unit access maps
-                if (((*it).flags & MOBILE_AIR_UNIT) && !is_air_pathfinder && ((*it).flags & HOVERING)) {
+                // land unit access maps skip hovering aircraft, but not an air transport lowering a unit
+                if (((*it).flags & MOBILE_AIR_UNIT) && !is_air_pathfinder && ((*it).flags & HOVERING) &&
+                    !UnitsManager_IsLoweringUnit(it->Get())) {
                     continue;
                 }
 
