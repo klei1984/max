@@ -297,7 +297,10 @@ void TaskObtainUnits::RequestUnits(ResourceID unit_type, uint16_t team, int32_t 
     uint16_t task_team = this->GetTeam();
     auto& tasks = TaskManager.GetTaskList();
 
-    AILOG(log, "Task: Request {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Task: Request {}, team {}, amount {}, requester {}, root {}.",
+          ResourceManager_GetUnit(unit_type).GetSingularName().data(), team, requested_amount,
+          m_parent ? Task_GetName(m_parent.Get()) : std::string_view("none"),
+          m_parent ? Task_GetName(Task_GetRoot(m_parent.Get())) : std::string_view("none"));
 
     if (Task_EstimateTurnsTillMissionEnd() >=
         UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[task_team], unit_type)->GetAttribute(ATTRIB_TURNS)) {
