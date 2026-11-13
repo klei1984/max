@@ -158,6 +158,12 @@ void TaskClearZone::EndTurn() {
         if (GameManager_IsActiveTurn(m_team)) {
             if (state != CLEARZONE_STATE_EXAMINING_ZONES && state != CLEARZONE_STATE_WAITING_FOR_PATH) {
                 if (state == CLEARZONE_STATE_MOVING_UNIT) {
+                    // a reminder for another zone can come while the unit is still on its way, its arrival ends the move
+                    if (moving_unit && moving_unit->HasMoveOrder() &&
+                        moving_unit->GetOrderState() != ORDER_STATE_EXECUTING_ORDER) {
+                        return;
+                    }
+
                     state = CLEARZONE_STATE_WAITING;
 
                     if (moving_unit) {
