@@ -473,6 +473,16 @@ Point Task::DeterminePosition() {
     return Point(bounds.ulx, bounds.uly);
 }
 
+bool Task_IsRetreating(UnitInfo* unit) {
+    for (auto it = unit->GetTasks().Begin(), it_end = unit->GetTasks().End(); it != it_end; ++it) {
+        if ((*it).GetType() == TaskType_TaskRetreat) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 bool Task_RetreatIfNecessary(Task* task, UnitInfo* unit, int32_t caution_level) {
     bool result;
 

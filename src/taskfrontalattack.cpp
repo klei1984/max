@@ -262,8 +262,10 @@ void TaskFrontalAttack::IssueOrders() {
             } else {
                 if (!has_attack_target) {
                     for (auto it = units2.Begin(), it_end = units2.End(); it != it_end; ++it) {
+                        const bool is_retreating = Task_IsRetreating(it->Get());
+
                         if (Task_RetreatIfNecessary(this, it->Get(), CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
-                            if (!IsScheduledForTurnEnd()) {
+                            if (!is_retreating && !IsScheduledForTurnEnd()) {
                                 TaskManager.AppendReminder(new (std::nothrow) class RemindTurnEnd(*this));
                             }
 
@@ -272,8 +274,10 @@ void TaskFrontalAttack::IssueOrders() {
                     }
 
                     for (auto it = units1.Begin(), it_end = units1.End(); it != it_end; ++it) {
+                        const bool is_retreating = Task_IsRetreating(it->Get());
+
                         if (Task_RetreatIfNecessary(this, it->Get(), CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
-                            if (!IsScheduledForTurnEnd()) {
+                            if (!is_retreating && !IsScheduledForTurnEnd()) {
                                 TaskManager.AppendReminder(new (std::nothrow) class RemindTurnEnd(*this));
                             }
 
