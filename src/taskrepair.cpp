@@ -160,7 +160,10 @@ void TaskRepair::RendezvousResultCallback(Task* task, UnitInfo* unit, char resul
     AILOG(log, "Repair: rendezvous result.");
 
     if (result == TASKMOVE_RESULT_BLOCKED) {
-        dynamic_cast<TaskRepair*>(task)->RemoveOperator();
+        TaskRepair* repair_task = dynamic_cast<TaskRepair*>(task);
+
+        repair_task->rendezvous_blocked_turn = GameManager_TurnCounter;
+        repair_task->RemoveOperator();
 
     } else if (result == TASKMOVE_RESULT_SUCCESS) {
         dynamic_cast<TaskRepair*>(task)->EndTurn();
@@ -296,7 +299,12 @@ bool TaskRepair::Execute(UnitInfo& unit) {
 
         } else {
             if (operator_unit == nullptr) {
-                ChooseOperator();
+                if (rendezvous_blocked_turn != GameManager_TurnCounter) {
+                    ChooseOperator();
+
+                } else {
+                    AILOG_LOG(log, "Rendezvous blocked, waiting for the next turn.");
+                }
             }
 
             if (operator_unit == nullptr) {

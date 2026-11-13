@@ -32,6 +32,8 @@ class TaskRepair : public Task {
 
     static void RendezvousResultCallback(Task* task, UnitInfo* unit, char result);
 
+    int32_t rendezvous_blocked_turn{-1};
+
 protected:
     ResourceID GetRepairShopType();
     void CreateUnitIfNeeded(ResourceID unit_type);
