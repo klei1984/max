@@ -36,6 +36,15 @@ TaskAssistMove::TaskAssistMove(uint16_t team_) : Task(team_, nullptr, TASK_PRIOR
 
 TaskAssistMove::~TaskAssistMove() {}
 
+// a ground transport reaches the squares within three, an air transport only the square below it
+static int32_t TaskAssistMove_GetReach(UnitInfo& transporter) {
+    return (transporter.GetUnitType() == AIRTRANS) ? 0 : 3;
+}
+
+static bool TaskAssistMove_IsWithinReach(UnitInfo& transporter, Point site) {
+    return Access_GetSquaredDistance(&transporter, site) <= TaskAssistMove_GetReach(transporter);
+}
+
 void TaskAssistMove::RequestTransport(UnitInfo* transporter, UnitInfo* client) {
     if (GameManager_IsActiveTurn(m_team)) {
         if (transporter->GetUnitType() == AIRTRANS) {
@@ -202,7 +211,11 @@ bool TaskAssistMove::Execute(UnitInfo& transporter) {
                 if ((*it).team == m_team && ((*it).flags & MOBILE_LAND_UNIT) && (*it).GetUnitType() != SURVEYOR) {
                     if ((*it).GetTask() && (*it).GetTask()->GetType() == TaskType_TaskMove &&
                         Task_IsReadyToTakeOrders(it->Get())) {
-                        if (dynamic_cast<TaskMove*>((*it).GetTask())->IsReadyForTransport() || (*it).speed == 0) {
+                        TaskMove* const move = dynamic_cast<TaskMove*>((*it).GetTask());
+
+                        // a passenger whose destination is within reach would be set down as soon as it boards
+                        if ((move->IsReadyForTransport() || (*it).speed == 0) &&
+                            !TaskAssistMove_IsWithinReach(transporter, move->GetDestination())) {
                             distance = Access_GetSquaredDistance(it->Get(), &transporter);
 
                             if (client_unit == nullptr || distance < minimum_distance) {
@@ -218,8 +231,7 @@ bool TaskAssistMove::Execute(UnitInfo& transporter) {
                 }
             }
 
-            if (client_unit && Access_GetSquaredDistance(&transporter, client_position) <=
-                                   ((transporter.GetUnitType() == AIRTRANS) ? 0 : 3)) {
+            if (client_unit && TaskAssistMove_IsWithinReach(transporter, client_position)) {
                 RequestTransport(&transporter, client_unit);
 
                 result = true;
@@ -255,14 +267,12 @@ bool TaskAssistMove::Execute(UnitInfo& transporter) {
         }
 
         if (client_unit) {
-            distance = (transporter.GetUnitType() == AIRTRANS) ? 0 : 3;
-
-            if (Access_GetSquaredDistance(&transporter, client_position) <= distance) {
+            if (TaskAssistMove_IsWithinReach(transporter, client_position)) {
                 CompleteTransport(&transporter, client_unit, client_position);
 
             } else {
                 SmartPointer<TaskMove> task_move = new (std::nothrow)
-                    TaskMove(&transporter, this, distance,
+                    TaskMove(&transporter, this, TaskAssistMove_GetReach(transporter),
                              transporter.GetUnitType() == CLNTRANS ? CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE
                                                                    : CAUTION_LEVEL_AVOID_ALL_DAMAGE,
                              client_position, &TaskTransport_MoveFinishedCallback);
