@@ -55,4 +55,6 @@ public:
     void RemoveUnit(UnitInfo& unit);
 };
 
+void TaskEscort_AppendEscorts(UnitInfo* unit);
+
 #endif /* TASKESCORT_HPP */

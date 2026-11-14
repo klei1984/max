@@ -2400,11 +2400,7 @@ void AiPlayer::BeginTurn() {
             for (auto it = UnitsManager_MobileAirUnits.Begin(), it_end = UnitsManager_MobileAirUnits.End();
                  it != it_end; ++it) {
                 if ((*it).team == player_team) {
-                    if ((*it).GetUnitType() == AWAC || (*it).GetUnitType() == BOMBER) {
-                        SmartPointer<Task> escort(new (std::nothrow) TaskEscort(it->Get(), FIGHTER));
-
-                        TaskManager.AppendTask(*escort);
-                    }
+                    TaskEscort_AppendEscorts(it->Get());
 
                     if ((*it).GetBaseValues()->GetAttribute(ATTRIB_AMMO) > 0) {
                         AddMilitaryUnit(it->Get());
@@ -2415,18 +2411,7 @@ void AiPlayer::BeginTurn() {
             for (auto it = UnitsManager_MobileLandSeaUnits.Begin(), it_end = UnitsManager_MobileLandSeaUnits.End();
                  it != it_end; ++it) {
                 if ((*it).team == player_team) {
-                    if ((*it).GetUnitType() == MISSLLCH || (*it).GetUnitType() == SCANNER) {
-                        SmartPointer<Task> tank_escort(new (std::nothrow) TaskEscort(it->Get(), TANK));
-                        TaskManager.AppendTask(*tank_escort);
-
-                        SmartPointer<Task> sp_flak_escort(new (std::nothrow) TaskEscort(it->Get(), SP_FLAK));
-                        TaskManager.AppendTask(*sp_flak_escort);
-                    }
-
-                    if ((*it).GetUnitType() == SP_FLAK || (*it).GetUnitType() == FASTBOAT) {
-                        SmartPointer<Task> escort(new (std::nothrow) TaskEscort(it->Get(), FIGHTER));
-                        TaskManager.AppendTask(*escort);
-                    }
+                    TaskEscort_AppendEscorts(it->Get());
 
                     if ((*it).GetBaseValues()->GetAttribute(ATTRIB_AMMO) > 0) {
                         AddMilitaryUnit(it->Get());

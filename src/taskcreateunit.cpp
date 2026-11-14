@@ -96,24 +96,7 @@ void TaskCreateUnit::AddUnit(UnitInfo& unit_) {
     } else if (op_state != CREATE_UNIT_STATE_FINISHED && unit_type == unit_.GetUnitType()) {
         op_state = CREATE_UNIT_STATE_FINISHED;
 
-        switch (unit_type) {
-            case MISSLLCH:
-            case SCANNER: {
-                SmartPointer<Task> tank_escort(new (std::nothrow) TaskEscort(&unit_, TANK));
-                TaskManager.AppendTask(*tank_escort);
-
-                SmartPointer<Task> aa_escort(new (std::nothrow) TaskEscort(&unit_, SP_FLAK));
-                TaskManager.AppendTask(*aa_escort);
-            } break;
-
-            case BOMBER:
-            case AWAC:
-            case FASTBOAT:
-            case SP_FLAK: {
-                SmartPointer<Task> fighter_escort(new (std::nothrow) TaskEscort(&unit_, FIGHTER));
-                TaskManager.AppendTask(*fighter_escort);
-            } break;
-        }
+        TaskEscort_AppendEscorts(&unit_);
 
         TaskManager.ClearUnitTasksAndRemindAvailable(&unit_);
 

@@ -364,3 +364,34 @@ void TaskEscort::RemoveUnit(UnitInfo& unit) {
         escort = nullptr;
     }
 }
+
+static bool TaskEscort_IsAntiAir(ResourceID unit_type) { return Access_IsValidAttackTargetType(unit_type, FIGHTER); }
+
+// MAX 1's escorts per unit type, except that a unit that fires at aircraft itself gets no escort that fires at aircraft
+void TaskEscort_AppendEscorts(UnitInfo* unit) {
+    ResourceID escort_types[2]{INVALID_ID, INVALID_ID};
+
+    switch (unit->GetUnitType()) {
+        case MISSLLCH:
+        case SCANNER: {
+            escort_types[0] = TANK;
+            escort_types[1] = SP_FLAK;
+        } break;
+
+        case BOMBER:
+        case AWAC:
+        case FASTBOAT:
+        case SP_FLAK: {
+            escort_types[0] = FIGHTER;
+        } break;
+    }
+
+    for (const ResourceID escort_type : escort_types) {
+        if (escort_type != INVALID_ID &&
+            !(TaskEscort_IsAntiAir(escort_type) && TaskEscort_IsAntiAir(unit->GetUnitType()))) {
+            SmartPointer<Task> escort(new (std::nothrow) TaskEscort(unit, escort_type));
+
+            TaskManager.AppendTask(*escort);
+        }
+    }
+}
