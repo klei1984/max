@@ -7,17 +7,17 @@ Files: *
 Copyright: 2020-2026 M.A.X. Port Team
 License: MIT
 
-Files: dependencies/freetype-2.14.3.tar.gz
-Copyright: 2006-2026 by David Turner, Robert Wilhelm, and Werner Lemberg
+Files: dependencies/freetype-2.15.0.tar.gz
+Copyright: 1996-2026 by David Turner, Robert Wilhelm, and Werner Lemberg
 License: FTL
  See license file at https://gitlab.freedesktop.org/freetype/freetype/-/blob/
-                     VER-2-14-3/docs/FTL.TXT
+                     VER-2-15-0/docs/FTL.TXT
 
-Files: dependencies/miniaudio-0.11.25.tar.gz
+Files: dependencies/miniaudio-0.11.26.tar.gz
 Copyright: 2025 David Reid
 License: MIT-0
 
-Files: dependencies/SDL3-3.4.12.tar.gz
+Files: dependencies/SDL3-3.4.20.tar.gz
 Copyright: 1997-2026 Sam Lantinga <slouken@libsdl.org>
 License: Zlib
 
@@ -29,7 +29,7 @@ Files: dependencies/googletest-1.16.0.tar.gz
 Copyright: 2008 Google Inc.
 License: BSD-3-clause
 
-Files: dependencies/miniupnpc_2_3_3.tar.gz
+Files: dependencies/miniupnpc-miniupnpc_2_3_3.tar.gz
 Copyright: 2005-2025 Thomas BERNARD
 License: BSD-3-clause
 
@@ -41,20 +41,29 @@ Files: dependencies/json-3.12.0.tar.gz
 Copyright: Copyright (c) 2013-2025 Niels Lohmann
 License: MIT
 
-Files: dependencies/json-schema-validator-2.4.0.tar.gz
+Files: dependencies/json-schema-validator-2.4.1.tar.gz
 Copyright: Copyright (c) 2016 Patrick Boettcher
 License: MIT
 
-Files: dependencies/utf8proc-2.11.3.tar.gz
+Files: dependencies/utf8proc-2.12.0.tar.gz
 Copyright: Copyright © 2014-2021 by Steven G. Johnson, Jiahao Chen,
            Tony Kelman, Jonas Fonseca, and other contributors listed
            in the git history.
 License: MIT
  See license file at https://github.com/JuliaStrings/utf8proc/blob/
-                     v2.11.3/LICENSE.md
+                     v2.12.0/LICENSE.md
 
-Files: dependencies/lua-5.4.8.tar.gz
-Copyright: Copyright © 1994–2025 Lua.org, PUC-Rio.
+Files: dependencies/lua-5.4.9.tar.gz
+Copyright: Copyright © 1994–2026 Lua.org, PUC-Rio.
+License: MIT
+
+Files: dependencies/libbacktrace-0b9b49cf4a2c9229fc052d6716e1528b2f23e91a.tar.gz
+Copyright: Copyright © 2012-2026 Free Software Foundation, Inc.
+           Written by Ian Lance Taylor, Google.
+License: BSD-3-clause
+
+Files: dependencies/Xoshiro-cpp-1.1.tar.gz
+Copyright: Copyright (c) 2020 Ryo Suzuki <reputeless@gmail.com>
 License: MIT
 
 License: MIT
