@@ -73,12 +73,11 @@ LIBBACKTRACE_URI=$(eval echo $(sed -nr 's/set\(LIBBACKTRACE_URI (.*)\)/\1/p' $ma
 [ -f "dependencies/$XOSHIRO_FILE" ] || wget --no-clobber --quiet --output-document="dependencies/$XOSHIRO_FILE" "$XOSHIRO_URI" | true
 [ -f "dependencies/$LIBBACKTRACE_FILE" ] || wget --no-clobber --quiet --output-document="dependencies/$LIBBACKTRACE_FILE" "$LIBBACKTRACE_URI" | true
 
-if [ -x dos2unix ] && [ -x md5sum ]; then
-  dos2unix --quiet "dependencies/dependencies.md5"
-  md5sum --quiet "dependencies/dependencies.md5"
-
-  if [ "$?" != 0]; then
+if command -v md5sum > /dev/null 2>&1; then
+  if ! (cd dependencies && tr -d '\r' < dependencies.md5 | md5sum --check --quiet -); then
     echo "Failed md5 checksum verification"
     exit 1
   fi
+else
+  echo "md5sum not found, checksum verification skipped"
 fi
