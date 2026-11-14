@@ -39,7 +39,24 @@
 #include "taskupgrade.hpp"
 #include "transportermap.hpp"
 #include "unit.hpp"
-#include "units_manager.hpp"
+
+static bool TaskEscort_IsAntiAir(ResourceID unit_type) { return Access_IsValidAttackTargetType(unit_type, FIGHTER); }
+
+// whether the records of a team hold an enemy aircraft or air units plant
+static bool TaskEscort_IsAirForceRecorded(uint16_t team) {
+    SmartList<SpottedUnit>& spotted_units = AiPlayer_Teams[team].GetSpottedUnits();
+
+    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+        UnitInfo* unit = (*it).GetUnit();
+
+        if (unit && AiPlayer_Teams[team].IsEnemyTeam(unit->team) &&
+            ((unit->flags & MOBILE_AIR_UNIT) || unit->GetUnitType() == AIRPLT)) {
+            return true;
+        }
+    }
+
+    return false;
+}
 
 bool TaskEscort::IssueOrders(UnitInfo* unit) {
     bool result;
@@ -244,28 +261,8 @@ void TaskEscort::ManageEscort(bool is_release_allowed) {
 
             } else {
                 if (!is_escort_requested && IsNeeded()) {
-                    if (unit_type == FIGHTER || unit_type == SP_FLAK || unit_type == FASTBOAT) {
-                        SmartList<UnitInfo>::Iterator it;
-
-                        for (it = UnitsManager_StationaryUnits.Begin(); it != UnitsManager_StationaryUnits.End();
-                             ++it) {
-                            if ((*it).team != m_team && (*it).GetUnitType() == AIRPLT) {
-                                break;
-                            }
-                        }
-
-                        if (it == UnitsManager_StationaryUnits.End()) {
-                            for (it = UnitsManager_MobileAirUnits.Begin(); it != UnitsManager_MobileAirUnits.End();
-                                 ++it) {
-                                if ((*it).team != m_team) {
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (it == UnitsManager_MobileAirUnits.End()) {
-                            return;
-                        }
+                    if (TaskEscort_IsAntiAir(unit_type) && !TaskEscort_IsAirForceRecorded(m_team)) {
+                        return;
                     }
 
                     AILOG(log, "Escort: request {} for {} id {}.",
@@ -373,8 +370,6 @@ UnitInfo* TaskEscort::GetEscortAtWork() {
 
     return nullptr;
 }
-
-static bool TaskEscort_IsAntiAir(ResourceID unit_type) { return Access_IsValidAttackTargetType(unit_type, FIGHTER); }
 
 // MAX 1's escorts per unit type, except that a unit that fires at aircraft itself gets no escort that fires at aircraft
 void TaskEscort_AppendEscorts(UnitInfo* unit) {
