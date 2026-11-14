@@ -46,10 +46,10 @@ set(JSON_URI https://github.com/nlohmann/json/archive/refs/tags/v${JSON_VERSION}
 set(JSON_HASH c2528c3e04faccaaee44f1f8f3d30d99)
 set(JSON_HASH_TYPE MD5)
 
-set(JSONSCHEMA_VERSION 2.4.0)
+set(JSONSCHEMA_VERSION 2.4.1)
 set(JSONSCHEMA_FILE json-schema-validator-${JSONSCHEMA_VERSION}.tar.gz)
 set(JSONSCHEMA_URI https://github.com/pboettch/json-schema-validator/archive/refs/tags/${JSONSCHEMA_VERSION}.tar.gz)
-set(JSONSCHEMA_HASH 669825ae76685087b08577b5e2b2e170)
+set(JSONSCHEMA_HASH 7b479e0717f7418443a5aece325866bf)
 set(JSONSCHEMA_HASH_TYPE MD5)
 
 set(UTF8PROC_VERSION 2.11.3)

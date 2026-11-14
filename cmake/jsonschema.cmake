@@ -28,6 +28,8 @@ FetchContent_Declare(
 	UPDATE_DISCONNECTED TRUE
 )
 
+set(JSON_VALIDATOR_SHARED_LIBS OFF)
+
 # Force Release build without debug info (treat as system library)
 set(CMAKE_BUILD_TYPE_BACKUP ${CMAKE_BUILD_TYPE})
 set(CMAKE_BUILD_TYPE Release)
