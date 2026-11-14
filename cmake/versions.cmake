@@ -1,7 +1,7 @@
-set(FREETYPE_VERSION 2.14.3)
+set(FREETYPE_VERSION 2.15.0)
 set(FREETYPE_FILE freetype-${FREETYPE_VERSION}.tar.gz)
 set(FREETYPE_URI https://download-mirror.savannah.gnu.org/releases/freetype/${FREETYPE_FILE})
-set(FREETYPE_HASH c8333525a49e3caf08f427f1a4b01f35)
+set(FREETYPE_HASH 9ce534d70a02b730e3b0c1f6045a0de8)
 set(FREETYPE_HASH_TYPE MD5)
 
 set(MINIAUDIO_VERSION 0.11.25)
