@@ -358,6 +358,10 @@ void TaskCreateBuilding::Abort() {
 
     tasks.Clear();
 
+    if (builder && Task_GetRoot(builder->GetTask()) == this) {
+        TaskManager.ClearUnitTasksAndRemindAvailable(&*builder);
+    }
+
     Finish();
 
     unit_type = INVALID_ID;
