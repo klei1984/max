@@ -29,8 +29,11 @@ class TaskEscort : public Task {
     SmartPointer<UnitInfo> escort;
     ResourceID unit_type;
     bool is_escort_requested;
+    int32_t attack_turn;
 
     bool IssueOrders(UnitInfo* unit);
+    void ManageEscort(bool is_release_allowed);
+    void ReleaseEscort();
 
     static void MoveFinishedCallback(Task* task, UnitInfo* unit, char result);
 
@@ -41,8 +44,11 @@ public:
     bool IsUnitTransferable(UnitInfo& unit);
     std::string WriteStatusLog() const;
     uint8_t GetType() const;
+    bool IsNeeded();
     void AddUnit(UnitInfo& unit);
     void Init();
+    void BeginTurn();
+    void ChildComplete(Task* task);
     void EndTurn();
     bool Execute(UnitInfo& unit);
     void RemoveSelf();

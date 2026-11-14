@@ -25,7 +25,9 @@
 
 #include "access.hpp"
 #include "aiattack.hpp"
+#include "ailog.hpp"
 #include "aiplayer.hpp"
+#include "game_manager.hpp"
 #include "resource_manager.hpp"
 #include "settings.hpp"
 #include "task_manager.hpp"
@@ -134,9 +136,11 @@ bool TaskEscort::IssueOrders(UnitInfo* unit) {
 }
 
 void TaskEscort::MoveFinishedCallback(Task* task, UnitInfo* unit, char result) {
-    if (result != TASKMOVE_RESULT_SUCCESS || !AiAttack_EvaluateAssault(unit, task, &MoveFinishedCallback)) {
-        if (unit->IsReadyForOrders(task)) {
-            dynamic_cast<TaskEscort*>(task)->IssueOrders(unit);
+    if (dynamic_cast<TaskEscort*>(task)->IsNeeded()) {
+        if (result != TASKMOVE_RESULT_SUCCESS || !AiAttack_EvaluateAssault(unit, task, &MoveFinishedCallback)) {
+            if (unit->IsReadyForOrders(task)) {
+                dynamic_cast<TaskEscort*>(task)->IssueOrders(unit);
+            }
         }
     }
 }
@@ -145,11 +149,14 @@ TaskEscort::TaskEscort(UnitInfo* unit, ResourceID unit_type_) : Task(unit->team,
     target = unit;
     unit_type = unit_type_;
     is_escort_requested = 0;
+    attack_turn = -1;
 }
 
 TaskEscort::~TaskEscort() {}
 
-bool TaskEscort::IsUnitTransferable(UnitInfo& unit) { return (!target || target->hits == 0 || escort != unit); }
+bool TaskEscort::IsUnitTransferable(UnitInfo& unit) {
+    return (!target || target->hits == 0 || escort != unit || !IsNeeded());
+}
 
 std::string TaskEscort::WriteStatusLog() const {
     if (target) {
@@ -162,6 +169,19 @@ std::string TaskEscort::WriteStatusLog() const {
 }
 
 uint8_t TaskEscort::GetType() const { return TaskType_TaskEscort; }
+
+// an escort works while its protected unit belongs to an attack or is on its way to one, and to the end of that turn
+bool TaskEscort::IsNeeded() {
+    if (!target || target->hits == 0 || target->team != m_team) {
+        return false;
+    }
+
+    if (Task_GetAttack(&*target)) {
+        attack_turn = GameManager_TurnCounter;
+    }
+
+    return attack_turn == GameManager_TurnCounter;
+}
 
 void TaskEscort::AddUnit(UnitInfo& unit) {
     if (!escort && unit_type == unit.GetUnitType() && target) {
@@ -177,11 +197,28 @@ void TaskEscort::Init() {
     RemindTurnStart(true);
 }
 
-void TaskEscort::EndTurn() {
+// the turn start keeps the escort of a unit that may join a new attack in the same turn
+void TaskEscort::BeginTurn() { ManageEscort(false); }
+
+// a request ends with a unit or, once the escort is no longer needed, without one
+void TaskEscort::ChildComplete(Task* task) {
+    if (task->GetType() == TaskType_TaskObtainUnits) {
+        is_escort_requested = false;
+    }
+}
+
+void TaskEscort::EndTurn() { ManageEscort(true); }
+
+void TaskEscort::ManageEscort(bool is_release_allowed) {
     if (target) {
         if (target->hits > 0 && target->team == m_team) {
             if (escort) {
-                if (escort->IsReadyForOrders(this)) {
+                if (!IsNeeded()) {
+                    if (is_release_allowed && Task_GetRoot(escort->GetTask()) == this) {
+                        ReleaseEscort();
+                    }
+
+                } else if (escort->IsReadyForOrders(this)) {
                     if (escort->ammo < escort->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS)) {
                         SmartPointer<Task> reload_task(new (std::nothrow) TaskReload(&*escort));
 
@@ -206,7 +243,7 @@ void TaskEscort::EndTurn() {
                 }
 
             } else {
-                if (!is_escort_requested) {
+                if (!is_escort_requested && IsNeeded()) {
                     if (unit_type == FIGHTER || unit_type == SP_FLAK || unit_type == FASTBOAT) {
                         SmartList<UnitInfo>::Iterator it;
 
@@ -231,6 +268,10 @@ void TaskEscort::EndTurn() {
                         }
                     }
 
+                    AILOG(log, "Escort: request {} for {} id {}.",
+                          ResourceManager_GetUnit(unit_type).GetSingularName().data(),
+                          ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetId());
+
                     SmartPointer<TaskObtainUnits> obtain_unit_task(
                         new (std::nothrow) TaskObtainUnits(this, Point(target->grid_x, target->grid_y)));
 
@@ -248,6 +289,18 @@ void TaskEscort::EndTurn() {
     }
 }
 
+void TaskEscort::ReleaseEscort() {
+    SmartPointer<UnitInfo> unit(escort);
+
+    AILOG(log, "Escort: release {} id {}, {} id {} is not in an attack.",
+          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->GetId(),
+          ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetId());
+
+    escort = nullptr;
+
+    TaskManager.ClearUnitTasksAndRemindAvailable(&*unit);
+}
+
 bool TaskEscort::Execute(UnitInfo& unit) {
     bool result;
 
@@ -257,6 +310,9 @@ bool TaskEscort::Execute(UnitInfo& unit) {
                 if (unit.speed > 0 && unit.IsReadyForOrders(this)) {
                     if (Task_RetreatFromDanger(this, &unit, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
                         result = true;
+
+                    } else if (!IsNeeded()) {
+                        result = false;
 
                     } else if (AiAttack_EvaluateAssault(&unit, this, &MoveFinishedCallback)) {
                         result = true;

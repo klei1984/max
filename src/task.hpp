@@ -168,9 +168,11 @@ enum : uint16_t {
 };
 
 class UnitInfo;
+class TaskAttack;
 
 std::string_view Task_GetName(Task* task);
 Task* Task_GetRoot(Task* task);
+TaskAttack* Task_GetAttack(UnitInfo* unit);
 void Task_RemindMoveFinished(UnitInfo* unit, bool priority = false);
 bool Task_IsReadyToTakeOrders(UnitInfo* unit);
 void Task_RemoveMovementTasks(UnitInfo* unit);

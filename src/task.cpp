@@ -31,6 +31,7 @@
 #include "reminders.hpp"
 #include "settings.hpp"
 #include "task_manager.hpp"
+#include "taskattack.hpp"
 #include "taskretreat.hpp"
 #include "unit.hpp"
 #include "unitinfo.hpp"
@@ -102,6 +103,13 @@ Task* Task_GetRoot(Task* task) {
     }
 
     return task;
+}
+
+// the attack a unit works for, from a kill task's recruit on its way to the attack to an assaulting member
+TaskAttack* Task_GetAttack(UnitInfo* unit) {
+    Task* root = Task_GetRoot(unit->GetTask());
+
+    return (root && root->GetType() == TaskType_TaskAttack) ? dynamic_cast<TaskAttack*>(root) : nullptr;
 }
 
 void Task_RemindMoveFinished(UnitInfo* unit, bool priority) {
