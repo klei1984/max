@@ -801,7 +801,7 @@ ThreatMap* AiPlayer::GetThreatMap(int32_t risk_level, int32_t caution_level) {
             ++AiPlayer_ThreatMaps[i].id;
         }
 
-        BuildThreatMap(&AiPlayer_ThreatMaps[index], risk_level, caution_level, true);
+        BuildThreatMap(&AiPlayer_ThreatMaps[index], risk_level, caution_level, risk_level != 3);
 
         result = &AiPlayer_ThreatMaps[index];
 
