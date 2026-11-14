@@ -30,6 +30,7 @@
 #include "game_manager.hpp"
 #include "task_manager.hpp"
 #include "taskattack.hpp"
+#include "taskescort.hpp"
 #include "taskmove.hpp"
 #include "taskrepair.hpp"
 #include "taskwaittoattack.hpp"
@@ -826,6 +827,29 @@ int32_t TaskKillUnit::GetTotalProjectedDamage() {
         }
     }
 
+    return result + GetEscortsProjectedDamage(true);
+}
+
+// the damage of the escorts at work for the members that can fire at the target where it was last seen
+int32_t TaskKillUnit::GetEscortsProjectedDamage(bool on_site_only) const {
+    UnitInfo* target = spotted_unit ? spotted_unit->GetUnit() : nullptr;
+    TaskAttack* attack_task = dynamic_cast<TaskAttack*>(m_parent.Get());
+    std::vector<UnitInfo*> escorts;
+    int32_t result = 0;
+
+    if (target) {
+        const Point position(spotted_unit->GetLastPositionX(), spotted_unit->GetLastPositionY());
+
+        GetEscorts(escorts);
+
+        for (UnitInfo* escort : escorts) {
+            if (Access_IsValidAttackTarget(escort, target, position) &&
+                (!on_site_only || (attack_task && attack_task->IsDestinationReached(escort)))) {
+                result += GetProjectedDamage(escort, target);
+            }
+        }
+    }
+
     return result;
 }
 
@@ -865,5 +889,12 @@ int32_t TaskKillUnit::GetProjectedDamage() const {
         result += unit_damage.damage;
     }
 
-    return result;
+    return result + GetEscortsProjectedDamage(false);
+}
+
+// the escorts follow their protected units, so they count with the attack of those units
+void TaskKillUnit::GetEscorts(std::vector<UnitInfo*>& escorts) const {
+    for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
+        TaskEscort_GetEscorts(it->Get(), escorts);
+    }
 }

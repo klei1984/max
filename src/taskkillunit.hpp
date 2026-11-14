@@ -63,6 +63,7 @@ class TaskKillUnit : public Task {
     bool GiveOrdersToUnit(UnitInfo* unit);
     bool SabotageTarget(UnitInfo* unit);
     void ClearSiteToSabotage(UnitInfo* unit, UnitInfo* target);
+    int32_t GetEscortsProjectedDamage(bool on_site_only) const;
 
 public:
     TaskKillUnit(TaskAttack* task_attack, SpottedUnit* spotted_unit, uint16_t priority);
@@ -97,6 +98,7 @@ public:
     SmartList<UnitInfo>& GetUnits();
     uint16_t GetRequiredDamage() const;
     int32_t GetProjectedDamage() const;
+    void GetEscorts(std::vector<UnitInfo*>& escorts) const;
 };
 
 #endif /* TASKKILLUNIT_HPP */

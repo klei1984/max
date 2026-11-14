@@ -365,6 +365,15 @@ void TaskEscort::RemoveUnit(UnitInfo& unit) {
     }
 }
 
+// the escort while it serves this task, not while it is away to reload, repair or upgrade
+UnitInfo* TaskEscort::GetEscortAtWork() {
+    if (escort && escort->hits > 0 && escort->team == m_team && Task_GetRoot(escort->GetTask()) == this) {
+        return &*escort;
+    }
+
+    return nullptr;
+}
+
 static bool TaskEscort_IsAntiAir(ResourceID unit_type) { return Access_IsValidAttackTargetType(unit_type, FIGHTER); }
 
 // MAX 1's escorts per unit type, except that a unit that fires at aircraft itself gets no escort that fires at aircraft
@@ -392,6 +401,19 @@ void TaskEscort_AppendEscorts(UnitInfo* unit) {
             SmartPointer<Task> escort(new (std::nothrow) TaskEscort(unit, escort_type));
 
             TaskManager.AppendTask(*escort);
+        }
+    }
+}
+
+// the escorts at work for a unit, found through the escort tasks that the unit holds as delayed tasks
+void TaskEscort_GetEscorts(UnitInfo* unit, std::vector<UnitInfo*>& escorts) {
+    for (auto it = unit->delayed_tasks.Begin(), it_end = unit->delayed_tasks.End(); it != it_end; ++it) {
+        if ((*it).GetType() == TaskType_TaskEscort) {
+            UnitInfo* escort = dynamic_cast<TaskEscort*>(it->Get())->GetEscortAtWork();
+
+            if (escort) {
+                escorts.push_back(escort);
+            }
         }
     }
 }

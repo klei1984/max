@@ -192,8 +192,10 @@ std::string TaskAttack::WriteStatusLog() const {
 std::string TaskAttack::GetCensus() {
     static const char* const state_names[] = {"init",      "wait",   "gather",      "advance",
                                               "transport", "search", "bold_search", "attack"};
+    std::vector<UnitInfo*> escorts;
     int32_t unit_count = 0;
     int32_t unit_value = 0;
+    int32_t escort_value = 0;
     int32_t projected_damage = 0;
     int32_t required_damage = 0;
     std::string target_name("none");
@@ -204,8 +206,13 @@ std::string TaskAttack::GetCensus() {
             unit_value += (*it2).GetNormalRateBuildCost();
         }
 
+        (*it).GetEscorts(escorts);
         projected_damage += (*it).GetProjectedDamage();
         required_damage += (*it).GetRequiredDamage();
+    }
+
+    for (UnitInfo* escort : escorts) {
+        escort_value += escort->GetNormalRateBuildCost();
     }
 
     if (kill_unit_task && kill_unit_task->GetUnitSpotted()) {
@@ -217,11 +224,11 @@ std::string TaskAttack::GetCensus() {
     }
 
     return std::format(
-        "priority=0x{:04X} state={} primary_targets={} kill_tasks={} units={} value={} "
+        "priority=0x{:04X} state={} primary_targets={} kill_tasks={} units={} value={} escorts={} escort_value={} "
         "projected={} required={} fire={} recon={} target={}",
         GetPriority(), op_state <= ATTACK_STATE_ATTACK ? state_names[op_state] : "unknown", primary_targets.GetCount(),
-        secondary_targets.GetCount(), unit_count, unit_value, projected_damage, required_damage, GetDefendersFire(),
-        recon_unit ? "yes" : "no", target_name);
+        secondary_targets.GetCount(), unit_count, unit_value, escorts.size(), escort_value, projected_damage,
+        required_damage, GetDefendersFire(), recon_unit ? "yes" : "no", target_name);
 }
 #endif /* !defined(NDEBUG) */
 
@@ -2203,12 +2210,19 @@ void TaskAttack::AssessEnemyUnits() {
 bool TaskAttack::IsExecutionPhase() { return op_state >= ATTACK_STATE_ADVANCE; }
 
 int32_t TaskAttack::GetUnitValue() {
+    std::vector<UnitInfo*> escorts;
     int32_t result = 0;
 
     for (auto it = secondary_targets.Begin(), it_end = secondary_targets.End(); it != it_end; ++it) {
         for (auto it2 = (*it).GetUnits().Begin(), it2_end = (*it).GetUnits().End(); it2 != it2_end; ++it2) {
             result += (*it2).GetNormalRateBuildCost();
         }
+
+        (*it).GetEscorts(escorts);
+    }
+
+    for (UnitInfo* escort : escorts) {
+        result += escort->GetNormalRateBuildCost();
     }
 
     return result;

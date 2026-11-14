@@ -22,6 +22,8 @@
 #ifndef TASKESCORT_HPP
 #define TASKESCORT_HPP
 
+#include <vector>
+
 #include "task.hpp"
 
 class TaskEscort : public Task {
@@ -53,8 +55,11 @@ public:
     bool Execute(UnitInfo& unit);
     void RemoveSelf();
     void RemoveUnit(UnitInfo& unit);
+
+    UnitInfo* GetEscortAtWork();
 };
 
 void TaskEscort_AppendEscorts(UnitInfo* unit);
+void TaskEscort_GetEscorts(UnitInfo* unit, std::vector<UnitInfo*>& escorts);
 
 #endif /* TASKESCORT_HPP */
