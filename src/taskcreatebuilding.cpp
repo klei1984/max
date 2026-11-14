@@ -77,6 +77,7 @@ TaskCreateBuilding::TaskCreateBuilding(Task* task, uint16_t priority_, ResourceI
     boardwalk = false;
     rubble_wait_site = Point(-1, -1);
     rubble_wait_turn = 0;
+    move_blocked_turn = -1;
     op_state = CREATE_BUILDING_STATE_INITIALIZING;
 
     AILOG(log, "Task Create Building: {}", WriteStatusLog());
@@ -97,6 +98,7 @@ TaskCreateBuilding::TaskCreateBuilding(UnitInfo* unit_, TaskManageBuildings* man
     boardwalk = false;
     rubble_wait_site = Point(-1, -1);
     rubble_wait_turn = 0;
+    move_blocked_turn = -1;
     manager = manager_;
 }
 
@@ -756,7 +758,7 @@ void TaskCreateBuilding::EndTurn() {
             } break;
 
             case CREATE_BUILDING_STATE_SITE_BLOCKED: {
-                if (IsProcessingNeeded()) {
+                if (IsProcessingNeeded() && move_blocked_turn != GameManager_TurnCounter) {
                     AILOG(log, "Task Create {} at [{},{}]: site blocked",
                           ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
 
@@ -1203,7 +1205,12 @@ void TaskCreateBuilding::MoveFinishedCallback(Task* task, UnitInfo* unit, char r
         Task_RemindMoveFinished(unit);
 
     } else if (result == TASKMOVE_RESULT_BLOCKED) {
+        AILOG(log, "Create {} at [{},{}]: no path to the site, waiting for the next turn.",
+              ResourceManager_GetUnit(search_task->unit_type).GetSingularName().data(), search_task->site.x + 1,
+              search_task->site.y + 1);
+
         search_task->op_state = CREATE_BUILDING_STATE_SITE_BLOCKED;
+        search_task->move_blocked_turn = GameManager_TurnCounter;
 
         for (auto it = search_task->tasks.Begin(), it_end = search_task->tasks.End(); it != it_end; ++it) {
             (*it).RemoveSelf();

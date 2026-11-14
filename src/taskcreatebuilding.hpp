@@ -37,6 +37,7 @@ class TaskCreateBuilding : public TaskCreate {
     bool boardwalk;
     Point rubble_wait_site;
     int32_t rubble_wait_turn;
+    int32_t move_blocked_turn;
     SmartList<Task> tasks;
 
     bool IsWantedByParent();
