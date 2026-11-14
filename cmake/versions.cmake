@@ -4,10 +4,10 @@ set(FREETYPE_URI https://download-mirror.savannah.gnu.org/releases/freetype/${FR
 set(FREETYPE_HASH 9ce534d70a02b730e3b0c1f6045a0de8)
 set(FREETYPE_HASH_TYPE MD5)
 
-set(MINIAUDIO_VERSION 0.11.25)
+set(MINIAUDIO_VERSION 0.11.26)
 set(MINIAUDIO_FILE miniaudio-${MINIAUDIO_VERSION}.tar.gz)
 set(MINIAUDIO_URI https://github.com/mackron/miniaudio/archive/refs/tags/${MINIAUDIO_VERSION}.tar.gz)
-set(MINIAUDIO_HASH 6fae6da8f30afb3ddcba26fcaa64f540)
+set(MINIAUDIO_HASH a0c86a113216a65fb43189e2eea72d03)
 set(MINIAUDIO_HASH_TYPE MD5)
 
 set(SDL3_VERSION 3.4.20)

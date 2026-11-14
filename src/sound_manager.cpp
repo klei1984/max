@@ -740,22 +740,23 @@ int32_t SoundManager::ProcessJob(SoundJob& job) noexcept {
         if (0 == result) {
             if (job.type >= JOB_TYPE_SFX0 && job.type <= JOB_TYPE_SFX2) {
                 if (sample->loop_point_start != 0 || sample->loop_point_length != 0) {
+                    ma_data_source* const source = ma_sound_get_data_source(&sample->sound);
                     ma_uint64 length;
 
-                    ma_data_source_get_length_in_pcm_frames(ma_sound_get_data_source(&sample->sound), &length);
+                    if (ma_data_source_get_length_in_pcm_frames(source, &length) != MA_SUCCESS) {
+                        length = UINT64_MAX;
+                    }
+
+                    const ma_uint64 loop_start = std::min<ma_uint64>(sample->loop_point_start, length);
+                    const ma_uint64 loop_end =
+                        std::min<ma_uint64>(loop_start + std::max(sample->loop_point_length, 0), length);
 
                     if (job.sound == Unit::SFX_TYPE_BUILDING) {
-                        ma_data_source_set_range_in_pcm_frames(ma_sound_get_data_source(&sample->sound),
-                                                               sample->loop_point_start,
-                                                               sample->loop_point_start + sample->loop_point_length);
-
-                        ma_data_source_set_loop_point_in_pcm_frames(ma_sound_get_data_source(&sample->sound), 0,
-                                                                    sample->loop_point_length);
+                        ma_data_source_set_range_in_pcm_frames(source, loop_start, loop_end);
+                        ma_data_source_set_loop_point_in_pcm_frames(source, 0, loop_end - loop_start);
 
                     } else {
-                        ma_data_source_set_loop_point_in_pcm_frames(
-                            ma_sound_get_data_source(&sample->sound), sample->loop_point_start,
-                            sample->loop_point_start + sample->loop_point_length);
+                        ma_data_source_set_loop_point_in_pcm_frames(source, loop_start, loop_end);
                     }
 
                     job.loop_count = -1;
