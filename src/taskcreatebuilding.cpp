@@ -1198,13 +1198,14 @@ bool TaskCreateBuilding::CheckMaterials() {
     return result;
 }
 
+// an aborted project, whose move to the site can outlive it, takes no move results
 void TaskCreateBuilding::MoveFinishedCallback(Task* task, UnitInfo* unit, char result) {
     TaskCreateBuilding* search_task = dynamic_cast<TaskCreateBuilding*>(task);
 
     if (result == TASKMOVE_RESULT_SUCCESS) {
         Task_RemindMoveFinished(unit);
 
-    } else if (result == TASKMOVE_RESULT_BLOCKED) {
+    } else if (result == TASKMOVE_RESULT_BLOCKED && search_task->unit_type != INVALID_ID) {
         AILOG(log, "Create {} at [{},{}]: no path to the site, waiting for the next turn.",
               ResourceManager_GetUnit(search_task->unit_type).GetSingularName().data(), search_task->site.x + 1,
               search_task->site.y + 1);
