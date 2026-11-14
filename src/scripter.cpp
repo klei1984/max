@@ -1733,6 +1733,12 @@ void* CreateContext(const ScriptType type) {
             lua_pushnil(lua);
             lua_setglobal(lua, "debug");
 
+            lua_pushnil(lua);
+            lua_setglobal(lua, "dofile");
+
+            lua_pushnil(lua);
+            lua_setglobal(lua, "loadfile");
+
             lua_pushcfunction(lua, LuaPrintRedirect);
             lua_setglobal(lua, "print");
 

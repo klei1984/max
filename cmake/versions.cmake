@@ -58,10 +58,10 @@ set(UTF8PROC_URI https://github.com/JuliaStrings/utf8proc/releases/download/v${U
 set(UTF8PROC_HASH 9d88df87d4de2170a3025e520455086c)
 set(UTF8PROC_HASH_TYPE MD5)
 
-set(LUA_VERSION 5.4.8)
+set(LUA_VERSION 5.4.9)
 set(LUA_FILE lua-${LUA_VERSION}.tar.gz)
 set(LUA_URI https://www.lua.org/ftp/${LUA_FILE})
-set(LUA_HASH 81cf5265b8634967d8a7480d238168ce)
+set(LUA_HASH e9e07f081bd39b694de8578cd8b7c6e5)
 set(LUA_HASH_TYPE MD5)
 
 set(LIBBACKTRACE_VERSION 6f8310e238fc3ce68f42f391cbe93fd156bb2c23)
