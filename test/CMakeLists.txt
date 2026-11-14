@@ -38,6 +38,8 @@ add_executable(
     ../src/smartfile.cpp
     smartobjectarray.cpp
     smartstring.cpp
+    utf8.cpp
+    ../src/utf8.cpp
 )
 
 if(NOT BUILD_SHARED_LIBS)

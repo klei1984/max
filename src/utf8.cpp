@@ -24,174 +24,114 @@
 #include <SDL3/SDL.h>
 #include <utf8proc.h>
 
-#include <stdexcept>
-#include <vector>
+#include <cstring>
 
-static std::vector<utf8proc_int32_t> utf8_to_codepoints(const std::string& input);
-static std::string codepoints_to_utf8(const std::vector<utf8proc_int32_t>& codepoints);
+static utf8proc_int32_t utf8_tolower_codepoint(utf8proc_int32_t codepoint, void* data);
+static utf8proc_int32_t utf8_toupper_codepoint(utf8proc_int32_t codepoint, void* data);
+static std::string utf8_map(const std::string& input, utf8proc_custom_func mapping);
+static void utf8_grapheme_bounds(const char* str, size_t byte_offset, size_t& previous, size_t& next);
 
-std::vector<utf8proc_int32_t> utf8_to_codepoints(const std::string& input) {
-    const auto data = reinterpret_cast<const utf8proc_uint8_t*>(input.data());
-    utf8proc_ssize_t length = input.size();
-    std::vector<utf8proc_int32_t> codepoints;
+utf8proc_int32_t utf8_tolower_codepoint(utf8proc_int32_t codepoint, void*) { return utf8proc_tolower(codepoint); }
 
-    for (utf8proc_ssize_t i = 0, bytes_read; i < length; i += bytes_read) {
-        utf8proc_int32_t codepoint;
+utf8proc_int32_t utf8_toupper_codepoint(utf8proc_int32_t codepoint, void*) { return utf8proc_toupper(codepoint); }
 
-        bytes_read = utf8proc_iterate(data + i, length - i, &codepoint);
+/* The input with each code point mapped on its own, or the input unchanged if it is not valid UTF-8.
+ */
+std::string utf8_map(const std::string& input, utf8proc_custom_func mapping) {
+    utf8proc_uint8_t* output{nullptr};
+    const utf8proc_ssize_t length = utf8proc_map_custom(reinterpret_cast<const utf8proc_uint8_t*>(input.data()),
+                                                        input.size(), &output, 0, mapping, nullptr);
 
-        if (bytes_read < 0) {
-            throw std::runtime_error("Failed to read UTF-8 codepoint.");
-        }
+    if (length < 0) {
+        SDL_Log("UTF-8 parse error: %s.", utf8proc_errmsg(length));
 
-        codepoints.push_back(codepoint);
+        return input;
     }
 
-    return codepoints;
-}
+    std::string result(reinterpret_cast<const char*>(output), length);
 
-std::string codepoints_to_utf8(const std::vector<utf8proc_int32_t>& codepoints) {
-    std::string result;
-    utf8proc_uint8_t buf[sizeof(utf8proc_int32_t)];
-
-    for (const auto codepoint : codepoints) {
-        const utf8proc_ssize_t bytes_written = utf8proc_encode_char(codepoint, buf);
-
-        if (bytes_written <= 0) {
-            throw std::runtime_error("Failed to encode UTF-8 codepoint.");
-        }
-
-        result.append(reinterpret_cast<char*>(buf), bytes_written);
-    }
+    utf8proc_free(output);
 
     return result;
 }
 
-std::string utf8_tolower_str(const std::string& input) {
-    std::string result = input;
-
-    try {
-        auto codepoints = utf8_to_codepoints(input);
-
-        for (auto& codepoint : codepoints) {
-            codepoint = utf8proc_tolower(codepoint);
-        }
-
-        result = codepoints_to_utf8(codepoints);
-
-    } catch (const std::exception& e) {
-        SDL_Log("UTF-8 parse error: %s.", e.what());
-    }
-
-    return result;
-}
-
-std::string utf8_toupper_str(const std::string& input) {
-    std::string result = input;
-
-    try {
-        auto codepoints = utf8_to_codepoints(input);
-
-        for (auto& codepoint : codepoints) {
-            codepoint = utf8proc_toupper(codepoint);
-        }
-
-        result = codepoints_to_utf8(codepoints);
-
-    } catch (const std::exception& e) {
-        SDL_Log("UTF-8 parse error: %s.", e.what());
-    }
-
-    return result;
-}
-
-size_t utf8_strlen(const char* str) {
-    if (!str) {
-        return 0;
-    }
-
-    try {
-        auto codepoints = utf8_to_codepoints(std::string(str));
-
-        return codepoints.size();
-
-    } catch (const std::exception& e) {
-        SDL_Log("UTF-8 strlen error: %s.", e.what());
-
-        return strlen(str);
-    }
-}
-
-size_t utf8_byte_offset(const char* str, size_t codepoint_index) {
-    if (!str) {
-        return 0;
-    }
-
+/* The grapheme cluster boundaries nearest before and after a byte offset. An invalid byte is a cluster of its own.
+ */
+void utf8_grapheme_bounds(const char* str, size_t byte_offset, size_t& previous, size_t& next) {
     const auto data = reinterpret_cast<const utf8proc_uint8_t*>(str);
-    utf8proc_ssize_t length = strlen(str);
-    size_t current_codepoint = 0;
+    const auto length = static_cast<utf8proc_ssize_t>(strlen(str));
+    utf8proc_int32_t state{0};
+    utf8proc_int32_t last_codepoint{-1};
 
-    for (utf8proc_ssize_t i = 0; i < length && current_codepoint < codepoint_index;) {
+    previous = 0;
+    next = length;
+
+    for (utf8proc_ssize_t i = 0; i < length;) {
         utf8proc_int32_t codepoint;
         utf8proc_ssize_t bytes_read = utf8proc_iterate(data + i, length - i, &codepoint);
+        bool is_boundary;
 
-        if (bytes_read <= 0) {
-            break;
+        if (bytes_read < 0) {
+            bytes_read = 1;
+            codepoint = -1;
+            is_boundary = true;
+            state = 0;
+
+        } else {
+            is_boundary = last_codepoint < 0 || utf8proc_grapheme_break_stateful(last_codepoint, codepoint, &state);
         }
 
+        if (is_boundary) {
+            if (static_cast<size_t>(i) < byte_offset) {
+                previous = i;
+
+            } else if (static_cast<size_t>(i) > byte_offset) {
+                next = i;
+
+                return;
+            }
+        }
+
+        last_codepoint = codepoint;
         i += bytes_read;
-        current_codepoint++;
-
-        if (current_codepoint == codepoint_index) {
-            return i;
-        }
     }
-
-    return length; /* Return end of string if index out of range */
 }
 
+std::string utf8_tolower_str(const std::string& input) { return utf8_map(input, &utf8_tolower_codepoint); }
+
+std::string utf8_toupper_str(const std::string& input) { return utf8_map(input, &utf8_toupper_codepoint); }
+
+/* Byte offset of the user-perceived character (grapheme cluster) before the byte offset.
+ */
 size_t utf8_prev_char_offset(const char* str, size_t byte_offset) {
-    if (!str || byte_offset == 0) {
-        return 0;
+    size_t previous{0};
+
+    if (str && byte_offset > 0) {
+        size_t next;
+
+        utf8_grapheme_bounds(str, byte_offset, previous, next);
     }
 
-    /* Walk backward to find the start of the previous UTF-8 character */
-    size_t pos = byte_offset;
-
-    /* Move back at least one byte */
-    if (pos > 0) {
-        --pos;
-    }
-
-    /* Skip continuation bytes (0x80-0xBF) */
-    while (pos > 0 && (static_cast<unsigned char>(str[pos]) & 0xC0) == 0x80) {
-        --pos;
-    }
-
-    return pos;
+    return previous;
 }
 
+/* Byte offset after the user-perceived character (grapheme cluster) that starts at or spans the byte offset.
+ */
 size_t utf8_next_char_offset(const char* str, size_t byte_offset) {
     if (!str) {
         return 0;
     }
 
-    size_t length = strlen(str);
+    const size_t length = strlen(str);
+    size_t next{length};
 
-    if (byte_offset >= length) {
-        return length;
+    if (byte_offset < length) {
+        size_t previous;
+
+        utf8_grapheme_bounds(str, byte_offset, previous, next);
     }
 
-    const auto data = reinterpret_cast<const utf8proc_uint8_t*>(str);
-
-    utf8proc_int32_t codepoint;
-    utf8proc_ssize_t bytes_read = utf8proc_iterate(data + byte_offset, length - byte_offset, &codepoint);
-
-    if (bytes_read > 0) {
-        return byte_offset + bytes_read;
-    }
-
-    return byte_offset + 1; /* Fallback: move one byte */
+    return next;
 }
 
 bool utf8_is_blank(const std::string& input) {
