@@ -173,6 +173,7 @@ class TaskAttack;
 std::string_view Task_GetName(Task* task);
 Task* Task_GetRoot(Task* task);
 TaskAttack* Task_GetAttack(UnitInfo* unit);
+int32_t Task_GetWaitingCautionLevel(UnitInfo* unit, int32_t caution_level);
 void Task_RemindMoveFinished(UnitInfo* unit, bool priority = false);
 bool Task_IsReadyToTakeOrders(UnitInfo* unit);
 void Task_RemoveMovementTasks(UnitInfo* unit);

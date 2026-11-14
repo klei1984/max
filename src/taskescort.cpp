@@ -66,8 +66,8 @@ bool TaskEscort::IssueOrders(UnitInfo* unit) {
         Point unit_location(unit->grid_x, unit->grid_y);
         Point position;
         auto info_map = AiPlayer_Teams[m_team].GetInfoMap();
-        int16_t** damage_potential_map =
-            AiPlayer_Teams[m_team].GetDamagePotentialMap(unit, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE);
+        const int32_t caution_level = Task_GetWaitingCautionLevel(unit, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE);
+        int16_t** damage_potential_map = AiPlayer_Teams[m_team].GetDamagePotentialMap(unit, caution_level);
         Rect bounds;
         ResourceID escort_type = INVALID_ID;
 
@@ -95,6 +95,10 @@ bool TaskEscort::IssueOrders(UnitInfo* unit) {
             int32_t distance;
             int32_t minimum_distance = Access_GetApproximateDistance(unit_location, target_location) / 2;
             int32_t unit_hits = unit->hits;
+
+            if (caution_level == CAUTION_LEVEL_AVOID_ALL_DAMAGE) {
+                unit_hits = 1;
+            }
 
             for (int32_t range = 1; range < minimum_distance; ++range) {
                 position.x = target_location.x - range;

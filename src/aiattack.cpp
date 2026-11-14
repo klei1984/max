@@ -1179,8 +1179,9 @@ bool AiAttack_FollowAttacker(Task* task, UnitInfo* unit, uint16_t task_priority)
         }
 
         TransporterMap map(unit, 0x02, CAUTION_LEVEL_NONE, transporter_type);
-        int16_t** damage_potential_map =
-            AiPlayer_Teams[unit->team].GetDamagePotentialMap(unit, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE);
+        const int32_t caution_level = Task_GetWaitingCautionLevel(unit, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE);
+        int16_t** damage_potential_map = AiPlayer_Teams[unit->team].GetDamagePotentialMap(unit, caution_level);
+        const int32_t unit_hits = (caution_level == CAUTION_LEVEL_AVOID_ALL_DAMAGE) ? 1 : unit->hits;
         int32_t range = Access_GetApproximateDistance(&*leader, unit) / 2;
 
         target_location = unit_position;
@@ -1196,7 +1197,7 @@ bool AiAttack_FollowAttacker(Task* task, UnitInfo* unit, uint16_t task_priority)
                     if (unit_position.x >= 0 && unit_position.x < ResourceManager_MapSize.x && unit_position.y >= 0 &&
                         unit_position.y < ResourceManager_MapSize.y) {
                         if (!damage_potential_map ||
-                            damage_potential_map[unit_position.x][unit_position.y] < unit->hits) {
+                            damage_potential_map[unit_position.x][unit_position.y] < unit_hits) {
                             distance = Access_GetApproximateDistance(unit_position.x - leader->grid_x,
                                                                      unit_position.y - leader->grid_y) /
                                        2;

@@ -112,6 +112,10 @@ TaskAttack* Task_GetAttack(UnitInfo* unit) {
     return (root && root->GetType() == TaskType_TaskAttack) ? dynamic_cast<TaskAttack*>(root) : nullptr;
 }
 
+int32_t Task_GetWaitingCautionLevel(UnitInfo* unit, int32_t caution_level) {
+    return (unit->flags & MOBILE_AIR_UNIT) ? CAUTION_LEVEL_AVOID_ALL_DAMAGE : caution_level;
+}
+
 void Task_RemindMoveFinished(UnitInfo* unit, bool priority) {
     if (unit && (unit->GetAiStateBits() & UnitInfo::AI_STATE_MOVE_FINISHED_REMINDER) == 0) {
         TaskManager.AppendReminder(new (std::nothrow) RemindMoveFinished(*unit), priority);

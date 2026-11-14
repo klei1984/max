@@ -30,7 +30,9 @@
 #include "transportermap.hpp"
 
 TaskRetreat::TaskRetreat(UnitInfo* unit, Task* task, uint16_t priority, int32_t caution_level_)
-    : Task(unit->team, task, priority), unit_to_retreat(unit), caution_level(caution_level_) {}
+    : Task(unit->team, task, priority),
+      unit_to_retreat(unit),
+      caution_level(Task_GetWaitingCautionLevel(unit, caution_level_)) {}
 
 TaskRetreat::~TaskRetreat() {}
 
