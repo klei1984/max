@@ -238,6 +238,23 @@ bool SpottedUnit::IsDisabled() const {
     return result;
 }
 
+// turns since the team saw the unit in which it could move, so a disable seen on it delays them
+int32_t SpottedUnit::GetTurnsFreeToMove() const {
+    int32_t result;
+
+    if (IsVisible() || IsDisabled()) {
+        result = 0;
+
+    } else if (observed_flags & OBSERVED_DISABLED) {
+        result = GetTurnsSinceSeen() - observed_disabled_turns;
+
+    } else {
+        result = GetTurnsSinceSeen();
+    }
+
+    return result;
+}
+
 UnitValues* SpottedUnit::GetValues() const { return IsVisible() ? unit->GetBaseValues() : observed_values.Get(); }
 
 uint16_t SpottedUnit::GetTeam() const { return team; }

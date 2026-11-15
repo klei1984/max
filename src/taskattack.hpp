@@ -109,6 +109,7 @@ public:
     bool Execute(UnitInfo& unit);
     void RemoveSelf();
     void RemoveUnit(UnitInfo& unit);
+    void EventTargetLost(SpottedUnit& target);
 
     UnitInfo* DetermineLeader();
     bool MoveCombatUnit(Task* task, UnitInfo* unit);

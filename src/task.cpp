@@ -691,4 +691,6 @@ void Task::EventUnitUnloaded(UnitInfo& unit1, UnitInfo& unit2) {}
 
 void Task::EventZoneCleared(Zone* zone, bool status) {}
 
+void Task::EventTargetLost(SpottedUnit& target) {}
+
 uint32_t Task::GetId() const { return m_id; }

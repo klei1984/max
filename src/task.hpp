@@ -169,6 +169,7 @@ enum : uint16_t {
 
 class UnitInfo;
 class TaskAttack;
+class SpottedUnit;
 
 std::string_view Task_GetName(Task* task);
 Task* Task_GetRoot(Task* task);
@@ -570,6 +571,9 @@ public:
      * \param status true if the zone was successfully cleared, false otherwise.
      */
     virtual void EventZoneCleared(Zone* zone, bool status);
+
+    // the team dropped the record of an enemy unit that it forgot or found gone
+    virtual void EventTargetLost(SpottedUnit& target);
 };
 
 #endif /* TASKS_HPP */

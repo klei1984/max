@@ -309,6 +309,7 @@ public:
     void FollowUnit();
     void InitStealthStatus();
     void Draw(uint16_t team);
+    bool IsStealthy();
     void DrawStealth(uint16_t team);
     void StopMovement();
     void SpotByTeam(uint16_t team);

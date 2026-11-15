@@ -2886,9 +2886,13 @@ void UnitInfo::Draw(uint16_t team) {
     }
 }
 
+// scan alone does not spot the unit where it stands, only the matching stealth detection does
+bool UnitInfo::IsStealthy() {
+    return UnitsManager_IsUnitUnderWater(this) || unit_type == COMMANDO || unit_type == LANDMINE || unit_type == SEAMINE;
+}
+
 void UnitInfo::DrawStealth(uint16_t team) {
-    if (spotted_by_team[team] || (!UnitsManager_IsUnitUnderWater(this) && unit_type != COMMANDO &&
-                                  unit_type != LANDMINE && unit_type != SEAMINE)) {
+    if (spotted_by_team[team] || !IsStealthy()) {
         SpotByTeam(team);
 
     } else if ((UnitsManager_IsUnitUnderWater(this) && UnitsManager_TeamInfo[team].heat_map &&

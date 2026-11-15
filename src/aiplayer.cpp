@@ -21,6 +21,8 @@
 
 #include "aiplayer.hpp"
 
+#include <algorithm>
+
 #include "access.hpp"
 #include "ai.hpp"
 #include "aiattack.hpp"
@@ -2255,6 +2257,8 @@ void AiPlayer::BeginTurn() {
 
         transport_orders.Clear();
 
+        ForgetSpottedUnits();
+
         if (GameManager_PlayMode == PLAY_MODE_TURN_BASED) {
             const char* team_colors[PLAYER_TEAM_MAX - 1] = {_(ba19), _(d486), _(ec7d), _(0d5a)};
             char message[80];
@@ -3722,6 +3726,87 @@ void AiPlayer::UnitHidden(UnitInfo* unit) {
 
         if (spotted_unit) {
             spotted_unit->SetVisible(false);
+        }
+    }
+}
+
+// turns a hidden mobile unit is remembered after the team saw it last: an armed one the longer the faster it is and an
+// aircraft two turns more, an unarmed one two turns
+static int32_t AiPlayer_GetMemoryTurns(const SpottedUnit& spotted_unit) {
+    UnitValues* const values = spotted_unit.GetValues();
+    int32_t result;
+
+    if (values->GetAttribute(ATTRIB_ATTACK) > 0) {
+        result = 2 + values->GetAttribute(ATTRIB_SPEED) / 4;
+
+        if (spotted_unit.GetUnit()->flags & MOBILE_AIR_UNIT) {
+            result += 2;
+        }
+
+        result = std::clamp(result, 2, 10);
+
+    } else {
+        result = 2;
+    }
+
+    return result;
+}
+
+// the team's own scan covers a cell of a hidden unit that cannot move, where it would see the unit if it were still
+// there; a stealth unit shows only to its detection, which the scan does not cover
+bool AiPlayer::IsSpottedUnitDisproved(SpottedUnit& spotted_unit) const {
+    const auto& heat_map = UnitsManager_TeamInfo[player_team].heat_map;
+    UnitInfo* const unit = spotted_unit.GetUnit();
+    bool result = false;
+
+    if (heat_map && !unit->IsStealthy()) {
+        const Point position = spotted_unit.GetLastPosition();
+
+        result = heat_map->IsVisible(position.x, position.y);
+
+        if (!result && (unit->flags & BUILDING)) {
+            result = heat_map->IsVisible(position.x + 1, position.y) || heat_map->IsVisible(position.x, position.y + 1) ||
+                     heat_map->IsVisible(position.x + 1, position.y + 1);
+        }
+    }
+
+    return result;
+}
+
+// at the turn start a hidden mobile unit is forgotten once it has been free to move for its time, and a hidden unit
+// that cannot move, a stationary one or one the team saw disabled, once the scan shows that it is gone; the task that
+// targets the unit learns of it before the record is dropped
+void AiPlayer::ForgetSpottedUnits() {
+    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+        if (!(*it).IsVisible()) {
+            UnitInfo* const unit = (*it).GetUnit();
+            const bool is_mobile =
+                (unit->flags & (MOBILE_LAND_UNIT | MOBILE_SEA_UNIT | MOBILE_AIR_UNIT)) && !(*it).IsDisabled();
+            bool is_forgotten;
+
+            if (is_mobile) {
+                is_forgotten = (*it).GetTurnsFreeToMove() >= AiPlayer_GetMemoryTurns(*it);
+
+            } else {
+                is_forgotten = IsSpottedUnitDisproved(*it);
+            }
+
+            if (is_forgotten) {
+                SmartPointer<SpottedUnit> spotted_unit(it->Get());
+                SmartPointer<Task> task(spotted_unit->GetTask());
+
+                AILOG(log, "Team {}: {} {} id {} of team {} at [{},{}], last seen in turn {}.", player_team,
+                      is_mobile ? "forget" : "disprove",
+                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->GetId(),
+                      unit->team, spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1,
+                      spotted_unit->GetLastSeenTurn());
+
+                if (task) {
+                    task->EventTargetLost(*spotted_unit);
+                }
+
+                spotted_units.Remove(*spotted_unit);
+            }
         }
     }
 }

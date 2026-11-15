@@ -122,6 +122,8 @@ class AiPlayer {
     Point GetTeamClusterCoordinates(uint16_t team);
     void DetermineAttack(SpottedUnit* spotted_unit, uint16_t task_priority);
     void UpdatePriorityTasks();
+    bool IsSpottedUnitDisproved(SpottedUnit& spotted_unit) const;
+    void ForgetSpottedUnits();
     void UpdateBaseCircles();
     int32_t GetMilitaryValue() const;
     void DetermineTargetLocation(Point position);

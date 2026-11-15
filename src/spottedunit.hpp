@@ -76,6 +76,7 @@ public:
     int32_t GetSpeed() const;
     bool IsIdle() const;
     bool IsDisabled() const;
+    int32_t GetTurnsFreeToMove() const;
     UnitValues* GetValues() const;
 
     uint16_t GetTeam() const;

@@ -2109,6 +2109,33 @@ void TaskAttack::RemoveTask(TaskKillUnit* task) {
     task->RemoveSelf();
 }
 
+// the kill task of a target the team no longer knows of ends and gives back its units; the attack ends with its last
+// target
+void TaskAttack::EventTargetLost(SpottedUnit& target) {
+    SmartPointer<TaskKillUnit> lost_task;
+
+    for (auto it = secondary_targets.Begin(), it_end = secondary_targets.End(); it != it_end && !lost_task; ++it) {
+        if ((*it).GetSpottedUnit() == &target) {
+            lost_task = it->Get();
+        }
+    }
+
+    for (auto it = primary_targets.Begin(), it_end = primary_targets.End(); it != it_end && !lost_task; ++it) {
+        if ((*it).GetSpottedUnit() == &target) {
+            lost_task = it->Get();
+        }
+    }
+
+    target.SetTask(nullptr);
+
+    if (lost_task) {
+        AILOG(log, "Task Attack: target {} lost.",
+              ResourceManager_GetUnit(target.GetUnit()->GetUnitType()).GetSingularName().data());
+
+        RemoveTask(&*lost_task);
+    }
+}
+
 void TaskAttack::AssessEnemyUnits() {
     bool is_relevant;
 
