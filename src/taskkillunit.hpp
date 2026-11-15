@@ -51,6 +51,7 @@ class TaskKillUnit : public Task {
     SmartPointer<Zone> zone;
     // the turn from which the task recruits, a target added within reach of an attack keeps to the units on site
     int32_t recruit_turn{0};
+    int32_t put_back_turn{0};
 
     static void MoveFinishedCallback(Task* task, UnitInfo* unit, char result);
 
@@ -72,6 +73,8 @@ public:
     static int32_t GetProjectedDamage(UnitInfo* attacker, UnitInfo* target);
 
     void HoldRecruitsThisTurn();
+    bool IsPutBackThisTurn() const;
+    void MarkPutBack();
 
     bool IsUnitUsable(UnitInfo& unit);
     uint16_t GetPriority() const;

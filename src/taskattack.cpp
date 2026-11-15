@@ -1212,9 +1212,10 @@ void TaskAttack::ChooseFirstTarget() {
     if (secondary_targets.GetCount() > 0) {
         kill_unit_task = secondary_targets[0];
 
-        if (attack_zone_reached && leader) {
+        if (attack_zone_reached && leader && !kill_unit_task->IsPutBackThisTurn()) {
             if (leader->speed == leader->GetBaseValues()->GetAttribute(ATTRIB_SPEED)) {
                 TaskKillUnit* task = &*kill_unit_task;
+                task->MarkPutBack();
                 secondary_targets.Remove(*kill_unit_task);
                 secondary_targets.PushBack(*kill_unit_task);
                 kill_unit_task = secondary_targets[0];

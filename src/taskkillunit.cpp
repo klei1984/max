@@ -59,6 +59,11 @@ TaskKillUnit::~TaskKillUnit() {}
 
 void TaskKillUnit::HoldRecruitsThisTurn() { recruit_turn = GameManager_TurnCounter + 1; }
 
+// the attack put the target behind its other targets in this turn
+bool TaskKillUnit::IsPutBackThisTurn() const { return put_back_turn == GameManager_TurnCounter; }
+
+void TaskKillUnit::MarkPutBack() { put_back_turn = GameManager_TurnCounter; }
+
 int32_t TaskKillUnit::GetProjectedDamage(UnitInfo* attacker, UnitInfo* target) {
     int32_t damage_potential =
         AiAttack_GetAttackPotential(attacker, target) * attacker->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS);
