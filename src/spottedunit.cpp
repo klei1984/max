@@ -21,6 +21,14 @@
 
 #include "spottedunit.hpp"
 
+#include <algorithm>
+
+#include "game_manager.hpp"
+
+static bool SpottedUnit_IsDisabled(const UnitInfo& unit) {
+    return unit.GetOrder() == ORDER_DISABLE || (unit.GetOrder() == ORDER_IDLE && unit.GetPriorOrder() == ORDER_DISABLE);
+}
+
 SpottedUnit::SpottedUnit(UnitInfo* unit_, uint16_t team_) {
     unit = unit_;
 
@@ -30,12 +38,23 @@ SpottedUnit::SpottedUnit(UnitInfo* unit_, uint16_t team_) {
 
     last_position.x = unit_->grid_x;
     last_position.y = unit_->grid_y;
+
+    last_seen_turn = GameManager_TurnCounter;
+
+    if (visible_to_team) {
+        TakeSnapshot();
+
+    } else {
+        TakeFullStrengthSnapshot();
+    }
 }
 
 SpottedUnit::SpottedUnit(SmartFileReader& file) { FileLoad(file); }
 
 SpottedUnit::~SpottedUnit() {}
 
+// a V70 save holds no snapshot, so the record counts as seen at the load turn, as the unit is now if the team sees it
+// and at full strength otherwise
 void SpottedUnit::FileLoad(SmartFileReader& file) {
     static_assert(sizeof(SpottedUnit::visible_to_team) == sizeof(uint8_t));
 
@@ -43,6 +62,27 @@ void SpottedUnit::FileLoad(SmartFileReader& file) {
     file.Read(team);
     file.Read(visible_to_team);
     file.Read(last_position);
+
+    if (file.GetFormat() == SmartFileFormat::V70) {
+        last_seen_turn = GameManager_TurnCounter;
+
+        if (unit->IsVisibleToTeam(team)) {
+            TakeSnapshot();
+
+        } else {
+            TakeFullStrengthSnapshot();
+        }
+
+    } else {
+        file.Read(last_seen_turn);
+        file.Read(observed_hits);
+        file.Read(observed_speed);
+        file.Read(observed_ammo);
+        file.Read(observed_shots);
+        file.Read(observed_flags);
+        file.Read(observed_disabled_turns);
+        observed_values = dynamic_cast<UnitValues*>(file.ReadObject());
+    }
 }
 
 void SpottedUnit::FileSave(SmartFileWriter& file) {
@@ -50,7 +90,47 @@ void SpottedUnit::FileSave(SmartFileWriter& file) {
     file.Write(team);
     file.Write(visible_to_team);
     file.Write(last_position);
+    file.Write(last_seen_turn);
+    file.Write(observed_hits);
+    file.Write(observed_speed);
+    file.Write(observed_ammo);
+    file.Write(observed_shots);
+    file.Write(observed_flags);
+    file.Write(observed_disabled_turns);
+    file.WriteObject(&*observed_values);
 }
+
+// what the team sees of the unit now
+void SpottedUnit::TakeSnapshot() {
+    observed_values = unit->GetBaseValues();
+    observed_hits = unit->hits;
+    observed_speed = unit->speed;
+    observed_ammo = unit->ammo;
+    observed_shots = unit->shots;
+    observed_flags = 0;
+    observed_disabled_turns = unit->disabled_turns_remaining;
+
+    if (unit->GetOrder() == ORDER_IDLE) {
+        observed_flags |= OBSERVED_IDLE;
+    }
+
+    if (SpottedUnit_IsDisabled(*unit)) {
+        observed_flags |= OBSERVED_DISABLED;
+    }
+}
+
+// a unit that the team has not seen counts with the full hits, ammo, shots and speed of its values
+void SpottedUnit::TakeFullStrengthSnapshot() {
+    observed_values = unit->GetBaseValues();
+    observed_hits = observed_values->GetAttribute(ATTRIB_HITS);
+    observed_speed = observed_values->GetAttribute(ATTRIB_SPEED);
+    observed_ammo = observed_values->GetAttribute(ATTRIB_AMMO);
+    observed_shots = observed_values->GetAttribute(ATTRIB_ROUNDS);
+    observed_flags = 0;
+    observed_disabled_turns = 0;
+}
+
+int32_t SpottedUnit::GetTurnsSinceSeen() const { return GameManager_TurnCounter - last_seen_turn; }
 
 Task* SpottedUnit::GetTask() const { return task.Get(); }
 
@@ -74,13 +154,90 @@ void SpottedUnit::UpdatePosition() {
     last_position.y = unit->grid_y;
 }
 
-// the unit came into or left the team's sight where it stands now
+// the unit came into or left the team's sight where it stands now, so the team saw it last as it is now; a report of
+// an attacker the team does not see keeps the snapshot
 void SpottedUnit::SetVisible(bool visible) {
     visible_to_team = visible;
+    last_seen_turn = GameManager_TurnCounter;
 
     UpdatePosition();
+
+    if (!visible || unit->IsVisibleToTeam(team)) {
+        TakeSnapshot();
+    }
 }
 
 UnitInfo* SpottedUnit::GetUnit() const { return unit.Get(); }
+
+// the unit for reads of its current state, which the team may make only while it sees the unit
+UnitInfo* SpottedUnit::GetVisibleUnit() const {
+    SDL_assert(unit->IsVisibleToTeam(team));
+
+    return unit.Get();
+}
+
+bool SpottedUnit::IsVisible() const { return unit->IsVisibleToTeam(team); }
+
+int32_t SpottedUnit::GetLastSeenTurn() const { return IsVisible() ? GameManager_TurnCounter : last_seen_turn; }
+
+int32_t SpottedUnit::GetHits() const { return IsVisible() ? unit->hits : observed_hits; }
+
+int32_t SpottedUnit::GetAmmo() const { return IsVisible() ? unit->ammo : observed_ammo; }
+
+// the owner's turn start gives a unit its rounds again, as far as its ammo goes; turns are counted by rounds, so in turn
+// based play a unit can count as refreshed before its owner's turn comes
+int32_t SpottedUnit::GetShots() const {
+    int32_t result;
+
+    if (IsVisible()) {
+        result = unit->shots;
+
+    } else if (GetTurnsSinceSeen() > 0) {
+        result = std::min(observed_values->GetAttribute(ATTRIB_ROUNDS), static_cast<int32_t>(observed_ammo));
+
+    } else {
+        result = observed_shots;
+    }
+
+    return result;
+}
+
+// the owner's turn start gives a unit its full speed again
+int32_t SpottedUnit::GetSpeed() const {
+    int32_t result;
+
+    if (IsVisible()) {
+        result = unit->speed;
+
+    } else if (GetTurnsSinceSeen() > 0) {
+        result = observed_values->GetAttribute(ATTRIB_SPEED);
+
+    } else {
+        result = observed_speed;
+    }
+
+    return result;
+}
+
+bool SpottedUnit::IsIdle() const {
+    return IsVisible() ? unit->GetOrder() == ORDER_IDLE : (observed_flags & OBSERVED_IDLE) != 0;
+}
+
+// each turn start of the owner counts a disable down by one turn, but an alien unit stays disabled
+bool SpottedUnit::IsDisabled() const {
+    bool result;
+
+    if (IsVisible()) {
+        result = SpottedUnit_IsDisabled(*unit);
+
+    } else {
+        result = (observed_flags & OBSERVED_DISABLED) &&
+                 (unit->team == PLAYER_TEAM_ALIEN || GetTurnsSinceSeen() < observed_disabled_turns);
+    }
+
+    return result;
+}
+
+UnitValues* SpottedUnit::GetValues() const { return IsVisible() ? unit->GetBaseValues() : observed_values.Get(); }
 
 uint16_t SpottedUnit::GetTeam() const { return team; }

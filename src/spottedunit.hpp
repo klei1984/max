@@ -25,11 +25,28 @@
 #include "unitinfo.hpp"
 
 class SpottedUnit : public SmartObject {
+    enum : uint8_t {
+        OBSERVED_IDLE = 0x01,
+        OBSERVED_DISABLED = 0x02,
+    };
+
     SmartPointer<UnitInfo> unit;
     SmartPointer<Task> task;
+    SmartPointer<UnitValues> observed_values;
     uint16_t team;
     Point last_position;
     bool visible_to_team;
+    uint16_t last_seen_turn{0};
+    uint16_t observed_hits{0};
+    uint16_t observed_speed{0};
+    uint8_t observed_ammo{0};
+    uint8_t observed_shots{0};
+    uint8_t observed_flags{0};
+    uint8_t observed_disabled_turns{0};
+
+    void TakeSnapshot();
+    void TakeFullStrengthSnapshot();
+    int32_t GetTurnsSinceSeen() const;
 
 public:
     SpottedUnit(UnitInfo* unit, uint16_t team);
@@ -49,6 +66,17 @@ public:
     void SetVisible(bool visible);
 
     UnitInfo* GetUnit() const;
+    UnitInfo* GetVisibleUnit() const;
+    bool IsVisible() const;
+
+    int32_t GetLastSeenTurn() const;
+    int32_t GetHits() const;
+    int32_t GetAmmo() const;
+    int32_t GetShots() const;
+    int32_t GetSpeed() const;
+    bool IsIdle() const;
+    bool IsDisabled() const;
+    UnitValues* GetValues() const;
 
     uint16_t GetTeam() const;
 };
