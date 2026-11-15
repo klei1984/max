@@ -365,7 +365,7 @@ void TaskMove::EventZoneCleared(Zone* zone_, bool status) {
 
     if (passenger) {
         if (!status && is_optional) {
-            Finished(TASKMOVE_RESULT_SUCCESS);
+            Finished(move_order_issued ? TASKMOVE_RESULT_SUCCESS : TASKMOVE_RESULT_BLOCKED);
 
         } else {
             Task_RemindMoveFinished(&*passenger, true);
