@@ -146,7 +146,8 @@ uint32_t Access_IsAccessible(ResourceID unit_type, uint16_t team, int32_t grid_x
                 // the end node must be cached in case Hash_MapHash.Remove() deletes the list
                 for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
                     if ((*it).IsVisibleToTeam(team) || (flags & AccessModifier_IgnoreVisibility) ||
-                        ((*it).IsDetectedByTeam(team) && ((*it).flags & STATIONARY))) {
+                        ((*it).IsDetectedByTeam(team) && ((*it).flags & STATIONARY)) ||
+                        (*it).IsBuildSiteVisibleToTeam(team)) {
                         if ((*it).GetOrder() != ORDER_IDLE || ((*it).flags & STATIONARY)) {
                             if (unit_flags & MOBILE_AIR_UNIT) {
                                 if ((flags & AccessModifier_SameClassBlocks) ||

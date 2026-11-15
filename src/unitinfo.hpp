@@ -270,6 +270,7 @@ public:
     void SetBaseValues(UnitValues* unit_values);
     UnitValues* GetBaseValues() const;
     bool IsDetectedByTeam(uint16_t team) const;
+    bool IsBuildSiteVisibleToTeam(uint16_t team) const;
     Complex* GetComplex() const;
     int32_t GetLayingState() const;
     void SetLayingState(int32_t state);

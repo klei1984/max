@@ -64,7 +64,8 @@ void AccessMap::ProcessStationaryUnits(UnitInfo* unit) {
 
     for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
          ++it) {
-        if ((*it).GetUnitType() != CNCT_4W && ((*it).IsVisibleToTeam(team) || (*it).IsDetectedByTeam(team))) {
+        if ((*it).GetUnitType() != CNCT_4W &&
+            ((*it).IsVisibleToTeam(team) || (*it).IsDetectedByTeam(team) || (*it).IsBuildSiteVisibleToTeam(team))) {
             (*this)((*it).grid_x, (*it).grid_y) = 0;
 
             if ((*it).flags & BUILDING) {

@@ -678,6 +678,14 @@ UnitValues* UnitInfo::GetBaseValues() const { return base_values.Get(); }
 
 bool UnitInfo::IsDetectedByTeam(uint16_t team) const { return (spotted_by_team[team] || visible_to_team[team]); }
 
+// a finished building that waits for its builder to leave stands on the builder's site, so a team that sees the builder
+// knows that the whole site is taken
+bool UnitInfo::IsBuildSiteVisibleToTeam(uint16_t team) const {
+    const UnitInfo* const builder = GetParent();
+
+    return orders == ORDER_IDLE && state == ORDER_STATE_BUILDING_READY && builder && builder->IsVisibleToTeam(team);
+}
+
 Complex* UnitInfo::GetComplex() const { return complex.Get(); }
 
 SmartPointer<UnitInfo> UnitInfo::MakeCopy() {
