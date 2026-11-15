@@ -78,6 +78,7 @@ public:
     bool IsDisabled() const;
     int32_t GetTurnsFreeToMove() const;
     UnitValues* GetValues() const;
+    int32_t GetAttackRange() const;
 
     uint16_t GetTeam() const;
 };

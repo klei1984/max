@@ -497,4 +497,8 @@ public:
     bool emergency_stop_queued;
 };
 
+/* How far a unit with these values reaches with its shots in a turn.
+ */
+int32_t UnitInfo_GetAttackRange(UnitValues* values);
+
 #endif /* UNITINFO_HPP */

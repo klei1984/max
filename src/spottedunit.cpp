@@ -257,4 +257,6 @@ int32_t SpottedUnit::GetTurnsFreeToMove() const {
 
 UnitValues* SpottedUnit::GetValues() const { return IsVisible() ? unit->GetBaseValues() : observed_values.Get(); }
 
+int32_t SpottedUnit::GetAttackRange() const { return UnitInfo_GetAttackRange(GetValues()); }
+
 uint16_t SpottedUnit::GetTeam() const { return team; }

@@ -3920,17 +3920,19 @@ void UnitInfo::SpinningTurretAdvanceAnimation() {
     }
 }
 
-int32_t UnitInfo::GetAttackRange() {
+int32_t UnitInfo::GetAttackRange() { return UnitInfo_GetAttackRange(base_values.Get()); }
+
+int32_t UnitInfo_GetAttackRange(UnitValues* values) {
     int32_t result;
 
-    if (base_values->GetAttribute(ATTRIB_ROUNDS) > 0) {
-        if (base_values->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
-            result = base_values->GetAttribute(ATTRIB_RANGE) + base_values->GetAttribute(ATTRIB_SPEED) / 2;
+    if (values->GetAttribute(ATTRIB_ROUNDS) > 0) {
+        if (values->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
+            result = values->GetAttribute(ATTRIB_RANGE) + values->GetAttribute(ATTRIB_SPEED) / 2;
 
         } else {
-            result = ((base_values->GetAttribute(ATTRIB_ROUNDS) - 1) * base_values->GetAttribute(ATTRIB_SPEED)) /
-                         base_values->GetAttribute(ATTRIB_ROUNDS) +
-                     base_values->GetAttribute(ATTRIB_RANGE);
+            result = ((values->GetAttribute(ATTRIB_ROUNDS) - 1) * values->GetAttribute(ATTRIB_SPEED)) /
+                         values->GetAttribute(ATTRIB_ROUNDS) +
+                     values->GetAttribute(ATTRIB_RANGE);
         }
 
     } else {

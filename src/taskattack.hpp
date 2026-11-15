@@ -60,7 +60,7 @@ class TaskAttack : public Task {
     bool RequestReconUnit(ResourceID unit_type, int32_t safe_distance);
     bool FindReconUnit(ResourceID unit_type, int32_t safe_distance);
     bool IsReconUnitUsable(UnitInfo* unit);
-    bool IsWithinAttackRange(UnitInfo* unit, Point unit_position);
+    bool IsWithinAttackRange(SpottedUnit* target, Point position);
     void GetSafeDistances(int32_t* safe_distance_air, int32_t* safe_distance_ground);
     void UpdateReconUnit();
     void ChooseFirstTarget();
