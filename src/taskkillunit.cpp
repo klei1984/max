@@ -40,13 +40,13 @@
 
 TaskKillUnit::TaskKillUnit(TaskAttack* task_attack, SpottedUnit* spotted_unit_, uint16_t priority_)
     : Task(spotted_unit_->GetTeam(), task_attack, priority_) {
-    UnitInfo* target = spotted_unit_->GetUnit();
     spotted_unit = spotted_unit_;
     unit_requests = 0;
     seek_target = true;
-    hits = target->hits;
+    hits = spotted_unit_->GetHits();
 
-    if (target->GetBaseValues()->GetAttribute(ATTRIB_AMMO) > 0 && target->team != PLAYER_TEAM_ALIEN) {
+    if (spotted_unit_->GetValues()->GetAttribute(ATTRIB_AMMO) > 0 &&
+        spotted_unit_->GetUnit()->team != PLAYER_TEAM_ALIEN) {
         required_damage = hits;
         hits *= 2;
 
@@ -64,16 +64,16 @@ bool TaskKillUnit::IsPutBackThisTurn() const { return put_back_turn == GameManag
 
 void TaskKillUnit::MarkPutBack() { put_back_turn = GameManager_TurnCounter; }
 
-int32_t TaskKillUnit::GetProjectedDamage(UnitInfo* attacker, UnitInfo* target) {
-    int32_t damage_potential =
-        AiAttack_GetAttackPotential(attacker, target) * attacker->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS);
+int32_t TaskKillUnit::GetProjectedDamage(UnitInfo* attacker, const SpottedUnit& target) {
+    UnitValues* const target_values = target.GetValues();
+    int32_t damage_potential = AiAttack_GetAttackPotential(attacker, target.GetUnit()) *
+                               attacker->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS);
 
-    if (target->GetBaseValues()->GetAttribute(ATTRIB_ATTACK) > 0) {
-        if ((target->GetBaseValues()->GetAttribute(ATTRIB_SPEED) == 0 &&
-             attacker->GetBaseValues()->GetAttribute(ATTRIB_RANGE) >
-                 target->GetBaseValues()->GetAttribute(ATTRIB_RANGE)) ||
-            !Access_IsValidAttackTargetType(target->GetUnitType(), attacker->GetUnitType())) {
-            damage_potential += target->hits - 1;
+    if (target_values->GetAttribute(ATTRIB_ATTACK) > 0) {
+        if ((target_values->GetAttribute(ATTRIB_SPEED) == 0 &&
+             attacker->GetBaseValues()->GetAttribute(ATTRIB_RANGE) > target_values->GetAttribute(ATTRIB_RANGE)) ||
+            !Access_IsValidAttackTargetType(target.GetUnit()->GetUnitType(), attacker->GetUnitType())) {
+            damage_potential += target.GetHits() - 1;
         }
     }
 
@@ -291,7 +291,7 @@ bool TaskKillUnit::GetNewUnits() {
 
                             unit = new (std::nothrow) UnitInfo(unit_type, m_team, UnitInfo::NO_ID);
 
-                            remaining_hits -= GetProjectedDamage(&*unit, spotted_unit->GetUnit());
+                            remaining_hits -= GetProjectedDamage(&*unit, *spotted_unit);
 
                             obtain_units_task =
                                 new (std::nothrow) TaskObtainUnits(this, spotted_unit->GetLastPosition());
@@ -399,8 +399,7 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
 
     // a disabled target neither moves nor fires, so an infiltrator goes for it itself instead of waiting until it is
     // the one chosen among the targets around, and has a square next to it cleared that only our own units take
-    if (unit->GetUnitType() == COMMANDO && target->GetOrder() == ORDER_DISABLE &&
-        AiAttack_IsValidSabotageTarget(unit, target)) {
+    if (unit->GetUnitType() == COMMANDO && spotted_unit->IsDisabled() && AiAttack_IsValidSabotageTarget(unit, target)) {
         if (Task_IsAdjacent(target, unit->grid_x, unit->grid_y)) {
             if (unit->shots > 0) {
                 AILOG(log, "Kill {}: {} next to the target.",
@@ -426,7 +425,7 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
         } else {
             int32_t reach = unit->GetBaseValues()->GetAttribute(ATTRIB_SPEED) + 1;
 
-            if (Access_GetSquaredDistance(unit, target) <= reach * reach) {
+            if (Access_GetSquaredDistance(unit, spotted_unit->GetLastPosition()) <= reach * reach) {
                 Point site;
                 int32_t projected_damage;
 
@@ -449,7 +448,7 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
                     }
 
                 } else {
-                    ClearSiteToSabotage(unit, target);
+                    ClearSiteToSabotage(unit);
                 }
             }
         }
@@ -458,8 +457,9 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
     return result;
 }
 
-void TaskKillUnit::ClearSiteToSabotage(UnitInfo* unit, UnitInfo* target) {
+void TaskKillUnit::ClearSiteToSabotage(UnitInfo* unit) {
     if (!zone) {
+        const Point position = spotted_unit->GetLastPosition();
         Rect bounds;
         Point site;
         Point best_site;
@@ -471,8 +471,8 @@ void TaskKillUnit::ClearSiteToSabotage(UnitInfo* unit, UnitInfo* target) {
         // the clear zone task moves away units that await orders, so only a square that such a unit of ours takes
         // and nothing else blocks can be freed; infiltrators are left alone, they may be after a target of their own
         for (int32_t direction = 0; direction < DIRECTION_COUNT; ++direction) {
-            site.x = target->grid_x + DIRECTION_OFFSETS[direction].x;
-            site.y = target->grid_y + DIRECTION_OFFSETS[direction].y;
+            site.x = position.x + DIRECTION_OFFSETS[direction].x;
+            site.y = position.y + DIRECTION_OFFSETS[direction].y;
 
             if (Access_IsInsideBounds(&bounds, &site) &&
                 Access_IsAccessible(unit->GetUnitType(), m_team, site.x, site.y, AccessModifier_EnemySameClassBlocks)) {
@@ -493,8 +493,9 @@ void TaskKillUnit::ClearSiteToSabotage(UnitInfo* unit, UnitInfo* target) {
 
         if (minimum_distance != INT32_MAX) {
             AILOG(log, "Kill {}: clear [{},{}] next to the target for {}.",
-                  ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), best_site.x + 1,
-                  best_site.y + 1, ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+                  ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data(),
+                  best_site.x + 1, best_site.y + 1,
+                  ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
 
             zone = new (std::nothrow) Zone(unit, this);
 
@@ -515,17 +516,18 @@ bool TaskKillUnit::IsAttackShareLeft() {
 }
 
 void TaskKillUnit::UpdateDemand() {
-    UnitInfo* target = spotted_unit->GetUnit();
     TaskAttack* attack = dynamic_cast<TaskAttack*>(m_parent.Get());
+    const int32_t target_hits = spotted_unit->GetHits();
     int32_t wanted;
 
-    if (target->GetBaseValues()->GetAttribute(ATTRIB_AMMO) > 0 && target->team != PLAYER_TEAM_ALIEN) {
-        required_damage = target->hits;
-        wanted = 2 * target->hits;
+    if (spotted_unit->GetValues()->GetAttribute(ATTRIB_AMMO) > 0 &&
+        spotted_unit->GetUnit()->team != PLAYER_TEAM_ALIEN) {
+        required_damage = target_hits;
+        wanted = 2 * target_hits;
 
     } else {
         required_damage = 1;
-        wanted = target->hits;
+        wanted = target_hits;
     }
 
     // the fire of the defenders counts once per attack, so only its current target recruits for it
@@ -606,9 +608,7 @@ Rect* TaskKillUnit::GetBounds(Rect* bounds) {
 
 uint8_t TaskKillUnit::GetType() const { return TaskType_TaskKillUnit; }
 
-bool TaskKillUnit::IsNeeded() {
-    return hits > GetProjectedDamage() && spotted_unit && spotted_unit->GetUnit()->hits > 0;
-}
+bool TaskKillUnit::IsNeeded() { return hits > GetProjectedDamage() && spotted_unit && spotted_unit->GetHits() > 0; }
 
 void TaskKillUnit::AddUnit(UnitInfo& unit) {
     AILOG(log, "Kill {}: Add {}.",
@@ -621,7 +621,7 @@ void TaskKillUnit::AddUnit(UnitInfo& unit) {
         AILOG_LOG(log, "unit already added.");
 
     } else if (spotted_unit) {
-        unit_damages.push_back({unit, GetProjectedDamage(&unit, spotted_unit->GetUnit())});
+        unit_damages.push_back({unit, GetProjectedDamage(&unit, *spotted_unit)});
 
         unit.AddTask(this);
         units.PushBack(unit);
@@ -828,7 +828,7 @@ int32_t TaskKillUnit::GetTotalProjectedDamage() {
 
     for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
         if (attack_task->IsDestinationReached(it->Get())) {
-            result += GetProjectedDamage(it->Get(), spotted_unit->GetUnit());
+            result += GetProjectedDamage(it->Get(), *spotted_unit);
         }
     }
 
@@ -850,7 +850,7 @@ int32_t TaskKillUnit::GetEscortsProjectedDamage(bool on_site_only) const {
         for (UnitInfo* escort : escorts) {
             if (Access_IsValidAttackTarget(escort, target, position) &&
                 (!on_site_only || (attack_task && attack_task->IsDestinationReached(escort)))) {
-                result += GetProjectedDamage(escort, target);
+                result += GetProjectedDamage(escort, *spotted_unit);
             }
         }
     }

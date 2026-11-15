@@ -388,7 +388,7 @@ void TaskAttack::AddTargetsWithinReach(SmartList<UnitInfo>& units) {
             for (auto it2 = units.Begin(), it2_end = units.End(); it2 != it2_end; ++it2) {
                 if (TaskAttack_CanStrikeThisTurn(it2->Get(), target, GetCautionLevel(*it2))) {
                     strikers.PushBack(*it2);
-                    projected_damage += TaskKillUnit::GetProjectedDamage(it2->Get(), target);
+                    projected_damage += TaskKillUnit::GetProjectedDamage(it2->Get(), *it);
                 }
             }
 
