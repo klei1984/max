@@ -117,6 +117,10 @@ void SpottedUnit::TakeSnapshot() {
     if (SpottedUnit_IsDisabled(*unit)) {
         observed_flags |= OBSERVED_DISABLED;
     }
+
+    if (unit->GetOrder() == ORDER_BUILD) {
+        observed_flags |= OBSERVED_BUILDING;
+    }
 }
 
 // a unit that the team has not seen counts with the full hits, ammo, shots and speed of its values
@@ -221,6 +225,10 @@ int32_t SpottedUnit::GetSpeed() const {
 
 bool SpottedUnit::IsIdle() const {
     return IsVisible() ? unit->GetOrder() == ORDER_IDLE : (observed_flags & OBSERVED_IDLE) != 0;
+}
+
+bool SpottedUnit::IsBuilding() const {
+    return IsVisible() ? unit->GetOrder() == ORDER_BUILD : (observed_flags & OBSERVED_BUILDING) != 0;
 }
 
 // each turn start of the owner counts a disable down by one turn, but an alien unit stays disabled

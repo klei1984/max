@@ -261,39 +261,43 @@ bool AiAttack_ChooseSiteForAttacker(UnitInfo* unit, Point target, Point* site, i
     return result;
 }
 
-int32_t AiAttack_GetReach(UnitInfo* unit) {
-    UnitValues* base_values = unit->GetBaseValues();
-    int32_t result = base_values->GetAttribute(ATTRIB_RANGE);
+int32_t AiAttack_GetReach(UnitInfo* unit) { return AiAttack_GetReach(unit->GetBaseValues()); }
 
-    if (base_values->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
-        result += base_values->GetAttribute(ATTRIB_SPEED);
+int32_t AiAttack_GetReach(UnitValues* values) {
+    int32_t result = values->GetAttribute(ATTRIB_RANGE);
+
+    if (values->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
+        result += values->GetAttribute(ATTRIB_SPEED);
     }
 
-    if (base_values->GetAttribute(ATTRIB_SCAN) > result) {
-        result = base_values->GetAttribute(ATTRIB_SCAN);
+    if (values->GetAttribute(ATTRIB_SCAN) > result) {
+        result = values->GetAttribute(ATTRIB_SCAN);
     }
 
     return result;
 }
 
-bool AiAttack_IsWithinReach(UnitInfo* unit, uint16_t team) {
+// the target reaches a stationary unit of team from where the team saw it last; an alien unit never does
+bool AiAttack_IsWithinReach(const SpottedUnit& target, uint16_t team) {
     bool result;
     int32_t distance;
     Point line_distance;
 
-    if (unit->team == PLAYER_TEAM_ALIEN) {
+    if (target.GetUnit()->team == PLAYER_TEAM_ALIEN) {
         result = false;
 
     } else {
-        distance = AiAttack_GetReach(unit);
+        const Point position = target.GetLastPosition();
+
+        distance = AiAttack_GetReach(target.GetValues());
         distance = distance * distance;
 
         if (distance) {
             for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End();
                  it != it_end; ++it) {
                 if ((*it).team == team) {
-                    line_distance.x = unit->grid_x - (*it).grid_x;
-                    line_distance.y = unit->grid_y - (*it).grid_y;
+                    line_distance.x = position.x - (*it).grid_x;
+                    line_distance.y = position.y - (*it).grid_y;
 
                     if (line_distance.x * line_distance.x + line_distance.y * line_distance.y <= distance) {
                         return true;

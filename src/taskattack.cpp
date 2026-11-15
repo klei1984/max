@@ -2150,7 +2150,7 @@ void TaskAttack::AssessEnemyUnits() {
                 if (target->team == PLAYER_TEAM_ALIEN) {
                     is_relevant = true;
 
-                } else if (AiAttack_IsWithinReach(target, m_team)) {
+                } else if (AiAttack_IsWithinReach(*(*it).GetSpottedUnit(), m_team)) {
                     is_relevant = true;
 
                     m_base_priority = TASK_PRIORITY_ATTACK_MOBILE;

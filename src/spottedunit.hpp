@@ -28,6 +28,7 @@ class SpottedUnit : public SmartObject {
     enum : uint8_t {
         OBSERVED_IDLE = 0x01,
         OBSERVED_DISABLED = 0x02,
+        OBSERVED_BUILDING = 0x04,
     };
 
     SmartPointer<UnitInfo> unit;
@@ -76,6 +77,7 @@ public:
     int32_t GetSpeed() const;
     bool IsIdle() const;
     bool IsDisabled() const;
+    bool IsBuilding() const;
     int32_t GetTurnsFreeToMove() const;
     UnitValues* GetValues() const;
     int32_t GetAttackRange() const;

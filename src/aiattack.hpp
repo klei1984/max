@@ -34,7 +34,8 @@ bool AiAttack_ChooseSiteToSabotage(UnitInfo* unit1, UnitInfo* unit2, Point* site
 bool AiAttack_ChooseSiteForAttacker(UnitInfo* unit, Point target, Point* site, int32_t* projected_damage,
                                     int32_t caution_level, int32_t range, bool mode = false);
 int32_t AiAttack_GetReach(UnitInfo* unit);
-bool AiAttack_IsWithinReach(UnitInfo* unit, uint16_t team);
+int32_t AiAttack_GetReach(UnitValues* values);
+bool AiAttack_IsWithinReach(const SpottedUnit& target, uint16_t team);
 bool AiAttack_IsValidSabotageTarget(UnitInfo* unit, UnitInfo* target);
 bool AiAttack_ProcessAttack(UnitInfo* attacker, UnitInfo* target);
 bool AiAttack_CanAttack(UnitInfo* attacker, UnitInfo* target);
