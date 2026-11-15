@@ -2974,6 +2974,8 @@ void UnitInfo::UpdateProduction() {
 
     speed = base_values->GetAttribute(ATTRIB_SPEED);
 
+    ChangeAiStateBits(AI_STATE_NO_RETREAT, false);
+
     if (speed > 0) {
         for (int32_t i = PLAYER_TEAM_RED; i < PLAYER_TEAM_MAX; ++i) {
             spotted_by_team[i] = false;
