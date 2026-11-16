@@ -67,6 +67,10 @@ public:
     void RemoveUnit(UnitInfo& unit);
 
     void AddZone(Zone* zone);
+
+    /* Drops the zone without telling its task, which no longer waits for it.
+     */
+    void RemoveZone(Zone* zone);
 };
 
 #endif /* TASKCLEARZONE_HPP */

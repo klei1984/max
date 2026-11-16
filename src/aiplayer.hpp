@@ -203,6 +203,7 @@ public:
     int32_t GetCachedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const;
     int32_t GetUnmaskedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level);
     void ClearZone(Zone* zone);
+    void WithdrawZone(Zone* zone);
     WeightTable GetFilteredWeightTable(ResourceID unit_type, uint16_t flags);
     void SetInfoMapPoint(Point site);
     void UpdateMineMap(Point site);

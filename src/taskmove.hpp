@@ -60,6 +60,7 @@ class TaskMove : public Task {
     bool FindDropOffNear(Point center, uint32_t flags, const std::vector<Point>& claimed_sites, Point* site);
     void Search(bool mode);
     void Finished(int32_t result);
+    void WithdrawZone();
     void ProcessPath(Point site, GroundPath* path);
     void RetryMove();
     void FindTransport(ResourceID unit_type);

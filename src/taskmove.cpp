@@ -341,7 +341,7 @@ void TaskMove::RemoveSelf() {
         passenger = nullptr;
     }
 
-    zone = nullptr;
+    WithdrawZone();
     m_parent = nullptr;
 
     TaskManager.RemoveTask(*this);
@@ -573,10 +573,19 @@ void TaskMove::Finished(int32_t result) {
     }
 
     passenger = nullptr;
-    zone = nullptr;
+    WithdrawZone();
     m_parent = nullptr;
 
     TaskManager.RemoveTask(*this);
+}
+
+// the clear zone task stops clearing the squares of a zone that the move no longer waits for
+void TaskMove::WithdrawZone() {
+    if (zone) {
+        AiPlayer_Teams[m_team].WithdrawZone(&*zone);
+
+        zone = nullptr;
+    }
 }
 
 void TaskMove::PathResultCallback(Task* task, PathRequest* path_request, Point destination_, GroundPath* path,
@@ -751,6 +760,7 @@ void TaskMove::BlockedPathResultCallback(Task* task, PathRequest* path_request, 
             }
 
             if (flag) {
+                move->WithdrawZone();
                 move->zone = local_zone;
                 move->zone->SetImportance(move->is_optional);
 

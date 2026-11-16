@@ -3454,6 +3454,15 @@ void AiPlayer::ClearZone(Zone* zone) {
     }
 }
 
+void AiPlayer::WithdrawZone(Zone* zone) {
+    TaskClearZone* const task =
+        (zone->unit->flags & MOBILE_AIR_UNIT) ? task_clear_air_zone.Get() : task_clear_ground_zone.Get();
+
+    if (task) {
+        task->RemoveZone(zone);
+    }
+}
+
 WeightTable AiPlayer::GetFilteredWeightTable(ResourceID unit_type, uint16_t flags) {
     WeightTable table(GetWeightTable(unit_type));
 
