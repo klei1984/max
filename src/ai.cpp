@@ -367,6 +367,13 @@ void Ai_UnitSpotted(UnitInfo* unit, uint16_t team) {
     TaskManager.AddSpottedUnit(unit);
 }
 
+// a unit was hit by an attacker its team does not see
+void Ai_AttackerUnseen(UnitInfo* attacker, UnitInfo* target) {
+    if (UnitsManager_TeamInfo[target->team].team_type == TEAM_TYPE_COMPUTER && (attacker->flags & SELECTABLE)) {
+        AiPlayer_Teams[target->team].AttackerUnseen(attacker, Point(target->grid_x, target->grid_y));
+    }
+}
+
 void Ai_UnitHidden(UnitInfo* unit, uint16_t team) {
     if (UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_COMPUTER && (unit->flags & SELECTABLE)) {
         AiPlayer_Teams[team].UnitHidden(unit);

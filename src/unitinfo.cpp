@@ -1576,7 +1576,7 @@ void UnitInfo::AttackUnit(UnitInfo* enemy, int32_t attack_potential, int32_t dir
         damaged_this_turn = true;
 
         if (!enemy->IsVisibleToTeam(team)) {
-            Ai_UnitSpotted(enemy, team);
+            Ai_AttackerUnseen(enemy, this);
         }
 
         if (attack_damage > hits) {

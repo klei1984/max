@@ -22,6 +22,7 @@
 #include "spottedunit.hpp"
 
 #include <algorithm>
+#include <cstdlib>
 
 #include "game_manager.hpp"
 #include "resource_manager.hpp"
@@ -29,6 +30,14 @@
 static bool SpottedUnit_IsDisabled(const UnitInfo& unit) {
     return unit.GetOrder() == ORDER_DISABLE || (unit.GetOrder() == ORDER_IDLE && unit.GetPriorOrder() == ORDER_DISABLE);
 }
+
+// how far from its target an attacker of these values can stand
+static int32_t SpottedUnit_GetAreaReach(UnitValues* values) {
+    return values->GetAttribute(ATTRIB_RANGE) + values->GetAttribute(ATTRIB_ATTACK_RADIUS);
+}
+
+// the distance from the middle of the sector to its farthest cells
+static int32_t SpottedUnit_GetAreaRadius(int32_t reach) { return (reach * 5713 + 9999) / 10000 + 1; }
 
 SpottedUnit::SpottedUnit(UnitInfo* unit_, uint16_t team_) {
     unit = unit_;
@@ -50,8 +59,28 @@ SpottedUnit::SpottedUnit(UnitInfo* unit_, uint16_t team_) {
         TakeSnapshot();
 
     } else {
-        TakeFullStrengthSnapshot();
+        TakeFullStrengthSnapshot(unit_->GetBaseValues());
     }
+}
+
+// an attacker that the team did not see: the team knows its type and the direction of the shot, not which unit fired
+// or from where, so the record holds no unit and sits in the middle of the area the shot can have come from
+SpottedUnit::SpottedUnit(UnitInfo* attacker, uint16_t team_, Point center) {
+    team = team_;
+
+    unit_type = attacker->GetUnitType();
+    unit_team = attacker->team;
+    unit_id = UnitInfo::NO_ID;
+
+    visible_to_team = false;
+
+    last_position = center;
+
+    last_seen_turn = GameManager_TurnCounter;
+
+    TakeFullStrengthSnapshot(attacker->GetBaseValues());
+
+    observed_flags |= OBSERVED_AREA;
 }
 
 SpottedUnit::SpottedUnit(SmartFileReader& file) { FileLoad(file); }
@@ -75,7 +104,7 @@ void SpottedUnit::FileLoad(SmartFileReader& file) {
             TakeSnapshot();
 
         } else {
-            TakeFullStrengthSnapshot();
+            TakeFullStrengthSnapshot(unit->GetBaseValues());
         }
 
         unit_type = unit->GetUnitType();
@@ -143,8 +172,8 @@ void SpottedUnit::TakeSnapshot() {
 }
 
 // a unit that the team has not seen counts with the full hits, ammo, shots and speed of its values
-void SpottedUnit::TakeFullStrengthSnapshot() {
-    observed_values = unit->GetBaseValues();
+void SpottedUnit::TakeFullStrengthSnapshot(UnitValues* values) {
+    observed_values = values;
     observed_hits = observed_values->GetAttribute(ATTRIB_HITS);
     observed_speed = observed_values->GetAttribute(ATTRIB_SPEED);
     observed_ammo = observed_values->GetAttribute(ATTRIB_AMMO);
@@ -208,7 +237,56 @@ void SpottedUnit::DropUnit() {
     unit = nullptr;
 }
 
-// the unit while it lives, nullptr after it died out of sight
+bool SpottedUnit::IsArea() const { return (observed_flags & OBSERVED_AREA) != 0; }
+
+// the area record covers the cells its attacker can have fired from, as seen from its middle
+int32_t SpottedUnit::GetAreaRadius() const {
+    return IsArea() ? SpottedUnit_GetAreaRadius(SpottedUnit_GetAreaReach(observed_values.Get())) : 0;
+}
+
+bool SpottedUnit::IsWithinArea(Point site) const {
+    const int32_t radius = GetAreaRadius();
+    const int32_t distance_x = site.x - last_position.x;
+    const int32_t distance_y = site.y - last_position.y;
+
+    return distance_x * distance_x + distance_y * distance_y <= radius * radius;
+}
+
+// another shot of the same kind came from about the same area, so the area moves to where that shot came from
+void SpottedUnit::MoveArea(Point center) {
+    last_position = center;
+    last_seen_turn = GameManager_TurnCounter;
+}
+
+// the middle of the 45 degree sector the shot came from, half the attacker's reach away from the hit cell
+Point SpottedUnit::GetAreaCenter(UnitInfo* attacker, Point site) {
+    const int32_t reach = SpottedUnit_GetAreaReach(attacker->GetBaseValues());
+    const int32_t distance_x = attacker->grid_x - site.x;
+    const int32_t distance_y = attacker->grid_y - site.y;
+    const int32_t step_x = (distance_x > 0) - (distance_x < 0);
+    const int32_t step_y = (distance_y > 0) - (distance_y < 0);
+    Point center = site;
+
+    if (std::abs(distance_y) * 1000 <= std::abs(distance_x) * 414) {
+        center.x += step_x * ((reach + 1) / 2);
+
+    } else if (std::abs(distance_x) * 1000 <= std::abs(distance_y) * 414) {
+        center.y += step_y * ((reach + 1) / 2);
+
+    } else {
+        const int32_t offset = (reach * 35355 + 50000) / 100000;
+
+        center.x += step_x * offset;
+        center.y += step_y * offset;
+    }
+
+    center.x = std::clamp<int32_t>(center.x, 0, ResourceManager_MapSize.x - 1);
+    center.y = std::clamp<int32_t>(center.y, 0, ResourceManager_MapSize.y - 1);
+
+    return center;
+}
+
+// the unit while it lives, nullptr after it died out of sight and for an area record
 UnitInfo* SpottedUnit::GetUnit() const { return unit.Get(); }
 
 // the unit for reads of its current state, which the team may make only while it sees the unit

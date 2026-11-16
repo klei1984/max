@@ -138,16 +138,30 @@ class AiPlayer {
     void RegisterIdleUnits();
     static int32_t GetTotalProjectedDamage(const SpottedUnit& target, int32_t caution_level, uint16_t team,
                                            SmartList<UnitInfo>* units);
+    // what a threat map counts of one source of fire
+    struct ThreatSource {
+        ResourceID unit_type;
+        uint32_t unit_flags;
+        UnitValues* values;
+        int32_t shots;
+        int32_t ammo;
+        int32_t speed;
+        Point position;
+        int32_t widening;
+    };
+
     static void UpdateMap(int16_t** map, Point position, int32_t range, int32_t damage_potential, bool normalize);
-    static void UpdateThreatMaps(ThreatMap* threat_map, UnitInfo* unit, Point position, int32_t range, int32_t attack,
-                                 int32_t shots, int32_t& ammo, bool normalize);
+    static void UpdateThreatMaps(ThreatMap* threat_map, ResourceID unit_type, Point position, int32_t range,
+                                 int32_t attack, int32_t shots, int32_t& ammo, bool normalize);
     void InvalidateThreatMaps();
     static void DetermineDefenses(SmartList<UnitInfo>* units, int16_t** map);
-    static void DetermineThreats(UnitInfo* unit, Point position, int32_t caution_level, ThreatMap* air_force_map,
+    static void DetermineThreats(const ThreatSource& source, int32_t caution_level, ThreatMap* air_force_map,
                                  ThreatMap* ground_forces_map);
     static void SumUpMaps(int16_t** map1, int16_t** map2);
     static void NormalizeThreatMap(ThreatMap* threat_map);
     static bool IsAbleToAttack(UnitInfo* attacker, ResourceID target_type, uint16_t team);
+    static bool IsAbleToAttack(const SpottedUnit& attacker, ResourceID target_type);
+    bool IsAreaExplained(const SpottedUnit& area) const;
     ThreatMap* GetThreatMap(int32_t risk_level, int32_t caution_level);
     void BuildThreatMap(ThreatMap* threat_map, int32_t risk_level, int32_t caution_level, bool apply_mask);
     void MaskByTeamVisibility(ThreatMap* threat_map, int32_t risk_level);
@@ -216,6 +230,7 @@ public:
     SpottedUnit* FindSpottedUnit(UnitInfo* unit);
     void UnitSpotted(UnitInfo* unit);
     void UnitHidden(UnitInfo* unit);
+    void AttackerUnseen(UnitInfo* attacker, Point site);
     bool MatchPath(TaskPathRequest* request);
     bool SelectStrategy();
     void FileSave(SmartFileWriter& file);

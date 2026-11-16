@@ -29,6 +29,7 @@ class SpottedUnit : public SmartObject {
         OBSERVED_IDLE = 0x01,
         OBSERVED_DISABLED = 0x02,
         OBSERVED_BUILDING = 0x04,
+        OBSERVED_AREA = 0x08,
     };
 
     SmartPointer<UnitInfo> unit;
@@ -49,11 +50,12 @@ class SpottedUnit : public SmartObject {
     uint32_t unit_id{UnitInfo::NO_ID};
 
     void TakeSnapshot();
-    void TakeFullStrengthSnapshot();
+    void TakeFullStrengthSnapshot(UnitValues* values);
     int32_t GetTurnsSinceSeen() const;
 
 public:
     SpottedUnit(UnitInfo* unit, uint16_t team);
+    SpottedUnit(UnitInfo* attacker, uint16_t team, Point center);
     SpottedUnit(SmartFileReader& file);
     ~SpottedUnit();
 
@@ -70,6 +72,11 @@ public:
     void UpdatePosition();
     void SetVisible(bool visible);
     void DropUnit();
+    bool IsArea() const;
+    int32_t GetAreaRadius() const;
+    bool IsWithinArea(Point site) const;
+    void MoveArea(Point center);
+    static Point GetAreaCenter(UnitInfo* attacker, Point site);
 
     UnitInfo* GetUnit() const;
     UnitInfo* GetVisibleUnit() const;
