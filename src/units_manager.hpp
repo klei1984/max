@@ -98,6 +98,8 @@ void UnitsManager_AddToDelayedReactionList(UnitInfo* unit);
 void UnitsManager_ScaleUnit(UnitInfo* unit, const UnitOrderStateType state);
 void UnitsManager_RemoveUnitFromUnitLists(UnitInfo* unit);
 int32_t UnitsManager_GetAttackDamage(UnitInfo* attacker, UnitInfo* target, int32_t attack_potential);
+int32_t UnitsManager_GetAttackDamage(UnitInfo* attacker, ResourceID target_type, UnitValues* target_values,
+                                     int32_t attack_potential);
 int32_t UnitsManager_GetReactionDamage(UnitInfo* reactor, UnitInfo* target);
 bool UnitsManager_IsAccessible(uint16_t team, ResourceID unit_type, int32_t grid_x, int32_t grid_y, uint32_t flags);
 bool UnitsManager_IsAircraftReadyToLeave(const UnitInfo* unit);

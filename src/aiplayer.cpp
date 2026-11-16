@@ -200,8 +200,8 @@ void AiPlayer::DetermineAttack(SpottedUnit* spotted_unit, uint16_t task_priority
             task_priority = TASK_PRIORITY_ATTACK_PRIORITY_TARGET;
         }
 
-        uint16_t target_task_priority = AiAttack_GetTargetFlags(nullptr, spotted_unit->GetUnit(), player_team) +
-                                        task_priority + TASK_PRIORITY_OFFSET_CENSUS_SLACK;
+        uint16_t target_task_priority = AiAttack_GetTargetFlags(nullptr, *spotted_unit, player_team) + task_priority +
+                                        TASK_PRIORITY_OFFSET_CENSUS_SLACK;
         const int32_t task_limit = attack_tasks.size();
         int32_t task_index;
 
@@ -530,13 +530,13 @@ void AiPlayer::RegisterIdleUnits() {
     }
 }
 
-int32_t AiPlayer::GetTotalProjectedDamage(UnitInfo* unit, int32_t caution_level, uint16_t team,
+int32_t AiPlayer::GetTotalProjectedDamage(const SpottedUnit& target, int32_t caution_level, uint16_t team,
                                           SmartList<UnitInfo>* units) {
     int32_t result = 0;
 
     for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
         if ((*it).team == team) {
-            result += AiPlayer_GetProjectedDamage(it->Get(), unit, caution_level);
+            result += AiPlayer_GetProjectedDamage(it->Get(), target, caution_level);
         }
     }
 
@@ -3335,9 +3335,9 @@ void AiPlayer::Init(uint16_t team) {
     weight_table_generic.Add(ALNPLANE, 1);
 }
 
-int32_t AiPlayer::GetPredictedAttack(UnitInfo* unit, int32_t caution_level) {
-    return GetTotalProjectedDamage(unit, caution_level, player_team, &UnitsManager_MobileLandSeaUnits) +
-           GetTotalProjectedDamage(unit, caution_level, player_team, &UnitsManager_MobileAirUnits);
+int32_t AiPlayer::GetPredictedAttack(const SpottedUnit& target, int32_t caution_level) {
+    return GetTotalProjectedDamage(target, caution_level, player_team, &UnitsManager_MobileLandSeaUnits) +
+           GetTotalProjectedDamage(target, caution_level, player_team, &UnitsManager_MobileAirUnits);
 }
 
 int16_t** AiPlayer::GetDamagePotentialMap(UnitInfo* unit, int32_t caution_level) {
@@ -3535,10 +3535,11 @@ void AiPlayer::FindMines(UnitInfo* unit) {
     }
 }
 
-WeightTable AiPlayer::GetExtendedWeightTable(UnitInfo* target, uint8_t flags) {
+WeightTable AiPlayer::GetExtendedWeightTable(const SpottedUnit& spotted_unit, uint8_t flags) {
+    UnitInfo* target = spotted_unit.GetUnit();
     WeightTable table = GetFilteredWeightTable(target->GetUnitType(), flags);
     TeamUnits* team_units = UnitsManager_TeamInfo[player_team].team_units;
-    Point position(target->grid_x, target->grid_y);
+    Point position = spotted_unit.GetLastPosition();
 
     if (target->team == PLAYER_TEAM_ALIEN &&
         ResourceManager_GetSettings()->GetNumericValue("opponent") >= OPPONENT_TYPE_EXPERT) {
@@ -3555,7 +3556,7 @@ WeightTable AiPlayer::GetExtendedWeightTable(UnitInfo* target, uint8_t flags) {
             Rect bounds;
             auto world = ResourceManager_GetActiveWorld();
 
-            target->GetBounds(&bounds);
+            spotted_unit.GetLastBounds(&bounds);
 
             for (int32_t x = bounds.ulx; x < bounds.lrx; ++x) {
                 for (int32_t y = bounds.uly; y < bounds.lry; ++y) {
@@ -4433,23 +4434,23 @@ void AiPlayer_UpgradeStationaryUnit(UnitInfo* unit) {
     }
 }
 
-int32_t AiPlayer_CalculateProjectedDamage(UnitInfo* friendly_unit, UnitInfo* enemy_unit, int32_t caution_level) {
+int32_t AiPlayer_CalculateProjectedDamage(UnitInfo* friendly_unit, const SpottedUnit& target, int32_t caution_level) {
     UnitValues* unit_values = friendly_unit->GetBaseValues();
+    const Point position = target.GetLastPosition();
     int32_t range = unit_values->GetAttribute(ATTRIB_RANGE);
     int32_t distance;
     int32_t shots;
     int32_t result;
 
-    if (!enemy_unit->IsVisibleToTeam(friendly_unit->team)) {
+    if (!target.IsVisible()) {
         range = std::min(range, unit_values->GetAttribute(ATTRIB_SCAN));
     }
 
-    distance = Access_GetSquaredDistance(friendly_unit, enemy_unit);
+    distance = Access_GetSquaredDistance(friendly_unit, position);
     shots = 0;
 
     if (AiPlayer_TerrainDistanceField->GetMinimumRange(
-            Point(enemy_unit->grid_x, enemy_unit->grid_y),
-            ResourceManager_GetUnit(friendly_unit->GetUnitType()).GetLandType()) <= range * range) {
+            position, ResourceManager_GetUnit(friendly_unit->GetUnitType()).GetLandType()) <= range * range) {
         if (unit_values->GetAttribute(ATTRIB_MOVE_AND_FIRE) &&
             ResourceManager_GetSettings()->GetNumericValue("opponent") >= OPPONENT_TYPE_AVERAGE) {
             int32_t distance2 = ((friendly_unit->speed / 2) + range);
@@ -4480,7 +4481,8 @@ int32_t AiPlayer_CalculateProjectedDamage(UnitInfo* friendly_unit, UnitInfo* ene
         }
 
         if (shots > 0) {
-            result = shots * UnitsManager_GetAttackDamage(friendly_unit, enemy_unit, 0);
+            result = shots * UnitsManager_GetAttackDamage(friendly_unit, target.GetUnit()->GetUnitType(),
+                                                          target.GetValues(), 0);
 
         } else {
             result = 0;
@@ -4493,16 +4495,16 @@ int32_t AiPlayer_CalculateProjectedDamage(UnitInfo* friendly_unit, UnitInfo* ene
     return result;
 }
 
-int32_t AiPlayer_GetProjectedDamage(UnitInfo* friendly_unit, UnitInfo* enemy_unit, int32_t caution_level) {
+int32_t AiPlayer_GetProjectedDamage(UnitInfo* friendly_unit, const SpottedUnit& target, int32_t caution_level) {
     int32_t result;
 
     if (friendly_unit->shots > 0 && Task_IsReadyToTakeOrders(friendly_unit) &&
-        Access_IsValidAttackTarget(friendly_unit, enemy_unit)) {
+        Access_IsValidAttackTarget(friendly_unit, target.GetUnit(), target.GetLastPosition())) {
         if (caution_level != CAUTION_LEVEL_AVOID_REACTION_FIRE ||
             friendly_unit->GetBaseValues()->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
             if (!friendly_unit->GetTask() ||
                 friendly_unit->GetTask()->ComparePriority(TASK_PRIORITY_FRONTAL_ATTACK) > 0) {
-                result = AiPlayer_CalculateProjectedDamage(friendly_unit, enemy_unit, caution_level);
+                result = AiPlayer_CalculateProjectedDamage(friendly_unit, target, caution_level);
 
             } else {
                 result = 0;

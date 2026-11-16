@@ -42,6 +42,7 @@ int32_t Access_GetApproximateDistance(int32_t distance_x, int32_t distance_y);
 int32_t Access_GetApproximateDistance(Point point1, Point point2);
 int32_t Access_GetApproximateDistance(UnitInfo* unit1, UnitInfo* unit2);
 bool Access_IsWithinAttackRange(UnitInfo* unit, int32_t grid_x, int32_t grid_y, int32_t attack_range);
+bool Access_IsWithinAttackRange(ResourceID unit_type, Point cell, int32_t grid_x, int32_t grid_y, int32_t attack_range);
 bool Access_FindReachableSpot(ResourceID unit_type, UnitInfo* unit, int16_t* grid_x, int16_t* grid_y, int32_t range,
                               int32_t exclusion_zone, int32_t mode);
 uint32_t Access_GetAttackTargetGroup(UnitInfo* unit);

@@ -136,7 +136,7 @@ class AiPlayer {
     bool AreActionsPending();
     bool IsDemoMode();
     void RegisterIdleUnits();
-    static int32_t GetTotalProjectedDamage(UnitInfo* unit, int32_t caution_level, uint16_t team,
+    static int32_t GetTotalProjectedDamage(const SpottedUnit& target, int32_t caution_level, uint16_t team,
                                            SmartList<UnitInfo>* units);
     static void UpdateMap(int16_t** map, Point position, int32_t range, int32_t damage_potential, bool normalize);
     static void UpdateThreatMaps(ThreatMap* threat_map, UnitInfo* unit, Point position, int32_t range, int32_t attack,
@@ -196,7 +196,7 @@ public:
     void LogEndTurnState() const;
     bool CreateBuilding(ResourceID unit_type, Point position, Task* task);
     void Init(uint16_t team);
-    int32_t GetPredictedAttack(UnitInfo* unit, int32_t caution_level);
+    int32_t GetPredictedAttack(const SpottedUnit& target, int32_t caution_level);
     int16_t** GetDamagePotentialMap(UnitInfo* unit, int32_t caution_level);
     int16_t** GetDamagePotentialMap(ResourceID unit_type, int32_t caution_level);
     int32_t GetDamagePotential(UnitInfo* unit, Point site, int32_t caution_level);
@@ -210,7 +210,7 @@ public:
     void MarkMineMapPoint(Point site);
     int8_t GetMineMapEntry(Point site);
     void FindMines(UnitInfo* unit);
-    WeightTable GetExtendedWeightTable(UnitInfo* target, uint8_t flags);
+    WeightTable GetExtendedWeightTable(const SpottedUnit& target, uint8_t flags);
     bool ShouldUpgradeUnit(UnitInfo* unit);
     void RemoveUnit(UnitInfo* unit);
     SpottedUnit* FindSpottedUnit(UnitInfo* unit);
@@ -224,8 +224,8 @@ public:
 };
 
 void AiPlayer_UpgradeStationaryUnit(UnitInfo* unit);
-int32_t AiPlayer_CalculateProjectedDamage(UnitInfo* friendly_unit, UnitInfo* enemy_unit, int32_t caution_level);
-int32_t AiPlayer_GetProjectedDamage(UnitInfo* friendly_unit, UnitInfo* enemy_unit, int32_t caution_level);
+int32_t AiPlayer_CalculateProjectedDamage(UnitInfo* friendly_unit, const SpottedUnit& target, int32_t caution_level);
+int32_t AiPlayer_GetProjectedDamage(UnitInfo* friendly_unit, const SpottedUnit& target, int32_t caution_level);
 
 extern AiPlayer AiPlayer_Teams[PLAYER_TEAM_MAX - 1];
 extern std::unique_ptr<TerrainDistanceField> AiPlayer_TerrainDistanceField;

@@ -216,12 +216,11 @@ bool Task_ShouldReserveShot(UnitInfo* unit, Point site) {
                           it_end = AiPlayer_Teams[unit->team].GetSpottedUnits().End();
                      it != it_end; ++it) {
                     UnitInfo* spotted_unit = (*it).GetUnit();
-                    int32_t spotted_unit_range = spotted_unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE);
+                    UnitValues* unit_values = (*it).GetValues();
+                    int32_t spotted_unit_range = unit_values->GetAttribute(ATTRIB_RANGE);
 
-                    if (spotted_unit->ammo > 0 && relevant_teams[spotted_unit->team] &&
-                        spotted_unit_range > unit_range &&
+                    if ((*it).GetAmmo() > 0 && relevant_teams[spotted_unit->team] && spotted_unit_range > unit_range &&
                         Access_IsValidAttackTarget(spotted_unit->GetUnitType(), unit->GetUnitType(), site)) {
-                        UnitValues* unit_values = spotted_unit->GetBaseValues();
                         int32_t unit_distance = Access_GetSquaredDistance(unit, (*it).GetLastPosition());
                         int32_t attack_distance = spotted_unit_range + unit_values->GetAttribute(ATTRIB_ATTACK_RADIUS);
 
@@ -340,6 +339,15 @@ bool Task_IsAdjacent(UnitInfo* unit, int16_t grid_x, int16_t grid_y) {
 
     return unit->grid_x - 1 <= grid_x && unit->grid_x + unit_size >= grid_x && unit->grid_y - 1 <= grid_y &&
            unit->grid_y + unit_size >= grid_y;
+}
+
+// the square touches the cells of the target where the team saw it last
+bool Task_IsAdjacent(const SpottedUnit& target, int16_t grid_x, int16_t grid_y) {
+    Rect bounds;
+
+    target.GetLastBounds(&bounds);
+
+    return bounds.ulx - 1 <= grid_x && bounds.lrx >= grid_x && bounds.uly - 1 <= grid_y && bounds.lry >= grid_y;
 }
 
 bool Task_IsRepairDue(UnitInfo* unit, bool is_lead_unit) {

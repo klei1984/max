@@ -342,7 +342,7 @@ static bool TaskAttack_CanStrikeThisTurn(UnitInfo* unit, const SpottedUnit& targ
     bool result = false;
 
     if (unit->hits > 0 && unit->shots > 0 && Access_IsValidAttackTarget(unit, target.GetUnit(), position)) {
-        if (AiAttack_CanAttack(unit, target.GetUnit())) {
+        if (AiAttack_CanAttack(unit, target)) {
             result = true;
 
         } else if (unit->speed > 0) {
@@ -820,21 +820,21 @@ UnitInfo* TaskAttack::DetermineLeader() {
 }
 
 bool TaskAttack::EvaluateLandAttack() {
-    UnitInfo* unit = nullptr;
+    SpottedUnit* target = nullptr;
     bool result;
 
     AILOG(log, "Task Attack: Deciding if land attack is possible.");
 
-    for (uint32_t i = 0; !unit && i < primary_targets.GetCount(); ++i) {
-        unit = primary_targets[i].GetUnitSpotted();
+    for (uint32_t i = 0; !target && i < primary_targets.GetCount(); ++i) {
+        target = primary_targets[i].GetSpottedUnit();
     }
 
-    if (unit) {
+    if (target) {
         WeightTable weight_table;
         bool sea_unit_present = false;
         uint16_t task_priority = GetPriority();
 
-        weight_table = AiPlayer_Teams[m_team].GetExtendedWeightTable(unit, 0x03);
+        weight_table = AiPlayer_Teams[m_team].GetExtendedWeightTable(*target, 0x03);
 
         for (uint32_t i = 0; i < weight_table.GetCount(); ++i) {
             if (weight_table[i].weight > 0 &&
@@ -887,7 +887,7 @@ bool TaskAttack::EvaluateLandAttack() {
             worth_of_land_units = 0;
             worth_of_sea_units = 0;
 
-            weight_table = AiPlayer_Teams[m_team].GetExtendedWeightTable(unit, 0x01);
+            weight_table = AiPlayer_Teams[m_team].GetExtendedWeightTable(*target, 0x01);
 
             for (auto it = UnitsManager_MobileLandSeaUnits.Begin(), it_end = UnitsManager_MobileLandSeaUnits.End();
                  it != it_end; ++it) {

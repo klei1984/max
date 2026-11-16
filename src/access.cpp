@@ -428,7 +428,8 @@ int32_t Access_GetApproximateDistance(UnitInfo* unit1, UnitInfo* unit2) {
     return Access_GetApproximateDistance(unit1->grid_x - unit2->grid_x, unit1->grid_y - unit2->grid_y);
 }
 
-bool Access_IsWithinAttackRange(UnitInfo* unit, int32_t grid_x, int32_t grid_y, int32_t attack_range) {
+static bool Access_IsWithinAttackRange(ResourceID unit_type, Point cell, Point pixel, int32_t grid_x, int32_t grid_y,
+                                       int32_t attack_range) {
     int32_t distance_x;
     int32_t distance_y;
     int32_t distance;
@@ -438,14 +439,14 @@ bool Access_IsWithinAttackRange(UnitInfo* unit, int32_t grid_x, int32_t grid_y, 
 
     attack_range *= 64;
     attack_range *= attack_range;
-    distance_x = (grid_x - unit->grid_x) * 64;
-    distance_y = (grid_y - unit->grid_y) * 64;
+    distance_x = (grid_x - cell.x) * 64;
+    distance_y = (grid_y - cell.y) * 64;
     distance = distance_x * distance_x + distance_y * distance_y;
 
     if (distance > attack_range) {
         result = false;
     } else {
-        if (unit->GetUnitType() != SUBMARNE && unit->GetUnitType() != CORVETTE) {
+        if (unit_type != SUBMARNE && unit_type != CORVETTE) {
             result = true;
         } else {
             distance = std::max(labs(distance_x), labs(distance_y)) / 64;
@@ -453,8 +454,8 @@ bool Access_IsWithinAttackRange(UnitInfo* unit, int32_t grid_x, int32_t grid_y, 
             if (distance > 0) {
                 ratio_x = (distance_x << 16) / distance;
                 ratio_y = (distance_y << 16) / distance;
-                distance_x = ratio_x + (unit->x << 16);
-                distance_y = ratio_y + (unit->y << 16);
+                distance_x = ratio_x + (pixel.x << 16);
+                distance_y = ratio_y + (pixel.y << 16);
 
                 for (; --distance; distance_x += ratio_x, distance_y += ratio_y) {
                     uint8_t surface_type;
@@ -475,6 +476,17 @@ bool Access_IsWithinAttackRange(UnitInfo* unit, int32_t grid_x, int32_t grid_y, 
     }
 
     return result;
+}
+
+bool Access_IsWithinAttackRange(UnitInfo* unit, int32_t grid_x, int32_t grid_y, int32_t attack_range) {
+    return Access_IsWithinAttackRange(unit->GetUnitType(), Point(unit->grid_x, unit->grid_y), Point(unit->x, unit->y),
+                                      grid_x, grid_y, attack_range);
+}
+
+bool Access_IsWithinAttackRange(ResourceID unit_type, Point cell, int32_t grid_x, int32_t grid_y,
+                                int32_t attack_range) {
+    return Access_IsWithinAttackRange(unit_type, cell, Point(cell.x * 64 + 32, cell.y * 64 + 32), grid_x, grid_y,
+                                      attack_range);
 }
 
 bool Access_FindReachableSpot(ResourceID unit_type, UnitInfo* unit, int16_t* grid_x, int16_t* grid_y, int32_t range,

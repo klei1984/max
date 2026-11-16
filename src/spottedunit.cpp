@@ -153,6 +153,14 @@ int32_t SpottedUnit::GetLastPositionX() const { return GetLastPosition().x; }
 
 int32_t SpottedUnit::GetLastPositionY() const { return GetLastPosition().y; }
 
+// the cells the unit takes where the team saw it last
+void SpottedUnit::GetLastBounds(Rect* bounds) const {
+    const Point position = GetLastPosition();
+    const int32_t size = (unit->flags & BUILDING) ? 2 : 1;
+
+    rect_init(bounds, position.x, position.y, position.x + size, position.y + size);
+}
+
 void SpottedUnit::UpdatePosition() {
     last_position.x = unit->grid_x;
     last_position.y = unit->grid_y;

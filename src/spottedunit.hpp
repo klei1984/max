@@ -63,6 +63,7 @@ public:
     Point GetLastPosition() const;
     int32_t GetLastPositionX() const;
     int32_t GetLastPositionY() const;
+    void GetLastBounds(Rect* bounds) const;
     void UpdatePosition();
     void SetVisible(bool visible);
 

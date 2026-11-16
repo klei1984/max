@@ -66,8 +66,8 @@ void TaskKillUnit::MarkPutBack() { put_back_turn = GameManager_TurnCounter; }
 
 int32_t TaskKillUnit::GetProjectedDamage(UnitInfo* attacker, const SpottedUnit& target) {
     UnitValues* const target_values = target.GetValues();
-    int32_t damage_potential = AiAttack_GetAttackPotential(attacker, target.GetUnit()) *
-                               attacker->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS);
+    int32_t damage_potential =
+        AiAttack_GetAttackPotential(attacker, target) * attacker->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS);
 
     if (target_values->GetAttribute(ATTRIB_ATTACK) > 0) {
         if ((target_values->GetAttribute(ATTRIB_SPEED) == 0 &&
@@ -102,7 +102,7 @@ void TaskKillUnit::FindVaildTypes() {
     if (spotted_unit) {
         AILOG(log, "Kill unit: Find Valid Types");
 
-        weight_table = AiPlayer_Teams[m_team].GetExtendedWeightTable(spotted_unit->GetUnit(), 0x01);
+        weight_table = AiPlayer_Teams[m_team].GetExtendedWeightTable(*spotted_unit, 0x01);
 
         for (uint32_t i = 0; i < weight_table.GetCount(); ++i) {
             if (weight_table[i].weight > 0) {
@@ -399,20 +399,21 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
 
     // a disabled target neither moves nor fires, so an infiltrator goes for it itself instead of waiting until it is
     // the one chosen among the targets around, and has a square next to it cleared that only our own units take
-    if (unit->GetUnitType() == COMMANDO && spotted_unit->IsDisabled() && AiAttack_IsValidSabotageTarget(unit, target)) {
-        if (Task_IsAdjacent(target, unit->grid_x, unit->grid_y)) {
+    if (unit->GetUnitType() == COMMANDO && spotted_unit->IsDisabled() &&
+        AiAttack_IsValidSabotageTarget(unit, *spotted_unit)) {
+        if (Task_IsAdjacent(*spotted_unit, unit->grid_x, unit->grid_y)) {
             if (unit->shots > 0) {
                 AILOG(log, "Kill {}: {} next to the target.",
                       ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(),
                       ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
 
-                if (target->AreTherePins()) {
+                if (spotted_unit->IsVisible() && spotted_unit->GetVisibleUnit()->AreTherePins()) {
                     SmartPointer<Task> wait_to_attack_task(new (std::nothrow) TaskWaitToAttack(unit));
 
                     TaskManager.AppendTask(*wait_to_attack_task);
 
                 } else {
-                    AiAttack_ProcessAttack(unit, target);
+                    AiAttack_ProcessAttack(unit, *spotted_unit);
                 }
 
             } else {
@@ -429,7 +430,7 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
                 Point site;
                 int32_t projected_damage;
 
-                if (AiAttack_ChooseSiteToSabotage(unit, target, &site, &projected_damage,
+                if (AiAttack_ChooseSiteToSabotage(unit, *spotted_unit, &site, &projected_damage,
                                                   CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
                     if (projected_damage < unit->hits) {
                         AILOG(log, "Kill {}: move {} next to the target at [{},{}].",
@@ -562,7 +563,7 @@ uint16_t TaskKillUnit::GetPriority() const {
     uint16_t result;
 
     if (spotted_unit) {
-        result = m_base_priority + AiAttack_GetTargetFlags(nullptr, spotted_unit->GetUnit(), m_team);
+        result = m_base_priority + AiAttack_GetTargetFlags(nullptr, *spotted_unit, m_team);
 
     } else {
         result = m_base_priority + 0xFF;

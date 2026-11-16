@@ -4995,7 +4995,12 @@ bool UnitsManager_CheckDelayedReactions(uint16_t team) {
 }
 
 int32_t UnitsManager_GetAttackDamage(UnitInfo* attacker, UnitInfo* target, int32_t attack_potential) {
-    int32_t target_armor = target->GetBaseValues()->GetAttribute(ATTRIB_ARMOR);
+    return UnitsManager_GetAttackDamage(attacker, target->GetUnitType(), target->GetBaseValues(), attack_potential);
+}
+
+int32_t UnitsManager_GetAttackDamage(UnitInfo* attacker, ResourceID target_type, UnitValues* target_values,
+                                     int32_t attack_potential) {
+    int32_t target_armor = target_values->GetAttribute(ATTRIB_ARMOR);
     int32_t attacker_attack = attacker->GetBaseValues()->GetAttribute(ATTRIB_ATTACK);
     int32_t result;
 
@@ -5003,8 +5008,7 @@ int32_t UnitsManager_GetAttackDamage(UnitInfo* attacker, UnitInfo* target, int32
         attacker_attack = ((5 - attack_potential) * attacker_attack) / 4;
     }
 
-    if (target->GetUnitType() == SUBMARNE &&
-        (attacker->GetUnitType() == BOMBER || attacker->GetUnitType() == ALNPLANE)) {
+    if (target_type == SUBMARNE && (attacker->GetUnitType() == BOMBER || attacker->GetUnitType() == ALNPLANE)) {
         attacker_attack /= 2;
     }
 
