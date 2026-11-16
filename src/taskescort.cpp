@@ -47,10 +47,8 @@ static bool TaskEscort_IsAirForceRecorded(uint16_t team) {
     SmartList<SpottedUnit>& spotted_units = AiPlayer_Teams[team].GetSpottedUnits();
 
     for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-        UnitInfo* unit = (*it).GetUnit();
-
-        if (unit && AiPlayer_Teams[team].IsEnemyTeam(unit->team) &&
-            ((unit->flags & MOBILE_AIR_UNIT) || unit->GetUnitType() == AIRPLT)) {
+        if (AiPlayer_Teams[team].IsEnemyTeam((*it).GetUnitTeam()) &&
+            (((*it).GetUnitFlags() & MOBILE_AIR_UNIT) || (*it).GetUnitType() == AIRPLT)) {
             return true;
         }
     }

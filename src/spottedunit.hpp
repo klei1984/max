@@ -44,6 +44,9 @@ class SpottedUnit : public SmartObject {
     uint8_t observed_shots{0};
     uint8_t observed_flags{0};
     uint8_t observed_disabled_turns{0};
+    ResourceID unit_type{INVALID_ID};
+    uint16_t unit_team{0};
+    uint32_t unit_id{UnitInfo::NO_ID};
 
     void TakeSnapshot();
     void TakeFullStrengthSnapshot();
@@ -66,10 +69,18 @@ public:
     void GetLastBounds(Rect* bounds) const;
     void UpdatePosition();
     void SetVisible(bool visible);
+    void DropUnit();
 
     UnitInfo* GetUnit() const;
     UnitInfo* GetVisibleUnit() const;
     bool IsVisible() const;
+
+    ResourceID GetUnitType() const;
+    uint16_t GetUnitTeam() const;
+    uint32_t GetUnitFlags() const;
+    uint32_t GetUnitId() const;
+    bool IsStealthy() const;
+    int32_t GetNormalRateBuildCost() const;
 
     int32_t GetLastSeenTurn() const;
     int32_t GetHits() const;

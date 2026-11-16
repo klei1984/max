@@ -97,7 +97,6 @@ public:
     int32_t GetTotalProjectedDamage();
     bool MoveUnits();
     SpottedUnit* GetSpottedUnit() const;
-    UnitInfo* GetUnitSpotted() const;
     SmartList<UnitInfo>& GetUnits();
     uint16_t GetRequiredDamage() const;
     int32_t GetProjectedDamage() const;

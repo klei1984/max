@@ -2093,24 +2093,27 @@ bool Access_IsUnitBusyAtLocation(UnitInfo* unit) {
 }
 
 bool Access_IsValidAttackTarget(UnitInfo* attacker, UnitInfo* target, Point point) {
-    uint32_t target_flags;
-    ResourceID target_type;
+    ResourceID target_type = target->GetUnitType();
+
+    if (target_type == LRGTAPE || target_type == SMLTAPE) {
+        target_type = target->GetParent()->GetUnitType();
+    }
+
+    return Access_IsValidAttackTarget(attacker->GetUnitType(), attacker->flags, target_type, target->flags, point);
+}
+
+// a landed aircraft fires at nothing and is a target for ground fire
+bool Access_IsValidAttackTarget(ResourceID attacker_type, uint32_t attacker_flags, ResourceID target_type,
+                                uint32_t target_flags, Point point) {
     bool result;
 
-    target_flags = target->flags;
-    target_type = target->GetUnitType();
-
-    if (!(attacker->flags & MOBILE_AIR_UNIT) || (attacker->flags & HOVERING)) {
+    if (!(attacker_flags & MOBILE_AIR_UNIT) || (attacker_flags & HOVERING)) {
         if ((target_flags & MOBILE_AIR_UNIT) && !(target_flags & HOVERING)) {
             target_flags &= ~MOBILE_AIR_UNIT;
             target_flags |= MOBILE_LAND_UNIT;
         }
 
-        if (target_type == LRGTAPE || target_type == SMLTAPE) {
-            target_type = target->GetParent()->GetUnitType();
-        }
-
-        result = Access_IsValidAttackTargetEx(attacker->GetUnitType(), target_type, target_flags, point);
+        result = Access_IsValidAttackTargetEx(attacker_type, target_type, target_flags, point);
 
     } else {
         result = false;

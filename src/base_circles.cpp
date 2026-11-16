@@ -40,18 +40,17 @@ struct BaseCircleMember {
     bool is_building;
 };
 
-static bool BaseCircles_IsMember(const UnitInfo& unit) {
-    return (unit.flags & STATIONARY) && !(unit.flags & GROUND_COVER) &&
-           (unit.flags & (BUILDING | STANDALONE | CONNECTOR_UNIT));
+static bool BaseCircles_IsMember(uint32_t flags) {
+    return (flags & STATIONARY) && !(flags & GROUND_COVER) && (flags & (BUILDING | STANDALONE | CONNECTOR_UNIT));
 }
 
-static BaseCircleMember BaseCircles_MakeMember(const UnitInfo& unit, Point position) {
+static BaseCircleMember BaseCircles_MakeMember(uint32_t flags, int32_t value, Point position) {
     BaseCircleMember member;
 
     member.position = position;
-    member.size = (unit.flags & BUILDING) ? 2 : 1;
-    member.value = unit.GetNormalRateBuildCost();
-    member.is_building = (unit.flags & BUILDING) != 0;
+    member.size = (flags & BUILDING) ? 2 : 1;
+    member.value = value;
+    member.is_building = (flags & BUILDING) != 0;
 
     return member;
 }
@@ -132,8 +131,9 @@ void BaseCircles_FindOwnBases(uint16_t team, std::vector<BaseCircle>& circles) {
 
     for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
          ++it) {
-        if ((*it).team == team && (*it).hits > 0 && (*it).GetComplex() && BaseCircles_IsMember(*it)) {
-            const BaseCircleMember member = BaseCircles_MakeMember(*it, Point((*it).grid_x, (*it).grid_y));
+        if ((*it).team == team && (*it).hits > 0 && (*it).GetComplex() && BaseCircles_IsMember((*it).flags)) {
+            const BaseCircleMember member =
+                BaseCircles_MakeMember((*it).flags, (*it).GetNormalRateBuildCost(), Point((*it).grid_x, (*it).grid_y));
 
             groups[std::make_pair((*it).GetComplex()->GetId(), BaseCircles_GetBlock(member))].push_back(member);
         }
@@ -150,12 +150,14 @@ void BaseCircles_FindEnemyBases(AiPlayer& player, std::vector<BaseCircle>& circl
     circles.clear();
 
     for (auto it = player.GetSpottedUnits().Begin(), it_end = player.GetSpottedUnits().End(); it != it_end; ++it) {
-        UnitInfo* unit = (*it).GetUnit();
+        const uint16_t unit_team = (*it).GetUnitTeam();
+        const uint32_t unit_flags = (*it).GetUnitFlags();
 
-        if (unit->team != PLAYER_TEAM_ALIEN && player.IsEnemyTeam(unit->team) && BaseCircles_IsMember(*unit)) {
-            const BaseCircleMember member = BaseCircles_MakeMember(*unit, (*it).GetLastPosition());
+        if (unit_team != PLAYER_TEAM_ALIEN && player.IsEnemyTeam(unit_team) && BaseCircles_IsMember(unit_flags)) {
+            const BaseCircleMember member =
+                BaseCircles_MakeMember(unit_flags, (*it).GetNormalRateBuildCost(), (*it).GetLastPosition());
 
-            groups[std::make_pair(unit->team, BaseCircles_GetBlock(member))].push_back(member);
+            groups[std::make_pair(unit_team, BaseCircles_GetBlock(member))].push_back(member);
         }
     }
 

@@ -49,15 +49,16 @@ bool AiAttack_IsAttackProfitable(UnitInfo* friendly_unit, const SpottedUnit& tar
 SpottedUnit* AiAttack_SelectTargetToAttack(UnitInfo* unit, int32_t range, int32_t scan, int32_t caution_level,
                                            bool mode);
 int32_t AiAttack_GetAttackPotential(UnitInfo* attacker, const SpottedUnit& target);
-void AiAttack_SetAttackTargetCooldown(UnitInfo* unit);
+void AiAttack_SetAttackTargetCooldown(const SpottedUnit& target);
 bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode = true);
 bool AiAttack_EvaluateAssault(UnitInfo* unit, Task* task,
                               void (*result_callback)(Task* task, UnitInfo* unit, char result));
 TaskAttack* AiAttack_GetAttackTask(UnitInfo* unit);
 bool AiAttack_FollowAttacker(Task* task, UnitInfo* unit, uint16_t task_priority);
 bool AiAttack_IsReadyToMove(UnitInfo* unit);
-uint32_t AiAttack_GetTargetFlags(UnitInfo* attacker, const SpottedUnit& target, uint16_t team);
+uint32_t AiAttack_GetTargetFlags(UnitInfo* attacker, const SpottedUnit& target);
 uint32_t AiAttack_GetTargetWorth(UnitInfo* attacker, const SpottedUnit& target);
-bool AiAttack_IsPriorityTarget(UnitInfo* target, uint16_t team);
+bool AiAttack_IsPriorityTarget(const SpottedUnit& target, uint16_t team);
+bool AiAttack_IsValidAttackTarget(UnitInfo* attacker, const SpottedUnit& target);
 
 #endif /* AIATTACK_HPP */

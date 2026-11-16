@@ -70,6 +70,7 @@ UnitValues* UnitsManager_GetCurrentUnitValues(CTInfo* team_info, ResourceID unit
 bool UnitsManager_IsMasterBuilderPlaceable(UnitInfo* unit, int32_t grid_x, int32_t grid_y);
 void UnitsManager_InitPopupMenus();
 int32_t UnitsManager_GetStealthChancePercentage(UnitInfo* unit1, UnitInfo* unit2, int32_t order);
+int32_t UnitsManager_GetStealthChancePercentage(UnitInfo* unit1, uint16_t team, ResourceID unit_type, int32_t order);
 bool UnitsManager_IsValidStealthTarget(UnitInfo* unit, UnitInfo* target, int32_t order);
 bool UnitsManager_IsEngaged(UnitInfo* unit);
 bool UnitsManager_IsLoweringUnit(UnitInfo* unit);
@@ -85,6 +86,7 @@ uint32_t UnitsManager_MoveUnitAndParent(UnitInfo* unit, int32_t grid_x, int32_t 
 void UnitsManager_SetInitialMining(UnitInfo* unit, int32_t grid_x, int32_t grid_y);
 void UnitsManager_StartBuild(UnitInfo* unit);
 bool UnitsManager_IsUnitUnderWater(UnitInfo* unit);
+bool UnitsManager_IsUnitUnderWater(ResourceID unit_type, Point position);
 void UnitsManager_UpdateConnectors(UnitInfo* unit);
 void UnitsManager_RecountBuiltStatistics();
 void UnitsManager_DestroyUnit(UnitInfo* unit, bool count_casualty = false);

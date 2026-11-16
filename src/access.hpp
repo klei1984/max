@@ -105,6 +105,8 @@ bool Access_IsValidAttackTarget(ResourceID attacker, ResourceID target, Point po
 bool Access_IsUnitBusyAtLocation(UnitInfo* unit);
 bool Access_IsValidAttackTarget(UnitInfo* attacker, UnitInfo* target, Point point);
 bool Access_IsValidAttackTarget(UnitInfo* attacker, UnitInfo* target);
+bool Access_IsValidAttackTarget(ResourceID attacker_type, uint32_t attacker_flags, ResourceID target_type,
+                                uint32_t target_flags, Point point);
 UnitInfo* Access_GetAttackTarget(UnitInfo* unit, int32_t grid_x, int32_t grid_y, bool mode = false);
 UnitInfo* Access_GetEnemyMineOnSentry(uint16_t team, int32_t grid_x, int32_t grid_y);
 UnitInfo* Access_GetAttackTarget2(UnitInfo* unit, int32_t grid_x, int32_t grid_y);

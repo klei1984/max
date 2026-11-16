@@ -2887,8 +2887,12 @@ void UnitInfo::Draw(uint16_t team) {
 }
 
 // scan alone does not spot the unit where it stands, only the matching stealth detection does
-bool UnitInfo::IsStealthy() {
-    return UnitsManager_IsUnitUnderWater(this) || unit_type == COMMANDO || unit_type == LANDMINE || unit_type == SEAMINE;
+bool UnitInfo::IsStealthy() { return UnitInfo_IsStealthy(unit_type, Point(grid_x, grid_y)); }
+
+// a unit of the type at the position shows only to the detection of its kind
+bool UnitInfo_IsStealthy(ResourceID unit_type, Point position) {
+    return UnitsManager_IsUnitUnderWater(unit_type, position) || unit_type == COMMANDO || unit_type == LANDMINE ||
+           unit_type == SEAMINE;
 }
 
 void UnitInfo::DrawStealth(uint16_t team) {
@@ -3740,16 +3744,21 @@ void UnitInfo::RadarPing() {
 }
 
 int32_t UnitInfo::GetNormalRateBuildCost() const {
+    return UnitInfo_GetNormalRateBuildCost(unit_type, flags, GetBaseValues());
+}
+
+// the materials a unit of the type and values costs at the normal build rate
+int32_t UnitInfo_GetNormalRateBuildCost(ResourceID unit_type, uint32_t flags, UnitValues* values) {
     int32_t result;
 
     if (flags & STATIONARY) {
-        result = Cargo_GetRawConsumptionRate(CONSTRCT, 1) * GetBaseValues()->GetAttribute(ATTRIB_TURNS);
+        result = Cargo_GetRawConsumptionRate(CONSTRCT, 1) * values->GetAttribute(ATTRIB_TURNS);
 
     } else if (unit_type == COMMANDO || unit_type == INFANTRY) {
-        result = Cargo_GetRawConsumptionRate(TRAINHAL, 1) * GetBaseValues()->GetAttribute(ATTRIB_TURNS);
+        result = Cargo_GetRawConsumptionRate(TRAINHAL, 1) * values->GetAttribute(ATTRIB_TURNS);
 
     } else {
-        result = Cargo_GetRawConsumptionRate(LANDPLT, 1) * GetBaseValues()->GetAttribute(ATTRIB_TURNS);
+        result = Cargo_GetRawConsumptionRate(LANDPLT, 1) * values->GetAttribute(ATTRIB_TURNS);
     }
 
     return result;

@@ -46,7 +46,7 @@ TaskKillUnit::TaskKillUnit(TaskAttack* task_attack, SpottedUnit* spotted_unit_, 
     hits = spotted_unit_->GetHits();
 
     if (spotted_unit_->GetValues()->GetAttribute(ATTRIB_AMMO) > 0 &&
-        spotted_unit_->GetUnit()->team != PLAYER_TEAM_ALIEN) {
+        spotted_unit_->GetUnitTeam() != PLAYER_TEAM_ALIEN) {
         required_damage = hits;
         hits *= 2;
 
@@ -72,7 +72,7 @@ int32_t TaskKillUnit::GetProjectedDamage(UnitInfo* attacker, const SpottedUnit& 
     if (target_values->GetAttribute(ATTRIB_ATTACK) > 0) {
         if ((target_values->GetAttribute(ATTRIB_SPEED) == 0 &&
              attacker->GetBaseValues()->GetAttribute(ATTRIB_RANGE) > target_values->GetAttribute(ATTRIB_RANGE)) ||
-            !Access_IsValidAttackTargetType(target.GetUnit()->GetUnitType(), attacker->GetUnitType())) {
+            !Access_IsValidAttackTargetType(target.GetUnitType(), attacker->GetUnitType())) {
             damage_potential += target.GetHits() - 1;
         }
     }
@@ -117,7 +117,7 @@ void TaskKillUnit::FindVaildTypes() {
             }
         }
 
-        if (spotted_unit->GetUnit()->flags & MOBILE_AIR_UNIT) {
+        if (spotted_unit->GetUnitFlags() & MOBILE_AIR_UNIT) {
             unit_flags2 |= MOBILE_AIR_UNIT;
         }
 
@@ -172,7 +172,7 @@ bool TaskKillUnit::GetNewUnits() {
 
     if (spotted_unit) {
         AILOG(log, "Kill {}: Get new units ",
-              ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
 
         if (!weight_table.GetCount()) {
             FindVaildTypes();
@@ -360,8 +360,7 @@ bool TaskKillUnit::GiveOrdersToUnit(UnitInfo* unit) {
 
     if (unit->IsReadyForOrders(this) && m_parent && unit->speed > 0) {
         AILOG(log, "Kill {}: give orders to {}.",
-              spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data()
-                           : "unit",
+              spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data() : "unit",
               ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
 
         if (spotted_unit && unit->ammo >= unit->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS)) {
@@ -394,7 +393,7 @@ bool TaskKillUnit::GiveOrdersToUnit(UnitInfo* unit) {
 }
 
 bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
-    UnitInfo* target = spotted_unit->GetUnit();
+    const ResourceID target_type = spotted_unit->GetUnitType();
     bool result = false;
 
     // a disabled target neither moves nor fires, so an infiltrator goes for it itself instead of waiting until it is
@@ -404,7 +403,7 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
         if (Task_IsAdjacent(*spotted_unit, unit->grid_x, unit->grid_y)) {
             if (unit->shots > 0) {
                 AILOG(log, "Kill {}: {} next to the target.",
-                      ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(),
+                      ResourceManager_GetUnit(target_type).GetSingularName().data(),
                       ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
 
                 if (spotted_unit->IsVisible() && spotted_unit->GetVisibleUnit()->AreTherePins()) {
@@ -434,7 +433,7 @@ bool TaskKillUnit::SabotageTarget(UnitInfo* unit) {
                                                   CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
                     if (projected_damage < unit->hits) {
                         AILOG(log, "Kill {}: move {} next to the target at [{},{}].",
-                              ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(),
+                              ResourceManager_GetUnit(target_type).GetSingularName().data(),
                               ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), site.x + 1,
                               site.y + 1);
 
@@ -494,9 +493,8 @@ void TaskKillUnit::ClearSiteToSabotage(UnitInfo* unit) {
 
         if (minimum_distance != INT32_MAX) {
             AILOG(log, "Kill {}: clear [{},{}] next to the target for {}.",
-                  ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data(),
-                  best_site.x + 1, best_site.y + 1,
-                  ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+                  ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(), best_site.x + 1,
+                  best_site.y + 1, ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
 
             zone = new (std::nothrow) Zone(unit, this);
 
@@ -521,8 +519,7 @@ void TaskKillUnit::UpdateDemand() {
     const int32_t target_hits = spotted_unit->GetHits();
     int32_t wanted;
 
-    if (spotted_unit->GetValues()->GetAttribute(ATTRIB_AMMO) > 0 &&
-        spotted_unit->GetUnit()->team != PLAYER_TEAM_ALIEN) {
+    if (spotted_unit->GetValues()->GetAttribute(ATTRIB_AMMO) > 0 && spotted_unit->GetUnitTeam() != PLAYER_TEAM_ALIEN) {
         required_damage = target_hits;
         wanted = 2 * target_hits;
 
@@ -563,7 +560,7 @@ uint16_t TaskKillUnit::GetPriority() const {
     uint16_t result;
 
     if (spotted_unit) {
-        result = m_base_priority + AiAttack_GetTargetFlags(nullptr, *spotted_unit, m_team);
+        result = m_base_priority + AiAttack_GetTargetFlags(nullptr, *spotted_unit);
 
     } else {
         result = m_base_priority + 0xFF;
@@ -573,11 +570,10 @@ uint16_t TaskKillUnit::GetPriority() const {
 }
 
 std::string TaskKillUnit::WriteStatusLog() const {
-    if (spotted_unit && spotted_unit->GetUnit()) {
-        std::string result =
-            std::format("Kill {} at [{},{}]",
-                        ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data(),
-                        spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1);
+    if (spotted_unit) {
+        std::string result = std::format("Kill {} at [{},{}]",
+                                         ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
+                                         spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1);
         int32_t projected_damage = GetProjectedDamage();
 
         if (required_damage > projected_damage) {
@@ -613,8 +609,7 @@ bool TaskKillUnit::IsNeeded() { return hits > GetProjectedDamage() && spotted_un
 
 void TaskKillUnit::AddUnit(UnitInfo& unit) {
     AILOG(log, "Kill {}: Add {}.",
-          spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data()
-                       : "unit",
+          spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data() : "unit",
           ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
 
     if (units.Find(unit) != units.End()) {
@@ -646,7 +641,7 @@ void TaskKillUnit::BeginTurn() {
         Point position;
 
         AILOG(log, "Kill {}: Begin Turn.",
-              ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
 
         managed_unit = nullptr;
 
@@ -678,8 +673,7 @@ void TaskKillUnit::ChildComplete(Task* task) {
 
 void TaskKillUnit::EndTurn() {
     if (spotted_unit) {
-        AILOG(log, "Kill {}: End Turn.",
-              ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Kill {}: End Turn.", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
 
         MoveUnits();
     }
@@ -690,7 +684,7 @@ bool TaskKillUnit::Execute(UnitInfo& unit) {
 
     if (spotted_unit) {
         AILOG(log, "Kill {}: move {} finished.",
-              ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data(),
+              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
               ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
 
         if (unit.IsReadyForOrders(this) && unit.speed > 0) {
@@ -729,7 +723,7 @@ bool TaskKillUnit::Execute(UnitInfo& unit) {
 void TaskKillUnit::RemoveSelf() {
     if (spotted_unit) {
         AILOG(log, "Kill {}: cancelled.",
-              ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
 
         spotted_unit = nullptr;
 
@@ -760,8 +754,7 @@ void TaskKillUnit::RemoveUnit(UnitInfo& unit) {
     SmartPointer<Task> task(this);
 
     AILOG(log, "Kill {}: Remove {}",
-          spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data()
-                       : "unit",
+          spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data() : "unit",
           ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
 
     units.Remove(unit);
@@ -787,8 +780,10 @@ void TaskKillUnit::RemoveUnit(UnitInfo& unit) {
     }
 }
 
+// a target that died in sight ends the task; one that died out of sight left its record without a unit, which the team
+// targets until it forgets or disproves it
 void TaskKillUnit::EventUnitDestroyed(UnitInfo& unit) {
-    if (GetUnitSpotted() == &unit) {
+    if (spotted_unit && spotted_unit->GetUnit() == &unit) {
         TaskAttack* attack = dynamic_cast<TaskAttack*>(m_parent.Get());
 
         // the attack keeps the units that can strike one of its targets this turn
@@ -815,7 +810,7 @@ void TaskKillUnit::EventZoneCleared(Zone* zone_, bool status) {
         // the infiltrator goes on to the square cleared for it
         if (status && spotted_unit && zone_->unit->GetTask() == this) {
             AILOG(log, "Kill {}: square cleared for {}.",
-                  ResourceManager_GetUnit(spotted_unit->GetUnit()->GetUnitType()).GetSingularName().data(),
+                  ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
                   ResourceManager_GetUnit(zone_->unit->GetUnitType()).GetSingularName().data());
 
             Task_RemindMoveFinished(&*zone_->unit, true);
@@ -838,18 +833,15 @@ int32_t TaskKillUnit::GetTotalProjectedDamage() {
 
 // the damage of the escorts at work for the members that can fire at the target where it was last seen
 int32_t TaskKillUnit::GetEscortsProjectedDamage(bool on_site_only) const {
-    UnitInfo* target = spotted_unit ? spotted_unit->GetUnit() : nullptr;
     TaskAttack* attack_task = dynamic_cast<TaskAttack*>(m_parent.Get());
     std::vector<UnitInfo*> escorts;
     int32_t result = 0;
 
-    if (target) {
-        const Point position(spotted_unit->GetLastPositionX(), spotted_unit->GetLastPositionY());
-
+    if (spotted_unit) {
         GetEscorts(escorts);
 
         for (UnitInfo* escort : escorts) {
-            if (Access_IsValidAttackTarget(escort, target, position) &&
+            if (AiAttack_IsValidAttackTarget(escort, *spotted_unit) &&
                 (!on_site_only || (attack_task && attack_task->IsDestinationReached(escort)))) {
                 result += GetProjectedDamage(escort, *spotted_unit);
             }
@@ -870,19 +862,6 @@ bool TaskKillUnit::MoveUnits() {
 }
 
 SpottedUnit* TaskKillUnit::GetSpottedUnit() const { return spotted_unit.Get(); }
-
-UnitInfo* TaskKillUnit::GetUnitSpotted() const {
-    UnitInfo* result;
-
-    if (spotted_unit) {
-        result = spotted_unit->GetUnit();
-
-    } else {
-        result = nullptr;
-    }
-
-    return result;
-}
 
 SmartList<UnitInfo>& TaskKillUnit::GetUnits() { return units; }
 

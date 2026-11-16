@@ -24,6 +24,7 @@
 #include <algorithm>
 
 #include "game_manager.hpp"
+#include "resource_manager.hpp"
 
 static bool SpottedUnit_IsDisabled(const UnitInfo& unit) {
     return unit.GetOrder() == ORDER_DISABLE || (unit.GetOrder() == ORDER_IDLE && unit.GetPriorOrder() == ORDER_DISABLE);
@@ -33,6 +34,10 @@ SpottedUnit::SpottedUnit(UnitInfo* unit_, uint16_t team_) {
     unit = unit_;
 
     team = team_;
+
+    unit_type = unit_->GetUnitType();
+    unit_team = unit_->team;
+    unit_id = unit_->GetId();
 
     visible_to_team = unit_->IsVisibleToTeam(team_);
 
@@ -54,7 +59,7 @@ SpottedUnit::SpottedUnit(SmartFileReader& file) { FileLoad(file); }
 SpottedUnit::~SpottedUnit() {}
 
 // a V70 save holds no snapshot, so the record counts as seen at the load turn, as the unit is now if the team sees it
-// and at full strength otherwise
+// and at full strength otherwise; a record whose unit died out of sight has no unit, only its type, team and id
 void SpottedUnit::FileLoad(SmartFileReader& file) {
     static_assert(sizeof(SpottedUnit::visible_to_team) == sizeof(uint8_t));
 
@@ -73,6 +78,10 @@ void SpottedUnit::FileLoad(SmartFileReader& file) {
             TakeFullStrengthSnapshot();
         }
 
+        unit_type = unit->GetUnitType();
+        unit_team = unit->team;
+        unit_id = unit->GetId();
+
     } else {
         file.Read(last_seen_turn);
         file.Read(observed_hits);
@@ -82,11 +91,18 @@ void SpottedUnit::FileLoad(SmartFileReader& file) {
         file.Read(observed_flags);
         file.Read(observed_disabled_turns);
         observed_values = dynamic_cast<UnitValues*>(file.ReadObject());
+        file.Read(unit_type);
+        file.Read(unit_team);
+        file.Read(unit_id);
     }
 }
 
 void SpottedUnit::FileSave(SmartFileWriter& file) {
-    file.WriteObject(&*unit);
+    const ResourceID type = GetUnitType();
+    const uint16_t owner = GetUnitTeam();
+    const uint32_t id = GetUnitId();
+
+    file.WriteObject(unit.Get());
     file.Write(team);
     file.Write(visible_to_team);
     file.Write(last_position);
@@ -98,6 +114,9 @@ void SpottedUnit::FileSave(SmartFileWriter& file) {
     file.Write(observed_flags);
     file.Write(observed_disabled_turns);
     file.WriteObject(&*observed_values);
+    file.Write(type);
+    file.Write(owner);
+    file.Write(id);
 }
 
 // what the team sees of the unit now
@@ -142,7 +161,7 @@ void SpottedUnit::SetTask(Task* task_) { task = task_; }
 
 Point SpottedUnit::GetLastPosition() const {
     // a unit in sight is where it stands, one out of sight where the team saw it last
-    if (unit->IsVisibleToTeam(team)) {
+    if (IsVisible()) {
         return Point(unit->grid_x, unit->grid_y);
     }
 
@@ -156,7 +175,7 @@ int32_t SpottedUnit::GetLastPositionY() const { return GetLastPosition().y; }
 // the cells the unit takes where the team saw it last
 void SpottedUnit::GetLastBounds(Rect* bounds) const {
     const Point position = GetLastPosition();
-    const int32_t size = (unit->flags & BUILDING) ? 2 : 1;
+    const int32_t size = (GetUnitFlags() & BUILDING) ? 2 : 1;
 
     rect_init(bounds, position.x, position.y, position.x + size, position.y + size);
 }
@@ -179,16 +198,45 @@ void SpottedUnit::SetVisible(bool visible) {
     }
 }
 
+// the unit died out of sight, so the team does not know of it: the record keeps its type, team and id with the
+// snapshot, and stays until it is forgotten or disproved
+void SpottedUnit::DropUnit() {
+    unit_type = unit->GetUnitType();
+    unit_team = unit->team;
+    unit_id = unit->GetId();
+
+    unit = nullptr;
+}
+
+// the unit while it lives, nullptr after it died out of sight
 UnitInfo* SpottedUnit::GetUnit() const { return unit.Get(); }
 
 // the unit for reads of its current state, which the team may make only while it sees the unit
 UnitInfo* SpottedUnit::GetVisibleUnit() const {
-    SDL_assert(unit->IsVisibleToTeam(team));
+    SDL_assert(IsVisible());
 
     return unit.Get();
 }
 
-bool SpottedUnit::IsVisible() const { return unit->IsVisibleToTeam(team); }
+bool SpottedUnit::IsVisible() const { return unit && unit->IsVisibleToTeam(team); }
+
+ResourceID SpottedUnit::GetUnitType() const { return unit ? unit->GetUnitType() : unit_type; }
+
+uint16_t SpottedUnit::GetUnitTeam() const { return unit ? unit->team : unit_team; }
+
+uint32_t SpottedUnit::GetUnitFlags() const {
+    return unit ? unit->flags : ResourceManager_GetUnit(unit_type).GetFlags();
+}
+
+uint32_t SpottedUnit::GetUnitId() const { return unit ? unit->GetId() : unit_id; }
+
+bool SpottedUnit::IsStealthy() const {
+    return unit ? unit->IsStealthy() : UnitInfo_IsStealthy(unit_type, last_position);
+}
+
+int32_t SpottedUnit::GetNormalRateBuildCost() const {
+    return UnitInfo_GetNormalRateBuildCost(GetUnitType(), GetUnitFlags(), GetValues());
+}
 
 int32_t SpottedUnit::GetLastSeenTurn() const { return IsVisible() ? GameManager_TurnCounter : last_seen_turn; }
 
@@ -248,7 +296,7 @@ bool SpottedUnit::IsDisabled() const {
 
     } else {
         result = (observed_flags & OBSERVED_DISABLED) &&
-                 (unit->team == PLAYER_TEAM_ALIEN || GetTurnsSinceSeen() < observed_disabled_turns);
+                 (GetUnitTeam() == PLAYER_TEAM_ALIEN || GetTurnsSinceSeen() < observed_disabled_turns);
     }
 
     return result;

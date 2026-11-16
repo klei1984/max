@@ -1352,8 +1352,13 @@ void UnitsManager_InitPopupMenus() {
 }
 
 int32_t UnitsManager_GetStealthChancePercentage(UnitInfo* unit1, UnitInfo* unit2, int32_t order) {
-    int32_t unit_turns = UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[unit2->team], unit2->GetUnitType())
-                             ->GetAttribute(ATTRIB_TURNS);
+    return UnitsManager_GetStealthChancePercentage(unit1, unit2->team, unit2->GetUnitType(), order);
+}
+
+// the chance of an infiltrator against a unit of a type and team
+int32_t UnitsManager_GetStealthChancePercentage(UnitInfo* unit1, uint16_t team, ResourceID unit_type, int32_t order) {
+    int32_t unit_turns =
+        UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[team], unit_type)->GetAttribute(ATTRIB_TURNS);
     int32_t chance = ((unit1->GetExperience() * 12) * 8 + 640) / unit_turns;
 
     if (order == ORDER_AWAIT_STEAL_UNIT) {
@@ -1992,13 +1997,18 @@ void UnitsManager_SetNewOrder(UnitInfo* unit, const UnitOrderType order, const U
 }
 
 bool UnitsManager_IsUnitUnderWater(UnitInfo* unit) {
+    return UnitsManager_IsUnitUnderWater(unit->GetUnitType(), Point(unit->grid_x, unit->grid_y));
+}
+
+// a unit of the type would be under water at the position
+bool UnitsManager_IsUnitUnderWater(ResourceID unit_type, Point position) {
     bool result;
 
-    if (unit->GetUnitType() == SUBMARNE) {
+    if (unit_type == SUBMARNE) {
         result = true;
 
-    } else if (unit->GetUnitType() == CLNTRANS) {
-        if (Access_GetModifiedSurfaceType(unit->grid_x, unit->grid_y) == SURFACE_TYPE_WATER) {
+    } else if (unit_type == CLNTRANS) {
+        if (Access_GetModifiedSurfaceType(position.x, position.y) == SURFACE_TYPE_WATER) {
             result = true;
 
         } else {

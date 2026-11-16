@@ -105,21 +105,18 @@ static std::vector<int32_t> TaskDefenseReserve_GetBaseDistances(uint16_t team) {
     return distances;
 }
 
-/* Returns the unit of spotted_unit if it is an armed unit of an active enemy team whose last known position is
- * within its reach of a stationary unit of team, otherwise nullptr.
+/* Whether spotted_unit is an armed unit of an active enemy team whose last known position is within its reach of a
+ * stationary unit of team.
  */
-static UnitInfo* TaskDefenseReserve_GetBaseThreat(SpottedUnit& spotted_unit, uint16_t team,
-                                                  const std::vector<int32_t>& base_distances) {
-    UnitInfo* unit = spotted_unit.GetUnit();
-    UnitInfo* result = nullptr;
+static bool TaskDefenseReserve_IsBaseThreat(SpottedUnit& spotted_unit, uint16_t team,
+                                            const std::vector<int32_t>& base_distances) {
+    UnitValues* const values = spotted_unit.GetValues();
+    bool result = false;
 
-    if (unit && AiPlayer_Teams[team].IsEnemyTeam(unit->team) &&
-        unit->GetBaseValues()->GetAttribute(ATTRIB_ATTACK) > 0) {
+    if (AiPlayer_Teams[team].IsEnemyTeam(spotted_unit.GetUnitTeam()) && values->GetAttribute(ATTRIB_ATTACK) > 0) {
         const Point position = spotted_unit.GetLastPosition();
 
-        if (base_distances[position.x * ResourceManager_MapSize.y + position.y] <= 2 * AiAttack_GetReach(unit)) {
-            result = unit;
-        }
+        result = base_distances[position.x * ResourceManager_MapSize.y + position.y] <= 2 * AiAttack_GetReach(values);
     }
 
     return result;
@@ -358,10 +355,9 @@ void TaskDefenseReserve::EndTurn() {
         for (auto it = AiPlayer_Teams[m_team].GetSpottedUnits().Begin(),
                   it_end = AiPlayer_Teams[m_team].GetSpottedUnits().End();
              it != it_end; ++it) {
-            UnitInfo* unit = TaskDefenseReserve_GetBaseThreat(*it, m_team, base_distances);
-
-            if (unit && (unit->flags & MOBILE_AIR_UNIT)) {
-                total_assets_air += unit->GetNormalRateBuildCost();
+            if (TaskDefenseReserve_IsBaseThreat(*it, m_team, base_distances) &&
+                ((*it).GetUnitFlags() & MOBILE_AIR_UNIT)) {
+                total_assets_air += (*it).GetNormalRateBuildCost();
             }
         }
 
@@ -384,20 +380,21 @@ void TaskDefenseReserve::EndTurn() {
     for (auto it = AiPlayer_Teams[m_team].GetSpottedUnits().Begin(),
               it_end = AiPlayer_Teams[m_team].GetSpottedUnits().End();
          it != it_end; ++it) {
-        UnitInfo* unit = TaskDefenseReserve_GetBaseThreat(*it, m_team, base_distances);
+        const uint32_t unit_flags = (*it).GetUnitFlags();
 
-        if (unit && (unit->flags & (MOBILE_SEA_UNIT | MOBILE_LAND_UNIT))) {
-            if (unit->GetUnitType() == COMMANDO) {
-                total_assets_stealth_land += unit->GetNormalRateBuildCost();
+        if (TaskDefenseReserve_IsBaseThreat(*it, m_team, base_distances) &&
+            (unit_flags & (MOBILE_SEA_UNIT | MOBILE_LAND_UNIT))) {
+            if ((*it).GetUnitType() == COMMANDO) {
+                total_assets_stealth_land += (*it).GetNormalRateBuildCost();
 
-            } else if (unit->GetUnitType() == SUBMARNE) {
-                total_assets_stealth_sea += unit->GetNormalRateBuildCost();
+            } else if ((*it).GetUnitType() == SUBMARNE) {
+                total_assets_stealth_sea += (*it).GetNormalRateBuildCost();
 
-            } else if (unit->flags & MOBILE_SEA_UNIT) {
-                total_assets_sea += unit->GetNormalRateBuildCost();
+            } else if (unit_flags & MOBILE_SEA_UNIT) {
+                total_assets_sea += (*it).GetNormalRateBuildCost();
 
             } else {
-                total_assets_land += unit->GetNormalRateBuildCost();
+                total_assets_land += (*it).GetNormalRateBuildCost();
             }
         }
     }

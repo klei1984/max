@@ -215,12 +215,12 @@ bool Task_ShouldReserveShot(UnitInfo* unit, Point site) {
                 for (auto it = AiPlayer_Teams[unit->team].GetSpottedUnits().Begin(),
                           it_end = AiPlayer_Teams[unit->team].GetSpottedUnits().End();
                      it != it_end; ++it) {
-                    UnitInfo* spotted_unit = (*it).GetUnit();
+                    const ResourceID spotted_unit_type = (*it).GetUnitType();
                     UnitValues* unit_values = (*it).GetValues();
                     int32_t spotted_unit_range = unit_values->GetAttribute(ATTRIB_RANGE);
 
-                    if ((*it).GetAmmo() > 0 && relevant_teams[spotted_unit->team] && spotted_unit_range > unit_range &&
-                        Access_IsValidAttackTarget(spotted_unit->GetUnitType(), unit->GetUnitType(), site)) {
+                    if ((*it).GetAmmo() > 0 && relevant_teams[(*it).GetUnitTeam()] && spotted_unit_range > unit_range &&
+                        Access_IsValidAttackTarget(spotted_unit_type, unit->GetUnitType(), site)) {
                         int32_t unit_distance = Access_GetSquaredDistance(unit, (*it).GetLastPosition());
                         int32_t attack_distance = spotted_unit_range + unit_values->GetAttribute(ATTRIB_ATTACK_RADIUS);
 
@@ -235,14 +235,13 @@ bool Task_ShouldReserveShot(UnitInfo* unit, Point site) {
 
                         if (unit_distance <= attack_distance * attack_distance) {
                             if (spotted_unit_range <= unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE)) {
-                                if (Access_IsValidAttackTargetType(unit->GetUnitType(), spotted_unit->GetUnitType())) {
+                                if (Access_IsValidAttackTargetType(unit->GetUnitType(), spotted_unit_type)) {
                                     unit_range = unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE);
 
                                 } else {
-                                    AILOG_LOG(
-                                        log, "{} at [{},{}] outranges us.",
-                                        ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
-                                        (*it).GetLastPositionX(), (*it).GetLastPositionY());
+                                    AILOG_LOG(log, "{} at [{},{}] outranges us.",
+                                              ResourceManager_GetUnit(spotted_unit_type).GetSingularName().data(),
+                                              (*it).GetLastPositionX(), (*it).GetLastPositionY());
 
                                     return false;
                                 }

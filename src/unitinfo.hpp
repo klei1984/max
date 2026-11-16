@@ -500,5 +500,7 @@ public:
 /* How far a unit with these values reaches with its shots in a turn.
  */
 int32_t UnitInfo_GetAttackRange(UnitValues* values);
+int32_t UnitInfo_GetNormalRateBuildCost(ResourceID unit_type, uint32_t flags, UnitValues* values);
+bool UnitInfo_IsStealthy(ResourceID unit_type, Point position);
 
 #endif /* UNITINFO_HPP */

@@ -51,7 +51,7 @@ class TaskAttack : public Task {
     SmartObjectArray<ResourceID> managed_unit_types;
     bool attack_zone_reached;
     // the defenders' fire on the current target, summed once per turn and target
-    const UnitInfo* fire_target{nullptr};
+    const SpottedUnit* fire_target{nullptr};
     int32_t fire_turn{-1};
     int32_t defenders_fire{0};
 
