@@ -3592,7 +3592,7 @@ bool UnitsManager_PursueEnemy(UnitInfo* unit) {
                 }
 
             } else {
-                if (unit->shots > 0 && Access_IsWithinAttackRange(unit, position.x, position.y, unit_range)) {
+                if (unit->shots > 0 && UnitsManager_IsWithinAttackRange(unit, enemy_unit)) {
                     if (UnitsManager_ParticleUnits.GetCount() > 0) {
                         result = false;
 
@@ -4922,6 +4922,13 @@ Point UnitsManager_GetAttackPosition(UnitInfo* unit1, UnitInfo* unit2) {
     }
 
     return position;
+}
+
+// a unit fires at the attack position of its target and nowhere else
+bool UnitsManager_IsWithinAttackRange(UnitInfo* unit, UnitInfo* target) {
+    const Point position = UnitsManager_GetAttackPosition(unit, target);
+
+    return Access_IsWithinAttackRange(unit, position.x, position.y, unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE));
 }
 
 bool UnitsManager_CheckDelayedReactions(uint16_t team) {

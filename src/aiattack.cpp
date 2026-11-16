@@ -335,7 +335,8 @@ bool AiAttack_IsValidSabotageTarget(UnitInfo* unit, const SpottedUnit& target) {
     return result;
 }
 
-// the attacker is ordered to attack the target, which it can only while its team sees the target
+// the attacker is ordered to attack the target, which it can only while its team sees the target and the target is
+// within its range
 bool AiAttack_ProcessAttack(UnitInfo* attacker, const SpottedUnit& spotted_unit) {
     bool result;
 
@@ -351,59 +352,22 @@ bool AiAttack_ProcessAttack(UnitInfo* attacker, const SpottedUnit& spotted_unit)
 
         } else {
             int32_t attack_range = attacker->GetBaseValues()->GetAttribute(ATTRIB_RANGE);
-            bool is_valid = false;
+            bool is_valid;
 
             if (AiAttack_IsValidSabotageTarget(attacker, spotted_unit)) {
                 attack_range = 1;
                 is_valid = Task_IsAdjacent(target, attacker->grid_x, attacker->grid_y);
 
             } else {
-                is_valid = Access_IsWithinAttackRange(attacker, target->grid_x, target->grid_y, attack_range);
+                is_valid = UnitsManager_IsWithinAttackRange(attacker, target);
             }
 
-            if (is_valid) {
-                attacker->move_to_grid_x = target->grid_x;
-                attacker->move_to_grid_y = target->grid_y;
-
-            } else {
-                int32_t attack_radius = attacker->GetBaseValues()->GetAttribute(ATTRIB_ATTACK_RADIUS);
-
-                if (attack_radius >= 1 &&
-                    ResourceManager_GetSettings()->GetNumericValue("opponent") >= OPPONENT_TYPE_AVERAGE &&
-                    attacker->shots > 0) {
-                    ZoneWalker walker(Point(target->grid_x, target->grid_y), attack_radius);
-                    Point site;
-                    bool is_found = false;
-                    int32_t distance = attacker->GetBaseValues()->GetAttribute(ATTRIB_RANGE);
-                    int32_t distance2;
-                    int32_t minimal_distance{INT32_MAX};
-
-                    distance = distance * distance;
-
-                    do {
-                        if (Access_GetSquaredDistance(attacker, *walker.GetCurrentLocation()) <= distance) {
-                            distance2 = Access_GetSquaredDistance(target, *walker.GetCurrentLocation());
-
-                            if (!is_found || distance2 < minimal_distance) {
-                                is_found = true;
-                                minimal_distance = distance2;
-                                site = *walker.GetCurrentLocation();
-                            }
-                        }
-                    } while (walker.FindNext());
-
-                    if (is_found) {
-                        attacker->move_to_grid_x = site.x;
-                        attacker->move_to_grid_y = site.y;
-
-                    } else {
-                        return false;
-                    }
-
-                } else {
-                    return false;
-                }
+            if (!is_valid) {
+                return false;
             }
+
+            attacker->move_to_grid_x = target->grid_x;
+            attacker->move_to_grid_y = target->grid_y;
 
             if (attacker->shots > 0 || attacker->GetUnitType() != COMMANDO) {
                 if (attacker->GetUnitType() == COMMANDO && attack_range == 1) {
@@ -747,14 +711,6 @@ bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode) {
 
                     if (Task_IsReadyToTakeOrders(unit)) {
                         SmartPointer<SpottedUnit> spotted_unit;
-                        int32_t attack_radius;
-
-                        if (unit->shots > 0) {
-                            attack_radius = unit->GetBaseValues()->GetAttribute(ATTRIB_ATTACK_RADIUS) / 2;
-
-                        } else {
-                            attack_radius = 0;
-                        }
 
                         if (Randomizer_Generate(2)) {
                             consider_cooldown = true;
@@ -763,9 +719,9 @@ bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode) {
                             consider_cooldown = false;
                         }
 
-                        spotted_unit = AiAttack_SelectTargetToAttack(
-                            unit, unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE) + attack_radius, 0,
-                            CAUTION_LEVEL_NONE, consider_cooldown);
+                        spotted_unit =
+                            AiAttack_SelectTargetToAttack(unit, unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE), 0,
+                                                          CAUTION_LEVEL_NONE, consider_cooldown);
 
                         if (spotted_unit) {
                             UnitInfo* target = spotted_unit->GetUnit();
