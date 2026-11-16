@@ -88,7 +88,7 @@ void TaskFrontalAttack::IssueOrders() {
                     if ((*it).speed == 0 || Access_GetSquaredDistance(it->Get(), spotted_unit->GetLastPosition()) <=
                                                 (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE) *
                                                     (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE)) {
-                        if (!AiAttack_EvaluateAttack(it->Get())) {
+                        if (!AiAttack_EvaluateAttack(it->Get(), false)) {
                             units2.PushBack(*it);
                             units1.Remove(*it);
                         }
