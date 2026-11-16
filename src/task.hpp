@@ -253,6 +253,12 @@ public:
     void RemindTurnEnd(bool priority = false);
 
     /**
+     * \brief Schedules this task to be processed in the next round of reminders, once units have moved and attacks
+     * have resolved.
+     */
+    void RemindTurnEndDeferred();
+
+    /**
      * \brief Schedules this task to be processed at the start of the next turn.
      *
      * \param priority If true, adds the task to the front of the processing queue.

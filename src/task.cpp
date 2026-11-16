@@ -443,6 +443,12 @@ void Task::RemindTurnEnd(bool priority) {
     }
 }
 
+void Task::RemindTurnEndDeferred() {
+    if (!IsScheduledForTurnEnd()) {
+        TaskManager.AppendDeferredReminder(new (std::nothrow) class RemindTurnEnd(*this));
+    }
+}
+
 void Task::RemindTurnStart(bool priority) {
     if (!IsScheduledForTurnStart()) {
         TaskManager.AppendReminder(new (std::nothrow) class RemindTurnStart(*this), priority);

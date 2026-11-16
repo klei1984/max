@@ -88,13 +88,21 @@ void TaskFrontalAttack::IssueOrders() {
                     if ((*it).speed == 0 || Access_GetSquaredDistance(it->Get(), spotted_unit->GetLastPosition()) <=
                                                 (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE) *
                                                     (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE)) {
-                        if (!AiAttack_EvaluateAttack(it->Get(), false)) {
+                        const bool is_attack_pending = AiAttack_EvaluateAttack(it->Get(), false);
+
+                        if (!is_attack_pending) {
                             units2.PushBack(*it);
                             units1.Remove(*it);
                         }
 
-                        if (units1.GetCount() > 0 && !IsScheduledForTurnEnd()) {
-                            TaskManager.AppendReminder(new (std::nothrow) class RemindTurnEnd(*this));
+                        if (units1.GetCount() > 0) {
+                            // the unit attacks or waits to attack, which resolves only after this round of reminders
+                            if (is_attack_pending) {
+                                RemindTurnEndDeferred();
+
+                            } else {
+                                RemindTurnEnd();
+                            }
                         }
 
                         return;

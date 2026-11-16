@@ -1125,11 +1125,7 @@ void TaskMove::MoveAirUnit() {
                                     AILOG_LOG(log, "Blocker is moving.");
 
                                     // the blocker moves only after the reminders, so check again in the next call
-                                    if (!IsScheduledForTurnEnd()) {
-                                        class RemindTurnEnd* reminder = new (std::nothrow) class RemindTurnEnd(*this);
-
-                                        TaskManager.AppendDeferredReminder(reminder);
-                                    }
+                                    RemindTurnEndDeferred();
 
                                     return;
 
