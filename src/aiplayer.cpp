@@ -2981,6 +2981,8 @@ void AiPlayer::Init(uint16_t team) {
     }
 
     spotted_units.Clear();
+    threat_model.Reset();
+    ChangeRecords();
     own_bases.clear();
     enemy_bases.clear();
     air_force.Clear();
@@ -3398,6 +3400,7 @@ int16_t** AiPlayer::GetDamagePotentialMap(ResourceID unit_type, int32_t caution_
     return result;
 }
 
+// the damage the unit can take on the site, from the threat maps; the threat model follows the records beside them
 int32_t AiPlayer::GetDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) {
     int32_t result;
 
@@ -3412,6 +3415,8 @@ int32_t AiPlayer::GetDamagePotential(UnitInfo* unit, Point site, int32_t caution
                      threat_map->shots_map[site.x][site.y] *
                          (threat_map->armor - unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR));
 
+            threat_model.Update(spotted_units, records_epoch);
+
         } else {
             result = 0;
         }
@@ -3419,6 +3424,121 @@ int32_t AiPlayer::GetDamagePotential(UnitInfo* unit, Point site, int32_t caution
 
     return result;
 }
+
+// the threat model as the team last brought it up to date, -1 before its first use
+int32_t AiPlayer::GetModelDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const {
+    int32_t result;
+
+    if (caution_level == CAUTION_LEVEL_NONE) {
+        result = 0;
+
+    } else if (threat_model.IsBuilt()) {
+        result = QueryThreatModel(unit, site, caution_level);
+
+    } else {
+        result = -1;
+    }
+
+    return result;
+}
+
+// the model's damage on a site that an enemy team sees, as the threat maps mask it
+int32_t AiPlayer::QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const {
+    const int32_t risk_level = ThreatMap::GetRiskLevel(unit);
+    int32_t result;
+
+    if (risk_level != 3 && !IsSiteSeenByEnemies(site, risk_level)) {
+        result = 0;
+
+    } else {
+        int32_t ground_support = 0;
+        int32_t air_support = 0;
+
+        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
+            ground_support = GetSupport(ground_forces, site);
+            air_support = GetSupport(air_force, site);
+        }
+
+        result = threat_model.GetDamage(site, ThreatModel::GetTargetClass(risk_level),
+                                        unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level,
+                                        ground_support, air_support);
+    }
+
+    return result;
+}
+
+// the visibility mask of the threat maps for one site
+bool AiPlayer::IsSiteSeenByEnemies(Point site, int32_t risk_level) const {
+    bool result = false;
+    bool is_water_hidden =
+        risk_level == 7 && ResourceManager_GetActiveWorld()->GetSurfaceType(site.x, site.y) == SURFACE_TYPE_WATER;
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
+        if (team != player_team && UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
+            HeatMap* const heat_map = UnitsManager_TeamInfo[team].heat_map.get();
+
+            if (heat_map) {
+                if (risk_level == 7 && heat_map->GetStealthSea(site.x, site.y)) {
+                    is_water_hidden = false;
+                }
+
+                if (risk_level == 6) {
+                    result = result || heat_map->GetStealthSea(site.x, site.y) > 0;
+
+                } else if (risk_level == 5 || risk_level == 4) {
+                    result = result || heat_map->GetStealthLand(site.x, site.y) > 0;
+
+                } else {
+                    result = result || heat_map->GetComplete(site.x, site.y) > 0;
+                }
+            }
+        }
+    }
+
+    if (!result && risk_level == 4) {
+        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+            if ((*it).IsDisabled()) {
+                const Point position = (*it).GetLastPosition();
+                const int32_t distance_x = site.x - position.x;
+                const int32_t distance_y = site.y - position.y;
+
+                if (distance_x * distance_x + distance_y * distance_y <= 4 * 4) {
+                    result = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    return result && !is_water_hidden;
+}
+
+// the team's own fire over the site, as the threat maps subtract it
+int32_t AiPlayer::GetSupport(const SmartList<UnitInfo>& units, Point site) {
+    int32_t result = 0;
+
+    for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
+        if ((*it).shots > 0 && (*it).GetOrder() != ORDER_IDLE && (*it).GetOrder() != ORDER_DISABLE) {
+            int32_t unit_range = (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE);
+
+            if (!(*it).GetBaseValues()->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
+                unit_range -= 3;
+            }
+
+            const int32_t distance_x = site.x - (*it).grid_x;
+            const int32_t distance_y = site.y - (*it).grid_y;
+
+            if (unit_range > 0 && distance_x * distance_x + distance_y * distance_y <= unit_range * unit_range) {
+                result += (*it).GetBaseValues()->GetAttribute(ATTRIB_ATTACK) * (*it).shots;
+            }
+        }
+    }
+
+    return result;
+}
+
+// the threat model follows the changed records at its next use
+void AiPlayer::ChangeRecords() { ++records_epoch; }
 
 int32_t AiPlayer::GetCachedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const {
     if (caution_level == CAUTION_LEVEL_NONE) {
@@ -3713,6 +3833,8 @@ void AiPlayer::RemoveUnit(UnitInfo* unit) {
     } else {
         for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
             if (unit == (*it).GetUnit()) {
+                ChangeRecords();
+
                 if (!(*it).IsVisible() && AiPlayer_IsSpottedUnitDismissable(*it)) {
                     AILOG(log, "Team {}: keep {} id {} of team {} at [{},{}], which died out of sight.", player_team,
                           ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->GetId(),
@@ -3742,6 +3864,7 @@ void AiPlayer::UnitSpotted(UnitInfo* unit) {
     if (unit->team != player_team &&
         (!(unit->flags & GROUND_COVER) || unit->GetUnitType() == LANDMINE || unit->GetUnitType() == SEAMINE)) {
         InvalidateThreatMaps();
+        ChangeRecords();
 
         SpottedUnit* spotted_unit = FindSpottedUnit(unit);
 
@@ -3780,6 +3903,8 @@ void AiPlayer::UnitHidden(UnitInfo* unit) {
         SpottedUnit* spotted_unit = FindSpottedUnit(unit);
 
         if (spotted_unit) {
+            ChangeRecords();
+
             spotted_unit->SetVisible(false);
         }
     }
@@ -3802,6 +3927,7 @@ void AiPlayer::AttackerUnseen(UnitInfo* attacker, Point site) {
     const Point center = SpottedUnit::GetAreaCenter(attacker, site);
 
     InvalidateThreatMaps();
+    ChangeRecords();
 
     for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
         if ((*it).IsArea() && (*it).GetUnitType() == attacker->GetUnitType() && (*it).GetUnitTeam() == attacker->team &&
@@ -3928,6 +4054,8 @@ void AiPlayer::ForgetSpottedUnits() {
                 if (task) {
                     task->EventTargetLost(*spotted_unit);
                 }
+
+                ChangeRecords();
 
                 spotted_units.Remove(*spotted_unit);
             }
@@ -4435,6 +4563,9 @@ void AiPlayer::FileLoad(SmartFileReader& file) {
 
         spotted_units.PushBack(*spotted_unit);
     }
+
+    threat_model.Reset();
+    ChangeRecords();
 
     SDL_assert(info_map == nullptr);
 

@@ -74,6 +74,10 @@ void KillLog_Log(UnitInfo* victim, UnitInfo* shooter, int32_t damage) {
 
         AILOG_LOG(log, "Predicted damage, caution {}: cached {}, unmasked {}.",
                   PathRequest_CautionLevels[caution_level], KillLog_Value(cached), KillLog_Value(unmasked));
+
+        const int32_t model = AiPlayer_Teams[victim->team].GetModelDamagePotential(victim, site, caution_level);
+
+        AILOG_LOG(log, "Model damage, caution {}: {}.", PathRequest_CautionLevels[caution_level], KillLog_Value(model));
     }
 }
 

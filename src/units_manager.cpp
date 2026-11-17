@@ -51,6 +51,7 @@
 #include "survey.hpp"
 #include "task.hpp"
 #include "teamunits.hpp"
+#include "threatmodel.hpp"
 #include "unitevents.hpp"
 #include "unitinfo.hpp"
 #include "upgrademenu.hpp"
@@ -1864,6 +1865,8 @@ void UnitsManager_ScaleUnit(UnitInfo* unit, const UnitOrderStateType state) {
 
 void UnitsManager_ProcessOrders() {
     ORDER_LOG_TICK();
+
+    ThreatModel_BeginTick();
 
     UnitsManager_BobEffectQuota = 5;
 
