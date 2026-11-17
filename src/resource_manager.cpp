@@ -1303,21 +1303,27 @@ void ResourceManager_InitClanUnitValues(uint16_t team) {
     }
 }
 
+static bool ResourceManager_IsStealthSeaDetector(const UnitInfo* unit) {
+    return Access_IsStealthSeaDetector(unit->GetUnitType());
+}
+
+static bool ResourceManager_IsStealthLandDetector(const UnitInfo* unit) {
+    return Access_IsStealthLandDetector(unit->GetUnitType());
+}
+
 void ResourceManager_InitHeatMaps(uint16_t team) {
     if (UnitsManager_TeamInfo[team].team_type) {
         HeatMapCallouts callouts;
-        auto sea_qualifier = [](const UnitInfo* unit) { return unit->GetUnitType() == CORVETTE; };
-        auto land_qualifier = [](const UnitInfo* unit) {
-            return unit->GetUnitType() == COMMANDO || unit->GetUnitType() == INFANTRY;
-        };
 
         callouts.on_cell_revealed = Access_OnCellRevealed;
         callouts.on_cell_hidden = Access_OnCellHidden;
         callouts.on_sea_revealed = Access_OnSeaStealthRevealed;
         callouts.on_land_revealed = Access_OnLandStealthRevealed;
 
-        UnitsManager_TeamInfo[team].heat_map = std::make_unique<HeatMap>(
-            ResourceManager_MapSize.x, ResourceManager_MapSize.y, team, sea_qualifier, land_qualifier, callouts);
+        UnitsManager_TeamInfo[team].heat_map =
+            std::make_unique<HeatMap>(ResourceManager_MapSize.x, ResourceManager_MapSize.y, team,
+                                      ResourceManager_IsStealthSeaDetector, ResourceManager_IsStealthLandDetector,
+                                      callouts);
 
     } else {
         UnitsManager_TeamInfo[team].heat_map.reset();

@@ -3442,75 +3442,49 @@ int32_t AiPlayer::GetModelDamagePotential(UnitInfo* unit, Point site, int32_t ca
     return result;
 }
 
-// the model's damage on a site that an enemy team sees, as the threat maps mask it
+// the model's damage on the site; fire at a stealthy unit counts only where an enemy is thought to detect it
 int32_t AiPlayer::QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const {
     const int32_t risk_level = ThreatMap::GetRiskLevel(unit);
-    int32_t result;
+    int32_t gate = ThreatModel::GATE_NONE;
+    int32_t ground_support = 0;
+    int32_t air_support = 0;
 
-    if (risk_level != 3 && !IsSiteSeenByEnemies(site, risk_level)) {
-        result = 0;
+    if (risk_level == 6 || (risk_level == 7 && ResourceManager_GetActiveWorld()->GetSurfaceType(site.x, site.y) ==
+                                                   SURFACE_TYPE_WATER)) {
+        gate = ThreatModel::GATE_STEALTH_SEA;
 
-    } else {
-        int32_t ground_support = 0;
-        int32_t air_support = 0;
+    } else if (risk_level == 5 || (risk_level == 4 && !IsNearDisabledRecord(site))) {
+        gate = ThreatModel::GATE_STEALTH_LAND;
+    }
 
-        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-            ground_support = GetSupport(ground_forces, site);
-            air_support = GetSupport(air_force, site);
+    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
+        ground_support = GetSupport(ground_forces, site);
+        air_support = GetSupport(air_force, site);
+    }
+
+    return threat_model.GetDamage(site, ThreatModel::GetTargetClass(risk_level),
+                                  unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level, gate,
+                                  ground_support, air_support);
+}
+
+// a site near a record the team saw disabled, which the threat maps keep open for a commando without shots
+bool AiPlayer::IsNearDisabledRecord(Point site) const {
+    bool result = false;
+
+    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+        if ((*it).IsDisabled()) {
+            const Point position = (*it).GetLastPosition();
+            const int32_t distance_x = site.x - position.x;
+            const int32_t distance_y = site.y - position.y;
+
+            if (distance_x * distance_x + distance_y * distance_y <= 4 * 4) {
+                result = true;
+                break;
+            }
         }
-
-        result = threat_model.GetDamage(site, ThreatModel::GetTargetClass(risk_level),
-                                        unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level,
-                                        ground_support, air_support);
     }
 
     return result;
-}
-
-// the visibility mask of the threat maps for one site
-bool AiPlayer::IsSiteSeenByEnemies(Point site, int32_t risk_level) const {
-    bool result = false;
-    bool is_water_hidden =
-        risk_level == 7 && ResourceManager_GetActiveWorld()->GetSurfaceType(site.x, site.y) == SURFACE_TYPE_WATER;
-
-    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-        if (team != player_team && UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
-            HeatMap* const heat_map = UnitsManager_TeamInfo[team].heat_map.get();
-
-            if (heat_map) {
-                if (risk_level == 7 && heat_map->GetStealthSea(site.x, site.y)) {
-                    is_water_hidden = false;
-                }
-
-                if (risk_level == 6) {
-                    result = result || heat_map->GetStealthSea(site.x, site.y) > 0;
-
-                } else if (risk_level == 5 || risk_level == 4) {
-                    result = result || heat_map->GetStealthLand(site.x, site.y) > 0;
-
-                } else {
-                    result = result || heat_map->GetComplete(site.x, site.y) > 0;
-                }
-            }
-        }
-    }
-
-    if (!result && risk_level == 4) {
-        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-            if ((*it).IsDisabled()) {
-                const Point position = (*it).GetLastPosition();
-                const int32_t distance_x = site.x - position.x;
-                const int32_t distance_y = site.y - position.y;
-
-                if (distance_x * distance_x + distance_y * distance_y <= 4 * 4) {
-                    result = true;
-                    break;
-                }
-            }
-        }
-    }
-
-    return result && !is_water_hidden;
 }
 
 // the team's own fire over the site, as the threat maps subtract it

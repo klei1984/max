@@ -573,6 +573,12 @@ bool Access_IsVisibleOnHeatMap(UnitInfo* const unit, const uint16_t team) {
     return UnitsManager_TeamInfo[team].heat_map && UnitsManager_TeamInfo[team].heat_map->IsVisible(unit);
 }
 
+// a unit whose scan also finds units under water
+bool Access_IsStealthSeaDetector(ResourceID unit_type) { return unit_type == CORVETTE; }
+
+// a unit whose scan also finds commandos
+bool Access_IsStealthLandDetector(ResourceID unit_type) { return unit_type == COMMANDO || unit_type == INFANTRY; }
+
 uint32_t Access_OnCellRevealed(const UnitInfo* unit, int32_t grid_x, int32_t grid_y) {
     const uint16_t team = unit->team;
     const int32_t map_offset = ResourceManager_MapSize.x * grid_y + grid_x;
@@ -684,7 +690,7 @@ uint32_t Access_UpdateMapStatusAddUnit(UnitInfo* unit, int32_t grid_x, int32_t g
     heat_map->Add(unit, grid_x, grid_y, &revealed_target_class);
 
     // Accumulate target classes for sea stealth transition (callout already spotted units)
-    if (unit->GetUnitType() == CORVETTE && sea_stealth_was_zero) {
+    if (Access_IsStealthSeaDetector(unit->GetUnitType()) && sea_stealth_was_zero) {
         const auto units = Hash_MapHash[Point(grid_x, grid_y)];
 
         if (units) {
@@ -697,7 +703,7 @@ uint32_t Access_UpdateMapStatusAddUnit(UnitInfo* unit, int32_t grid_x, int32_t g
     }
 
     // Accumulate target classes for land stealth transition (callout already spotted units)
-    if ((unit->GetUnitType() == COMMANDO || unit->GetUnitType() == INFANTRY) && land_stealth_was_zero) {
+    if (Access_IsStealthLandDetector(unit->GetUnitType()) && land_stealth_was_zero) {
         const auto units = Hash_MapHash[Point(grid_x, grid_y)];
 
         if (units) {

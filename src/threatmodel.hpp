@@ -27,9 +27,10 @@
 #include <unordered_map>
 #include <vector>
 
+#include "enums.hpp"
 #include "spottedunit.hpp"
 
-// the fire a team believes its enemies can direct at each cell, built from its records
+// the fire a team believes its enemies can direct at each cell, and where it believes they see, built from its records
 class ThreatModel {
 public:
     enum : uint8_t {
@@ -40,14 +41,20 @@ public:
         CLASS_COUNT,
     };
 
+    enum : uint8_t {
+        GATE_NONE,
+        GATE_STEALTH_LAND,
+        GATE_STEALTH_SEA,
+    };
+
     ThreatModel();
     ~ThreatModel();
 
     void Reset();
     void Update(const SmartList<SpottedUnit>& records, uint32_t epoch);
     bool IsBuilt() const;
-    int32_t GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level, int32_t ground_support,
-                      int32_t air_support) const;
+    int32_t GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level, int32_t gate,
+                      int32_t ground_support, int32_t air_support) const;
 
     static int32_t GetTargetClass(int32_t risk_level);
 
@@ -60,9 +67,23 @@ private:
         GROUP_COUNT,
     };
 
+    enum : uint8_t {
+        HORIZON_NOW,
+        HORIZON_NEXT_TURN,
+        HORIZON_COUNT,
+    };
+
+    enum : uint8_t {
+        DETECTION_STEALTH_LAND,
+        DETECTION_STEALTH_SEA,
+        DETECTION_COUNT,
+    };
+
     static constexpr int32_t BUCKET_LIMIT = 16;
     static constexpr int32_t BUCKET_COUNT =
         static_cast<int32_t>(CLASS_COUNT) * static_cast<int32_t>(GROUP_COUNT) * BUCKET_LIMIT;
+    static constexpr int32_t SIGHT_PLANE_COUNT = static_cast<int32_t>(PLAYER_TEAM_MAX) * HORIZON_COUNT;
+    static constexpr int32_t DETECTION_PLANE_COUNT = static_cast<int32_t>(DETECTION_COUNT) * HORIZON_COUNT;
 
     struct Bucket {
         int32_t attack{0};
@@ -78,11 +99,25 @@ private:
         int16_t weight;
     };
 
+    struct SightKey {
+        bool is_sight{false};
+        bool is_stealth_land_detector{false};
+        bool is_stealth_sea_detector{false};
+        uint16_t team{0};
+        Point position;
+        int32_t scan{0};
+        int32_t next_turn_scan{0};
+
+        bool operator==(const SightKey& other) const = default;
+    };
+
     struct SourceKey {
         bool is_source{false};
         bool is_air{false};
         bool is_move_and_fire{false};
+        bool is_clipped{false};
         ResourceID unit_type{INVALID_ID};
+        uint16_t team{0};
         Point position;
         int32_t widening{0};
         int32_t attack{0};
@@ -98,9 +133,17 @@ private:
 
     struct Source {
         SmartPointer<SpottedUnit> record;
+        SightKey sight_key;
         SourceKey key;
         std::vector<Run> runs;
         uint32_t pass{0};
+    };
+
+    struct Bounds {
+        int32_t first_x{INT32_MAX};
+        int32_t first_y{INT32_MAX};
+        int32_t last_x{INT32_MIN};
+        int32_t last_y{INT32_MIN};
     };
 
     int32_t width{0};
@@ -112,24 +155,37 @@ private:
     uint32_t pass{0};
     std::vector<uint8_t> water_cells;
     std::array<Bucket, BUCKET_COUNT> buckets;
+    std::array<std::vector<int16_t>, SIGHT_PLANE_COUNT> sight_planes;
+    std::array<std::vector<int16_t>, DETECTION_PLANE_COUNT> detection_planes;
+    std::array<Bounds, PLAYER_TEAM_MAX> sight_changes;
     std::unordered_map<SpottedUnit*, Source> sources;
     std::vector<SpottedUnit*> visible_records;
 
     void Allocate();
     void Reconcile(const SmartList<SpottedUnit>& records);
-    void RefreshVisible();
+    void RefreshVisible(const SmartList<SpottedUnit>& records);
+    void UpdateSight(Source& source, const SightKey& key);
+    void UpdateFire(Source& source, const SourceKey& key);
+    void StampSight(const SightKey& key, int32_t weight);
+    void AddSightDisc(std::vector<int16_t>& plane, Point center, int32_t radius, int32_t weight);
+    std::vector<int16_t>& GetSightPlane(int32_t team, int32_t horizon);
+    std::vector<int16_t>& GetDetectionPlane(int32_t detection, int32_t horizon);
+    bool IsSightChanged() const;
+    bool IsSightChanged(const SourceKey& key) const;
+    bool IsDetected(int32_t gate, int32_t horizon, int32_t index) const;
     void Restamp(Source& source, const SourceKey& key);
     void Stamp(Source& source);
     void Unstamp(Source& source);
     void AddDisc(Source& source, int32_t target_class, int32_t group, int32_t attack, int32_t radius, int32_t weight,
-                 bool is_water_only);
+                 bool is_water_only, const int16_t* sight);
     void AddRun(Source& source, uint16_t bucket, int32_t grid_x, int32_t grid_y_first, int32_t grid_y_last,
                 int32_t weight);
     uint16_t FindBucket(int32_t target_class, int32_t group, int32_t attack);
     void MergeBucket(uint16_t from, uint16_t to);
     int32_t SumGroup(int32_t target_class, int32_t group, int32_t index, int32_t armor) const;
 
-    static SourceKey MakeKey(const SpottedUnit& record);
+    static SightKey MakeSightKey(const SpottedUnit& record);
+    static SourceKey MakeKey(const SpottedUnit& record, const SightKey& sight_key);
 };
 
 void ThreatModel_BeginTick();

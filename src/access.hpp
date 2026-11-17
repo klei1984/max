@@ -47,6 +47,8 @@ bool Access_FindReachableSpot(ResourceID unit_type, UnitInfo* unit, int16_t* gri
                               int32_t exclusion_zone, int32_t mode);
 uint32_t Access_GetAttackTargetGroup(UnitInfo* unit);
 bool Access_IsVisibleOnHeatMap(UnitInfo* const unit, const uint16_t team);
+bool Access_IsStealthSeaDetector(ResourceID unit_type);
+bool Access_IsStealthLandDetector(ResourceID unit_type);
 uint32_t Access_UpdateMapStatusAddUnit(UnitInfo* unit, int32_t grid_x, int32_t grid_y);
 void Access_UpdateMapStatusRemoveUnit(UnitInfo* unit, int32_t grid_x, int32_t grid_y);
 void Access_DrawUnit(UnitInfo* unit);

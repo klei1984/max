@@ -27,6 +27,7 @@
 #include "access.hpp"
 #include "game_manager.hpp"
 #include "resource_manager.hpp"
+#include "units_manager.hpp"
 #include "world.hpp"
 
 static const ResourceID ThreatModel_ClassTypes[ThreatModel::CLASS_COUNT] = {TANK, CLNTRANS, FIGHTER, SUBMARNE};
@@ -35,6 +36,17 @@ static uint32_t ThreatModel_Tick;
 
 // visible enemies may have moved, fired or been hit since the last tick
 void ThreatModel_BeginTick() { ++ThreatModel_Tick; }
+
+// the half height of a disc's column, as the threat maps count a disc's cells
+static int32_t ThreatModel_GetHalfHeight(int32_t radius, int32_t distance_x) {
+    int32_t result = radius;
+
+    while (result * result + distance_x * distance_x > radius * radius) {
+        --result;
+    }
+
+    return result;
+}
 
 ThreatModel::ThreatModel() {}
 
@@ -54,6 +66,18 @@ void ThreatModel::Reset() {
         bucket.shots.clear();
         bucket.shots.shrink_to_fit();
     }
+
+    for (auto& plane : sight_planes) {
+        plane.clear();
+        plane.shrink_to_fit();
+    }
+
+    for (auto& plane : detection_planes) {
+        plane.clear();
+        plane.shrink_to_fit();
+    }
+
+    sight_changes.fill(Bounds());
 }
 
 // the map's size and the water and coast cells, the only ones submarines and corvettes fire at
@@ -83,6 +107,8 @@ void ThreatModel::Update(const SmartList<SpottedUnit>& records, uint32_t epoch) 
         Allocate();
     }
 
+    sight_changes.fill(Bounds());
+
     if (!is_built || built_epoch != epoch || built_turn != GameManager_TurnCounter) {
         Reconcile(records);
 
@@ -92,12 +118,13 @@ void ThreatModel::Update(const SmartList<SpottedUnit>& records, uint32_t epoch) 
         built_tick = ThreatModel_Tick;
 
     } else if (built_tick != ThreatModel_Tick) {
-        RefreshVisible();
+        RefreshVisible(records);
 
         built_tick = ThreatModel_Tick;
     }
 }
 
+// sight first, since the fire of a clipped source follows its team's sight
 void ThreatModel::Reconcile(const SmartList<SpottedUnit>& records) {
     ++pass;
 
@@ -114,11 +141,7 @@ void ThreatModel::Reconcile(const SmartList<SpottedUnit>& records) {
 
         source.pass = pass;
 
-        const SourceKey key = MakeKey(*record);
-
-        if (is_new || !(key == source.key)) {
-            Restamp(source, key);
-        }
+        UpdateSight(source, MakeSightKey(*record));
 
         if (record->IsVisible()) {
             visible_records.push_back(record);
@@ -128,6 +151,7 @@ void ThreatModel::Reconcile(const SmartList<SpottedUnit>& records) {
     for (auto it = sources.begin(); it != sources.end();) {
         if (it->second.pass != pass) {
             Unstamp(it->second);
+            UpdateSight(it->second, SightKey());
 
             it = sources.erase(it);
 
@@ -135,20 +159,188 @@ void ThreatModel::Reconcile(const SmartList<SpottedUnit>& records) {
             ++it;
         }
     }
+
+    for (auto it = records.Begin(), it_end = records.End(); it != it_end; ++it) {
+        Source& source = sources.find(it->Get())->second;
+        const SourceKey key = MakeKey(*it->Get(), source.sight_key);
+
+        UpdateFire(source, key);
+    }
 }
 
-void ThreatModel::RefreshVisible() {
+// a record in sight changes its sight and fire; a changed sight also reaches the clipped sources of its team
+void ThreatModel::RefreshVisible(const SmartList<SpottedUnit>& records) {
     for (SpottedUnit* const record : visible_records) {
         auto entry = sources.find(record);
 
         if (entry != sources.end()) {
-            const SourceKey key = MakeKey(*record);
+            UpdateSight(entry->second, MakeSightKey(*record));
+        }
+    }
 
-            if (!(key == entry->second.key)) {
-                Restamp(entry->second, key);
+    if (IsSightChanged()) {
+        for (auto it = records.Begin(), it_end = records.End(); it != it_end; ++it) {
+            SpottedUnit* const record = it->Get();
+            auto entry = sources.find(record);
+
+            if (entry != sources.end()) {
+                Source& source = entry->second;
+                const SourceKey key = record->IsVisible() ? MakeKey(*record, source.sight_key) : source.key;
+
+                UpdateFire(source, key);
+            }
+        }
+
+    } else {
+        for (SpottedUnit* const record : visible_records) {
+            auto entry = sources.find(record);
+
+            if (entry != sources.end()) {
+                const SourceKey key = MakeKey(*record, entry->second.sight_key);
+
+                UpdateFire(entry->second, key);
             }
         }
     }
+}
+
+void ThreatModel::UpdateSight(Source& source, const SightKey& key) {
+    if (!(key == source.sight_key)) {
+        StampSight(source.sight_key, -1);
+
+        source.sight_key = key;
+
+        StampSight(key, 1);
+    }
+}
+
+void ThreatModel::UpdateFire(Source& source, const SourceKey& key) {
+    if (!(key == source.key) || (key.is_clipped && IsSightChanged(key))) {
+        Restamp(source, key);
+    }
+}
+
+// a record counts for its team's sight while the team knows it active, as the heat maps count a unit's scan
+ThreatModel::SightKey ThreatModel::MakeSightKey(const SpottedUnit& record) {
+    SightKey key;
+    UnitValues* const values = record.GetValues();
+    const uint16_t team = record.GetUnitTeam();
+
+    if (values && team < PLAYER_TEAM_MAX && UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE &&
+        (record.GetUnitFlags() & SELECTABLE) && record.GetHits() > 0 && !record.IsIdle() && !record.IsDisabled()) {
+        const ResourceID unit_type = record.GetUnitType();
+
+        key.is_sight = true;
+        key.is_stealth_land_detector = Access_IsStealthLandDetector(unit_type);
+        key.is_stealth_sea_detector = Access_IsStealthSeaDetector(unit_type);
+        key.team = team;
+        key.position = record.GetLastPosition();
+        key.scan = values->GetAttribute(ATTRIB_SCAN) + record.GetAreaRadius();
+        key.next_turn_scan = key.scan + values->GetAttribute(ATTRIB_SPEED);
+    }
+
+    return key;
+}
+
+// the record's scan now and after a turn's move, on its team's sight and on the detection planes it adds to
+void ThreatModel::StampSight(const SightKey& key, int32_t weight) {
+    if (key.is_sight) {
+        Bounds& bounds = sight_changes[key.team];
+
+        for (int32_t horizon = 0; horizon < HORIZON_COUNT; ++horizon) {
+            const int32_t radius = horizon == HORIZON_NOW ? key.scan : key.next_turn_scan;
+
+            AddSightDisc(GetSightPlane(key.team, horizon), key.position, radius, weight);
+
+            if (key.is_stealth_land_detector) {
+                AddSightDisc(GetDetectionPlane(DETECTION_STEALTH_LAND, horizon), key.position, radius, weight);
+            }
+
+            if (key.is_stealth_sea_detector) {
+                AddSightDisc(GetDetectionPlane(DETECTION_STEALTH_SEA, horizon), key.position, radius, weight);
+            }
+        }
+
+        bounds.first_x = std::min(bounds.first_x, key.position.x - key.next_turn_scan);
+        bounds.first_y = std::min(bounds.first_y, key.position.y - key.next_turn_scan);
+        bounds.last_x = std::max(bounds.last_x, key.position.x + key.next_turn_scan);
+        bounds.last_y = std::max(bounds.last_y, key.position.y + key.next_turn_scan);
+    }
+}
+
+void ThreatModel::AddSightDisc(std::vector<int16_t>& plane, Point center, int32_t radius, int32_t weight) {
+    const int32_t first_x = std::max(center.x - radius, 0);
+    const int32_t last_x = std::min(center.x + radius, width - 1);
+
+    for (int32_t grid_x = first_x; grid_x <= last_x; ++grid_x) {
+        const int32_t half_height = ThreatModel_GetHalfHeight(radius, grid_x - center.x);
+        const int32_t first_y = std::max(center.y - half_height, 0);
+        const int32_t last_y = std::min(center.y + half_height, height - 1);
+        int16_t* const column = &plane[grid_x * height];
+
+        for (int32_t grid_y = first_y; grid_y <= last_y; ++grid_y) {
+            column[grid_y] += weight;
+        }
+    }
+}
+
+std::vector<int16_t>& ThreatModel::GetSightPlane(int32_t team, int32_t horizon) {
+    std::vector<int16_t>& plane = sight_planes[team * HORIZON_COUNT + horizon];
+
+    if (plane.empty()) {
+        plane.assign(width * height, 0);
+    }
+
+    return plane;
+}
+
+std::vector<int16_t>& ThreatModel::GetDetectionPlane(int32_t detection, int32_t horizon) {
+    std::vector<int16_t>& plane = detection_planes[detection * HORIZON_COUNT + horizon];
+
+    if (plane.empty()) {
+        plane.assign(width * height, 0);
+    }
+
+    return plane;
+}
+
+bool ThreatModel::IsSightChanged() const {
+    bool result = false;
+
+    for (const Bounds& bounds : sight_changes) {
+        if (bounds.first_x <= bounds.last_x) {
+            result = true;
+            break;
+        }
+    }
+
+    return result;
+}
+
+// the sight of the source's team changed within the source's footprint in this update
+bool ThreatModel::IsSightChanged(const SourceKey& key) const {
+    const Bounds& bounds = sight_changes[key.team];
+    const int32_t radius = key.range + key.widening + key.blast_radius + key.speed;
+
+    return bounds.first_x <= key.position.x + radius && bounds.last_x >= key.position.x - radius &&
+           bounds.first_y <= key.position.y + radius && bounds.last_y >= key.position.y - radius;
+}
+
+// a stealthy unit on the cell is thought detected by an enemy at the horizon
+bool ThreatModel::IsDetected(int32_t gate, int32_t horizon, int32_t index) const {
+    bool result;
+
+    if (gate == GATE_NONE) {
+        result = true;
+
+    } else {
+        const int32_t detection = gate == GATE_STEALTH_LAND ? DETECTION_STEALTH_LAND : DETECTION_STEALTH_SEA;
+        const std::vector<int16_t>& plane = detection_planes[detection * HORIZON_COUNT + horizon];
+
+        result = !plane.empty() && plane[index] > 0;
+    }
+
+    return result;
 }
 
 void ThreatModel::Restamp(Source& source, const SourceKey& key) {
@@ -161,8 +353,9 @@ void ThreatModel::Restamp(Source& source, const SourceKey& key) {
     }
 }
 
-// a record is a source when the team knows it armed and able to fire, by the rules of the threat maps
-ThreatModel::SourceKey ThreatModel::MakeKey(const SpottedUnit& record) {
+// a record is a source when the team knows it armed and able to fire, by the rules of the threat maps; a source that
+// reaches beyond its own scan is clipped to its team's sight
+ThreatModel::SourceKey ThreatModel::MakeKey(const SpottedUnit& record, const SightKey& sight_key) {
     SourceKey key;
     const ResourceID unit_type = record.GetUnitType();
     UnitValues* const values = record.GetValues();
@@ -175,6 +368,7 @@ ThreatModel::SourceKey ThreatModel::MakeKey(const SpottedUnit& record) {
         key.is_air = (record.GetUnitFlags() & MOBILE_AIR_UNIT) != 0;
         key.is_move_and_fire = values->GetAttribute(ATTRIB_MOVE_AND_FIRE) != 0;
         key.unit_type = unit_type;
+        key.team = record.GetUnitTeam();
         key.position = record.GetLastPosition();
         key.widening = record.GetAreaRadius();
         key.attack = values->GetAttribute(ATTRIB_ATTACK);
@@ -184,6 +378,7 @@ ThreatModel::SourceKey ThreatModel::MakeKey(const SpottedUnit& record) {
         key.speed = values->GetAttribute(ATTRIB_SPEED);
         key.shots = record.GetShots();
         key.ammo = record.GetAmmo();
+        key.is_clipped = !sight_key.is_sight || key.range + key.blast_radius > values->GetAttribute(ATTRIB_SCAN);
     }
 
     return key;
@@ -207,7 +402,8 @@ static int32_t ThreatModel_GetShotsAfterMove(bool is_move_and_fire, int32_t roun
     return result;
 }
 
-// the source's reaction fire, next turn's direct fire and next turn's fire after an approach, for each class it can hit
+// the source's reaction fire, next turn's direct fire and next turn's fire after an approach, for each class it can hit;
+// fire at aircraft is not clipped, as their threat maps keep every known threat
 void ThreatModel::Stamp(Source& source) {
     const SourceKey& key = source.key;
     const bool is_water_only = key.unit_type == SUBMARNE || key.unit_type == CORVETTE;
@@ -216,9 +412,18 @@ void ThreatModel::Stamp(Source& source) {
     const int32_t reaction_shots = std::min(key.shots, key.ammo);
     const int32_t turn_shots = std::min(key.rounds, std::max(0, key.ammo - reaction_shots));
     const int32_t approach_group = key.is_air ? GROUP_APPROACH_AIR : GROUP_APPROACH_GROUND;
+    const int16_t* now_sight = nullptr;
+    const int16_t* next_turn_sight = nullptr;
+
+    if (key.is_clipped) {
+        now_sight = GetSightPlane(key.team, HORIZON_NOW).data();
+        next_turn_sight = GetSightPlane(key.team, HORIZON_NEXT_TURN).data();
+    }
 
     for (int32_t target_class = 0; target_class < CLASS_COUNT; ++target_class) {
         if (Access_IsValidAttackTargetType(key.unit_type, ThreatModel_ClassTypes[target_class])) {
+            const int16_t* const reaction_sight = target_class == CLASS_AIR ? nullptr : now_sight;
+            const int16_t* const turn_sight = target_class == CLASS_AIR ? nullptr : next_turn_sight;
             int32_t attack = key.attack;
 
             if (target_class == CLASS_SUBMARINE && (key.unit_type == BOMBER || key.unit_type == ALNPLANE)) {
@@ -227,8 +432,8 @@ void ThreatModel::Stamp(Source& source) {
 
             attack = std::max(attack, 1);
 
-            AddDisc(source, target_class, GROUP_REACTION, attack, range, reaction_shots, is_water_only);
-            AddDisc(source, target_class, GROUP_DIRECT, attack, reach, turn_shots, is_water_only);
+            AddDisc(source, target_class, GROUP_REACTION, attack, range, reaction_shots, is_water_only, reaction_sight);
+            AddDisc(source, target_class, GROUP_DIRECT, attack, reach, turn_shots, is_water_only, turn_sight);
 
             if (turn_shots > 0 && key.speed > 0) {
                 const int32_t first_shots =
@@ -241,10 +446,10 @@ void ThreatModel::Stamp(Source& source) {
                                                                              key.speed, turn_shots, moved + 1);
 
                     AddDisc(source, target_class, approach_group, attack, reach + moved, shots - next_shots,
-                            is_water_only);
+                            is_water_only, turn_sight);
                 }
 
-                AddDisc(source, target_class, approach_group, attack, reach, -first_shots, is_water_only);
+                AddDisc(source, target_class, approach_group, attack, reach, -first_shots, is_water_only, turn_sight);
             }
         }
     }
@@ -267,9 +472,9 @@ void ThreatModel::Unstamp(Source& source) {
     source.runs.clear();
 }
 
-// the cells within the radius, as the threat maps count them
+// the cells within the radius, as the threat maps count them, limited to water or to the given sight when asked
 void ThreatModel::AddDisc(Source& source, int32_t target_class, int32_t group, int32_t attack, int32_t radius,
-                          int32_t weight, bool is_water_only) {
+                          int32_t weight, bool is_water_only, const int16_t* sight) {
     if (weight != 0 && radius >= 0) {
         const uint16_t bucket = FindBucket(target_class, group, attack);
         const Point center = source.key.position;
@@ -277,26 +482,22 @@ void ThreatModel::AddDisc(Source& source, int32_t target_class, int32_t group, i
         const int32_t last_x = std::min(center.x + radius, width - 1);
 
         for (int32_t grid_x = first_x; grid_x <= last_x; ++grid_x) {
-            const int32_t distance_x = grid_x - center.x;
-            int32_t half_height = radius;
-
-            while (half_height * half_height + distance_x * distance_x > radius * radius) {
-                --half_height;
-            }
-
+            const int32_t half_height = ThreatModel_GetHalfHeight(radius, grid_x - center.x);
             const int32_t first_y = std::max(center.y - half_height, 0);
             const int32_t last_y = std::min(center.y + half_height, height - 1);
 
-            if (is_water_only) {
+            if (is_water_only || sight) {
+                const int32_t column = grid_x * height;
                 int32_t run_y = -1;
 
                 for (int32_t grid_y = first_y; grid_y <= last_y + 1; ++grid_y) {
-                    const bool is_water = grid_y <= last_y && water_cells[grid_x * height + grid_y];
+                    const bool is_covered = grid_y <= last_y && (!is_water_only || water_cells[column + grid_y]) &&
+                                            (!sight || sight[column + grid_y] > 0);
 
-                    if (is_water && run_y < 0) {
+                    if (is_covered && run_y < 0) {
                         run_y = grid_y;
 
-                    } else if (!is_water && run_y >= 0) {
+                    } else if (!is_covered && run_y >= 0) {
                         AddRun(source, bucket, grid_x, run_y, grid_y - 1, weight);
 
                         run_y = -1;
@@ -306,6 +507,10 @@ void ThreatModel::AddDisc(Source& source, int32_t target_class, int32_t group, i
             } else if (first_y <= last_y) {
                 AddRun(source, bucket, grid_x, first_y, last_y, weight);
             }
+        }
+
+        if (buckets[bucket].users == 0) {
+            buckets[bucket].attack = 0;
         }
     }
 }
@@ -434,17 +639,19 @@ int32_t ThreatModel::SumGroup(int32_t target_class, int32_t group, int32_t index
 }
 
 // the damage a unit of the target class and armor can take on the site at the caution level; own support offsets only
-// the approach
-int32_t ThreatModel::GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level,
+// the approach, and the gate keeps fire at a stealthy unit to where an enemy is thought to detect it
+int32_t ThreatModel::GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level, int32_t gate,
                                int32_t ground_support, int32_t air_support) const {
     int32_t result = 0;
 
     if (is_built && site.x >= 0 && site.x < width && site.y >= 0 && site.y < height) {
         const int32_t index = site.x * height + site.y;
 
-        result = SumGroup(target_class, GROUP_REACTION, index, armor);
+        if (IsDetected(gate, HORIZON_NOW, index)) {
+            result = SumGroup(target_class, GROUP_REACTION, index, armor);
+        }
 
-        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
+        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE && IsDetected(gate, HORIZON_NEXT_TURN, index)) {
             result += SumGroup(target_class, GROUP_DIRECT, index, armor);
             result += std::max(0, SumGroup(target_class, GROUP_APPROACH_GROUND, index, armor) - ground_support);
             result += std::max(0, SumGroup(target_class, GROUP_APPROACH_AIR, index, armor) - air_support);
