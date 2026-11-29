@@ -87,6 +87,17 @@ class TaskMove : public Task {
     uint32_t FindStop(Point start, const std::vector<Point>& cells, uint32_t begin, int32_t speed,
                       int32_t move_fraction, int16_t** damage_potential_map, int32_t unit_hits, bool* has_speed);
 
+    /* The number of cells from start along the cells that the passenger walks this turn: to the farthest safe cell in
+     * reach, and one cell more when speed is left there and that cell is safe.
+     */
+    uint32_t FindTurnStop(Point start, const std::vector<Point>& cells, int16_t** damage_potential_map,
+                          int32_t unit_hits);
+
+    /* The path cut at the passenger's stop of this turn when it crosses a dangerous cell, null when the walk waits
+     * for a full turn. The waypoint follows the cut.
+     */
+    GroundPath* CutAtTurnStop(GroundPath* path);
+
     /* The number of cells of a walk from start along the cells that ends every turn on a safe cell, the cell count
      * when the walk is safe; stops gets the number of cells walked by the end of each turn when a cell is dangerous.
      */
@@ -103,13 +114,26 @@ class TaskMove : public Task {
      */
     bool AreStopsSafe(Point site, GroundPath* path, int32_t caution, std::vector<Point>* blocks);
 
-    /* Whether the full path searches of the move close only the cells a walk may not pass.
+    /* Whether the path searches of the move close only the cells a walk may not pass.
      */
     bool IsStopCellSearch() const;
 
     /* Searches the full path to the destination at the caution level.
      */
     void RequestFullPath(int32_t caution, bool stop_cells_only);
+
+    /* Searches a detour of one turn's movement to the waypoint around the units of the passenger's class.
+     */
+    void RequestDirectPath(bool stop_cells_only);
+
+    /* Searches a detour of one turn's movement to the waypoint around the enemy units of the passenger's class.
+     */
+    void RequestAlternatePath(bool stop_cells_only);
+
+    /* Whether the walk along a detour from site stops on safe cells only; a detour that a search found around every
+     * dangerous cell does.
+     */
+    bool IsDetourSafe(PathRequest* request, Point site, GroundPath* path);
 
     /* Marks for the transporter the stretches of the cells after site that the passenger cannot walk across safely.
      */

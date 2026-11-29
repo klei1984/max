@@ -300,17 +300,7 @@ bool TaskMove::Execute(UnitInfo& unit) {
                                 } else if (!zone) {
                                     AILOG_LOG(log, "Find Direct path.");
 
-                                    PathRequest* request = new (std::nothrow) TaskPathRequest(
-                                        &*passenger, AccessModifier_SameClassBlocks, passenger_waypoint);
-
-                                    request->SetMaxCost(passenger->GetBaseValues()->GetAttribute(ATTRIB_SPEED) * 4);
-                                    request->SetCautionLevel(caution_level);
-                                    request->SetOptimizeFlag(caution_level > CAUTION_LEVEL_NONE);
-
-                                    SmartPointer<Task> find_path(new (std::nothrow) TaskFindPath(
-                                        this, request, &DirectPathResultCallback, &PathCancelCallback));
-
-                                    TaskManager.AppendTask(*find_path);
+                                    RequestDirectPath(IsStopCellSearch());
 
                                     result = true;
 
@@ -725,7 +715,12 @@ void TaskMove::DirectPathResultCallback(Task* task, PathRequest* path_request, P
     AILOG(log, "Direct path result.");
 
     if (move == dynamic_cast<TaskMove*>(move->passenger->GetTask())) {
-        if (path) {
+        if (path && !move->IsDetourSafe(path_request, destination, path)) {
+            AILOG_LOG(log, "Search the detour again around every dangerous cell.");
+
+            move->RequestDirectPath(false);
+
+        } else if (path) {
             if (move->caution_level > CAUTION_LEVEL_NONE && (move->passenger->flags & MOBILE_AIR_UNIT)) {
                 AILOG_LOG(log, "Adjusting path.");
 
@@ -744,16 +739,7 @@ void TaskMove::DirectPathResultCallback(Task* task, PathRequest* path_request, P
         } else {
             AILOG_LOG(log, "Looking for alternate path.");
 
-            PathRequest* request = new (std::nothrow)
-                TaskPathRequest(&*move->passenger, AccessModifier_EnemySameClassBlocks, move->passenger_waypoint);
-
-            request->SetMaxCost(move->passenger->GetBaseValues()->GetAttribute(ATTRIB_SPEED) * 4);
-            request->SetCautionLevel(move->caution_level);
-
-            SmartPointer<Task> find_path(
-                new (std::nothrow) TaskFindPath(&*move, request, &BlockedPathResultCallback, &PathCancelCallback));
-
-            TaskManager.AppendTask(*find_path);
+            move->RequestAlternatePath(move->IsStopCellSearch());
         }
 
     } else {
@@ -768,7 +754,12 @@ void TaskMove::BlockedPathResultCallback(Task* task, PathRequest* path_request, 
     AILOG(log, "Blocked path result.");
 
     if (move == dynamic_cast<TaskMove*>(move->passenger->GetTask())) {
-        if (path) {
+        if (path && !move->IsDetourSafe(path_request, destination, path)) {
+            AILOG_LOG(log, "Search the detour again around every dangerous cell.");
+
+            move->RequestAlternatePath(false);
+
+        } else if (path) {
             SmartPointer<UnitInfo> unit;
             SmartObjectArray<PathStep> steps = path->GetSteps();
             bool flag = false;
@@ -1465,14 +1456,8 @@ int32_t TaskMove::FindWaypoint() {
 int32_t TaskMove::FindWalkWaypoint(int16_t** damage_potential_map, int32_t unit_hits) {
     const std::vector<Point> cells = GetPlannedCells();
     const Point position(passenger->grid_x, passenger->grid_y);
-    bool has_speed;
-    uint32_t stop = FindStop(position, cells, 0, passenger->speed, passenger->move_fraction, damage_potential_map,
-                             unit_hits, &has_speed);
+    const uint32_t stop = FindTurnStop(position, cells, damage_potential_map, unit_hits);
     int32_t result;
-
-    if (stop < cells.size() && has_speed && damage_potential_map[cells[stop].x][cells[stop].y] < unit_hits) {
-        ++stop;
-    }
 
     if (stop == 0) {
         AILOG(log, "Wait at [{},{}] for a full turn, [{},{}] is too dangerous.", position.x + 1, position.y + 1,
@@ -1556,6 +1541,68 @@ uint32_t TaskMove::FindStop(Point start, const std::vector<Point>& cells, uint32
     }
 
     return stop;
+}
+
+uint32_t TaskMove::FindTurnStop(Point start, const std::vector<Point>& cells, int16_t** damage_potential_map,
+                                int32_t unit_hits) {
+    bool has_speed;
+    uint32_t stop = FindStop(start, cells, 0, passenger->speed, passenger->move_fraction, damage_potential_map,
+                             unit_hits, &has_speed);
+
+    if (stop < cells.size() && has_speed && damage_potential_map[cells[stop].x][cells[stop].y] < unit_hits) {
+        ++stop;
+    }
+
+    return stop;
+}
+
+GroundPath* TaskMove::CutAtTurnStop(GroundPath* path) {
+    int32_t unit_hits;
+    int16_t** damage_potential_map = GetWalkDamageMap(&unit_hits);
+    GroundPath* result = path;
+
+    if (damage_potential_map) {
+        SmartObjectArray<PathStep> steps = path->GetSteps();
+        const Point position(passenger->grid_x, passenger->grid_y);
+        std::vector<Point> cells;
+        Point site = position;
+        bool is_dangerous = false;
+
+        for (uint32_t i = 0; i < steps.GetCount(); ++i) {
+            site.x += steps[i]->x;
+            site.y += steps[i]->y;
+
+            cells.push_back(site);
+
+            if (damage_potential_map[site.x][site.y] >= unit_hits) {
+                is_dangerous = true;
+            }
+        }
+
+        if (is_dangerous) {
+            const uint32_t stop = FindTurnStop(position, cells, damage_potential_map, unit_hits);
+
+            if (stop == 0) {
+                AILOG(log, "Wait at [{},{}] for a full turn, [{},{}] is too dangerous.", position.x + 1,
+                      position.y + 1, cells[0].x + 1, cells[0].y + 1);
+
+                result = nullptr;
+
+            } else if (stop < cells.size()) {
+                AILOG(log, "Walk this turn to [{},{}].", cells[stop - 1].x + 1, cells[stop - 1].y + 1);
+
+                result = new (std::nothrow) GroundPath(cells[stop - 1].x, cells[stop - 1].y);
+
+                for (uint32_t i = 0; i < stop; ++i) {
+                    result->AddStep(steps[i]->x, steps[i]->y);
+                }
+
+                passenger_waypoint = cells[stop - 1];
+            }
+        }
+    }
+
+    return result;
 }
 
 uint32_t TaskMove::PlanWalk(Point start, const std::vector<Point>& cells, int32_t speed, int32_t move_fraction,
@@ -1696,6 +1743,47 @@ void TaskMove::RequestFullPath(int32_t caution, bool stop_cells_only) {
     TaskManager.AppendTask(*find_path);
 }
 
+void TaskMove::RequestDirectPath(bool stop_cells_only) {
+    PathRequest* request =
+        new (std::nothrow) TaskPathRequest(&*passenger, AccessModifier_SameClassBlocks, passenger_waypoint);
+
+    request->SetMaxCost(passenger->GetBaseValues()->GetAttribute(ATTRIB_SPEED) * 4);
+    request->SetCautionLevel(caution_level);
+    request->SetOptimizeFlag(caution_level > CAUTION_LEVEL_NONE);
+
+    if (stop_cells_only) {
+        request->SetStopCellsOnly(true);
+    }
+
+    SmartPointer<Task> find_path(new (std::nothrow)
+                                     TaskFindPath(this, request, &DirectPathResultCallback, &PathCancelCallback));
+
+    TaskManager.AppendTask(*find_path);
+}
+
+void TaskMove::RequestAlternatePath(bool stop_cells_only) {
+    PathRequest* request =
+        new (std::nothrow) TaskPathRequest(&*passenger, AccessModifier_EnemySameClassBlocks, passenger_waypoint);
+
+    request->SetMaxCost(passenger->GetBaseValues()->GetAttribute(ATTRIB_SPEED) * 4);
+    request->SetCautionLevel(caution_level);
+
+    if (stop_cells_only) {
+        request->SetStopCellsOnly(true);
+    }
+
+    SmartPointer<Task> find_path(new (std::nothrow)
+                                     TaskFindPath(this, request, &BlockedPathResultCallback, &PathCancelCallback));
+
+    TaskManager.AppendTask(*find_path);
+}
+
+bool TaskMove::IsDetourSafe(PathRequest* request, Point site, GroundPath* path) {
+    std::vector<Point> blocks;
+
+    return !request->IsStopCellsOnly() || AreStopsSafe(site, path, request->GetCautionLevel(), &blocks);
+}
+
 void TaskMove::CarryDangerousStretches(Point site, const std::vector<Point>& cells, std::vector<bool>& carried) {
     int32_t unit_hits;
     int16_t** damage_potential_map = GetWalkDamageMap(&unit_hits);
@@ -1749,6 +1837,14 @@ void TaskMove::CarryDangerousStretches(Point site, const std::vector<Point>& cel
 
 void TaskMove::MoveUnit(GroundPath* path) {
     if (passenger->IsReadyForOrders(this) && path && GameManager_IsActiveTurn(m_team)) {
+        SmartPointer<GroundPath> turn_path(CutAtTurnStop(path));
+
+        if (!turn_path) {
+            return;
+        }
+
+        path = &*turn_path;
+
         AILOG(log, "Moving unit to [{},{}].", passenger_waypoint.x + 1, passenger_waypoint.y + 1);
 
         if (caution_level > CAUTION_LEVEL_NONE && Task_ShouldReserveShot(&*passenger, passenger_waypoint)) {
