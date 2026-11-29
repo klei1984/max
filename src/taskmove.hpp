@@ -69,8 +69,34 @@ class TaskMove : public Task {
     void MoveAirUnit();
     bool IsPathClear();
     void FindCurrentLocation();
-    bool FindWaypoint();
+    int32_t FindWaypoint();
+    int32_t FindWalkWaypoint(int16_t** damage_potential_map, int32_t unit_hits);
     void MoveUnit(GroundPath* path);
+    std::vector<Point> GetPlannedCells() const;
+
+    /* The damage map that a walk of the passenger stops by, and the hits that make a cell too dangerous; null for an
+     * air unit and for a move that fears no damage.
+     */
+    int16_t** GetWalkDamageMap(int32_t* unit_hits);
+
+    /* Whether a walk of the passenger may pass the cell without stopping on it.
+     */
+    bool IsPassable(int16_t** damage_potential_map, int32_t unit_hits, Point site);
+
+    /* The number of cells to the farthest safe cell that one turn of a walk from start reaches along the cells from
+     * begin on; has_speed tells whether speed is left there.
+     */
+    uint32_t FindStop(Point start, const std::vector<Point>& cells, uint32_t begin, int32_t speed,
+                      int32_t move_fraction, int16_t** damage_potential_map, int32_t unit_hits, bool* has_speed);
+
+    /* Whether a walk from start along the cells can end every turn on a safe cell.
+     */
+    bool IsWalkSafe(Point start, const std::vector<Point>& cells, int32_t speed, int32_t move_fraction,
+                    int16_t** damage_potential_map, int32_t unit_hits);
+
+    /* Marks for the transporter the stretches of the cells after site that the passenger cannot walk across safely.
+     */
+    void CarryDangerousStretches(Point site, const std::vector<Point>& cells, std::vector<bool>& carried);
 
     static void PathResultCallback(Task* task, PathRequest* path_request, Point destination, GroundPath* path,
                                    uint8_t result);
