@@ -41,6 +41,7 @@ PathRequest::PathRequest(UnitInfo* unit, int32_t mode, Point point) : client(uni
     caution_level = 0;
     board_transport = 0;
     optimize = 1;
+    stop_cells_only = false;
 }
 
 PathRequest::~PathRequest() {}
@@ -92,6 +93,22 @@ void PathRequest::SetOptimizeFlag(bool value) {
 
     optimize = value;
 }
+
+void PathRequest::SetStopCellsOnly(bool value) {
+    AILOG(log, "Stop cells only: {}", value ? "True" : "False");
+
+    stop_cells_only = value;
+}
+
+bool PathRequest::IsStopCellsOnly() const { return stop_cells_only; }
+
+void PathRequest::SetBlockedCells(const std::vector<Point>& cells) {
+    AILOG(log, "Blocked cells: {}.", cells.size());
+
+    blocked_cells = cells;
+}
+
+const std::vector<Point>& PathRequest::GetBlockedCells() const { return blocked_cells; }
 
 void PathRequest::CreateTransport(ResourceID unit_type) {
     if (unit_type != INVALID_ID) {

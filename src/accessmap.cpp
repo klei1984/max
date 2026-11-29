@@ -195,6 +195,16 @@ void AccessMap::ApplyDamageMask(const int16_t* const* damage_potential_map, int3
     }
 }
 
+void AccessMap::ApplyPassMask(UnitInfo* unit, const int16_t* const* damage_potential_map, int32_t unit_hits) {
+    for (int32_t i = 0; i < m_size.x; ++i) {
+        for (int32_t j = 0; j < m_size.y; ++j) {
+            if (!AiPlayer_Teams[unit->team].IsPassable(damage_potential_map, unit_hits, Point(i, j))) {
+                (*this)(i, j) = 0;
+            }
+        }
+    }
+}
+
 void AccessMap::ProcessGroundCover(UnitInfo* unit, int32_t surface_type) {
     const uint16_t team = unit->team;
     const bool process_paved =
@@ -371,7 +381,7 @@ void AccessMap::ProcessSurface(UnitInfo* unit) {
     }
 }
 
-void AccessMap::Init(UnitInfo* unit, uint8_t flags, int32_t caution_level) {
+void AccessMap::Init(UnitInfo* unit, uint8_t flags, int32_t caution_level, bool stop_cells_only) {
     AILOG(log, "Mark cost map for {}.", ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
 
     if (unit->flags & MOBILE_AIR_UNIT) {
@@ -393,11 +403,11 @@ void AccessMap::Init(UnitInfo* unit, uint8_t flags, int32_t caution_level) {
     }
 
     if (caution_level > 0) {
-        ApplyCautionLevel(unit, caution_level);
+        ApplyCautionLevel(unit, caution_level, stop_cells_only);
     }
 }
 
-void AccessMap::ApplyCautionLevel(UnitInfo* unit, int32_t caution_level) {
+void AccessMap::ApplyCautionLevel(UnitInfo* unit, int32_t caution_level, bool stop_cells_only) {
     if (caution_level > 0) {
         if (UnitsManager_TeamInfo[unit->team].team_type == TEAM_TYPE_PLAYER) {
             ProcessDangers(unit);
@@ -420,7 +430,12 @@ void AccessMap::ApplyCautionLevel(UnitInfo* unit, int32_t caution_level) {
                     unit_hits = 1;
                 }
 
-                ApplyDamageMask(damage_potential_map, unit_hits);
+                if (stop_cells_only) {
+                    ApplyPassMask(unit, damage_potential_map, unit_hits);
+
+                } else {
+                    ApplyDamageMask(damage_potential_map, unit_hits);
+                }
             }
         }
     }

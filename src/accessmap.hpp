@@ -69,6 +69,9 @@ class AccessMap {
     // Blank out cells whose projected damage meets or exceeds the unit's hit points.
     void ApplyDamageMask(const int16_t* const* damage_potential_map, int32_t unit_hits);
 
+    // Blank out the cells that a walk of the unit may not pass.
+    void ApplyPassMask(UnitInfo* unit, const int16_t* const* damage_potential_map, int32_t unit_hits);
+
     // Process dangerous enemy units to mark their attack ranges.
     void ProcessDangers(UnitInfo* unit);
 
@@ -177,16 +180,18 @@ public:
      * \param unit The unit to build the access map for.
      * \param flags Access modifier flags.
      * \param caution_level Caution level for avoiding danger.
+     * \param stop_cells_only Danger closes only the cells a walk may not pass, as it counts where the walk stops.
      */
-    void Init(UnitInfo* unit, uint8_t flags, int32_t caution_level);
+    void Init(UnitInfo* unit, uint8_t flags, int32_t caution_level, bool stop_cells_only = false);
 
     /**
      * \brief Apply caution level to the access map, marking dangerous areas as impassable.
      *
      * \param unit The unit to consider for danger assessment.
      * \param caution_level The caution level to apply.
+     * \param stop_cells_only Danger closes only the cells a walk may not pass, as it counts where the walk stops.
      */
-    void ApplyCautionLevel(UnitInfo* unit, int32_t caution_level);
+    void ApplyCautionLevel(UnitInfo* unit, int32_t caution_level, bool stop_cells_only = false);
 };
 
 #endif /* ACCESSMAP_HPP */

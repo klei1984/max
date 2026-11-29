@@ -250,7 +250,11 @@ bool PathsManager::BuildAccessMap(UnitInfo* unit, PathRequest* request) {
         m_access_map = std::make_unique<AccessMap>(world);
     }
 
-    m_access_map->Init(unit, request->GetFlags(), request->GetCautionLevel());
+    m_access_map->Init(unit, request->GetFlags(), request->GetCautionLevel(), request->IsStopCellsOnly());
+
+    for (const Point& cell : request->GetBlockedCells()) {
+        (*m_access_map)(cell.x, cell.y) = 0;
+    }
 
     if (request->GetTransporter()) {
         AccessMap local_access_map(world);

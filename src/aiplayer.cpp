@@ -3637,6 +3637,32 @@ int8_t AiPlayer::GetMineMapEntry(Point site) {
     return result;
 }
 
+bool AiPlayer::IsPassable(const int16_t* const* damage_potential_map, int32_t unit_hits, Point site) {
+    return damage_potential_map[site.x][site.y] < unit_hits || GetMineMapEntry(site) <= 0;
+}
+
+int32_t AiPlayer::FindRevealCell(UnitInfo* unit, const std::vector<Point>& cells) {
+    const int32_t scan = unit->GetBaseValues()->GetAttribute(ATTRIB_SCAN);
+    int32_t result = -1;
+
+    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
+        if (!(*it).IsArea() && !(*it).IsVisible() && IsAbleToAttack(*it, unit->GetUnitType())) {
+            const Point position = (*it).GetLastPosition();
+            const int32_t limit = (result >= 0) ? result : static_cast<int32_t>(cells.size());
+
+            for (int32_t i = 0; i < limit; ++i) {
+                if (Access_GetSquaredDistance(cells[i], position) <= scan * scan) {
+                    result = i;
+
+                    break;
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
 void AiPlayer::FindMines(UnitInfo* unit) {
     if (mine_map) {
         Point position(unit->grid_x, unit->grid_y);

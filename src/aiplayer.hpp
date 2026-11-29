@@ -231,6 +231,17 @@ public:
     void UpdateMineMap(Point site);
     void MarkMineMapPoint(Point site);
     int8_t GetMineMapEntry(Point site);
+
+    /* Whether a walk may pass the site without stopping on it: fire hits a unit where its move ends, a mine as it
+     * enters the site.
+     */
+    bool IsPassable(const int16_t* const* damage_potential_map, int32_t unit_hits, Point site);
+
+    /* The index of the first of the cells from which the unit sees the last position of a recorded enemy out of sight
+     * that can attack it, where the unit halts on enemy sight; -1 when there is none.
+     */
+    int32_t FindRevealCell(UnitInfo* unit, const std::vector<Point>& cells);
+
     void FindMines(UnitInfo* unit);
     WeightTable GetExtendedWeightTable(const SpottedUnit& target, uint8_t flags);
     bool ShouldUpgradeUnit(UnitInfo* unit);

@@ -53,6 +53,8 @@ class TaskMove : public Task {
     bool is_optional;
     bool move_order_issued;
     uint8_t path_result;
+    uint8_t stop_cell_searches;
+    std::vector<Point> blocked_cells;
 
     void AttemptTransport();
     void AttemptTransportType(ResourceID unit_type);
@@ -79,20 +81,35 @@ class TaskMove : public Task {
      */
     int16_t** GetWalkDamageMap(int32_t* unit_hits);
 
-    /* Whether a walk of the passenger may pass the cell without stopping on it.
-     */
-    bool IsPassable(int16_t** damage_potential_map, int32_t unit_hits, Point site);
-
     /* The number of cells to the farthest safe cell that one turn of a walk from start reaches along the cells from
      * begin on; has_speed tells whether speed is left there.
      */
     uint32_t FindStop(Point start, const std::vector<Point>& cells, uint32_t begin, int32_t speed,
                       int32_t move_fraction, int16_t** damage_potential_map, int32_t unit_hits, bool* has_speed);
 
+    /* The number of cells of a walk from start along the cells that ends every turn on a safe cell, the cell count
+     * when the walk is safe; stops gets the number of cells walked by the end of each turn when a cell is dangerous.
+     */
+    uint32_t PlanWalk(Point start, const std::vector<Point>& cells, int32_t speed, int32_t move_fraction,
+                      int16_t** damage_potential_map, int32_t unit_hits, std::vector<uint32_t>* stops);
+
     /* Whether a walk from start along the cells can end every turn on a safe cell.
      */
     bool IsWalkSafe(Point start, const std::vector<Point>& cells, int32_t speed, int32_t move_fraction,
                     int16_t** damage_potential_map, int32_t unit_hits);
+
+    /* Whether the walk along the path from site stops on safe cells only: at the end of each turn and where it halts
+     * on enemy sight. Otherwise blocks gets the dangerous cells around the first unsafe stop.
+     */
+    bool AreStopsSafe(Point site, GroundPath* path, int32_t caution, std::vector<Point>* blocks);
+
+    /* Whether the full path searches of the move close only the cells a walk may not pass.
+     */
+    bool IsStopCellSearch() const;
+
+    /* Searches the full path to the destination at the caution level.
+     */
+    void RequestFullPath(int32_t caution, bool stop_cells_only);
 
     /* Marks for the transporter the stretches of the cells after site that the passenger cannot walk across safely.
      */

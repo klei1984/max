@@ -22,6 +22,8 @@
 #ifndef PATHREQUEST_HPP
 #define PATHREQUEST_HPP
 
+#include <vector>
+
 #include "unitinfo.hpp"
 
 class PathRequest : public SmartObject {
@@ -33,6 +35,8 @@ class PathRequest : public SmartObject {
     uint8_t caution_level;
     bool board_transport;
     bool optimize;
+    bool stop_cells_only;
+    std::vector<Point> blocked_cells;
 
     static void AssignGroundPath(UnitInfo* unit, GroundPath* path);
 
@@ -57,6 +61,16 @@ public:
     void SetCautionLevel(int32_t value);
     void SetBoardTransport(bool value);
     void SetOptimizeFlag(bool value);
+
+    /* The search closes only the cells that a walk may not pass, as danger counts where the walk stops.
+     */
+    void SetStopCellsOnly(bool value);
+    bool IsStopCellsOnly() const;
+
+    /* Cells the search treats as closed.
+     */
+    void SetBlockedCells(const std::vector<Point>& cells);
+    const std::vector<Point>& GetBlockedCells() const;
 
     void CreateTransport(ResourceID unit_type);
 
