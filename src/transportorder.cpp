@@ -105,7 +105,21 @@ Point TransportOrder::MatchClosestPosition(Point end_position, Point start_posit
 
 Point TransportOrder::MatchStartPosition(Point target) { return MatchClosestPosition(target, position); }
 
-void TransportOrder::UsePrecalculatedPath(TaskPathRequest* request) {
+void TransportOrder::UsePrecalculatedPath(TaskPathRequest* request, Point start) {
+    SmartObjectArray<PathStep> steps = path->GetSteps();
+    SmartPointer<GroundPath> stretch(new (std::nothrow) GroundPath(path->GetEndX(), path->GetEndY()));
+    Point path_position = position;
+    uint32_t index;
+
+    for (index = 0; path_position != start; ++index) {
+        path_position.x += steps[index]->x;
+        path_position.y += steps[index]->y;
+    }
+
+    for (; index < steps->GetCount(); ++index) {
+        stretch->AddStep(steps[index]->x, steps[index]->y);
+    }
+
     request->CreateTransport(unit_type);
-    request->Complete(position, &*path);
+    request->Complete(start, &*stretch);
 }

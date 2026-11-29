@@ -40,7 +40,10 @@ public:
     static int32_t DetermineCategory(ResourceID unit_type);
     Point MatchClosestPosition(Point target, Point current);
     Point MatchStartPosition(Point target);
-    void UsePrecalculatedPath(TaskPathRequest* request);
+
+    /* Completes the request with the stretch of the path from start, a cell of the path, to its end.
+     */
+    void UsePrecalculatedPath(TaskPathRequest* request, Point start);
 };
 
 #endif /* TRANSPORTORDER_HPP */

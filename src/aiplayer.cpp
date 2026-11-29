@@ -4053,6 +4053,7 @@ bool AiPlayer::MatchPath(TaskPathRequest* request) {
         TransportOrder* transport_order = nullptr;
         Point source;
         Point destination;
+        Point transport_source;
         int32_t minimum_distance2;
 
         for (auto it = transport_orders.Begin(), it_end = transport_orders.End(); it != it_end; ++it) {
@@ -4075,13 +4076,14 @@ bool AiPlayer::MatchPath(TaskPathRequest* request) {
                     if (!transport_order || distance1 + distance2 < minimum_distance2) {
                         transport_order = it->Get();
                         minimum_distance2 = distance1 + distance2;
+                        transport_source = source;
                     }
                 }
             }
         }
 
         if (transport_order) {
-            transport_order->UsePrecalculatedPath(request);
+            transport_order->UsePrecalculatedPath(request, transport_source);
 
             result = true;
 
