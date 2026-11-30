@@ -4200,6 +4200,7 @@ void UnitsManager_ProgressLoading(UnitInfo* unit) {
             parent->SetParent(unit);
 
             Hash_MapHash.Remove(&*parent);
+            parent->RemoveInTransitUnitFromMapHash();
 
             if (parent->GetOrder() != ORDER_DISABLE) {
                 parent->SetOrder(ORDER_AWAIT);
