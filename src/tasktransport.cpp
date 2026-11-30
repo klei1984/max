@@ -37,6 +37,7 @@ TaskTransport::TaskTransport(TaskMove* task_move_, ResourceID transporter)
     : Task(task_move_->GetTeam(), nullptr, task_move_->GetPriority()) {
     transporter_unit_type = transporter;
     task_move = task_move_;
+    waypoint = task_move_->GetTransporterWaypoint();
     move_tasks.PushBack(*task_move_);
     task_move_->GetPassenger()->AddDelayedTask(this);
 }
@@ -321,6 +322,61 @@ void TaskTransport::RemoveClient(TaskMove* move) {
     move_tasks.Remove(*move);
 }
 
+/* A client whose move ended leaves the transport. A transport left without a transporter and without clients keeps
+ * its request for a transporter until its turn start, as a client that leaves often comes back with a new move in
+ * the same turn.
+ */
+void TaskTransport::WithdrawClient(TaskMove* move) {
+    if (IsClient(move)) {
+        AILOG(log, "Transport: withdraw client {}.",
+              ResourceManager_GetUnit(move->GetPassenger()->GetUnitType()).GetSingularName().data());
+
+        if (task_move.Get() == move) {
+            waypoint = move->GetTransporterWaypoint();
+        }
+
+        RemoveClient(move);
+
+        if (task_move.Get() == move) {
+            task_move = nullptr;
+
+            if (unit_transporter) {
+                EndTransporterMoves();
+                Task_RemindMoveFinished(&*unit_transporter, true);
+            }
+        }
+
+        if (!unit_transporter && move_tasks.GetCount() == 0) {
+            AILOG_LOG(log, "Transport waits for a client until its turn start.");
+        }
+    }
+}
+
+/* Ends the moves that the transport gave its transporter. Task_RemoveMovementTasks() leaves alone the moves of an idle
+ * unit, but a transporter that rides in another transporter is idle too, and its move would come back to a transport
+ * without a current client.
+ */
+void TaskTransport::EndTransporterMoves() {
+    if (unit_transporter->GetOrder() == ORDER_IDLE) {
+        SmartList<Task> moves;
+
+        for (auto it = unit_transporter->GetTasks().Begin(), it_end = unit_transporter->GetTasks().End(); it != it_end;
+             ++it) {
+            if ((*it).GetType() == TaskType_TaskMove && (*it).GetParent() == this) {
+                moves.PushBack(*it);
+            }
+        }
+
+        for (auto it = moves.Begin(), it_end = moves.End(); it != it_end; ++it) {
+            unit_transporter->RemoveTask(it->Get(), false);
+            (*it).RemoveUnit(*unit_transporter);
+        }
+
+    } else {
+        Task_RemoveMovementTasks(&*unit_transporter);
+    }
+}
+
 void TaskTransport::MoveFinishedCallback1(Task* task, UnitInfo* unit, char result) {
     if (result == TASKMOVE_RESULT_SUCCESS) {
         Task_RemindMoveFinished(unit, unit->speed > 0);
@@ -409,6 +465,12 @@ Rect* TaskTransport::GetBounds(Rect* bounds) {
         bounds->uly = task_move->GetTransporterWaypoint().y;
         bounds->lrx = bounds->ulx + 1;
         bounds->lry = bounds->uly + 1;
+
+    } else {
+        bounds->ulx = waypoint.x;
+        bounds->uly = waypoint.y;
+        bounds->lrx = bounds->ulx + 1;
+        bounds->lry = bounds->uly + 1;
     }
 
     return bounds;
@@ -416,7 +478,9 @@ Rect* TaskTransport::GetBounds(Rect* bounds) {
 
 uint8_t TaskTransport::GetType() const { return TaskType_TaskTransport; }
 
-bool TaskTransport::IsNeeded() { return !unit_transporter && move_tasks.GetCount() > 0; }
+/* A transport without a transporter needs one, also while it waits for a client to come back.
+ */
+bool TaskTransport::IsNeeded() { return !unit_transporter; }
 
 void TaskTransport::AddUnit(UnitInfo& unit) {
     AILOG(log, "Transport: Add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
@@ -445,7 +509,19 @@ void TaskTransport::Init() {
     }
 }
 
-void TaskTransport::BeginTurn() { EndTurn(); }
+/* A transport that still has neither a transporter nor clients at its turn start ends together with its request for
+ * a transporter.
+ */
+void TaskTransport::BeginTurn() {
+    if (!unit_transporter && move_tasks.GetCount() == 0) {
+        AILOG(log, "Transport: no client came back, Transport Task Removed.");
+
+        RemoveSelf();
+
+    } else {
+        EndTurn();
+    }
+}
 
 void TaskTransport::ChildComplete(Task* task) {
     AILOG(log, "Transport: Child Complete: ");

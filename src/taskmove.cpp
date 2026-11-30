@@ -354,6 +354,8 @@ bool TaskMove::Execute(UnitInfo& unit) {
 }
 
 void TaskMove::RemoveSelf() {
+    LeaveTransport();
+
     if (passenger) {
         passenger->RemoveTask(this);
 
@@ -585,6 +587,8 @@ void TaskMove::Search(bool mode) {
 }
 
 void TaskMove::Finished(int32_t result) {
+    LeaveTransport();
+
     if (passenger) {
         const char* result_codes[] = {"success", "already in range", "blocked", "cancelled"};
 
@@ -607,6 +611,24 @@ void TaskMove::Finished(int32_t result) {
     m_parent = nullptr;
 
     TaskManager.RemoveTask(*this);
+}
+
+/* A move that ends leaves the transport task it is a client of.
+ */
+void TaskMove::LeaveTransport() {
+    if (passenger) {
+        SmartList<Task> transports;
+
+        for (auto it = passenger->delayed_tasks.Begin(), it_end = passenger->delayed_tasks.End(); it != it_end; ++it) {
+            if ((*it).GetType() == TaskType_TaskTransport) {
+                transports.PushBack(*it);
+            }
+        }
+
+        for (auto it = transports.Begin(), it_end = transports.End(); it != it_end; ++it) {
+            dynamic_cast<TaskTransport*>(it->Get())->WithdrawClient(this);
+        }
+    }
 }
 
 // the clear zone task stops clearing the squares of a zone that the move no longer waits for

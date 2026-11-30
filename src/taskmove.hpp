@@ -63,6 +63,7 @@ class TaskMove : public Task {
     void Search(bool mode);
     void Finished(int32_t result);
     void WithdrawZone();
+    void LeaveTransport();
     void ProcessPath(Point site, GroundPath* path);
     void RetryMove();
     void FindTransport(ResourceID unit_type);
