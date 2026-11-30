@@ -1804,7 +1804,9 @@ void UnitInfo::Move() {
         int32_t offset_x = ((x + distance_x - step_x) / GFX_MAP_TILE_SIZE) - grid_x;
         int32_t offset_y = ((y + distance_y - step_y) / GFX_MAP_TILE_SIZE) - grid_y;
 
-        if (offset_x || offset_y) {
+        const bool is_cell_changed = (step_x && step_y) ? (offset_x && offset_y) : (offset_x || offset_y);
+
+        if (is_cell_changed) {
             unit = MakeCopy();
 
             Hash_MapHash.Remove(this);
@@ -1815,7 +1817,7 @@ void UnitInfo::Move() {
 
         OffsetDrawZones(distance_x, distance_y);
 
-        if (offset_x || offset_y) {
+        if (is_cell_changed) {
             grid_x = x / GFX_MAP_TILE_SIZE;
             grid_y = y / GFX_MAP_TILE_SIZE;
 
