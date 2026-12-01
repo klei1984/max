@@ -24,8 +24,10 @@
 #include "access.hpp"
 #include "accessmap.hpp"
 #include "ai.hpp"
+#include "ailog.hpp"
 #include "aiplayer.hpp"
 #include "task_manager.hpp"
+#include "taskdefensereserve.hpp"
 #include "taskmove.hpp"
 #include "units_manager.hpp"
 #include "zonewalker.hpp"
@@ -37,6 +39,19 @@ TaskMoveHome::~TaskMoveHome() {}
 void TaskMoveHome::MoveFinishedCallback(Task* task, UnitInfo* unit, char result) {
     unit->RemoveTask(task, false);
     TaskManager.RemoveTask(*task);
+}
+
+/* The defense reserve whose member the unit is, or null for every other owner.
+ */
+TaskDefenseReserve* TaskMoveHome::GetDefenseReserve() {
+    Task* const parent = GetParent();
+    TaskDefenseReserve* result = nullptr;
+
+    if (parent && parent->GetType() == TaskType_TaskDefenseReserve) {
+        result = dynamic_cast<TaskDefenseReserve*>(parent);
+    }
+
+    return result;
 }
 
 void TaskMoveHome::PopulateTeamZones(AccessMap& map) {
@@ -57,6 +72,20 @@ void TaskMoveHome::PopulateTeamZones(AccessMap& map) {
                 for (site.y = bounds.uly; site.y < bounds.lry; ++site.y) {
                     map(site.x, site.y) = 1;
                 }
+            }
+        }
+    }
+}
+
+/* The cells next to the buildings of the member's defense area, where its turrets cover them.
+ */
+void TaskMoveHome::PopulateAreaZones(AccessMap& map, TaskDefenseReserve& reserve, int32_t area) {
+    Point site;
+
+    for (site.x = 0; site.x < ResourceManager_MapSize.x; ++site.x) {
+        for (site.y = 0; site.y < ResourceManager_MapSize.y; ++site.y) {
+            if (reserve.IsTurretRing(area, site)) {
+                map(site.x, site.y) = 1;
             }
         }
     }
@@ -110,6 +139,57 @@ void TaskMoveHome::PopulateOccupiedSites(AccessMap& map, SmartList<UnitInfo>* un
     }
 }
 
+/* Takes out the cells that other units of the unit's domain hold.
+ */
+void TaskMoveHome::ClearOccupiedSites(AccessMap& map) {
+    if (unit->flags & MOBILE_AIR_UNIT) {
+        PopulateOccupiedSites(map, &UnitsManager_MobileAirUnits);
+
+    } else {
+        PopulateOccupiedSites(map, &UnitsManager_MobileLandSeaUnits);
+        PopulateOccupiedSites(map, &UnitsManager_StationaryUnits);
+    }
+}
+
+/* The free, safe and reachable post of the member's area nearest the area's threats, and among equal ones the
+ * nearest to the unit.
+ */
+bool TaskMoveHome::FindPost(AccessMap& reachable, TaskDefenseReserve& reserve, int32_t area, Point& destination) {
+    AccessMap posts(ResourceManager_GetActiveWorld());
+    auto info_map = AiPlayer_Teams[m_team].GetInfoMap();
+    Point site;
+    int32_t best_score = 0;
+    int32_t minimum_distance = INT32_MAX;
+    bool result = false;
+
+    for (site.x = 0; site.x < ResourceManager_MapSize.x; ++site.x) {
+        for (site.y = 0; site.y < ResourceManager_MapSize.y; ++site.y) {
+            posts(site.x, site.y) = reserve.GetPostScore(area, site);
+        }
+    }
+
+    ClearOccupiedSites(posts);
+
+    for (site.x = 0; site.x < ResourceManager_MapSize.x; ++site.x) {
+        for (site.y = 0; site.y < ResourceManager_MapSize.y; ++site.y) {
+            const int32_t score = posts(site.x, site.y);
+
+            if (score > 0 && reachable(site.x, site.y) > 0 && !(info_map[site.x][site.y] & INFO_MAP_CLEAR_OUT_ZONE)) {
+                const int32_t distance = Access_GetApproximateDistance(unit->grid_x - site.x, unit->grid_y - site.y);
+
+                if (score > best_score || (score == best_score && distance < minimum_distance)) {
+                    best_score = score;
+                    minimum_distance = distance;
+                    destination = site;
+                    result = true;
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
 std::string TaskMoveHome::WriteStatusLog() const { return "Move back to complex"; }
 
 uint8_t TaskMoveHome::GetType() const { return TaskType_TaskMoveHome; }
@@ -127,29 +207,36 @@ void TaskMoveHome::EndTurn() {
     }
 }
 
+/* A member of the defense reserve stays anywhere inside its defense area, and otherwise goes to a post of the area
+ * or, if there is none, next to the area's buildings under their turret cover.
+ */
 bool TaskMoveHome::Execute(UnitInfo& unit_) {
     bool result;
 
     if (unit == unit_ && unit->IsReadyForOrders(this) && unit->speed > 0) {
+        TaskDefenseReserve* const reserve = GetDefenseReserve();
+        const int32_t area = reserve ? reserve->GetHomeArea(*unit) : -1;
         const World* world = ResourceManager_GetActiveWorld();
         AccessMap map1(world);
         AccessMap map2(world);
 
-        PopulateTeamZones(map1.GetMap());
+        if (area >= 0) {
+            PopulateAreaZones(map1.GetMap(), *reserve, area);
+
+        } else {
+            PopulateTeamZones(map1.GetMap());
+        }
 
         if (unit->flags & MOBILE_AIR_UNIT) {
             PopulateDefenses(map1.GetMap(), ANTIAIR);
-
-            PopulateOccupiedSites(map1.GetMap(), &UnitsManager_MobileAirUnits);
 
         } else {
             PopulateDefenses(map1.GetMap(), GUNTURRT);
             PopulateDefenses(map1.GetMap(), ARTYTRRT);
             PopulateDefenses(map1.GetMap(), ANTIMSSL);
-
-            PopulateOccupiedSites(map1.GetMap(), &UnitsManager_MobileLandSeaUnits);
-            PopulateOccupiedSites(map1.GetMap(), &UnitsManager_StationaryUnits);
         }
+
+        ClearOccupiedSites(map1.GetMap());
 
         {
             Point destination(unit->grid_x, unit->grid_y);
@@ -159,10 +246,12 @@ bool TaskMoveHome::Execute(UnitInfo& unit_) {
             int32_t maximum_safety = map1(unit->grid_x, unit->grid_y);
             int32_t distance;
             int32_t minimum_distance = 0;
+            const bool is_home = (area >= 0) ? reserve->IsInsideArea(area, destination) : maximum_safety > 0;
+            bool is_post = false;
 
             // a unit in its base zone stays put unless its cell is dangerous or wanted for construction, as moving
             // costs a unit that cannot move and fire its shots
-            if (maximum_safety > 0 && !(info_map[destination.x][destination.y] & INFO_MAP_CLEAR_OUT_ZONE) &&
+            if (is_home && !(info_map[destination.x][destination.y] & INFO_MAP_CLEAR_OUT_ZONE) &&
                 !Ai_IsDangerousLocation(&*unit, destination, CAUTION_LEVEL_AVOID_ALL_DAMAGE)) {
                 return false;
             }
@@ -173,18 +262,24 @@ bool TaskMoveHome::Execute(UnitInfo& unit_) {
                 map2(claimed_site.x, claimed_site.y) = 0;
             }
 
-            for (site.x = 0; site.x < ResourceManager_MapSize.x; ++site.x) {
-                for (site.y = 0; site.y < ResourceManager_MapSize.y; ++site.y) {
-                    safety = map1(site.x, site.y);
+            if (area >= 0) {
+                is_post = FindPost(map2.GetMap(), *reserve, area, destination);
+            }
 
-                    if (safety >= maximum_safety && map2(site.x, site.y) > 0) {
-                        if (!(info_map[site.x][site.y] & INFO_MAP_CLEAR_OUT_ZONE)) {
-                            distance = Access_GetApproximateDistance(unit->grid_x - site.x, unit->grid_y - site.y);
+            if (!is_post) {
+                for (site.x = 0; site.x < ResourceManager_MapSize.x; ++site.x) {
+                    for (site.y = 0; site.y < ResourceManager_MapSize.y; ++site.y) {
+                        safety = map1(site.x, site.y);
 
-                            if (safety > maximum_safety || distance < minimum_distance) {
-                                minimum_distance = distance;
-                                destination = site;
-                                maximum_safety = safety;
+                        if (safety >= maximum_safety && map2(site.x, site.y) > 0) {
+                            if (!(info_map[site.x][site.y] & INFO_MAP_CLEAR_OUT_ZONE)) {
+                                distance = Access_GetApproximateDistance(unit->grid_x - site.x, unit->grid_y - site.y);
+
+                                if (safety > maximum_safety || distance < minimum_distance) {
+                                    minimum_distance = distance;
+                                    destination = site;
+                                    maximum_safety = safety;
+                                }
                             }
                         }
                     }
@@ -192,6 +287,12 @@ bool TaskMoveHome::Execute(UnitInfo& unit_) {
             }
 
             if (unit->grid_x != destination.x || unit->grid_y != destination.y) {
+                if (area >= 0) {
+                    AILOG(log, "Move home: {} {} to {} at [{},{}].",
+                          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->unit_id,
+                          is_post ? "a post" : "the turret cover", destination.x + 1, destination.y + 1);
+                }
+
                 SmartPointer<Task> move_task = new (std::nothrow)
                     TaskMove(&*unit, this, 0, CAUTION_LEVEL_AVOID_ALL_DAMAGE, destination, &MoveFinishedCallback);
 

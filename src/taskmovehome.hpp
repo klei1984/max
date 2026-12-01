@@ -25,14 +25,20 @@
 #include "accessmap.hpp"
 #include "task.hpp"
 
+class TaskDefenseReserve;
+
 class TaskMoveHome : public Task {
     SmartPointer<UnitInfo> unit;
 
     static void MoveFinishedCallback(Task* task, UnitInfo* unit, char result);
 
+    TaskDefenseReserve* GetDefenseReserve();
     void PopulateTeamZones(AccessMap& map);
+    void PopulateAreaZones(AccessMap& map, TaskDefenseReserve& reserve, int32_t area);
     void PopulateDefenses(AccessMap& map, ResourceID unit_type);
     void PopulateOccupiedSites(AccessMap& map, SmartList<UnitInfo>* units);
+    void ClearOccupiedSites(AccessMap& map);
+    bool FindPost(AccessMap& reachable, TaskDefenseReserve& reserve, int32_t area, Point& destination);
 
 public:
     TaskMoveHome(UnitInfo* unit, Task* task);

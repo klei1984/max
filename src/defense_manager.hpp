@@ -29,17 +29,18 @@ class DefenseManager {
     SmartList<UnitInfo> units;
     WeightTable weight_table;
     SmartObjectArray<ResourceID> unit_types;
-    int32_t asset_value;
-    int32_t asset_value_goal;
+
+    int32_t GetMobileValue();
 
 public:
     DefenseManager();
     ~DefenseManager();
 
     void ClearUnitsList();
-    bool IsUnitUsable(UnitInfo* unit);
-    bool AddUnit(UnitInfo* unit);
+    bool HasRule(ResourceID unit_type) const;
+    void AddUnit(UnitInfo* unit);
     bool RemoveUnit(UnitInfo* unit);
+    SmartList<UnitInfo>& GetUnits();
     void AddRule(uint16_t team, ResourceID unit_type, int32_t weight);
     void MaintainDefences(Task* task);
     void EvaluateNeeds(uint16_t team, int32_t* unit_counts);

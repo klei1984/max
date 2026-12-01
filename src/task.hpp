@@ -127,11 +127,7 @@ enum : uint16_t {
     TASK_PRIORITY_ATTACK_MOBILE = 0x1000,         // attack escalated against mobile threats; also the fallback tier
                                                   // of a parentless TaskMove
 
-    // 0x1100 plays two roles; both names denote the same tier
-    TASK_PRIORITY_REPAIR = 0x1100,          // tier: unit repair, reload and upgrade
-    TASK_PRIORITY_FOLLOW_DEFENSE = 0x1100,  // threshold: defense reserve units follow attackers this urgent, the
-                                            // attacks escalated against mobile threats near the team's buildings
-
+    TASK_PRIORITY_REPAIR = 0x1100,            // unit repair, reload and upgrade
     TASK_PRIORITY_BUILDING_DEFENSE = 0x1200,  // defense turret construction
 
     // 0x1300 plays two roles; both names denote the same tier
