@@ -1390,6 +1390,8 @@ void UnitInfo::RemoveInTransitUnitFromMapHash() {
 }
 
 void UnitInfo::BuildOrder() {
+    ORDER_LOG_BUILD_ORDER(this);
+
     if (orders != ORDER_HALT_BUILDING && orders != ORDER_HALT_BUILDING_2) {
         build_time = BuildMenu_GetTurnsToBuild(GetConstructedUnitType(), team);
     }

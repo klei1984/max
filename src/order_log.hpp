@@ -36,6 +36,7 @@ void OrderLog_GameStart() noexcept;
 void OrderLog_GameEnd() noexcept;
 void OrderLog_Shutdown() noexcept;
 void OrderLog_NoteWrite(const UnitInfo* unit, const void* writer) noexcept;
+void OrderLog_NoteBuildOrder(const UnitInfo* unit) noexcept;
 
 /* the tick in progress, its records in order_log.txt carry the same number, safe on any thread */
 uint32_t OrderLog_GetTick() noexcept;
@@ -62,6 +63,7 @@ public:
 #define ORDER_LOG_TICK() OrderLogTick order_log_tick
 #define ORDER_LOG_ISSUER() OrderLogIssuer order_log_issuer(__builtin_return_address(0))
 #define ORDER_LOG_WRITE(unit) OrderLog_NoteWrite((unit), __builtin_return_address(0))
+#define ORDER_LOG_BUILD_ORDER(unit) OrderLog_NoteBuildOrder(unit)
 
 /* attributes a direct write to the writing function itself instead of its caller */
 #define ORDER_LOG_WRITE_HERE(unit)                    \
@@ -79,6 +81,7 @@ public:
 #define ORDER_LOG_TICK()
 #define ORDER_LOG_ISSUER()
 #define ORDER_LOG_WRITE(unit)
+#define ORDER_LOG_BUILD_ORDER(unit)
 #define ORDER_LOG_WRITE_HERE(unit)
 
 #endif /* !defined(NDEBUG) */

@@ -108,13 +108,14 @@ enum OrderLogAnomaly : uint8_t {
     ORDER_LOG_AIR_STACK,
     ORDER_LOG_LISTED_TWICE,
     ORDER_LOG_UNLISTED_STEP,
+    ORDER_LOG_BUILD_IN_STEP,
 };
 
 static const char* const OrderLog_AnomalyNames[] = {
     "STALL",           "QUEUE_STALL",     "STORAGE",      "ORPHAN_HELD",   "ORPHAN_ENTERING",    "ORPHAN_LANDING",
     "ORPHAN_UTILITY",  "DANGLING_TARGET", "TARGET_MOVED", "TARGET_STORED", "DANGLING_PASSENGER", "PASSENGER_MOVED",
     "DANGLING_CLIENT", "PIN_NEGATIVE",    "PIN_STALE",    "ZOMBIE",        "DEAD_ACTIVE",        "GHOST_DEAD",
-    "GHOST_CELL",      "HELD_ON_MAP",     "AIR_STACK",    "LISTED_TWICE",  "UNLISTED_STEP",
+    "GHOST_CELL",      "HELD_ON_MAP",     "AIR_STACK",    "LISTED_TWICE",  "UNLISTED_STEP",      "BUILD_IN_STEP",
 };
 
 static const char* const OrderLog_AnomalyHelp[] = {
@@ -141,10 +142,11 @@ static const char* const OrderLog_AnomalyHelp[] = {
     "aircraft at rest shares its cell with another one, a b = cell",
     "unit is listed a second time, a = list of the first entry, b = list of the second entry",
     "unit in a step is missing from the map hash of its own cell, a b = cell",
+    "unit given a build order in a step, a = order, b = state",
 };
 
-static_assert(std::size(OrderLog_AnomalyNames) == ORDER_LOG_UNLISTED_STEP + 1);
-static_assert(std::size(OrderLog_AnomalyHelp) == ORDER_LOG_UNLISTED_STEP + 1);
+static_assert(std::size(OrderLog_AnomalyNames) == ORDER_LOG_BUILD_IN_STEP + 1);
+static_assert(std::size(OrderLog_AnomalyHelp) == ORDER_LOG_BUILD_IN_STEP + 1);
 
 static const char* const OrderLog_OrderNames[] = {
     "AWAIT",
@@ -957,6 +959,15 @@ void OrderLog_NoteWrite(const UnitInfo* unit, const void* writer) noexcept {
         if (it != OrderLog_Shadows.end()) {
             it->second.writer = reinterpret_cast<uintptr_t>(OrderLog_IssuerDepth > 0 ? OrderLog_Issuer : writer);
         }
+    }
+}
+
+/* a build order that reaches a unit in a step starts the building while the step's in transit entry stays behind
+ */
+void OrderLog_NoteBuildOrder(const UnitInfo* unit) noexcept {
+    if (OrderLog_Enabled && SDL_GetCurrentThreadID() == OrderLog_MainThread &&
+        (unit->in_transit || OrderLog_IsStepOrder(unit->GetOrder(), unit->GetOrderState()))) {
+        OrderLog_Report(ORDER_LOG_BUILD_IN_STEP, unit, unit->GetOrder(), unit->GetOrderState(), nullptr, false);
     }
 }
 
