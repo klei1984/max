@@ -105,9 +105,37 @@ Point TransportOrder::MatchClosestPosition(Point end_position, Point start_posit
 
 Point TransportOrder::MatchStartPosition(Point target) { return MatchClosestPosition(target, position); }
 
-void TransportOrder::UsePrecalculatedPath(TaskPathRequest* request, Point start) {
+bool TransportOrder::FindArrival(Point start, Point destination, int32_t minimum_distance, Point* arrival) {
     SmartObjectArray<PathStep> steps = path->GetSteps();
-    SmartPointer<GroundPath> stretch(new (std::nothrow) GroundPath(path->GetEndX(), path->GetEndY()));
+    Point path_position = position;
+    uint32_t index;
+    bool result = false;
+
+    for (index = 0; path_position != start; ++index) {
+        path_position.x += steps[index]->x;
+        path_position.y += steps[index]->y;
+    }
+
+    for (; index < steps.GetCount(); ++index) {
+        path_position.x += steps[index]->x;
+        path_position.y += steps[index]->y;
+
+        const int32_t dx = destination.x - path_position.x;
+        const int32_t dy = destination.y - path_position.y;
+
+        if (dx * dx + dy * dy <= minimum_distance) {
+            *arrival = path_position;
+            result = true;
+            break;
+        }
+    }
+
+    return result;
+}
+
+void TransportOrder::UsePrecalculatedPath(TaskPathRequest* request, Point start, Point end) {
+    SmartObjectArray<PathStep> steps = path->GetSteps();
+    SmartPointer<GroundPath> stretch(new (std::nothrow) GroundPath(end.x, end.y));
     Point path_position = position;
     uint32_t index;
 
@@ -116,7 +144,10 @@ void TransportOrder::UsePrecalculatedPath(TaskPathRequest* request, Point start)
         path_position.y += steps[index]->y;
     }
 
-    for (; index < steps->GetCount(); ++index) {
+    for (; index < steps.GetCount() && path_position != end; ++index) {
+        path_position.x += steps[index]->x;
+        path_position.y += steps[index]->y;
+
         stretch->AddStep(steps[index]->x, steps[index]->y);
     }
 

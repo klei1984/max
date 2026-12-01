@@ -4063,6 +4063,9 @@ void AiPlayer::ForgetSpottedUnits() {
     }
 }
 
+/* A stored path serves a request only when it passes the destination within the request's minimum distance, as the
+ * move follows the path to its last cell.
+ */
 bool AiPlayer::MatchPath(TaskPathRequest* request) {
     UnitInfo* unit = request->GetClient();
     Point position(unit->grid_x, unit->grid_y);
@@ -4078,38 +4081,31 @@ bool AiPlayer::MatchPath(TaskPathRequest* request) {
         bool flag = request->AllowsGenericTransporter();
         TransportOrder* transport_order = nullptr;
         Point source;
-        Point destination;
+        Point arrival;
         Point transport_source;
-        int32_t minimum_distance2;
+        Point transport_arrival;
+        int32_t minimum_distance2 = 0;
 
         for (auto it = transport_orders.Begin(), it_end = transport_orders.End(); it != it_end; ++it) {
-            if ((*it).GetTransportCategory() == transport_category) {
+            if ((*it).GetTransportCategory() == transport_category && (flag || (*it).GetUnitType() == INVALID_ID)) {
                 int32_t distance1;
-                int32_t distance2;
 
                 source = (*it).MatchStartPosition(position);
                 distance1 = Access_GetApproximateDistance(position, source) / 2;
-                destination = (*it).MatchClosestPosition(site, source);
-                distance2 = Access_GetApproximateDistance(site, destination) / 2;
-                distance2 -= minimum_distance;
 
-                if (distance2 < 0) {
-                    distance2 = 0;
-                }
-
-                if (distance2 < distance / 3 && distance1 < distance / 3 &&
-                    (flag || (*it).GetUnitType() == INVALID_ID)) {
-                    if (!transport_order || distance1 + distance2 < minimum_distance2) {
+                if (distance1 < distance / 3 && (*it).FindArrival(source, site, minimum_distance, &arrival)) {
+                    if (!transport_order || distance1 < minimum_distance2) {
                         transport_order = it->Get();
-                        minimum_distance2 = distance1 + distance2;
+                        minimum_distance2 = distance1;
                         transport_source = source;
+                        transport_arrival = arrival;
                     }
                 }
             }
         }
 
         if (transport_order) {
-            transport_order->UsePrecalculatedPath(request, transport_source);
+            transport_order->UsePrecalculatedPath(request, transport_source, transport_arrival);
 
             result = true;
 

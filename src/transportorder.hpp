@@ -41,9 +41,14 @@ public:
     Point MatchClosestPosition(Point target, Point current);
     Point MatchStartPosition(Point target);
 
-    /* Completes the request with the stretch of the path from start, a cell of the path, to its end.
+    /* The first cell of the path after start within the minimum distance of the destination, squared as path
+     * requests take it.
      */
-    void UsePrecalculatedPath(TaskPathRequest* request, Point start);
+    bool FindArrival(Point start, Point destination, int32_t minimum_distance, Point* arrival);
+
+    /* Completes the request with the stretch of the path from start to end, two cells of the path.
+     */
+    void UsePrecalculatedPath(TaskPathRequest* request, Point start, Point end);
 };
 
 #endif /* TRANSPORTORDER_HPP */
