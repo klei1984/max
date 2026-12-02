@@ -22,74 +22,78 @@
 #include "taskdump.hpp"
 
 #include "access.hpp"
+#include "accessmap.hpp"
 #include "ai.hpp"
 #include "ailog.hpp"
-#include "paths.hpp"
-#include "taskfindpath.hpp"
-#include "taskpathrequest.hpp"
+#include "path.hpp"
+#include "pathfill.hpp"
+#include "resource_manager.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 
 TaskDump::TaskDump(TaskTransport* task_transport, TaskMove* task_move_, UnitInfo* transporter)
     : Task(task_move_->GetTeam(), task_transport, task_move_->GetPriority()),
       transporter_unit(transporter),
-      task_move(task_move_) {
-    steps_limit = 2;
-    steps_counter = 2;
-    direction = 0;
-
-    destination.x = transporter_unit->grid_x - 1;
-    destination.y = transporter_unit->grid_y + 1;
-
-    keep_searching = 0;
-}
+      task_move(task_move_) {}
 
 TaskDump::~TaskDump() {}
 
-void TaskDump::TaskDump_PathResultCallback(Task* task, PathRequest* request, Point destination_, GroundPath* path,
-                                           uint8_t result) {
-    AILOG(log, "Dump: path result.");
+/* Marks the cells the transporter reaches without damage. Its own cell is the start even when it is dangerous, as for
+ * a path request.
+ */
+void TaskDump::FillReachableCells(AccessMap& map) {
+    const Point position(transporter_unit->grid_x, transporter_unit->grid_y);
+    PathFill filler(map);
 
-    TaskDump* dump_task = dynamic_cast<TaskDump*>(task);
+    map.Init(&*transporter_unit, AccessModifier_EnemySameClassBlocks, CAUTION_LEVEL_AVOID_ALL_DAMAGE);
 
-    if (path) {
-        dump_task->task_move->SetDestination(dump_task->destination);
-        dump_task->RemoveTask();
+    if (!(map(position.x, position.y) & 0x1F)) {
+        map(position.x, position.y) = 1;
+    }
 
-    } else {
-        if (dump_task->task_move->GetPassenger()) {
-            dump_task->Search();
+    filler.Fill(position);
+}
 
-        } else {
-            dump_task->RemoveTask();
+/* Whether the transporter reaches the site, or for a transporter that is no aircraft a cell next to it.
+ */
+bool TaskDump::IsReachable(const AccessMap& map, Point site) const {
+    const int32_t reach = (transporter_unit->flags & MOBILE_AIR_UNIT) ? 0 : 1;
+    const int32_t first_x = std::max(site.x - reach, 0);
+    const int32_t last_x = std::min(site.x + reach, ResourceManager_MapSize.x - 1);
+    const int32_t first_y = std::max(site.y - reach, 0);
+    const int32_t last_y = std::min(site.y + reach, ResourceManager_MapSize.y - 1);
+
+    for (int32_t grid_x = first_x; grid_x <= last_x; ++grid_x) {
+        for (int32_t grid_y = first_y; grid_y <= last_y; ++grid_y) {
+            if (map(grid_x, grid_y) & 0x20) {
+                return true;
+            }
         }
     }
+
+    return false;
 }
 
-void TaskDump::TaskDump_PathCancelCallback(Task* task, PathRequest* request) {
-    TaskDump* dump_task = dynamic_cast<TaskDump*>(task);
-
-    dump_task->RemoveTask();
-}
-
+/* The nearest cell, ring by ring around the transporter, where the passenger can stand out of next turn's fire and
+ * that the transporter reaches. One fill answers every cell, so the search ends in this call. Without a cell the task
+ * waits for the next turn.
+ */
 void TaskDump::Search() {
+    AccessMap reachable(ResourceManager_GetActiveWorld());
+    SmartPointer<UnitInfo> passenger(task_move->GetPassenger());
     Rect bounds;
-    SmartPointer<UnitInfo> passenger;
-    int32_t minimum_distance;
-
-    rect_init(&bounds, 0, 0, ResourceManager_MapSize.x, ResourceManager_MapSize.y);
-
-    if (transporter_unit->GetUnitType() == AIRTRANS) {
-        minimum_distance = 0;
-
-    } else {
-        minimum_distance = 2;
-    }
-
-    passenger = task_move->GetPassenger();
+    Point site(transporter_unit->grid_x - 1, transporter_unit->grid_y + 1);
+    int32_t steps_limit = 2;
+    int32_t steps_counter = 2;
+    int32_t direction = 0;
+    bool keep_searching = false;
 
     AILOG(log, "Dump {}: search for position.",
           ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data());
+
+    rect_init(&bounds, 0, 0, ResourceManager_MapSize.x, ResourceManager_MapSize.y);
+
+    FillReachableCells(reachable);
 
     for (;;) {
         if (--steps_counter < 0) {
@@ -97,46 +101,39 @@ void TaskDump::Search() {
 
             if (direction >= 8) {
                 if (!keep_searching) {
-                    RemoveTask();
-
-                    return;
+                    break;
                 }
 
                 steps_limit += 2;
                 keep_searching = false;
 
                 direction = 0;
-                destination += Point(-1, 1);
+                site += Point(-1, 1);
             }
 
             steps_counter = steps_limit;
         }
 
-        destination += DIRECTION_OFFSETS[direction];
+        site += DIRECTION_OFFSETS[direction];
 
-        if (Access_IsInsideBounds(&bounds, &destination)) {
+        if (Access_IsInsideBounds(&bounds, &site)) {
             keep_searching = true;
 
-            if (Access_IsAccessible(passenger->GetUnitType(), m_team, destination.x, destination.y,
-                                    AccessModifier_EnemySameClassBlocks)) {
-                if (!Ai_IsDangerousLocation(&*passenger, destination, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
-                    TaskPathRequest* request = new (std::nothrow)
-                        TaskPathRequest(&*transporter_unit, AccessModifier_EnemySameClassBlocks, destination);
+            if (Access_IsAccessible(passenger->GetUnitType(), m_team, site.x, site.y,
+                                    AccessModifier_EnemySameClassBlocks) &&
+                !Ai_IsDangerousLocation(&*passenger, site, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE) &&
+                IsReachable(reachable, site)) {
+                AILOG_LOG(log, "Position [{},{}].", site.x + 1, site.y + 1);
 
-                    request->SetMinimumDistance(minimum_distance);
-                    request->SetCautionLevel(CAUTION_LEVEL_AVOID_ALL_DAMAGE);
-                    request->SetOptimizeFlag(false);
+                task_move->SetDestination(site);
+                RemoveTask();
 
-                    SmartPointer<Task> find_path(new (std::nothrow) TaskFindPath(
-                        this, request, &TaskDump_PathResultCallback, &TaskDump_PathCancelCallback));
-
-                    TaskManager.AppendTask(*find_path);
-
-                    return;
-                }
+                return;
             }
         }
     }
+
+    AILOG_LOG(log, "No position, waiting for the next turn.");
 }
 
 void TaskDump::RemoveTask() {
@@ -162,16 +159,16 @@ uint8_t TaskDump::GetType() const { return TaskType_TaskDump; }
 
 void TaskDump::Init() {
     transporter_unit->AddTask(this);
-    steps_limit = 2;
-    steps_counter = 2;
-    direction = 0;
-
-    destination.x = transporter_unit->grid_x - 1;
-    destination.y = transporter_unit->grid_y + 1;
-
-    keep_searching = 0;
 
     Search();
+}
+
+/* A search that found no cell ends at the next turn start, and the transport plans its move again.
+ */
+void TaskDump::BeginTurn() {
+    if (transporter_unit != nullptr) {
+        RemoveTask();
+    }
 }
 
 void TaskDump::RemoveSelf() {
