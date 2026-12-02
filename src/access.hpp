@@ -26,6 +26,34 @@
 
 #include "unitinfo.hpp"
 
+/* Whether a stationary unit keeps the team's land and sea units off its cell: every one but roads, bridges, rubble,
+ * slabs, connectors, water platforms and the mines the team does not know as another team's.
+ */
+inline bool Access_IsBlockingStationaryUnit(const UnitInfo& unit, uint16_t team) {
+    switch (unit.GetUnitType()) {
+        case ROAD:
+        case BRIDGE:
+        case LRGRUBLE:
+        case SMLRUBLE:
+        case LRGSLAB:
+        case SMLSLAB:
+        case CNCT_4W:
+        case WALDO:
+        case WTRPLTFM: {
+            return false;
+        }
+
+        case LANDMINE:
+        case SEAMINE: {
+            return unit.team != team && unit.IsDetectedByTeam(team);
+        }
+
+        default: {
+            return true;
+        }
+    }
+}
+
 bool Access_SetUnitDestination(int32_t grid_x, int32_t grid_y, int32_t target_grid_x, int32_t target_grid_y, bool mode);
 uint32_t Access_IsAccessible(ResourceID unit_type, uint16_t team, int32_t grid_x, int32_t grid_y, uint32_t flags);
 bool Access_FindReachableSpotInt(ResourceID unit_type, UnitInfo* unit, int16_t* grid_x, int16_t* grid_y,

@@ -372,23 +372,32 @@ void TaskManageBuildings::ClearBuildingAreas(uint16_t** construction_map, TaskCr
         }
     }
 
-    for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
-         ++it) {
-        if ((*it).team == m_team) {
-            if ((*it).GetUnitType() != CNCT_4W) {
-                Rect bounds;
+    SmartList<UnitInfo>* const lists[] = {&UnitsManager_StationaryUnits, &UnitsManager_GroundCoverUnits};
 
-                (*it).GetBounds(&bounds);
-
-                FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_BUILT_IN);
-            }
-
-        } else if ((*it).IsVisibleToTeam(m_team) || (*it).IsDetectedByTeam(m_team)) {
+    /* The team's buildings are built in. Any other unit the team knows that keeps builders off its cell, such as a
+     * landing pad, is no site and no way out of a finished building, so the side counts of the sites must not take
+     * it. Another team's connectors and raised bridges, which builders pass, are no site only.
+     */
+    for (SmartList<UnitInfo>* const list : lists) {
+        for (auto it = list->Begin(), it_end = list->End(); it != it_end; ++it) {
+            const bool is_own = (*it).team == m_team;
             Rect bounds;
 
             (*it).GetBounds(&bounds);
 
-            FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_OBSTRUCTED);
+            if (is_own && list == &UnitsManager_StationaryUnits) {
+                if ((*it).GetUnitType() != CNCT_4W) {
+                    FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_BUILT_IN);
+                }
+
+            } else if (is_own || (*it).IsVisibleToTeam(m_team) || (*it).IsDetectedByTeam(m_team)) {
+                if (Access_IsBlockingStationaryUnit(*it, m_team)) {
+                    FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_DANGERZONE);
+
+                } else if (!is_own && list == &UnitsManager_StationaryUnits) {
+                    FillMap(construction_map, bounds.ulx, bounds.uly, bounds.lrx, bounds.lry, AREA_OBSTRUCTED);
+                }
+            }
         }
     }
 }
@@ -592,8 +601,7 @@ void TaskManageBuildings::FindShops(std::vector<Shop>& shops, TaskCreateBuilding
     }
 }
 
-/* A shop's cells and its ring are no site for another building, but stay passable ground for the exit and pathway
- * checks.
+/* A shop's ring is no site for another building, but stays passable ground for the exit and pathway checks.
  */
 void TaskManageBuildings::MarkShopRings(uint16_t** construction_map, TaskCreateBuilding* task) {
     std::vector<Shop> shops;

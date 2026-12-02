@@ -178,6 +178,10 @@ uint32_t Access_IsAccessible(ResourceID unit_type, uint16_t team, int32_t grid_x
                                 }
 
                                 if ((*it).flags & STATIONARY) {
+                                    if (Access_IsBlockingStationaryUnit(*it, team)) {
+                                        return 0;
+                                    }
+
                                     switch ((*it).GetUnitType()) {
                                         case ROAD: {
                                             if (unit_type == ROAD) {
@@ -213,13 +217,6 @@ uint32_t Access_IsAccessible(ResourceID unit_type, uint16_t team, int32_t grid_x
                                             }
                                         } break;
 
-                                        case LANDMINE:
-                                        case SEAMINE: {
-                                            if ((*it).team != team && (*it).IsDetectedByTeam(team)) {
-                                                return 0;
-                                            }
-                                        } break;
-
                                         case LRGRUBLE:
                                         case SMLRUBLE: {
                                             surface_type = SURFACE_TYPE_LAND;
@@ -247,16 +244,9 @@ uint32_t Access_IsAccessible(ResourceID unit_type, uint16_t team, int32_t grid_x
 
                                         } break;
 
-                                        case WALDO: {
-                                        } break;
-
                                         case WTRPLTFM: {
                                             surface_type = SURFACE_TYPE_LAND;
                                             result = 4;
-                                        } break;
-
-                                        default: {
-                                            return 0;
                                         } break;
                                     }
                                 }
