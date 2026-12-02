@@ -3460,6 +3460,12 @@ int32_t AiPlayer::GetModelDamagePotential(UnitInfo* unit, Point site, int32_t ca
     return result;
 }
 
+/* The sight estimate of the threat model, brought up to date.
+ */
+bool AiPlayer::IsInEnemySight(UnitInfo* unit, Point site) {
+    return UpdateThreatModel() && threat_model.IsSeen(site, ThreatMap::GetRiskLevel(unit));
+}
+
 // the model's damage on the site; fire at a stealthy unit counts only where an enemy is thought to detect it
 int32_t AiPlayer::QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const {
     return threat_model.GetDamage(site, ThreatMap::GetRiskLevel(unit),

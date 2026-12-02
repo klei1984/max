@@ -116,6 +116,7 @@ bool AiAttack_ChooseSiteToSabotage(UnitInfo* unit1, const SpottedUnit& target, P
     int32_t minimum_distance = INT16_MAX;
     int32_t damage_potential = 0;
     int32_t range;
+    bool is_seen = true;
 
     *projected_damage = INT16_MAX;
 
@@ -130,6 +131,7 @@ bool AiAttack_ChooseSiteToSabotage(UnitInfo* unit1, const SpottedUnit& target, P
         }
 
         *projected_damage = damage_potential;
+        is_seen = AiPlayer_Teams[unit1->team].IsInEnemySight(unit1, *site);
 
         result = true;
     }
@@ -154,16 +156,22 @@ bool AiAttack_ChooseSiteToSabotage(UnitInfo* unit1, const SpottedUnit& target, P
                     damage_potential = damage_potential_map[position.x][position.y];
                 }
 
+                /* the least damage first, then a site the enemy does not detect, then the nearest
+                 */
                 if (damage_potential <= *projected_damage) {
+                    const bool is_site_seen = AiPlayer_Teams[unit1->team].IsInEnemySight(unit1, position);
+
                     distance = Access_GetApproximateDistance(position.x - unit1->grid_x, position.y - unit1->grid_y);
 
-                    if (damage_potential < *projected_damage || distance < minimum_distance) {
+                    if (damage_potential < *projected_damage || (is_seen && !is_site_seen) ||
+                        (is_site_seen == is_seen && distance < minimum_distance)) {
                         if (!info_map || !(info_map[position.x][position.y] & INFO_MAP_CLEAR_OUT_ZONE)) {
                             if (Access_IsAccessible(unit1->GetUnitType(), unit1->team, position.x, position.y,
                                                     AccessModifier_SameClassBlocks)) {
                                 *projected_damage = damage_potential;
                                 *site = position;
                                 minimum_distance = distance;
+                                is_seen = is_site_seen;
 
                                 result = true;
                             }
@@ -189,6 +197,7 @@ bool AiAttack_ChooseSiteForAttacker(UnitInfo* unit, Point target, Point* site, i
     int32_t damage;
     TransporterMap transporter_map(unit, 0x02, CAUTION_LEVEL_NONE);
     bool is_better;
+    bool is_seen = true;
 
     if (mode) {
         distance1 = unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE) + unit->speed;
@@ -220,22 +229,29 @@ bool AiAttack_ChooseSiteForAttacker(UnitInfo* unit, Point target, Point* site, i
         }
 
         *projected_damage = damage;
+        is_seen = AiPlayer_Teams[unit->team].IsInEnemySight(unit, *site);
 
         result = true;
     }
 
+    /* the least damage first, then a site the enemy does not see, then the nearest
+     */
     do {
         if (damage_potential_map) {
             damage = damage_potential_map[walker.GetGridX()][walker.GetGridY()];
 
             if (damage <= *projected_damage || distance2 > distance1) {
+                const bool is_site_seen =
+                    AiPlayer_Teams[unit->team].IsInEnemySight(unit, *walker.GetCurrentLocation());
+
                 distance3 = Access_GetSquaredDistance(unit, *walker.GetCurrentLocation());
 
                 if (damage > *projected_damage) {
                     is_better = distance3 <= distance1;
 
                 } else {
-                    is_better = damage < *projected_damage || distance3 < distance2;
+                    is_better = damage < *projected_damage || (is_seen && !is_site_seen) ||
+                                (is_site_seen == is_seen && distance3 < distance2);
                 }
 
                 if (is_better) {
@@ -250,6 +266,7 @@ bool AiAttack_ChooseSiteForAttacker(UnitInfo* unit, Point target, Point* site, i
 
                     if (is_better) {
                         *projected_damage = damage;
+                        is_seen = is_site_seen;
 
                         result = true;
 

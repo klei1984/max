@@ -49,6 +49,7 @@ void TaskRetreat::Init() {
     direction = 6;
     steps_in_direction = 0;
     found_valid_position = 1;
+    has_seen_site = false;
 
     if (Task_IsRetreating(&*unit_to_retreat)) {
         TaskManager.RemoveTask(*this);
@@ -93,6 +94,9 @@ void TaskRetreat::RemoveTask() {
     }
 }
 
+/* The nearest safe cell the unit reaches, ring by ring around it. Within a ring, a cell the enemy does not see comes
+ * first; a seen one waits for the end of the ring.
+ */
 void TaskRetreat::Search() {
     int16_t** damage_potential_map;
     Rect bounds;
@@ -121,6 +125,14 @@ void TaskRetreat::Search() {
                 direction += 2;
 
                 if (direction >= 8) {
+                    if (has_seen_site) {
+                        has_seen_site = false;
+
+                        MoveToSite(seen_site);
+
+                        return;
+                    }
+
                     search_radius += 2;
 
                     if (found_valid_position == 0 ||
@@ -150,14 +162,18 @@ void TaskRetreat::Search() {
                 found_valid_position = 1;
 
                 if (damage_potential_map[position.x][position.y] < unit_hits) {
-                    if (Access_IsAccessible(unit_to_retreat->GetUnitType(), m_team, position.x, position.y,
-                                            AccessModifier_SameClassBlocks)) {
-                        if (transporter_map.Search(position)) {
-                            SmartPointer<TaskMove> task_move(new (std::nothrow) TaskMove(
-                                &*unit_to_retreat, this, 0, CAUTION_LEVEL_NONE, position, &TaskMoveResultCallback));
-                            task_move->SetFinishOnArrival(true);
+                    const bool is_seen = AiPlayer_Teams[m_team].IsInEnemySight(&*unit_to_retreat, position);
 
-                            TaskManager.AppendTask(*task_move);
+                    if ((!is_seen || !has_seen_site) &&
+                        Access_IsAccessible(unit_to_retreat->GetUnitType(), m_team, position.x, position.y,
+                                            AccessModifier_SameClassBlocks) &&
+                        transporter_map.Search(position)) {
+                        if (is_seen) {
+                            seen_site = position;
+                            has_seen_site = true;
+
+                        } else {
+                            MoveToSite(position);
 
                             return;
                         }
@@ -171,6 +187,14 @@ void TaskRetreat::Search() {
     } else {
         RemoveTask();
     }
+}
+
+void TaskRetreat::MoveToSite(Point site) {
+    SmartPointer<TaskMove> task_move(
+        new (std::nothrow) TaskMove(&*unit_to_retreat, this, 0, CAUTION_LEVEL_NONE, site, &TaskMoveResultCallback));
+    task_move->SetFinishOnArrival(true);
+
+    TaskManager.AppendTask(*task_move);
 }
 
 void TaskRetreat::TaskMoveResultCallback(Task* task, UnitInfo* unit, char result) {

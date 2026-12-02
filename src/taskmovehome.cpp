@@ -242,7 +242,8 @@ void TaskMoveHome::FillSafeCells(AccessMap& map) {
 
 /* The free, safe and reachable cell nearest the rally point's ideal point, with the distance sideways from the line
  * toward the enemy base weighted twice: outside every own base circle within RallyWindow cells of the ideal point, or
- * inside the home circle, where the enemy's long range units keep the reserve late in a game.
+ * inside the home circle, where the enemy's long range units keep the reserve late in a game. A cell the enemy does not
+ * see comes first.
  */
 bool TaskMoveHome::FindRallySite(const RallyPoint& rally, AccessMap& free_cells, AccessMap& reachable, bool is_inside,
                                  Point& destination) {
@@ -254,6 +255,7 @@ bool TaskMoveHome::FindRallySite(const RallyPoint& rally, AccessMap& free_cells,
     const int32_t radius = is_inside ? rally.home_radius : RallyWindow;
     int64_t minimum_score = INT64_MAX;
     int32_t minimum_distance = INT32_MAX;
+    bool is_seen = true;
     Point site;
     bool result = false;
 
@@ -271,12 +273,18 @@ bool TaskMoveHome::FindRallySite(const RallyPoint& rally, AccessMap& free_cells,
                 const int64_t score = std::llabs(wx * dx + wy * dy - ideal_along) + 2 * std::llabs(wx * dy - wy * dx);
                 const int32_t distance = Access_GetApproximateDistance(unit->grid_x - site.x, unit->grid_y - site.y);
 
-                if ((score < minimum_score || (score == minimum_score && distance < minimum_distance)) &&
-                    (reachable(site.x, site.y) & 0x20)) {
-                    minimum_score = score;
-                    minimum_distance = distance;
-                    destination = site;
-                    result = true;
+                if (reachable(site.x, site.y) & 0x20) {
+                    const bool is_site_seen = AiPlayer_Teams[m_team].IsInEnemySight(&*unit, site);
+
+                    if ((is_seen && !is_site_seen) ||
+                        (is_site_seen == is_seen &&
+                         (score < minimum_score || (score == minimum_score && distance < minimum_distance)))) {
+                        minimum_score = score;
+                        minimum_distance = distance;
+                        is_seen = is_site_seen;
+                        destination = site;
+                        result = true;
+                    }
                 }
             }
         }

@@ -226,6 +226,11 @@ public:
     int32_t GetCachedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const;
     int32_t GetUnmaskedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level);
     int32_t GetModelDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const;
+
+    /* Whether the team thinks an enemy sees the unit on the site. Among equally safe stops, the unseen ones come first.
+     */
+    bool IsInEnemySight(UnitInfo* unit, Point site);
+
     void ClearZone(Zone* zone);
     void WithdrawZone(Zone* zone);
     WeightTable GetFilteredWeightTable(ResourceID unit_type, uint16_t flags);

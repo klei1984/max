@@ -1000,6 +1000,31 @@ int32_t ThreatModel::GetViewDamage(Point site, int32_t risk_level, int32_t armor
     return result;
 }
 
+/* Whether an enemy is thought to see a unit of the risk level on the site now: a stealthy unit where an enemy is thought
+ * to detect it, any other unit where the sight of an enemy team is thought to reach.
+ */
+bool ThreatModel::IsSeen(Point site, int32_t risk_level) const {
+    bool result = false;
+
+    if (is_built && site.x >= 0 && site.x < width && site.y >= 0 && site.y < height) {
+        const int32_t index = site.x * height + site.y;
+        const int32_t gate = GetGate(risk_level, index);
+
+        if (gate != GATE_NONE) {
+            result = IsDetected(gate, HORIZON_NOW, index);
+
+        } else {
+            for (int32_t team = 0; team < PLAYER_TEAM_MAX && !result; ++team) {
+                const std::vector<int16_t>& plane = sight_planes[team * HORIZON_COUNT + HORIZON_NOW];
+
+                result = !plane.empty() && plane[index] > 0;
+            }
+        }
+    }
+
+    return result;
+}
+
 /* A suspected mine of the column changed, so the views that read the mine belief compute the column again.
  */
 void ThreatModel::ChangeMineBelief(int32_t grid_x) {

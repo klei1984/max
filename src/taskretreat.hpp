@@ -32,9 +32,12 @@ class TaskRetreat : public Task {
     int16_t steps_in_direction;
     char caution_level;
     char found_valid_position;
+    bool has_seen_site{false};
+    Point seen_site;
 
     void RemoveTask();
     void Search();
+    void MoveToSite(Point site);
 
     static void TaskMoveResultCallback(Task* task, UnitInfo* unit, char result);
 
