@@ -85,10 +85,29 @@ void ThreatModel::Reset() {
     supporters.clear();
     is_support_built = false;
 
+    disabled_plane.clear();
+    disabled_plane.shrink_to_fit();
+
+    for (auto& changes : fire_changes) {
+        changes.clear();
+    }
+
+    for (auto& changes : detection_changes) {
+        changes.clear();
+    }
+
+    support_changes.clear();
+    disabled_changes.clear();
+    belief_changes.clear();
+    views.clear();
+    view_order = 0;
+
     sight_changes.fill(Bounds());
 }
 
-// the map's size and the water and coast cells, the only ones submarines and corvettes fire at
+/* The map's size, the water and coast cells, the only ones submarines and corvettes fire at, and the open water cells,
+ * where a sea transport is stealthy.
+ */
 void ThreatModel::Allocate() {
     auto world = ResourceManager_GetActiveWorld();
 
@@ -99,8 +118,14 @@ void ThreatModel::Allocate() {
 
     for (int32_t grid_x = 0; grid_x < width; ++grid_x) {
         for (int32_t grid_y = 0; grid_y < height; ++grid_y) {
-            if (world->GetSurfaceType(grid_x, grid_y) & (SURFACE_TYPE_WATER | SURFACE_TYPE_COAST)) {
-                water_cells[grid_x * height + grid_y] = 1;
+            const int32_t surface_type = world->GetSurfaceType(grid_x, grid_y);
+
+            if (surface_type & (SURFACE_TYPE_WATER | SURFACE_TYPE_COAST)) {
+                water_cells[grid_x * height + grid_y] |= WATER_OR_COAST;
+            }
+
+            if (surface_type == SURFACE_TYPE_WATER) {
+                water_cells[grid_x * height + grid_y] |= OPEN_WATER;
             }
         }
     }
@@ -108,6 +133,20 @@ void ThreatModel::Allocate() {
     for (auto& plane : support_planes) {
         plane.assign(width * height, 0);
     }
+
+    disabled_plane.assign(width * height, 0);
+
+    for (auto& changes : fire_changes) {
+        changes.assign(width, 0);
+    }
+
+    for (auto& changes : detection_changes) {
+        changes.assign(width, 0);
+    }
+
+    support_changes.assign(width, 0);
+    disabled_changes.assign(width, 0);
+    belief_changes.assign(width, 0);
 }
 
 bool ThreatModel::IsBuilt() const { return is_built; }
@@ -121,6 +160,8 @@ void ThreatModel::Update(const SmartList<SpottedUnit>& records, uint32_t epoch,
         Reset();
         Allocate();
     }
+
+    ++change_sequence;
 
     if (!is_support_built || support_tick != ThreatModel_Tick) {
         ReconcileSupport(ground_forces, air_force);
@@ -164,6 +205,7 @@ void ThreatModel::Reconcile(const SmartList<SpottedUnit>& records) {
         source.pass = pass;
 
         UpdateSight(source, MakeSightKey(*record));
+        UpdateDisabled(source, MakeDisabledKey(*record));
 
         if (record->IsVisible()) {
             visible_records.push_back(record);
@@ -174,6 +216,7 @@ void ThreatModel::Reconcile(const SmartList<SpottedUnit>& records) {
         if (it->second.pass != pass) {
             Unstamp(it->second);
             UpdateSight(it->second, SightKey());
+            UpdateDisabled(it->second, DisabledKey());
 
             it = sources.erase(it);
 
@@ -197,6 +240,7 @@ void ThreatModel::RefreshVisible(const SmartList<SpottedUnit>& records) {
 
         if (entry != sources.end()) {
             UpdateSight(entry->second, MakeSightKey(*record));
+            UpdateDisabled(entry->second, MakeDisabledKey(*record));
         }
     }
 
@@ -306,6 +350,8 @@ void ThreatModel::StampSupport(const SupportKey& key, int32_t weight) {
                 column[grid_y] += value;
             }
         }
+
+        MarkColumns(support_changes, first_x, last_x);
     }
 }
 
@@ -316,6 +362,47 @@ void ThreatModel::UpdateSight(Source& source, const SightKey& key) {
         source.sight_key = key;
 
         StampSight(key, 1);
+    }
+}
+
+void ThreatModel::UpdateDisabled(Source& source, const DisabledKey& key) {
+    if (!(key == source.disabled_key)) {
+        StampDisabled(source.disabled_key, -1);
+
+        source.disabled_key = key;
+
+        StampDisabled(key, 1);
+    }
+}
+
+/* A record the team knows disabled, near which a commando without shots counts as seen, as the threat maps had it.
+ */
+ThreatModel::DisabledKey ThreatModel::MakeDisabledKey(const SpottedUnit& record) {
+    DisabledKey key;
+
+    if (record.IsDisabled()) {
+        key.is_disabled = true;
+        key.position = record.GetLastPosition();
+    }
+
+    return key;
+}
+
+void ThreatModel::StampDisabled(const DisabledKey& key, int32_t weight) {
+    if (key.is_disabled) {
+        AddSightDisc(disabled_plane, key.position, DISABLED_RADIUS, weight);
+        MarkColumns(disabled_changes, key.position.x - DISABLED_RADIUS, key.position.x + DISABLED_RADIUS);
+    }
+}
+
+/* The columns of a view input that changed in this update.
+ */
+void ThreatModel::MarkColumns(std::vector<uint32_t>& changes, int32_t first_x, int32_t last_x) {
+    first_x = std::max(first_x, 0);
+    last_x = std::min(last_x, width - 1);
+
+    for (int32_t grid_x = first_x; grid_x <= last_x; ++grid_x) {
+        changes[grid_x] = change_sequence;
     }
 }
 
@@ -364,6 +451,16 @@ void ThreatModel::StampSight(const SightKey& key, int32_t weight) {
             if (key.is_stealth_sea_detector) {
                 AddSightDisc(GetDetectionPlane(DETECTION_STEALTH_SEA, horizon), key.position, radius, weight);
             }
+        }
+
+        if (key.is_stealth_land_detector) {
+            MarkColumns(detection_changes[DETECTION_STEALTH_LAND], key.position.x - key.next_turn_scan,
+                        key.position.x + key.next_turn_scan);
+        }
+
+        if (key.is_stealth_sea_detector) {
+            MarkColumns(detection_changes[DETECTION_STEALTH_SEA], key.position.x - key.next_turn_scan,
+                        key.position.x + key.next_turn_scan);
         }
 
         bounds.first_x = std::min(bounds.first_x, key.position.x - key.next_turn_scan);
@@ -455,6 +552,9 @@ void ThreatModel::Restamp(Source& source, const SourceKey& key) {
 
     if (key.is_source) {
         Stamp(source);
+
+    } else if (key.is_mine) {
+        StampMine(source);
     }
 }
 
@@ -465,10 +565,17 @@ ThreatModel::SourceKey ThreatModel::MakeKey(const SpottedUnit& record, const Sig
     const ResourceID unit_type = record.GetUnitType();
     UnitValues* const values = record.GetValues();
 
-    if (values && values->GetAttribute(ATTRIB_ATTACK) > 0 && values->GetAttribute(ATTRIB_ROUNDS) > 0 &&
-        record.GetAmmo() > 0 && record.GetHits() > 0 && !record.IsIdle() && !record.IsDisabled() &&
-        unit_type != LANDMINE && unit_type != SEAMINE &&
-        ((unit_type != COMMANDO && unit_type != SUBMARNE) || record.IsVisible())) {
+    if (values && (unit_type == LANDMINE || unit_type == SEAMINE)) {
+        key.is_mine = true;
+        key.unit_type = unit_type;
+        key.team = record.GetUnitTeam();
+        key.position = record.GetLastPosition();
+        key.attack = values->GetAttribute(ATTRIB_ATTACK);
+
+    } else if (values && values->GetAttribute(ATTRIB_ATTACK) > 0 && values->GetAttribute(ATTRIB_ROUNDS) > 0 &&
+               record.GetAmmo() > 0 && record.GetHits() > 0 && !record.IsIdle() && !record.IsDisabled() &&
+               unit_type != LANDMINE && unit_type != SEAMINE &&
+               ((unit_type != COMMANDO && unit_type != SUBMARNE) || record.IsVisible())) {
         key.is_source = true;
         key.is_air = (record.GetUnitFlags() & MOBILE_AIR_UNIT) != 0;
         key.is_move_and_fire = values->GetAttribute(ATTRIB_MOVE_AND_FIRE) != 0;
@@ -505,6 +612,16 @@ static int32_t ThreatModel_GetShotsAfterMove(bool is_move_and_fire, int32_t roun
     }
 
     return result;
+}
+
+/* A known mine hits on its own cell, and counts for every class but aircraft, as the threat maps counted it.
+ */
+void ThreatModel::StampMine(Source& source) {
+    for (int32_t target_class = 0; target_class < CLASS_COUNT; ++target_class) {
+        if (target_class != CLASS_AIR) {
+            AddDisc(source, target_class, GROUP_MINE, std::max(source.key.attack, 1), 0, 1, false, nullptr);
+        }
+    }
 }
 
 // the source's reaction fire, next turn's direct fire and next turn's fire after an approach, for each class it can hit;
@@ -569,6 +686,8 @@ void ThreatModel::Unstamp(Source& source) {
             column[grid_y] -= run.weight;
         }
 
+        fire_changes[run.bucket / CLASS_BUCKET_COUNT][run.grid_x] = change_sequence;
+
         if (--bucket.users == 0) {
             bucket.attack = 0;
         }
@@ -596,7 +715,8 @@ void ThreatModel::AddDisc(Source& source, int32_t target_class, int32_t group, i
                 int32_t run_y = -1;
 
                 for (int32_t grid_y = first_y; grid_y <= last_y + 1; ++grid_y) {
-                    const bool is_covered = grid_y <= last_y && (!is_water_only || water_cells[column + grid_y]) &&
+                    const bool is_covered = grid_y <= last_y &&
+                                            (!is_water_only || (water_cells[column + grid_y] & WATER_OR_COAST)) &&
                                             (!sight || sight[column + grid_y] > 0);
 
                     if (is_covered && run_y < 0) {
@@ -627,6 +747,8 @@ void ThreatModel::AddRun(Source& source, uint16_t bucket, int32_t grid_x, int32_
     for (int32_t grid_y = grid_y_first; grid_y <= grid_y_last; ++grid_y) {
         column[grid_y] += weight;
     }
+
+    fire_changes[bucket / CLASS_BUCKET_COUNT][grid_x] = change_sequence;
 
     ++buckets[bucket].users;
 
@@ -689,6 +811,8 @@ uint16_t ThreatModel::FindBucket(int32_t target_class, int32_t group, int32_t at
         if (is_new_upper) {
             buckets[upper].attack = attack;
 
+            MarkColumns(fire_changes[target_class], 0, width - 1);
+
             return upper;
         }
 
@@ -719,6 +843,8 @@ void ThreatModel::MergeBucket(uint16_t from, uint16_t to) {
     source_bucket.users = 0;
     source_bucket.attack = 0;
 
+    MarkColumns(fire_changes[from / CLASS_BUCKET_COUNT], 0, width - 1);
+
     for (auto& entry : sources) {
         for (Run& run : entry.second.runs) {
             if (run.bucket == from) {
@@ -728,45 +854,284 @@ void ThreatModel::MergeBucket(uint16_t from, uint16_t to) {
     }
 }
 
-int32_t ThreatModel::SumGroup(int32_t target_class, int32_t group, int32_t index, int32_t armor) const {
-    const int32_t first = (target_class * GROUP_COUNT + group) * BUCKET_LIMIT;
+/* The buckets of the class that hold shots, with the damage of one shot at the armor.
+ */
+void ThreatModel::MakeTerms(ClassTerms& terms, int32_t target_class, int32_t armor) const {
+    for (int32_t group = 0; group < GROUP_COUNT; ++group) {
+        GroupTerms& group_terms = terms.groups[group];
+        const int32_t first = target_class * CLASS_BUCKET_COUNT + group * BUCKET_LIMIT;
+
+        group_terms.count = 0;
+
+        for (int32_t slot = first; slot < first + BUCKET_LIMIT; ++slot) {
+            const Bucket& bucket = buckets[slot];
+
+            if (bucket.attack > 0) {
+                group_terms.terms[group_terms.count] = Term{bucket.shots.data(), std::max(1, bucket.attack - armor)};
+                ++group_terms.count;
+            }
+        }
+    }
+}
+
+int32_t ThreatModel::SumTerms(const GroupTerms& group, int32_t index) {
     int32_t result = 0;
 
-    for (int32_t slot = first; slot < first + BUCKET_LIMIT; ++slot) {
-        const Bucket& bucket = buckets[slot];
-
-        if (bucket.attack > 0) {
-            result += bucket.shots[index] * std::max(1, bucket.attack - armor);
-        }
+    for (int32_t term = 0; term < group.count; ++term) {
+        result += group.terms[term].shots[index] * group.terms[term].damage;
     }
 
     return result;
 }
 
-// the damage a unit of the target class and armor can take on the site at the caution level; own support offsets only
-// the approach, and the gate keeps fire at a stealthy unit to where an enemy is thought to detect it
-int32_t ThreatModel::GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level,
-                               int32_t gate) const {
+/* The damage on the cell for a unit of the risk level and armor at the caution level: the known mines on it, reaction
+ * fire, and from avoid next turn's fire on the direct fire and the approach that own support does not offset. Fire at a
+ * stealthy unit counts only where an enemy is thought to detect it. Points and views both read it, so they agree.
+ */
+int32_t ThreatModel::GetCellDamage(const ClassTerms& terms, int32_t risk_level, int32_t armor, int32_t caution_level,
+                                   int32_t grid_x, int32_t grid_y, const int8_t* const* mine_map) const {
+    const int32_t index = grid_x * height + grid_y;
+    const int32_t gate = GetGate(risk_level, index);
+    int32_t result = SumTerms(terms.groups[GROUP_MINE], index);
+
+    if (caution_level >= CAUTION_LEVEL_AVOID_REACTION_FIRE && IsDetected(gate, HORIZON_NOW, index)) {
+        result += SumTerms(terms.groups[GROUP_REACTION], index);
+    }
+
+    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE && IsDetected(gate, HORIZON_NEXT_TURN, index)) {
+        result += SumTerms(terms.groups[GROUP_DIRECT], index);
+        result += std::max(0, SumTerms(terms.groups[GROUP_APPROACH_GROUND], index) -
+                                  support_planes[SUPPORT_GROUND][index]);
+        result += std::max(0, SumTerms(terms.groups[GROUP_APPROACH_AIR], index) - support_planes[SUPPORT_AIR][index]);
+    }
+
+    if (mine_map && IsMineBeliefRead(risk_level) && mine_map[grid_x][grid_y] > 0) {
+        result += std::max(1, mine_map[grid_x][grid_y] - armor);
+    }
+
+    return std::min(result, static_cast<int32_t>(INT16_MAX));
+}
+
+/* The detection a stealthy unit of the risk level needs on the cell before enemy fire counts there. A commando without
+ * shots counts as seen near a record the team knows disabled, and a sea transport is stealthy only on open water.
+ */
+int32_t ThreatModel::GetGate(int32_t risk_level, int32_t index) const {
+    int32_t result;
+
+    switch (risk_level) {
+        case 4: {
+            result = disabled_plane[index] > 0 ? GATE_NONE : GATE_STEALTH_LAND;
+        } break;
+
+        case 5: {
+            result = GATE_STEALTH_LAND;
+        } break;
+
+        case 6: {
+            result = GATE_STEALTH_SEA;
+        } break;
+
+        case 7: {
+            result = (water_cells[index] & OPEN_WATER) ? GATE_STEALTH_SEA : GATE_NONE;
+        } break;
+
+        default: {
+            result = GATE_NONE;
+        } break;
+    }
+
+    return result;
+}
+
+/* Surveyors find suspected mines and aircraft fly over them, so neither reads the mine belief.
+ */
+bool ThreatModel::IsMineBeliefRead(int32_t risk_level) { return risk_level != 2 && risk_level != 3; }
+
+/* The damage a unit of the risk level and armor can take on the site at the caution level.
+ */
+int32_t ThreatModel::GetDamage(Point site, int32_t risk_level, int32_t armor, int32_t caution_level,
+                               const int8_t* const* mine_map) const {
     int32_t result = 0;
 
     if (is_built && site.x >= 0 && site.x < width && site.y >= 0 && site.y < height) {
-        const int32_t index = site.x * height + site.y;
+        ClassTerms terms;
 
-        if (IsDetected(gate, HORIZON_NOW, index)) {
-            result = SumGroup(target_class, GROUP_REACTION, index, armor);
-        }
+        MakeTerms(terms, GetTargetClass(risk_level), armor);
 
-        if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE && IsDetected(gate, HORIZON_NEXT_TURN, index)) {
-            result += SumGroup(target_class, GROUP_DIRECT, index, armor);
-            result += std::max(
-                0, SumGroup(target_class, GROUP_APPROACH_GROUND, index, armor) - support_planes[SUPPORT_GROUND][index]);
-            result += std::max(
-                0, SumGroup(target_class, GROUP_APPROACH_AIR, index, armor) - support_planes[SUPPORT_AIR][index]);
+        result = GetCellDamage(terms, risk_level, armor, caution_level, site.x, site.y, mine_map);
+    }
+
+    return result;
+}
+
+/* The damage map of the risk level, armor and caution level, as columns, brought up to date. A later request in another
+ * tick may give its memory to another key.
+ */
+int16_t** ThreatModel::GetView(int32_t risk_level, int32_t armor, int32_t caution_level,
+                               const int8_t* const* mine_map) {
+    View* view = FindView(risk_level, armor, caution_level);
+
+    if (!view) {
+        view = AddView(risk_level, armor, caution_level);
+    }
+
+    view->used_tick = ThreatModel_Tick;
+    view->used_order = ++view_order;
+
+    RefreshView(*view, mine_map);
+
+#if !defined(NDEBUG)
+    CheckView(*view, mine_map);
+#endif
+
+    return view->columns.data();
+}
+
+/* A view's damage on the site as it was last brought up to date, -1 without such a view.
+ */
+int32_t ThreatModel::GetViewDamage(Point site, int32_t risk_level, int32_t armor, int32_t caution_level) const {
+    const View* const view = FindView(risk_level, armor, caution_level);
+    int32_t result = -1;
+
+    if (view && view->is_complete && site.x >= 0 && site.x < width && site.y >= 0 && site.y < height) {
+        result = view->columns[site.x][site.y];
+    }
+
+    return result;
+}
+
+/* A suspected mine of the column changed, so the views that read the mine belief compute the column again.
+ */
+void ThreatModel::ChangeMineBelief(int32_t grid_x) {
+    if (grid_x >= 0 && grid_x < width) {
+        ++change_sequence;
+
+        belief_changes[grid_x] = change_sequence;
+    }
+}
+
+ThreatModel::View* ThreatModel::FindView(int32_t risk_level, int32_t armor, int32_t caution_level) const {
+    View* result = nullptr;
+
+    for (const auto& view : views) {
+        if (view->risk_level == risk_level && view->armor == armor && view->caution_level == caution_level) {
+            result = view.get();
+            break;
         }
     }
 
     return result;
 }
+
+/* A new view, or once there are VIEW_LIMIT views the least recently used one. A view used in this tick is kept, as its
+ * caller may still read it.
+ */
+ThreatModel::View* ThreatModel::AddView(int32_t risk_level, int32_t armor, int32_t caution_level) {
+    View* result = nullptr;
+
+    if (views.size() >= VIEW_LIMIT) {
+        for (const auto& view : views) {
+            if (view->used_tick != ThreatModel_Tick && (!result || view->used_order < result->used_order)) {
+                result = view.get();
+            }
+        }
+    }
+
+    if (!result) {
+        views.push_back(std::make_unique<View>());
+
+        result = views.back().get();
+        result->damage.assign(width * height, 0);
+        result->columns.resize(width);
+
+        for (int32_t grid_x = 0; grid_x < width; ++grid_x) {
+            result->columns[grid_x] = &result->damage[grid_x * height];
+        }
+    }
+
+    result->risk_level = risk_level;
+    result->armor = armor;
+    result->caution_level = caution_level;
+    result->is_complete = false;
+
+    return result;
+}
+
+/* The last change of the column among the inputs the view reads.
+ */
+uint32_t ThreatModel::GetColumnChange(const View& view, int32_t grid_x) const {
+    uint32_t result = fire_changes[GetTargetClass(view.risk_level)][grid_x];
+
+    if (view.caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
+        result = std::max(result, support_changes[grid_x]);
+    }
+
+    switch (view.risk_level) {
+        case 4: {
+            result = std::max(result, detection_changes[DETECTION_STEALTH_LAND][grid_x]);
+            result = std::max(result, disabled_changes[grid_x]);
+        } break;
+
+        case 5: {
+            result = std::max(result, detection_changes[DETECTION_STEALTH_LAND][grid_x]);
+        } break;
+
+        case 6:
+        case 7: {
+            result = std::max(result, detection_changes[DETECTION_STEALTH_SEA][grid_x]);
+        } break;
+    }
+
+    if (IsMineBeliefRead(view.risk_level)) {
+        result = std::max(result, belief_changes[grid_x]);
+    }
+
+    return result;
+}
+
+/* Computes the columns that changed since the view's last use, or every column of a new view.
+ */
+void ThreatModel::RefreshView(View& view, const int8_t* const* mine_map) {
+    ClassTerms terms;
+    bool has_terms = false;
+
+    for (int32_t grid_x = 0; grid_x < width; ++grid_x) {
+        if (!view.is_complete || GetColumnChange(view, grid_x) > view.built_sequence) {
+            int16_t* const column = view.columns[grid_x];
+
+            if (!has_terms) {
+                MakeTerms(terms, GetTargetClass(view.risk_level), view.armor);
+
+                has_terms = true;
+            }
+
+            for (int32_t grid_y = 0; grid_y < height; ++grid_y) {
+                column[grid_y] = static_cast<int16_t>(
+                    GetCellDamage(terms, view.risk_level, view.armor, view.caution_level, grid_x, grid_y, mine_map));
+            }
+        }
+    }
+
+    view.is_complete = true;
+    view.built_sequence = change_sequence;
+}
+
+#if !defined(NDEBUG)
+/* Debug builds compare one column of the view, another one at each use, with the model, which a missed change mark
+ * would break.
+ */
+void ThreatModel::CheckView(const View& view, const int8_t* const* mine_map) const {
+    const int32_t grid_x = static_cast<int32_t>(view_order % static_cast<uint32_t>(width));
+    ClassTerms terms;
+
+    MakeTerms(terms, GetTargetClass(view.risk_level), view.armor);
+
+    for (int32_t grid_y = 0; grid_y < height; ++grid_y) {
+        SDL_assert(view.columns[grid_x][grid_y] ==
+                   GetCellDamage(terms, view.risk_level, view.armor, view.caution_level, grid_x, grid_y, mine_map));
+    }
+}
+#endif
 
 // the class of fire that can reach a unit of the threat maps' risk level
 int32_t ThreatModel::GetTargetClass(int32_t risk_level) {

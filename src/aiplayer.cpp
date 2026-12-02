@@ -1109,7 +1109,8 @@ void AiPlayer::AddThreatToMineMap(int32_t grid_x, int32_t grid_y, int32_t range,
                 int8_t mine_value = mine_map[position.x][position.y];
 
                 if (mine_value >= 0) {
-                    mine_map[position.x][position.y] = (((damage_potential - mine_value) * factor) / 10) + mine_value;
+                    SetMineMapEntry(position.x, position.y,
+                                    (((damage_potential - mine_value) * factor) / 10) + mine_value);
                 }
             }
         }
@@ -3371,14 +3372,36 @@ int32_t AiPlayer::GetPredictedAttack(const SpottedUnit& target, int32_t caution_
            GetTotalProjectedDamage(target, caution_level, player_team, &UnitsManager_MobileAirUnits);
 }
 
+/* Brings the threat model up to date for a query, after the turn start of a team that was just set up; false while there
+ * is no map.
+ */
+bool AiPlayer::UpdateThreatModel() {
+    bool result;
+
+    if (ResourceManager_MapSize.x > 0) {
+        if (need_init) {
+            BeginTurn();
+        }
+
+        threat_model.Update(spotted_units, records_epoch, ground_forces, air_force);
+
+        result = true;
+
+    } else {
+        result = false;
+    }
+
+    return result;
+}
+
+/* The damage the unit can take on each cell, from the threat model.
+ */
 int16_t** AiPlayer::GetDamagePotentialMap(UnitInfo* unit, int32_t caution_level) {
     int16_t** result;
-    ThreatMap* threat_map = GetThreatMap(ThreatMap::GetRiskLevel(unit), caution_level);
 
-    if (threat_map) {
-        threat_map->Update(unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR));
-
-        result = threat_map->damage_potential_map;
+    if (UpdateThreatModel()) {
+        result = threat_model.GetView(ThreatMap::GetRiskLevel(unit), unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR),
+                                      caution_level, mine_map);
 
     } else {
         result = nullptr;
@@ -3387,15 +3410,16 @@ int16_t** AiPlayer::GetDamagePotentialMap(UnitInfo* unit, int32_t caution_level)
     return result;
 }
 
+/* The damage a unit of the type can take on each cell, from the threat model.
+ */
 int16_t** AiPlayer::GetDamagePotentialMap(ResourceID unit_type, int32_t caution_level) {
     int16_t** result;
-    ThreatMap* threat_map = GetThreatMap(ThreatMap::GetRiskLevel(unit_type), caution_level);
 
-    if (threat_map) {
-        threat_map->Update(UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[player_team], unit_type)
-                               ->GetAttribute(ATTRIB_ARMOR));
-
-        result = threat_map->damage_potential_map;
+    if (UpdateThreatModel()) {
+        result = threat_model.GetView(
+            ThreatMap::GetRiskLevel(unit_type),
+            UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[player_team], unit_type)->GetAttribute(ATTRIB_ARMOR),
+            caution_level, mine_map);
 
     } else {
         result = nullptr;
@@ -3404,26 +3428,16 @@ int16_t** AiPlayer::GetDamagePotentialMap(ResourceID unit_type, int32_t caution_
     return result;
 }
 
-// the damage the unit can take on the site, from the threat maps; the threat model follows the records beside them
+/* The damage the unit can take on the site, from the threat model.
+ */
 int32_t AiPlayer::GetDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) {
     int32_t result;
 
-    if (caution_level == CAUTION_LEVEL_NONE) {
-        result = 0;
+    if (caution_level != CAUTION_LEVEL_NONE && UpdateThreatModel()) {
+        result = QueryThreatModel(unit, site, caution_level);
 
     } else {
-        ThreatMap* threat_map = GetThreatMap(ThreatMap::GetRiskLevel(unit), caution_level);
-
-        if (threat_map) {
-            result = threat_map->damage_potential_map[site.x][site.y] +
-                     threat_map->shots_map[site.x][site.y] *
-                         (threat_map->armor - unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR));
-
-            threat_model.Update(spotted_units, records_epoch, ground_forces, air_force);
-
-        } else {
-            result = 0;
-        }
+        result = 0;
     }
 
     return result;
@@ -3448,61 +3462,27 @@ int32_t AiPlayer::GetModelDamagePotential(UnitInfo* unit, Point site, int32_t ca
 
 // the model's damage on the site; fire at a stealthy unit counts only where an enemy is thought to detect it
 int32_t AiPlayer::QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const {
-    const int32_t risk_level = ThreatMap::GetRiskLevel(unit);
-    int32_t gate = ThreatModel::GATE_NONE;
-
-    if (risk_level == 6 || (risk_level == 7 && ResourceManager_GetActiveWorld()->GetSurfaceType(site.x, site.y) ==
-                                                   SURFACE_TYPE_WATER)) {
-        gate = ThreatModel::GATE_STEALTH_SEA;
-
-    } else if (risk_level == 5 || (risk_level == 4 && !IsNearDisabledRecord(site))) {
-        gate = ThreatModel::GATE_STEALTH_LAND;
-    }
-
-    return threat_model.GetDamage(site, ThreatModel::GetTargetClass(risk_level),
-                                  unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level, gate);
-}
-
-// a site near a record the team saw disabled, which the threat maps keep open for a commando without shots
-bool AiPlayer::IsNearDisabledRecord(Point site) const {
-    bool result = false;
-
-    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-        if ((*it).IsDisabled()) {
-            const Point position = (*it).GetLastPosition();
-            const int32_t distance_x = site.x - position.x;
-            const int32_t distance_y = site.y - position.y;
-
-            if (distance_x * distance_x + distance_y * distance_y <= 4 * 4) {
-                result = true;
-                break;
-            }
-        }
-    }
-
-    return result;
+    return threat_model.GetDamage(site, ThreatMap::GetRiskLevel(unit),
+                                  unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level, mine_map);
 }
 
 // the threat model follows the changed records at its next use
 void AiPlayer::ChangeRecords() { ++records_epoch; }
 
+/* The damage map of the unit's kind as the team last read it, -1 without one.
+ */
 int32_t AiPlayer::GetCachedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) const {
+    int32_t result;
+
     if (caution_level == CAUTION_LEVEL_NONE) {
-        return 0;
+        result = 0;
+
+    } else {
+        result = threat_model.GetViewDamage(site, ThreatMap::GetRiskLevel(unit),
+                                            unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level);
     }
 
-    const int32_t risk_level = ThreatMap::GetRiskLevel(unit);
-
-    for (const auto& threat_map : AiPlayer_ThreatMaps) {
-        if (threat_map.risk_level == risk_level && threat_map.caution_level == caution_level &&
-            threat_map.team == player_team) {
-            return threat_map.damage_potential_map[site.x][site.y] +
-                   threat_map.shots_map[site.x][site.y] *
-                       (threat_map.armor - unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR));
-        }
-    }
-
-    return -1;
+    return result;
 }
 
 int32_t AiPlayer::GetUnmaskedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) {
@@ -3586,14 +3566,26 @@ void AiPlayer::SetInfoMapPoint(Point site) {
 
 void AiPlayer::UpdateMineMap(Point site) {
     if (mine_map && mine_map[site.x][site.y] < 0) {
-        mine_map[site.x][site.y] = 0;
+        SetMineMapEntry(site.x, site.y, 0);
     }
 }
 
 void AiPlayer::MarkMineMapPoint(Point site) {
     if (mine_map) {
-        mine_map[site.x][site.y] = -1;
+        SetMineMapEntry(site.x, site.y, -1);
     }
+}
+
+/* A cell of the mine belief; the threat model follows a change of a suspected mine.
+ */
+void AiPlayer::SetMineMapEntry(int32_t grid_x, int32_t grid_y, int8_t value) {
+    int8_t& entry = mine_map[grid_x][grid_y];
+
+    if (entry != value && (entry > 0 || value > 0)) {
+        threat_model.ChangeMineBelief(grid_x);
+    }
+
+    entry = value;
 }
 
 int8_t AiPlayer::GetMineMapEntry(Point site) {
@@ -3642,7 +3634,7 @@ void AiPlayer::FindMines(UnitInfo* unit) {
         int32_t attack =
             UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[team], LANDMINE)->GetAttribute(ATTRIB_ATTACK);
 
-        mine_map[position.x][position.y] = (attack + mine_map[position.x][position.y]) / 2;
+        SetMineMapEntry(position.x, position.y, (attack + mine_map[position.x][position.y]) / 2);
 
         if (!find_mines_task) {
             find_mines_task = new (std::nothrow) TaskFindMines(player_team, position);

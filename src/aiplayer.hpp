@@ -166,8 +166,9 @@ class AiPlayer {
     static bool IsAbleToAttack(const SpottedUnit& attacker, ResourceID target_type);
     bool IsAreaExplained(const SpottedUnit& area) const;
     void ChangeRecords();
-    bool IsNearDisabledRecord(Point site) const;
+    bool UpdateThreatModel();
     int32_t QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const;
+    void SetMineMapEntry(int32_t grid_x, int32_t grid_y, int8_t value);
     ThreatMap* GetThreatMap(int32_t risk_level, int32_t caution_level);
     void BuildThreatMap(ThreatMap* threat_map, int32_t risk_level, int32_t caution_level, bool apply_mask);
     void MaskByTeamVisibility(ThreatMap* threat_map, int32_t risk_level);

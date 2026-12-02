@@ -24,6 +24,7 @@
 
 #include <array>
 #include <cstdint>
+#include <memory>
 #include <unordered_map>
 #include <vector>
 
@@ -41,12 +42,6 @@ public:
         CLASS_COUNT,
     };
 
-    enum : uint8_t {
-        GATE_NONE,
-        GATE_STEALTH_LAND,
-        GATE_STEALTH_SEA,
-    };
-
     ThreatModel();
     ~ThreatModel();
 
@@ -54,17 +49,31 @@ public:
     void Update(const SmartList<SpottedUnit>& records, uint32_t epoch, const SmartList<UnitInfo>& ground_forces,
                 const SmartList<UnitInfo>& air_force);
     bool IsBuilt() const;
-    int32_t GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level, int32_t gate) const;
-
-    static int32_t GetTargetClass(int32_t risk_level);
+    int32_t GetDamage(Point site, int32_t risk_level, int32_t armor, int32_t caution_level,
+                      const int8_t* const* mine_map) const;
+    int16_t** GetView(int32_t risk_level, int32_t armor, int32_t caution_level, const int8_t* const* mine_map);
+    int32_t GetViewDamage(Point site, int32_t risk_level, int32_t armor, int32_t caution_level) const;
+    void ChangeMineBelief(int32_t grid_x);
 
 private:
+    enum : uint8_t {
+        GATE_NONE,
+        GATE_STEALTH_LAND,
+        GATE_STEALTH_SEA,
+    };
+
     enum : uint8_t {
         GROUP_REACTION,
         GROUP_DIRECT,
         GROUP_APPROACH_GROUND,
         GROUP_APPROACH_AIR,
+        GROUP_MINE,
         GROUP_COUNT,
+    };
+
+    enum : uint8_t {
+        WATER_OR_COAST = 0x01,
+        OPEN_WATER = 0x02,
     };
 
     enum : uint8_t {
@@ -90,11 +99,45 @@ private:
         static_cast<int32_t>(CLASS_COUNT) * static_cast<int32_t>(GROUP_COUNT) * BUCKET_LIMIT;
     static constexpr int32_t SIGHT_PLANE_COUNT = static_cast<int32_t>(PLAYER_TEAM_MAX) * HORIZON_COUNT;
     static constexpr int32_t DETECTION_PLANE_COUNT = static_cast<int32_t>(DETECTION_COUNT) * HORIZON_COUNT;
+    static constexpr int32_t CLASS_BUCKET_COUNT = static_cast<int32_t>(GROUP_COUNT) * BUCKET_LIMIT;
+    static constexpr int32_t DISABLED_RADIUS = 4;
+    static constexpr size_t VIEW_LIMIT = 64;
 
     struct Bucket {
         int32_t attack{0};
         int32_t users{0};
         std::vector<int16_t> shots;
+    };
+
+    /* One bucket of a group as a query reads it: its shot counts and the damage of one shot at the queried armor.
+     */
+    struct Term {
+        const int16_t* shots;
+        int32_t damage;
+    };
+
+    struct GroupTerms {
+        int32_t count{0};
+        std::array<Term, BUCKET_LIMIT> terms;
+    };
+
+    struct ClassTerms {
+        std::array<GroupTerms, GROUP_COUNT> groups;
+    };
+
+    /* The damage map of one risk level, armor and caution level. Only the columns that changed since its last use are
+     * computed again.
+     */
+    struct View {
+        int32_t risk_level{0};
+        int32_t armor{0};
+        int32_t caution_level{0};
+        bool is_complete{false};
+        uint32_t built_sequence{0};
+        uint32_t used_tick{0};
+        uint32_t used_order{0};
+        std::vector<int16_t> damage;
+        std::vector<int16_t*> columns;
     };
 
     struct Run {
@@ -117,8 +160,16 @@ private:
         bool operator==(const SightKey& other) const = default;
     };
 
+    struct DisabledKey {
+        bool is_disabled{false};
+        Point position;
+
+        bool operator==(const DisabledKey& other) const = default;
+    };
+
     struct SourceKey {
         bool is_source{false};
+        bool is_mine{false};
         bool is_air{false};
         bool is_move_and_fire{false};
         bool is_clipped{false};
@@ -140,6 +191,7 @@ private:
     struct Source {
         SmartPointer<SpottedUnit> record;
         SightKey sight_key;
+        DisabledKey disabled_key;
         SourceKey key;
         std::vector<Run> runs;
         uint32_t pass{0};
@@ -188,6 +240,19 @@ private:
     bool is_support_built{false};
     uint32_t support_tick{0};
     uint32_t support_pass{0};
+    std::vector<int16_t> disabled_plane;
+
+    /* The change sequence of the last change of each column, per input of the views.
+     */
+    uint32_t change_sequence{0};
+    std::array<std::vector<uint32_t>, CLASS_COUNT> fire_changes;
+    std::vector<uint32_t> support_changes;
+    std::array<std::vector<uint32_t>, DETECTION_COUNT> detection_changes;
+    std::vector<uint32_t> disabled_changes;
+    std::vector<uint32_t> belief_changes;
+
+    std::vector<std::unique_ptr<View>> views;
+    uint32_t view_order{0};
 
     void Allocate();
     void Reconcile(const SmartList<SpottedUnit>& records);
@@ -196,16 +261,21 @@ private:
     void UpdateSupporters(const SmartList<UnitInfo>& units, uint8_t support);
     void StampSupport(const SupportKey& key, int32_t weight);
     void UpdateSight(Source& source, const SightKey& key);
+    void UpdateDisabled(Source& source, const DisabledKey& key);
     void UpdateFire(Source& source, const SourceKey& key);
     void StampSight(const SightKey& key, int32_t weight);
+    void StampDisabled(const DisabledKey& key, int32_t weight);
     void AddSightDisc(std::vector<int16_t>& plane, Point center, int32_t radius, int32_t weight);
+    void MarkColumns(std::vector<uint32_t>& changes, int32_t first_x, int32_t last_x);
     std::vector<int16_t>& GetSightPlane(int32_t team, int32_t horizon);
     std::vector<int16_t>& GetDetectionPlane(int32_t detection, int32_t horizon);
     bool IsSightChanged() const;
     bool IsSightChanged(const SourceKey& key) const;
     bool IsDetected(int32_t gate, int32_t horizon, int32_t index) const;
+    int32_t GetGate(int32_t risk_level, int32_t index) const;
     void Restamp(Source& source, const SourceKey& key);
     void Stamp(Source& source);
+    void StampMine(Source& source);
     void Unstamp(Source& source);
     void AddDisc(Source& source, int32_t target_class, int32_t group, int32_t attack, int32_t radius, int32_t weight,
                  bool is_water_only, const int16_t* sight);
@@ -213,9 +283,22 @@ private:
                 int32_t weight);
     uint16_t FindBucket(int32_t target_class, int32_t group, int32_t attack);
     void MergeBucket(uint16_t from, uint16_t to);
-    int32_t SumGroup(int32_t target_class, int32_t group, int32_t index, int32_t armor) const;
+    void MakeTerms(ClassTerms& terms, int32_t target_class, int32_t armor) const;
+    int32_t GetCellDamage(const ClassTerms& terms, int32_t risk_level, int32_t armor, int32_t caution_level,
+                          int32_t grid_x, int32_t grid_y, const int8_t* const* mine_map) const;
+    View* FindView(int32_t risk_level, int32_t armor, int32_t caution_level) const;
+    View* AddView(int32_t risk_level, int32_t armor, int32_t caution_level);
+    uint32_t GetColumnChange(const View& view, int32_t grid_x) const;
+    void RefreshView(View& view, const int8_t* const* mine_map);
+#if !defined(NDEBUG)
+    void CheckView(const View& view, const int8_t* const* mine_map) const;
+#endif
 
+    static int32_t SumTerms(const GroupTerms& group, int32_t index);
+    static int32_t GetTargetClass(int32_t risk_level);
+    static bool IsMineBeliefRead(int32_t risk_level);
     static SightKey MakeSightKey(const SpottedUnit& record);
+    static DisabledKey MakeDisabledKey(const SpottedUnit& record);
     static SourceKey MakeKey(const SpottedUnit& record, const SightKey& sight_key);
     static SupportKey MakeSupportKey(const UnitInfo& unit, uint8_t support);
 };
