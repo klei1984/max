@@ -75,6 +75,11 @@ enum ConnectionMapMarkers {
  */
 static constexpr int32_t TaskManageBuildings_ShopRing{2};
 
+/* The least distance in cells between the centers of two repair shops of one type. A larger complex spaces them by the
+ * radius of its base circle.
+ */
+static constexpr int32_t TaskManageBuildings_ShopSpacing{6};
+
 static bool TaskManageBuildings_IsSiteValuable(Point site, uint16_t team);
 static bool TaskManageBuildings_IsUnitAvailable(uint16_t team, SmartList<UnitInfo>* units, ResourceID unit_type);
 static bool TaskManageBuildings_IsRepairShop(ResourceID unit_type);
@@ -647,6 +652,52 @@ bool TaskManageBuildings::IsShopRingFree(const ShopSite& shop_site, Point site, 
     return true;
 }
 
+/* The radius of the own base circle that holds the site, the one with the nearest center if several do, or of the
+ * circle with the nearest center if none does; at least TaskManageBuildings_ShopSpacing. Distances are taken in doubled
+ * cell coordinates, in which the centers of 1x1 and 2x2 footprints are whole numbers.
+ */
+int32_t TaskManageBuildings::GetShopSpacing(Point site, int32_t unit_size) {
+    const int64_t center_x = 2 * site.x + unit_size;
+    const int64_t center_y = 2 * site.y + unit_size;
+    int64_t minimum_distance = INT64_MAX;
+    bool is_inside = false;
+    int32_t result = TaskManageBuildings_ShopSpacing;
+
+    for (const BaseCircle& base : AiPlayer_Teams[m_team].GetOwnBases()) {
+        const int64_t dx = 2 * base.center.x + 1 - center_x;
+        const int64_t dy = 2 * base.center.y + 1 - center_y;
+        const int64_t distance = dx * dx + dy * dy;
+        const bool is_base_inside = distance <= 4 * static_cast<int64_t>(base.radius) * base.radius;
+
+        if ((is_base_inside && !is_inside) || (is_base_inside == is_inside && distance < minimum_distance)) {
+            minimum_distance = distance;
+            is_inside = is_base_inside;
+            result = std::max(TaskManageBuildings_ShopSpacing, base.radius);
+        }
+    }
+
+    return result;
+}
+
+/* The shop's center keeps its spacing from the center of every built or planned shop of its type.
+ */
+bool TaskManageBuildings::IsShopSpaced(const ShopSite& shop_site, Point site, int32_t unit_size) {
+    const int64_t spacing = GetShopSpacing(site, unit_size);
+    const int64_t center_x = 2 * site.x + unit_size;
+    const int64_t center_y = 2 * site.y + unit_size;
+
+    for (const Rect& shop : shop_site.same_type) {
+        const int64_t dx = shop.ulx + shop.lrx - center_x;
+        const int64_t dy = shop.uly + shop.lry - center_y;
+
+        if (dx * dx + dy * dy < 4 * spacing * spacing) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 bool TaskManageBuildings::FillBlockMap(int32_t ul1, int32_t lr1, int32_t ul2, int32_t lr2, int8_t* address_a,
                                        int8_t* address_b) {
     int32_t distance = ul1 - ul2;
@@ -1018,7 +1069,8 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
 
                 if ((!is_site_found || site_value > best_site_value) &&
                     IsSafeSite(construction_map, position, unit_type) &&
-                    (!shop_site || IsShopRingFree(*shop_site, position, unit_size))) {
+                    (!shop_site || (IsShopRingFree(*shop_site, position, unit_size) &&
+                                    IsShopSpaced(*shop_site, position, unit_size)))) {
                     site = position;
                     best_site_value = site_value;
                     is_site_found = true;
@@ -1088,10 +1140,24 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
 
     if (TaskManageBuildings_IsRepairShop(unit_type)) {
         ShopSite shop_site;
+        std::vector<Shop> shops;
 
         FindShopObstacles(shop_site, task);
+        FindShops(shops, task);
+
+        for (const Shop& shop : shops) {
+            if (shop.unit_type == unit_type) {
+                shop_site.same_type.push_back(shop.bounds);
+            }
+        }
 
         result = EvaluateSite(construction_map, unit_type, site, &shop_site);
+
+        if (result) {
+            AILOG_LOG(log, "{} site [{},{}] keeps {} cells from {} shops of its type.",
+                      ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1,
+                      GetShopSpacing(site, unit_size), shop_site.same_type.size());
+        }
 
     } else {
         result = EvaluateSite(construction_map, unit_type, site, nullptr);
