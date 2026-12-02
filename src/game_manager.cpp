@@ -327,6 +327,7 @@ static bool GameManager_IsValidDisableTarget(UnitInfo* unit1, UnitInfo* unit2);
 static int32_t GameManager_GetMilitaryCursor(UnitInfo* unit, int32_t grid_x, int32_t grid_y);
 static void GameManager_UnitSelectOther(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_x, int32_t grid_y);
 static void GameManager_UnitSelect(UnitInfo* unit);
+static void GameManager_SelectCellUnit(UnitInfo* selected, int32_t grid_x, int32_t grid_y);
 static void GameManager_ClickUnit(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_x, int32_t grid_y);
 static bool GameManager_UpdateSelection(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_x, int32_t grid_y);
 static void GameManager_SetGridOffset(int32_t grid_x_offset, int32_t grid_y_offset);
@@ -4232,7 +4233,8 @@ bool GameManager_IsValidStartingPosition(int32_t grid_x, int32_t grid_y) {
 }
 
 uint8_t GameManager_GetWindowCursor(int32_t grid_x, int32_t grid_y) {
-    UnitInfo* team_unit = Access_GetTeamUnit(grid_x, grid_y, GameManager_PlayerTeam, SELECTABLE);
+    UnitInfo* team_unit =
+        Access_GetCellTeamUnit(GameManager_SelectedUnit.Get(), grid_x, grid_y, GameManager_PlayerTeam);
     UnitInfo* unit_under_cursor = team_unit;
 
     if (!unit_under_cursor) {
@@ -6279,13 +6281,7 @@ void GameManager_UnitSelectOther(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_
         GameManager_MenuUnitSelect(unit2);
 
     } else {
-        unit2 = Access_GetSelectableUnit(unit1, grid_x, grid_y);
-
-        if (unit2 && unit2->IsVisibleToTeam(GameManager_PlayerTeam)) {
-            GameManager_DeinitPopupButtons(false);
-            GameManager_UpdateDrawBounds();
-            GameManager_MenuUnitSelect(unit2);
-        }
+        GameManager_SelectCellUnit(unit1, grid_x, grid_y);
     }
 }
 
@@ -6308,12 +6304,18 @@ void GameManager_UnitSelect(UnitInfo* unit) {
     }
 }
 
-void GameManager_ClickUnit(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_x, int32_t grid_y) {
-    if (unit1 != unit2) {
-        unit2->ClearUnitList();
-        GameManager_UnitSelect(unit2);
+/* Selects the unit of the cell that a click selects after the selected unit.
+ */
+void GameManager_SelectCellUnit(UnitInfo* selected, int32_t grid_x, int32_t grid_y) {
+    UnitInfo* unit = Access_GetCellSelection(selected, grid_x, grid_y, GameManager_PlayerTeam);
 
-    } else {
+    if (unit && unit != selected) {
+        GameManager_UnitSelect(unit);
+    }
+}
+
+void GameManager_ClickUnit(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_x, int32_t grid_y) {
+    if (unit1 == unit2) {
         unit1->ClearUnitList();
         GameManager_DrawUnitStatusMessage(unit1);
 
@@ -6325,13 +6327,17 @@ void GameManager_ClickUnit(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_x, int
                    GameManager_InitPopupButtons(unit1)) {
             return;
         }
+    }
 
-        unit2 = Access_GetSelectableUnit(unit1, grid_x, grid_y);
+    unit2 = Access_GetCellSelection(unit1, grid_x, grid_y, GameManager_PlayerTeam);
 
-        if (unit1 != unit2 && unit2 && unit2->IsVisibleToTeam(unit1->team)) {
+    if (unit2 && unit2 != unit1) {
+        /* another team's group is not the player's to break up */
+        if (unit2->team == GameManager_PlayerTeam) {
             unit2->ClearUnitList();
-            GameManager_UnitSelect(unit2);
         }
+
+        GameManager_UnitSelect(unit2);
     }
 }
 
@@ -6382,14 +6388,11 @@ bool GameManager_UpdateSelection(UnitInfo* unit1, UnitInfo* unit2, int32_t grid_
             result = true;
         }
 
-    } else if (unit1 != unit2) {
-        GameManager_UnitSelect(unit2);
-
-        result = false;
-
     } else {
+        GameManager_SelectCellUnit(unit1, grid_x, grid_y);
+
         result = false;
-    };
+    }
 
     return result;
 }
@@ -6778,8 +6781,8 @@ void GameManager_ProcessInput() {
 
                         } else {
                             UnitInfo* unit =
-                                Access_GetTeamUnit(GameManager_MousePosition.x, GameManager_MousePosition.y,
-                                                   GameManager_PlayerTeam, SELECTABLE);
+                                Access_GetCellTeamUnit(GameManager_SelectedUnit.Get(), GameManager_MousePosition.x,
+                                                       GameManager_MousePosition.y, GameManager_PlayerTeam);
 
                             if (QuickBuild_MenuActive) {
                                 QuickBuild_ProcessClick(unit, GameManager_MousePosition, GameManager_MouseButtons,
@@ -6954,25 +6957,23 @@ void GameManager_ProcessInput() {
                                                 GameManager_SelectedUnit->targeting_mode = false;
                                             }
 
-                                            if (unit) {
-                                                GameManager_UnitSelect(unit);
+                                            UnitInfo* cell_unit = Access_GetCellSelection(
+                                                GameManager_SelectedUnit.Get(), GameManager_MousePosition.x,
+                                                GameManager_MousePosition.y, GameManager_PlayerTeam);
 
-                                            } else if ((GameManager_SelectedUnit != nullptr &&
-                                                        GameManager_SelectedUnit == unit2) ||
-                                                       unit2) {
-                                                if (GameManager_DisplayButtonLock) {
-                                                    if (GameManager_LockedUnits.Remove(*unit2)) {
-                                                        GameManager_UpdateDrawBounds();
+                                            if (cell_unit && cell_unit->team == GameManager_PlayerTeam) {
+                                                GameManager_UnitSelect(cell_unit);
 
-                                                    } else {
-                                                        GameManager_LockedUnits.PushBack(*unit2);
-                                                    }
+                                            } else if (unit2 && GameManager_DisplayButtonLock) {
+                                                if (GameManager_LockedUnits.Remove(*unit2)) {
+                                                    GameManager_UpdateDrawBounds();
 
-                                                } else if (GameManager_SelectedUnit != unit2) {
-                                                    GameManager_UnitSelectOther(&*GameManager_SelectedUnit, unit2,
-                                                                                GameManager_MousePosition.x,
-                                                                                GameManager_MousePosition.y);
+                                                } else {
+                                                    GameManager_LockedUnits.PushBack(*unit2);
                                                 }
+
+                                            } else if (cell_unit && GameManager_SelectedUnit != cell_unit) {
+                                                GameManager_UnitSelect(cell_unit);
                                             }
                                         } break;
 

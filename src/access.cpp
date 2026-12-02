@@ -21,6 +21,7 @@
 
 #include "access.hpp"
 
+#include <algorithm>
 #include <array>
 #include <vector>
 
@@ -1251,26 +1252,130 @@ bool Access_IsTeamInUnitLists(uint16_t team) {
            Access_IsTeamInUnitList(team, UnitsManager_StationaryUnits);
 }
 
-UnitInfo* Access_GetSelectableUnit(UnitInfo* unit, int32_t grid_x, int32_t grid_y) {
-    UnitInfo* unit2;
+/* Whether a click may select the unit for the team: a selectable unit on the map that the team sees, and for another
+ * team's unit one that is not exploding.
+ */
+static bool Access_IsCellSelectionCandidate(UnitInfo& unit, uint16_t team) {
+    bool result = (unit.flags & SELECTABLE) && unit.GetOrder() != ORDER_IDLE;
 
-    Hash_MapHash.Remove(unit);
-    Hash_MapHash.Add(unit, true);
+    if (result && unit.team != team) {
+        result = (unit.IsVisibleToTeam(team) || GameManager_MaxSpy) && unit.GetOrder() != ORDER_EXPLODE &&
+                 unit.GetOrderState() != ORDER_STATE_DESTROY;
 
-    unit2 = Access_GetActiveUnitWithFlags(grid_x, grid_y, SELECTABLE);
+    } else if (result) {
+        result = unit.GetId() != UnitInfo::NO_ID;
+    }
 
-    if (unit2) {
-        if (unit2->GetOrder() == ORDER_IDLE || (unit2->flags & GROUND_COVER)) {
-            unit2 = unit;
-        }
+    return result;
+}
 
-        if (unit == unit2) {
-            Hash_MapHash.Remove(unit);
-            Hash_MapHash.Add(unit);
+/* Ground cover that units stand on: everything but mines.
+ */
+static bool Access_IsCarryingCover(const UnitInfo& unit) {
+    return (unit.flags & GROUND_COVER) && unit.GetUnitType() != LANDMINE && unit.GetUnitType() != SEAMINE;
+}
+
+/* The units of a cell that clicks select for the team, in the order of the clicks. The team's units come first, then
+ * the other teams' units, then ground cover. The team's own ground cover is left out while a unit the team sees stands
+ * on it, so a bridge, water platform, road or landing pad that carries a unit cannot be selected and blown up. The map
+ * hash keeps its order: every machine of a network game simulates from it.
+ */
+static std::vector<UnitInfo*> Access_GetCellSelectionUnits(int32_t grid_x, int32_t grid_y, uint16_t team) {
+    std::vector<UnitInfo*> own_units;
+    std::vector<UnitInfo*> other_units;
+    std::vector<UnitInfo*> own_covers;
+    std::vector<UnitInfo*> other_covers;
+    bool is_occupied = false;
+
+    if (grid_x < 0 || grid_x >= ResourceManager_MapSize.x || grid_y < 0 || grid_y >= ResourceManager_MapSize.y) {
+        return own_units;
+    }
+
+    const auto units = Hash_MapHash[Point(grid_x, grid_y)];
+
+    if (units) {
+        for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
+            UnitInfo* unit = it->Get();
+
+            if (!Access_IsCellSelectionCandidate(*unit, team)) {
+                continue;
+            }
+
+            /* a construction tape stands for the builder of its building
+             */
+            if (unit->GetUnitType() == LRGTAPE || unit->GetUnitType() == SMLTAPE) {
+                unit = unit->GetParent();
+
+                if (!unit) {
+                    continue;
+                }
+            }
+
+            const bool is_cover = unit->flags & GROUND_COVER;
+            std::vector<UnitInfo*>& group = is_cover ? (unit->team == team ? own_covers : other_covers)
+                                                     : (unit->team == team ? own_units : other_units);
+
+            if (std::find(group.begin(), group.end(), unit) == group.end()) {
+                group.push_back(unit);
+            }
+
+            if (!is_cover && !((unit->flags & MOBILE_AIR_UNIT) && (unit->flags & HOVERING))) {
+                is_occupied = true;
+            }
         }
     }
 
-    return unit2;
+    std::vector<UnitInfo*> candidates(own_units);
+
+    candidates.insert(candidates.end(), other_units.begin(), other_units.end());
+
+    for (UnitInfo* cover : own_covers) {
+        if (!is_occupied || !Access_IsCarryingCover(*cover)) {
+            candidates.push_back(cover);
+        }
+    }
+
+    candidates.insert(candidates.end(), other_covers.begin(), other_covers.end());
+
+    return candidates;
+}
+
+/* The unit a click on a cell selects for the team: the one after the selected unit among the units of the cell, or the
+ * first of them when the selected unit is not one of them.
+ */
+UnitInfo* Access_GetCellSelection(UnitInfo* selected, int32_t grid_x, int32_t grid_y, uint16_t team) {
+    const std::vector<UnitInfo*> units = Access_GetCellSelectionUnits(grid_x, grid_y, team);
+    UnitInfo* result = nullptr;
+
+    if (!units.empty()) {
+        const auto position = std::find(units.begin(), units.end(), selected);
+
+        if (position == units.end() || position + 1 == units.end()) {
+            result = units.front();
+
+        } else {
+            result = *(position + 1);
+        }
+    }
+
+    return result;
+}
+
+/* The team's unit that a click on a cell lands on: the selected unit while the cell's clicks select it, so a click
+ * opens its menu before the next one moves on, otherwise the first of the team's units.
+ */
+UnitInfo* Access_GetCellTeamUnit(UnitInfo* selected, int32_t grid_x, int32_t grid_y, uint16_t team) {
+    UnitInfo* result = Access_GetTeamUnit(grid_x, grid_y, team, SELECTABLE);
+
+    if (selected && selected != result && selected->team == team) {
+        const std::vector<UnitInfo*> units = Access_GetCellSelectionUnits(grid_x, grid_y, team);
+
+        if (std::find(units.begin(), units.end(), selected) != units.end()) {
+            result = selected;
+        }
+    }
+
+    return result;
 }
 
 UnitInfo* Access_GetFirstMiningStation(uint16_t team) {

@@ -93,7 +93,8 @@ UnitInfo* Access_GetRemovableRubble(uint16_t team, int32_t grid_x, int32_t grid_
 int32_t Access_FindUnitInUnitList(UnitInfo* unit);
 bool Access_IsTeamInUnitList(uint16_t team, SmartList<UnitInfo>& units);
 bool Access_IsTeamInUnitLists(uint16_t team);
-UnitInfo* Access_GetSelectableUnit(UnitInfo* unit, int32_t grid_x, int32_t grid_y);
+UnitInfo* Access_GetCellSelection(UnitInfo* selected, int32_t grid_x, int32_t grid_y, uint16_t team);
+UnitInfo* Access_GetCellTeamUnit(UnitInfo* selected, int32_t grid_x, int32_t grid_y, uint16_t team);
 UnitInfo* Access_GetFirstMiningStation(uint16_t team);
 UnitInfo* Access_GetFirstActiveUnit(uint16_t team, SmartList<UnitInfo>& units);
 bool Access_IsWithinMovementRange(UnitInfo* unit);
