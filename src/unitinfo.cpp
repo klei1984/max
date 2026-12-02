@@ -2719,7 +2719,7 @@ void UnitInfo::UpdateTurretAngle(int32_t turret_angle_, bool redraw) {
 }
 
 void UnitInfo::Attack(int32_t grid_x, int32_t grid_y) {
-    SmartPointer<UnitInfo> target(Access_GetAttackTarget(this, grid_x, grid_y));
+    SmartPointer<UnitInfo> target(Access_GetAttackTarget(this, grid_x, grid_y, true));
     UnitInfo* enemy = nullptr;
 
     if (!target) {
