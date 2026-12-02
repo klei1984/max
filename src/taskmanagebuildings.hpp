@@ -72,6 +72,8 @@ class TaskManageBuildings : public Task {
     static bool IsShopRingFree(const ShopSite& shop_site, Point site, int32_t unit_size);
     int32_t GetShopSpacing(Point site, int32_t unit_size);
     bool IsShopSpaced(const ShopSite& shop_site, Point site, int32_t unit_size);
+    int32_t FindFrontBase(Point site);
+    bool IsShopNearBase(Point site);
     static bool FillBlockMap(int32_t ul1, int32_t lr1, int32_t ul2, int32_t lr2, int8_t* address_a, int8_t* address_b);
     void ClearBlocks(uint16_t** construction_map, struct Block** block_map, Rect bounds, int32_t area_marker,
                      int32_t unit_size);

@@ -80,11 +80,17 @@ static constexpr int32_t TaskManageBuildings_ShopRing{2};
  */
 static constexpr int32_t TaskManageBuildings_ShopSpacing{6};
 
+/* With an enemy base known, a repair shop faces it from inside an own base circle or from at most this many cells
+ * beyond its edge.
+ */
+static constexpr int32_t TaskManageBuildings_ShopBaseMargin{3};
+
 static bool TaskManageBuildings_IsSiteValuable(Point site, uint16_t team);
 static bool TaskManageBuildings_IsUnitAvailable(uint16_t team, SmartList<UnitInfo>* units, ResourceID unit_type);
 static bool TaskManageBuildings_IsRepairShop(ResourceID unit_type);
 static Rect TaskManageBuildings_GetShopRing(const Rect& bounds);
 static void TaskManageBuildings_MarkCells(std::vector<uint8_t>& cells, const Rect& bounds);
+static int32_t TaskManageBuildings_GetEdgeDistance(Point site, const BaseCircle& base);
 
 static const char* TaskManageBuildings_ConnectionStrings[] = {"empty square",        "planned square",
                                                               "built square",        "connected square",
@@ -134,6 +140,13 @@ Rect TaskManageBuildings_GetShopRing(const Rect& bounds) {
     result.lry = std::min(static_cast<int32_t>(ResourceManager_MapSize.y), bounds.lry + TaskManageBuildings_ShopRing);
 
     return result;
+}
+
+/* The distance from the site to the edge of the base circle, in the units of Access_GetApproximateDistance(), about
+ * twice the cells; negative inside the circle.
+ */
+int32_t TaskManageBuildings_GetEdgeDistance(Point site, const BaseCircle& base) {
+    return Access_GetApproximateDistance(site, base.center) - 2 * base.radius;
 }
 
 void TaskManageBuildings_MarkCells(std::vector<uint8_t>& cells, const Rect& bounds) {
@@ -698,6 +711,43 @@ bool TaskManageBuildings::IsShopSpaced(const ShopSite& shop_site, Point site, in
     return true;
 }
 
+/* The enemy base circle whose edge lies nearest to the site, -1 while the team knows no enemy base.
+ */
+int32_t TaskManageBuildings::FindFrontBase(Point site) {
+    const std::vector<BaseCircle>& bases = AiPlayer_Teams[m_team].GetEnemyBases();
+    int32_t minimum_distance = INT32_MAX;
+    int32_t result = -1;
+
+    for (uint32_t i = 0; i < bases.size(); ++i) {
+        const int32_t distance = TaskManageBuildings_GetEdgeDistance(site, bases[i]);
+
+        if (distance < minimum_distance) {
+            minimum_distance = distance;
+            result = static_cast<int32_t>(i);
+        }
+    }
+
+    return result;
+}
+
+/* A repair shop that faces an enemy base stays inside an own base circle or within the margin beyond its edge. Without
+ * an enemy base or an own circle known, every site counts.
+ */
+bool TaskManageBuildings::IsShopNearBase(Point site) {
+    const std::vector<BaseCircle>& own_bases = AiPlayer_Teams[m_team].GetOwnBases();
+    bool result = AiPlayer_Teams[m_team].GetEnemyBases().empty() || own_bases.empty();
+
+    for (uint32_t i = 0; i < own_bases.size() && !result; ++i) {
+        const int32_t distance_x = site.x - own_bases[i].center.x;
+        const int32_t distance_y = site.y - own_bases[i].center.y;
+        const int32_t limit = own_bases[i].radius + TaskManageBuildings_ShopBaseMargin;
+
+        result = distance_x * distance_x + distance_y * distance_y <= limit * limit;
+    }
+
+    return result;
+}
+
 bool TaskManageBuildings::FillBlockMap(int32_t ul1, int32_t lr1, int32_t ul2, int32_t lr2, int8_t* address_a,
                                        int8_t* address_b) {
     int32_t distance = ul1 - ul2;
@@ -827,9 +877,17 @@ int32_t TaskManageBuildings::EvaluateSiteValue(uint16_t** construction_map, Poin
         }
 
     } else {
+        const int32_t front_base = TaskManageBuildings_IsRepairShop(unit_type) ? FindFrontBase(site) : -1;
         int32_t marker;
 
-        cargo_total = -Access_GetApproximateDistance(site, building_site);
+        if (front_base >= 0) {
+            cargo_total =
+                -TaskManageBuildings_GetEdgeDistance(site, AiPlayer_Teams[m_team].GetEnemyBases()[front_base]);
+
+        } else {
+            cargo_total = -Access_GetApproximateDistance(site, building_site);
+        }
+
         marker = construction_map[site.x][site.y];
 
         switch (marker) {
@@ -1070,7 +1128,7 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
                 if ((!is_site_found || site_value > best_site_value) &&
                     IsSafeSite(construction_map, position, unit_type) &&
                     (!shop_site || (IsShopRingFree(*shop_site, position, unit_size) &&
-                                    IsShopSpaced(*shop_site, position, unit_size)))) {
+                                    IsShopSpaced(*shop_site, position, unit_size) && IsShopNearBase(position)))) {
                     site = position;
                     best_site_value = site_value;
                     is_site_found = true;
@@ -1157,6 +1215,19 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
             AILOG_LOG(log, "{} site [{},{}] keeps {} cells from {} shops of its type.",
                       ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1,
                       GetShopSpacing(site, unit_size), shop_site.same_type.size());
+
+#if !defined(NDEBUG)
+            const int32_t front_base = FindFrontBase(site);
+
+            if (front_base >= 0) {
+                const BaseCircle& base = AiPlayer_Teams[m_team].GetEnemyBases()[front_base];
+
+                AILOG_LOG(
+                    log, "{} site [{},{}] faces the enemy base of team {} at [{},{}], about {} cells from its edge.",
+                    ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1, base.team,
+                    base.center.x + 1, base.center.y + 1, TaskManageBuildings_GetEdgeDistance(site, base) / 2);
+            }
+#endif /* !defined(NDEBUG) */
         }
 
     } else {
