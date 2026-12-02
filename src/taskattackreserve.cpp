@@ -21,9 +21,15 @@
 
 #include "taskattackreserve.hpp"
 
+#include <algorithm>
+#include <cmath>
+
+#include "access.hpp"
 #include "ai.hpp"
 #include "aiattack.hpp"
+#include "ailog.hpp"
 #include "aiplayer.hpp"
+#include "base_circles.hpp"
 #include "builder.hpp"
 #include "resource_manager.hpp"
 #include "settings.hpp"
@@ -37,6 +43,49 @@
 #include "units_manager.hpp"
 #include "weighttable.hpp"
 
+/* A rally point as a member sees it: the one it was sent to while that one still needs it, then the largest
+ * shortfall, then the nearest.
+ */
+struct TaskAttackReserveRallyRank {
+    int32_t index;
+    bool is_previous;
+    int32_t shortfall;
+    int32_t distance;
+
+    bool operator<(const TaskAttackReserveRallyRank& other) const {
+        bool result;
+
+        if (is_previous != other.is_previous) {
+            result = is_previous;
+
+        } else if (shortfall != other.shortfall) {
+            result = shortfall > other.shortfall;
+
+        } else if (distance != other.distance) {
+            result = distance < other.distance;
+
+        } else {
+            result = index < other.index;
+        }
+
+        return result;
+    }
+};
+
+static int32_t TaskAttackReserve_GetRoot(int64_t value) {
+    int64_t root = static_cast<int64_t>(std::sqrt(static_cast<double>(value)));
+
+    while (root > 0 && root * root > value) {
+        --root;
+    }
+
+    while ((root + 1) * (root + 1) <= value) {
+        ++root;
+    }
+
+    return static_cast<int32_t>(root);
+}
+
 TaskAttackReserve::TaskAttackReserve(uint16_t team, Point site_)
     : Task(team, nullptr, TASK_PRIORITY_ATTACK_RESERVE_POOL) {
     site = site_;
@@ -44,6 +93,182 @@ TaskAttackReserve::TaskAttackReserve(uint16_t team, Point site_)
 }
 
 TaskAttackReserve::~TaskAttackReserve() {}
+
+/* The rally points follow the base circles, which the team builds again at each turn start. For each enemy base the
+ * home is the own base nearest to it, and the ideal point lies on the line between their centers, RallyMargin cells
+ * outside the home's edge, or halfway when the two lie closer.
+ */
+void TaskAttackReserve::UpdateRallies() {
+    AiPlayer& player = AiPlayer_Teams[m_team];
+
+    if (player.GetBaseCirclesVersion() != rally_version) {
+        const std::vector<BaseCircle>& own_bases = player.GetOwnBases();
+        int64_t enemy_value = 0;
+        int64_t reserve_value = 0;
+
+        rally_version = player.GetBaseCirclesVersion();
+        rallies.clear();
+
+        if (!own_bases.empty()) {
+            for (const BaseCircle& enemy_base : player.GetEnemyBases()) {
+                const BaseCircle* home = &own_bases[0];
+                int32_t minimum_distance = INT32_MAX;
+                RallyPoint rally;
+
+                for (const BaseCircle& own_base : own_bases) {
+                    const int32_t dx = enemy_base.center.x - own_base.center.x;
+                    const int32_t dy = enemy_base.center.y - own_base.center.y;
+
+                    if (dx * dx + dy * dy < minimum_distance) {
+                        minimum_distance = dx * dx + dy * dy;
+                        home = &own_base;
+                    }
+                }
+
+                const int32_t dx = enemy_base.center.x - home->center.x;
+                const int32_t dy = enemy_base.center.y - home->center.y;
+
+                rally.home = home->center;
+                rally.home_radius = home->radius;
+                rally.enemy = enemy_base.center;
+                rally.enemy_team = enemy_base.team;
+                rally.enemy_value = std::max(0, enemy_base.value);
+                rally.length = TaskAttackReserve_GetRoot(static_cast<int64_t>(dx) * dx + static_cast<int64_t>(dy) * dy);
+                rally.along =
+                    (rally.length > home->radius + RallyMargin) ? home->radius + RallyMargin : rally.length / 2;
+                rally.ideal = rally.home;
+                rally.share = 0;
+                rally.held = 0;
+
+                if (rally.length > 0) {
+                    rally.ideal.x += dx * rally.along / rally.length;
+                    rally.ideal.y += dy * rally.along / rally.length;
+                }
+
+                enemy_value += rally.enemy_value;
+
+                rallies.push_back(rally);
+            }
+        }
+
+        for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
+            if ((*it).GetBaseValues()->GetAttribute(ATTRIB_SPEED) > 0 &&
+                (*it).GetBaseValues()->GetAttribute(ATTRIB_ROUNDS) > 0) {
+                reserve_value += (*it).GetNormalRateBuildCost();
+            }
+        }
+
+        for (auto& rally : rallies) {
+            if (enemy_value > 0) {
+                rally.share = static_cast<int32_t>(reserve_value * rally.enemy_value / enemy_value);
+            }
+        }
+
+        for (auto it = rally_members.begin(); it != rally_members.end();) {
+            const int32_t index = FindRally(it->second.enemy, it->second.enemy_team);
+
+            if (index >= 0) {
+                rallies[index].held += it->second.value;
+
+                ++it;
+
+            } else {
+                it = rally_members.erase(it);
+            }
+        }
+
+#if !defined(NDEBUG)
+        AILOG(log, "Rally points of team {}: {}, reserve value {}.", m_team, rallies.size(), reserve_value);
+
+        for (const auto& rally : rallies) {
+            AILOG_LOG(log,
+                      "Rally toward the enemy base of team {} at [{},{}] from the own base at [{},{}]: ideal [{},{}], "
+                      "share {}, held {}.",
+                      rally.enemy_team, rally.enemy.x + 1, rally.enemy.y + 1, rally.home.x + 1, rally.home.y + 1,
+                      rally.ideal.x + 1, rally.ideal.y + 1, rally.share, rally.held);
+        }
+#endif /* !defined(NDEBUG) */
+    }
+}
+
+int32_t TaskAttackReserve::FindRally(Point enemy, uint16_t enemy_team) const {
+    int32_t result = -1;
+
+    for (uint32_t i = 0; i < rallies.size(); ++i) {
+        if (rallies[i].enemy == enemy && rallies[i].enemy_team == enemy_team) {
+            result = static_cast<int32_t>(i);
+            break;
+        }
+    }
+
+    return result;
+}
+
+/* The rally points in the order a member tries them.
+ */
+void TaskAttackReserve::GetRallyOrder(UnitInfo& unit, std::vector<int32_t>& order) {
+    std::vector<TaskAttackReserveRallyRank> ranks;
+    int32_t previous = -1;
+    int32_t value = 0;
+
+    UpdateRallies();
+
+    const auto member = rally_members.find(unit.GetId());
+
+    if (member != rally_members.end()) {
+        previous = FindRally(member->second.enemy, member->second.enemy_team);
+        value = member->second.value;
+    }
+
+    for (uint32_t i = 0; i < rallies.size(); ++i) {
+        TaskAttackReserveRallyRank rank;
+
+        rank.index = static_cast<int32_t>(i);
+        rank.shortfall = rallies[i].share - rallies[i].held + ((rank.index == previous) ? value : 0);
+        rank.is_previous = (rank.index == previous && rank.shortfall > 0);
+        rank.distance =
+            Access_GetApproximateDistance(unit.grid_x - rallies[i].ideal.x, unit.grid_y - rallies[i].ideal.y);
+
+        ranks.push_back(rank);
+    }
+
+    std::sort(ranks.begin(), ranks.end());
+
+    order.clear();
+
+    for (const auto& rank : ranks) {
+        order.push_back(rank.index);
+    }
+}
+
+const RallyPoint& TaskAttackReserve::GetRally(int32_t index) const { return rallies[index]; }
+
+void TaskAttackReserve::JoinRally(UnitInfo& unit, int32_t index) {
+    RallyMember member;
+
+    LeaveRally(unit);
+
+    member.enemy = rallies[index].enemy;
+    member.enemy_team = rallies[index].enemy_team;
+    member.value = unit.GetNormalRateBuildCost();
+
+    rallies[index].held += member.value;
+    rally_members[unit.GetId()] = member;
+}
+
+void TaskAttackReserve::LeaveRally(UnitInfo& unit) {
+    const auto member = rally_members.find(unit.GetId());
+
+    if (member != rally_members.end()) {
+        const int32_t index = FindRally(member->second.enemy, member->second.enemy_team);
+
+        if (index >= 0) {
+            rallies[index].held -= member->second.value;
+        }
+
+        rally_members.erase(member);
+    }
+}
 
 void TaskAttackReserve::MoveFinishedCallback(Task* task, UnitInfo* unit, char result) {
     TaskAttackReserve* attack_reserve_task = dynamic_cast<TaskAttackReserve*>(task);
@@ -288,6 +513,8 @@ void TaskAttackReserve::RemoveSelf() {
     }
 
     units.Clear();
+    rallies.clear();
+    rally_members.clear();
 
     m_parent = nullptr;
 
@@ -296,6 +523,8 @@ void TaskAttackReserve::RemoveSelf() {
 
 void TaskAttackReserve::RemoveUnit(UnitInfo& unit) {
     total_worth -= unit.GetNormalRateBuildCost();
+
+    LeaveRally(unit);
 
     units.Remove(unit);
 }

@@ -1113,6 +1113,9 @@ TaskAttack* AiAttack_GetAttackTask(UnitInfo* unit) {
     return static_cast<TaskAttack*>(task);
 }
 
+/* Moves the unit toward the nearest attack leader of at least the given priority. A unit that gets no nearer follows
+ * only while it is within a turn's move of the leader.
+ */
 bool AiAttack_FollowAttacker(Task* task, UnitInfo* unit, uint16_t task_priority) {
     SmartPointer<UnitInfo> leader;
     bool is_execution_phase = false;
@@ -1230,9 +1233,13 @@ bool AiAttack_FollowAttacker(Task* task, UnitInfo* unit, uint16_t task_priority)
             move_task->SetFinishOnArrival(true);
 
             TaskManager.AppendTask(*move_task);
-        }
 
-        result = true;
+            result = true;
+
+        } else {
+            result = Access_GetApproximateDistance(&*leader, unit) / 2 <=
+                     unit->GetBaseValues()->GetAttribute(ATTRIB_SPEED);
+        }
 
     } else {
         result = false;

@@ -84,6 +84,7 @@ class AiPlayer {
 
     std::vector<BaseCircle> own_bases;
     std::vector<BaseCircle> enemy_bases;
+    uint32_t base_circles_version{0};
 
     SmartList<UnitInfo> air_force;
     SmartList<UnitInfo> ground_forces;
@@ -206,6 +207,7 @@ public:
     SmartList<SpottedUnit>& GetSpottedUnits();
     const std::vector<BaseCircle>& GetOwnBases() const;
     const std::vector<BaseCircle>& GetEnemyBases() const;
+    uint32_t GetBaseCirclesVersion() const;
     int32_t GetAttackValueShare() const;
     void AddMilitaryUnit(UnitInfo* unit);
     bool IsEnemyTeam(const uint8_t team) const;

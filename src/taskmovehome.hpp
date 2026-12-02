@@ -25,20 +25,34 @@
 #include "accessmap.hpp"
 #include "task.hpp"
 
+class TaskAttackReserve;
 class TaskDefenseReserve;
+struct RallyPoint;
 
 class TaskMoveHome : public Task {
+    enum { RALLY_NONE, RALLY_STAY, RALLY_MOVE };
+
+    static constexpr int32_t RallyWindow{12};
+    static constexpr int32_t RallyStayDistance{3};
+
     SmartPointer<UnitInfo> unit;
 
     static void MoveFinishedCallback(Task* task, UnitInfo* unit, char result);
 
     TaskDefenseReserve* GetDefenseReserve();
+    TaskAttackReserve* GetAttackReserve();
     void PopulateTeamZones(AccessMap& map);
     void PopulateAreaZones(AccessMap& map, TaskDefenseReserve& reserve, int32_t area);
     void PopulateDefenses(AccessMap& map, ResourceID unit_type);
     void PopulateOccupiedSites(AccessMap& map, SmartList<UnitInfo>* units);
     void ClearOccupiedSites(AccessMap& map);
     bool FindPost(AccessMap& reachable, TaskDefenseReserve& reserve, int32_t area, Point& destination);
+    bool IsInsideOwnBase(Point site) const;
+    void FillSafeCells(AccessMap& map);
+    bool FindRallySite(const RallyPoint& rally, AccessMap& free_cells, AccessMap& reachable, bool is_inside,
+                       Point& destination);
+    int32_t MoveToRally(TaskAttackReserve& reserve);
+    bool MoveToBase();
 
 public:
     TaskMoveHome(UnitInfo* unit, Task* task);

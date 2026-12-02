@@ -2233,9 +2233,13 @@ const std::vector<BaseCircle>& AiPlayer::GetOwnBases() const { return own_bases;
 
 const std::vector<BaseCircle>& AiPlayer::GetEnemyBases() const { return enemy_bases; }
 
+uint32_t AiPlayer::GetBaseCirclesVersion() const { return base_circles_version; }
+
 void AiPlayer::UpdateBaseCircles() {
     BaseCircles_FindOwnBases(player_team, own_bases);
     BaseCircles_FindEnemyBases(*this, enemy_bases);
+
+    ++base_circles_version;
 
 #if !defined(NDEBUG)
     AILOG(log, "Base circles of team {}: own {}, enemy {}.", player_team, own_bases.size(), enemy_bases.size());
