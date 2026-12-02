@@ -167,7 +167,6 @@ class AiPlayer {
     bool IsAreaExplained(const SpottedUnit& area) const;
     void ChangeRecords();
     bool IsNearDisabledRecord(Point site) const;
-    static int32_t GetSupport(const SmartList<UnitInfo>& units, Point site);
     int32_t QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const;
     ThreatMap* GetThreatMap(int32_t risk_level, int32_t caution_level);
     void BuildThreatMap(ThreatMap* threat_map, int32_t risk_level, int32_t caution_level, bool apply_mask);

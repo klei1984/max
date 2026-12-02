@@ -77,6 +77,14 @@ void ThreatModel::Reset() {
         plane.shrink_to_fit();
     }
 
+    for (auto& plane : support_planes) {
+        plane.clear();
+        plane.shrink_to_fit();
+    }
+
+    supporters.clear();
+    is_support_built = false;
+
     sight_changes.fill(Bounds());
 }
 
@@ -96,15 +104,29 @@ void ThreatModel::Allocate() {
             }
         }
     }
+
+    for (auto& plane : support_planes) {
+        plane.assign(width * height, 0);
+    }
 }
 
 bool ThreatModel::IsBuilt() const { return is_built; }
 
-// every record is checked when the records changed or a new turn began, otherwise those in sight once per tick
-void ThreatModel::Update(const SmartList<SpottedUnit>& records, uint32_t epoch) {
+/* Every record is checked when the records changed or a new turn began, otherwise those in sight once per tick. The
+ * team's own armed units are checked once per tick.
+ */
+void ThreatModel::Update(const SmartList<SpottedUnit>& records, uint32_t epoch,
+                         const SmartList<UnitInfo>& ground_forces, const SmartList<UnitInfo>& air_force) {
     if (width != ResourceManager_MapSize.x || height != ResourceManager_MapSize.y) {
         Reset();
         Allocate();
+    }
+
+    if (!is_support_built || support_tick != ThreatModel_Tick) {
+        ReconcileSupport(ground_forces, air_force);
+
+        is_support_built = true;
+        support_tick = ThreatModel_Tick;
     }
 
     sight_changes.fill(Bounds());
@@ -199,6 +221,89 @@ void ThreatModel::RefreshVisible(const SmartList<SpottedUnit>& records) {
                 const SourceKey key = MakeKey(*record, entry->second.sight_key);
 
                 UpdateFire(entry->second, key);
+            }
+        }
+    }
+}
+
+/* Own armed units are stamped again when their cell, shots or order changed, and taken out when they left the forces.
+ */
+void ThreatModel::ReconcileSupport(const SmartList<UnitInfo>& ground_forces, const SmartList<UnitInfo>& air_force) {
+    ++support_pass;
+
+    UpdateSupporters(ground_forces, SUPPORT_GROUND);
+    UpdateSupporters(air_force, SUPPORT_AIR);
+
+    for (auto it = supporters.begin(); it != supporters.end();) {
+        if (it->second.pass != support_pass) {
+            StampSupport(it->second.key, -1);
+
+            it = supporters.erase(it);
+
+        } else {
+            ++it;
+        }
+    }
+}
+
+void ThreatModel::UpdateSupporters(const SmartList<UnitInfo>& units, uint8_t support) {
+    for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
+        const SupportKey key = MakeSupportKey(*it, support);
+        Supporter& supporter = supporters[it->Get()];
+
+        supporter.pass = support_pass;
+
+        if (!(key == supporter.key)) {
+            StampSupport(supporter.key, -1);
+
+            supporter.key = key;
+
+            StampSupport(key, 1);
+        }
+    }
+}
+
+/* An own unit supports while it has shots and is neither idle nor disabled: attack times shots over its range, three
+ * cells less without move and fire, as the threat maps subtract it.
+ */
+ThreatModel::SupportKey ThreatModel::MakeSupportKey(const UnitInfo& unit, uint8_t support) {
+    SupportKey key;
+
+    if (unit.shots > 0 && unit.GetOrder() != ORDER_IDLE && unit.GetOrder() != ORDER_DISABLE) {
+        UnitValues* const values = unit.GetBaseValues();
+        int32_t radius = values->GetAttribute(ATTRIB_RANGE);
+
+        if (!values->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
+            radius -= 3;
+        }
+
+        if (radius > 0) {
+            key.is_support = true;
+            key.support = support;
+            key.position = Point(unit.grid_x, unit.grid_y);
+            key.radius = radius;
+            key.value = values->GetAttribute(ATTRIB_ATTACK) * unit.shots;
+        }
+    }
+
+    return key;
+}
+
+void ThreatModel::StampSupport(const SupportKey& key, int32_t weight) {
+    if (key.is_support) {
+        std::vector<int32_t>& plane = support_planes[key.support];
+        const int32_t first_x = std::max(key.position.x - key.radius, 0);
+        const int32_t last_x = std::min(key.position.x + key.radius, width - 1);
+        const int32_t value = weight * key.value;
+
+        for (int32_t grid_x = first_x; grid_x <= last_x; ++grid_x) {
+            const int32_t half_height = ThreatModel_GetHalfHeight(key.radius, grid_x - key.position.x);
+            const int32_t first_y = std::max(key.position.y - half_height, 0);
+            const int32_t last_y = std::min(key.position.y + half_height, height - 1);
+            int32_t* const column = &plane[grid_x * height];
+
+            for (int32_t grid_y = first_y; grid_y <= last_y; ++grid_y) {
+                column[grid_y] += value;
             }
         }
     }
@@ -640,8 +745,8 @@ int32_t ThreatModel::SumGroup(int32_t target_class, int32_t group, int32_t index
 
 // the damage a unit of the target class and armor can take on the site at the caution level; own support offsets only
 // the approach, and the gate keeps fire at a stealthy unit to where an enemy is thought to detect it
-int32_t ThreatModel::GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level, int32_t gate,
-                               int32_t ground_support, int32_t air_support) const {
+int32_t ThreatModel::GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level,
+                               int32_t gate) const {
     int32_t result = 0;
 
     if (is_built && site.x >= 0 && site.x < width && site.y >= 0 && site.y < height) {
@@ -653,8 +758,10 @@ int32_t ThreatModel::GetDamage(Point site, int32_t target_class, int32_t armor, 
 
         if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE && IsDetected(gate, HORIZON_NEXT_TURN, index)) {
             result += SumGroup(target_class, GROUP_DIRECT, index, armor);
-            result += std::max(0, SumGroup(target_class, GROUP_APPROACH_GROUND, index, armor) - ground_support);
-            result += std::max(0, SumGroup(target_class, GROUP_APPROACH_AIR, index, armor) - air_support);
+            result += std::max(
+                0, SumGroup(target_class, GROUP_APPROACH_GROUND, index, armor) - support_planes[SUPPORT_GROUND][index]);
+            result += std::max(
+                0, SumGroup(target_class, GROUP_APPROACH_AIR, index, armor) - support_planes[SUPPORT_AIR][index]);
         }
     }
 

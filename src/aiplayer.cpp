@@ -3419,7 +3419,7 @@ int32_t AiPlayer::GetDamagePotential(UnitInfo* unit, Point site, int32_t caution
                      threat_map->shots_map[site.x][site.y] *
                          (threat_map->armor - unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR));
 
-            threat_model.Update(spotted_units, records_epoch);
+            threat_model.Update(spotted_units, records_epoch, ground_forces, air_force);
 
         } else {
             result = 0;
@@ -3450,8 +3450,6 @@ int32_t AiPlayer::GetModelDamagePotential(UnitInfo* unit, Point site, int32_t ca
 int32_t AiPlayer::QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const {
     const int32_t risk_level = ThreatMap::GetRiskLevel(unit);
     int32_t gate = ThreatModel::GATE_NONE;
-    int32_t ground_support = 0;
-    int32_t air_support = 0;
 
     if (risk_level == 6 || (risk_level == 7 && ResourceManager_GetActiveWorld()->GetSurfaceType(site.x, site.y) ==
                                                    SURFACE_TYPE_WATER)) {
@@ -3461,14 +3459,8 @@ int32_t AiPlayer::QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_l
         gate = ThreatModel::GATE_STEALTH_LAND;
     }
 
-    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-        ground_support = GetSupport(ground_forces, site);
-        air_support = GetSupport(air_force, site);
-    }
-
     return threat_model.GetDamage(site, ThreatModel::GetTargetClass(risk_level),
-                                  unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level, gate,
-                                  ground_support, air_support);
+                                  unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level, gate);
 }
 
 // a site near a record the team saw disabled, which the threat maps keep open for a commando without shots
@@ -3484,30 +3476,6 @@ bool AiPlayer::IsNearDisabledRecord(Point site) const {
             if (distance_x * distance_x + distance_y * distance_y <= 4 * 4) {
                 result = true;
                 break;
-            }
-        }
-    }
-
-    return result;
-}
-
-// the team's own fire over the site, as the threat maps subtract it
-int32_t AiPlayer::GetSupport(const SmartList<UnitInfo>& units, Point site) {
-    int32_t result = 0;
-
-    for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
-        if ((*it).shots > 0 && (*it).GetOrder() != ORDER_IDLE && (*it).GetOrder() != ORDER_DISABLE) {
-            int32_t unit_range = (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE);
-
-            if (!(*it).GetBaseValues()->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
-                unit_range -= 3;
-            }
-
-            const int32_t distance_x = site.x - (*it).grid_x;
-            const int32_t distance_y = site.y - (*it).grid_y;
-
-            if (unit_range > 0 && distance_x * distance_x + distance_y * distance_y <= unit_range * unit_range) {
-                result += (*it).GetBaseValues()->GetAttribute(ATTRIB_ATTACK) * (*it).shots;
             }
         }
     }

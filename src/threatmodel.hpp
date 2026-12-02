@@ -51,10 +51,10 @@ public:
     ~ThreatModel();
 
     void Reset();
-    void Update(const SmartList<SpottedUnit>& records, uint32_t epoch);
+    void Update(const SmartList<SpottedUnit>& records, uint32_t epoch, const SmartList<UnitInfo>& ground_forces,
+                const SmartList<UnitInfo>& air_force);
     bool IsBuilt() const;
-    int32_t GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level, int32_t gate,
-                      int32_t ground_support, int32_t air_support) const;
+    int32_t GetDamage(Point site, int32_t target_class, int32_t armor, int32_t caution_level, int32_t gate) const;
 
     static int32_t GetTargetClass(int32_t risk_level);
 
@@ -77,6 +77,12 @@ private:
         DETECTION_STEALTH_LAND,
         DETECTION_STEALTH_SEA,
         DETECTION_COUNT,
+    };
+
+    enum : uint8_t {
+        SUPPORT_GROUND,
+        SUPPORT_AIR,
+        SUPPORT_COUNT,
     };
 
     static constexpr int32_t BUCKET_LIMIT = 16;
@@ -139,6 +145,23 @@ private:
         uint32_t pass{0};
     };
 
+    /* An own armed unit's fire over its support radius, which offsets the approach of enemy fire of its class.
+     */
+    struct SupportKey {
+        bool is_support{false};
+        uint8_t support{SUPPORT_GROUND};
+        Point position;
+        int32_t radius{0};
+        int32_t value{0};
+
+        bool operator==(const SupportKey& other) const = default;
+    };
+
+    struct Supporter {
+        SupportKey key;
+        uint32_t pass{0};
+    };
+
     struct Bounds {
         int32_t first_x{INT32_MAX};
         int32_t first_y{INT32_MAX};
@@ -160,10 +183,18 @@ private:
     std::array<Bounds, PLAYER_TEAM_MAX> sight_changes;
     std::unordered_map<SpottedUnit*, Source> sources;
     std::vector<SpottedUnit*> visible_records;
+    std::array<std::vector<int32_t>, SUPPORT_COUNT> support_planes;
+    std::unordered_map<const UnitInfo*, Supporter> supporters;
+    bool is_support_built{false};
+    uint32_t support_tick{0};
+    uint32_t support_pass{0};
 
     void Allocate();
     void Reconcile(const SmartList<SpottedUnit>& records);
     void RefreshVisible(const SmartList<SpottedUnit>& records);
+    void ReconcileSupport(const SmartList<UnitInfo>& ground_forces, const SmartList<UnitInfo>& air_force);
+    void UpdateSupporters(const SmartList<UnitInfo>& units, uint8_t support);
+    void StampSupport(const SupportKey& key, int32_t weight);
     void UpdateSight(Source& source, const SightKey& key);
     void UpdateFire(Source& source, const SourceKey& key);
     void StampSight(const SightKey& key, int32_t weight);
@@ -186,6 +217,7 @@ private:
 
     static SightKey MakeSightKey(const SpottedUnit& record);
     static SourceKey MakeKey(const SpottedUnit& record, const SightKey& sight_key);
+    static SupportKey MakeSupportKey(const UnitInfo& unit, uint8_t support);
 };
 
 void ThreatModel_BeginTick();
