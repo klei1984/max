@@ -1849,7 +1849,7 @@ void TaskAttack::FindNewSiteForUnit(UnitInfo* unit) {
                     limit = i * 2 + 1;
                 } break;
 
-                case 4: {
+                default: {
                     limit = i + 1;
                 } break;
             }
@@ -2268,3 +2268,18 @@ int32_t TaskAttack::GetDefendersFire() {
 }
 
 bool TaskAttack::IsCurrentTarget(const TaskKillUnit* task) const { return kill_unit_task.Get() == task; }
+
+/* The kill task that takes the reserve's finishers: the one the attack works on, or its first one before it chose.
+ */
+TaskKillUnit* TaskAttack::GetFinisherTask() const {
+    TaskKillUnit* result = nullptr;
+
+    if (kill_unit_task && kill_unit_task->GetSpottedUnit()) {
+        result = kill_unit_task.Get();
+
+    } else if (secondary_targets.GetCount() > 0 && secondary_targets[0].GetSpottedUnit()) {
+        result = &secondary_targets[0];
+    }
+
+    return result;
+}

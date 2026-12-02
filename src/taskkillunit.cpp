@@ -507,6 +507,31 @@ void TaskKillUnit::ClearSiteToSabotage(UnitInfo* unit) {
 
 bool TaskKillUnit::IsUnitUsable(UnitInfo& unit) { return IsUnitSuitable(unit) && IsAttackShareLeft(); }
 
+/* Takes a member of the attack reserve that helps to finish off a weak enemy team, past the task's demand and the
+ * attack's share, when its type may fight the target.
+ */
+bool TaskKillUnit::AddFinisher(UnitInfo& unit) {
+    const int32_t rounds = unit.GetBaseValues()->GetAttribute(ATTRIB_ROUNDS);
+    bool result = false;
+
+    if (spotted_unit && spotted_unit->GetHits() > 0 && rounds > 0 && unit.ammo >= rounds && managed_unit != unit &&
+        Task_IsRecruitable(&unit, m_team, GetPriority())) {
+        if (!weight_table.GetCount()) {
+            FindVaildTypes();
+        }
+
+        if (weight_table.GetWeight(unit.GetUnitType())) {
+            unit.RemoveTasks();
+            AddUnit(unit);
+            Task_RemindMoveFinished(&unit, true);
+
+            result = true;
+        }
+    }
+
+    return result;
+}
+
 bool TaskKillUnit::IsAttackShareLeft() {
     TaskAttack* attack = dynamic_cast<TaskAttack*>(m_parent.Get());
 

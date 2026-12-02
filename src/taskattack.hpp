@@ -127,6 +127,7 @@ public:
     int32_t GetDefendersFire();
 
     bool IsCurrentTarget(const TaskKillUnit* task) const;
+    TaskKillUnit* GetFinisherTask() const;
 
 #if !defined(NDEBUG)
     std::string GetCensus();

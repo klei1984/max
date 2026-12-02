@@ -54,6 +54,7 @@ class TaskAttackReserve : public Task {
     };
 
     static constexpr int32_t RallyMargin{3};
+    static constexpr int32_t FinishPercent{75};
 
     SmartList<UnitInfo> units;
     Point site;
@@ -61,11 +62,14 @@ class TaskAttackReserve : public Task {
     std::vector<RallyPoint> rallies;
     std::map<uint32_t, RallyMember> rally_members;
     uint32_t rally_version{UINT32_MAX};
+    int32_t finish_turn{-1};
 
     static void MoveFinishedCallback(Task* task, UnitInfo* unit, char result);
     bool ChaseAttacker(UnitInfo* unit);
+    int32_t GetValue();
     void UpdateRallies();
     int32_t FindRally(Point enemy, uint16_t enemy_team) const;
+    void FinishWeakTeams();
 
 public:
     TaskAttackReserve(uint16_t team, Point site);
@@ -80,6 +84,7 @@ public:
     std::string WriteStatusLog() const;
     uint8_t GetType() const;
     void AddUnit(UnitInfo& unit);
+    void BeginTurn();
     void ChildComplete(Task* task);
     void EndTurn();
     bool Execute(UnitInfo& unit);

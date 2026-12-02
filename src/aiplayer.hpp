@@ -124,7 +124,6 @@ class AiPlayer {
     static void MoveFinishedCallback(Task* task, UnitInfo* unit, char result);
     Point GetUnitClusterCoordinates(uint16_t team, SmartList<UnitInfo>* units);
     Point GetTeamClusterCoordinates(uint16_t team);
-    void DetermineAttack(SpottedUnit* spotted_unit, uint16_t task_priority);
     void UpdatePriorityTasks();
     bool IsSpottedUnitDisproved(SpottedUnit& spotted_unit) const;
     void ForgetSpottedUnits();
@@ -209,6 +208,7 @@ public:
     const std::vector<BaseCircle>& GetEnemyBases() const;
     uint32_t GetBaseCirclesVersion() const;
     int32_t GetAttackValueShare() const;
+    void DetermineAttack(SpottedUnit* spotted_unit, uint16_t task_priority);
     void AddMilitaryUnit(UnitInfo* unit);
     bool IsEnemyTeam(const uint8_t team) const;
     void BeginTurn();

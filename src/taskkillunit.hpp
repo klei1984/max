@@ -77,6 +77,7 @@ public:
     void MarkPutBack();
 
     bool IsUnitUsable(UnitInfo& unit);
+    bool AddFinisher(UnitInfo& unit);
     uint16_t GetPriority() const;
     std::string WriteStatusLog() const;
     Rect* GetBounds(Rect* bounds);
