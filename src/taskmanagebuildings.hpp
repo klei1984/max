@@ -22,6 +22,8 @@
 #ifndef TASKMANAGEBUILDINGS_HPP
 #define TASKMANAGEBUILDINGS_HPP
 
+#include <vector>
+
 #include "cargo.hpp"
 #include "taskcreatebuilding.hpp"
 
@@ -40,6 +42,20 @@ class TaskManageBuildings : public Task {
         int8_t d4;
     };
 
+    /* A repair shop of the team, built or planned.
+     */
+    struct Shop {
+        ResourceID unit_type;
+        Rect bounds;
+    };
+
+    /* What a repair shop site has to keep clear of: the cells of the buildings, built or planned, that its ring may not
+     * hold.
+     */
+    struct ShopSite {
+        std::vector<uint8_t> buildings;
+    };
+
     void FillMap(uint16_t** construction_map, int32_t ulx, int32_t uly, int32_t lrx, int32_t lry, int32_t fill_value);
     uint16_t** CreateMap();
     void DeleteMap(uint16_t** construction_map);
@@ -49,6 +65,10 @@ class TaskManageBuildings : public Task {
     void ClearPathways(uint16_t** construction_map, Rect bounds, int32_t unit_size);
     void ClearPlannedBuildings(uint16_t** construction_map, TaskCreateBuilding* task, ResourceID unit_type,
                                uint16_t task_priority);
+    void FindShops(std::vector<Shop>& shops, TaskCreateBuilding* task);
+    void MarkShopRings(uint16_t** construction_map, TaskCreateBuilding* task);
+    void FindShopObstacles(ShopSite& shop_site, TaskCreateBuilding* task);
+    static bool IsShopRingFree(const ShopSite& shop_site, Point site, int32_t unit_size);
     static bool FillBlockMap(int32_t ul1, int32_t lr1, int32_t ul2, int32_t lr2, int8_t* address_a, int8_t* address_b);
     void ClearBlocks(uint16_t** construction_map, struct Block** block_map, Rect bounds, int32_t area_marker,
                      int32_t unit_size);
@@ -57,7 +77,7 @@ class TaskManageBuildings : public Task {
     bool IsFavorableMiningSite(Point site);
     bool IsViableMiningSite(uint16_t** construction_map, int32_t ulx, int32_t uly, int32_t lrx, int32_t lry);
     bool IsSafeSite(uint16_t** construction_map, Point site, ResourceID unit_type);
-    bool EvaluateSite(uint16_t** construction_map, ResourceID unit_type, Point& site);
+    bool EvaluateSite(uint16_t** construction_map, ResourceID unit_type, Point& site, const ShopSite* shop_site);
     bool FindSite(ResourceID unit_type, TaskCreateBuilding* task, Point& site, uint16_t task_priority);
     int32_t GetUnitCount(ResourceID unit_type, uint16_t task_priority);
     bool IsSupremeTeam(uint16_t team);

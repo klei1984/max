@@ -69,8 +69,17 @@ enum ConnectionMapMarkers {
     MARKER_CONNECTED_CONSTRUCTION,
 };
 
+/* Units enter and leave a repair shop on every side, and supply trucks and repair units drive up to the aircraft on a
+ * landing pad, so the ring this many cells wide around a shop holds no other building. Connectors and ground cover may
+ * stand there.
+ */
+static constexpr int32_t TaskManageBuildings_ShopRing{2};
+
 static bool TaskManageBuildings_IsSiteValuable(Point site, uint16_t team);
 static bool TaskManageBuildings_IsUnitAvailable(uint16_t team, SmartList<UnitInfo>* units, ResourceID unit_type);
+static bool TaskManageBuildings_IsRepairShop(ResourceID unit_type);
+static Rect TaskManageBuildings_GetShopRing(const Rect& bounds);
+static void TaskManageBuildings_MarkCells(std::vector<uint8_t>& cells, const Rect& bounds);
 
 static const char* TaskManageBuildings_ConnectionStrings[] = {"empty square",        "planned square",
                                                               "built square",        "connected square",
@@ -100,6 +109,39 @@ bool TaskManageBuildings_IsUnitAvailable(uint16_t team, SmartList<UnitInfo>* uni
     }
 
     return false;
+}
+
+/* The repair shops, the landing pad among them: a landed aircraft is serviced there by supply trucks and repair units.
+ */
+bool TaskManageBuildings_IsRepairShop(ResourceID unit_type) {
+    return unit_type == DEPOT || unit_type == HANGAR || unit_type == DOCK || unit_type == BARRACKS ||
+           unit_type == LANDPAD;
+}
+
+/* A shop's cells with its ring, cut at the map edge.
+ */
+Rect TaskManageBuildings_GetShopRing(const Rect& bounds) {
+    Rect result;
+
+    result.ulx = std::max(0, bounds.ulx - TaskManageBuildings_ShopRing);
+    result.uly = std::max(0, bounds.uly - TaskManageBuildings_ShopRing);
+    result.lrx = std::min(static_cast<int32_t>(ResourceManager_MapSize.x), bounds.lrx + TaskManageBuildings_ShopRing);
+    result.lry = std::min(static_cast<int32_t>(ResourceManager_MapSize.y), bounds.lry + TaskManageBuildings_ShopRing);
+
+    return result;
+}
+
+void TaskManageBuildings_MarkCells(std::vector<uint8_t>& cells, const Rect& bounds) {
+    const int32_t ulx = std::max(0, bounds.ulx);
+    const int32_t uly = std::max(0, bounds.uly);
+    const int32_t lrx = std::min(static_cast<int32_t>(ResourceManager_MapSize.x), bounds.lrx);
+    const int32_t lry = std::min(static_cast<int32_t>(ResourceManager_MapSize.y), bounds.lry);
+
+    for (int32_t x = ulx; x < lrx; ++x) {
+        for (int32_t y = uly; y < lry; ++y) {
+            cells[y * ResourceManager_MapSize.x + x] = 1;
+        }
+    }
 }
 
 TaskManageBuildings::TaskManageBuildings(uint16_t team, Point site)
@@ -390,8 +432,8 @@ void TaskManageBuildings::ClearPlannedBuildings(uint16_t** construction_map, Tas
     }
 
     bool is_water = ResourceManager_GetUnit(unit_type).GetLandType() == SURFACE_TYPE_WATER;
-    bool needs_land_access =
-        unit_type == LIGHTPLT || unit_type == LANDPLT || unit_type == DEPOT || unit_type == TRAINHAL;
+    bool needs_land_access = unit_type == LIGHTPLT || unit_type == LANDPLT || unit_type == DEPOT ||
+                             unit_type == TRAINHAL || unit_type == LANDPAD;
 
     if (task_priority <= TASK_PRIORITY_LAND_ACCESS_THRESHOLD) {
         needs_land_access = false;
@@ -497,6 +539,112 @@ void TaskManageBuildings::ClearPlannedBuildings(uint16_t** construction_map, Tas
             ClearPathways(construction_map, bounds, unit_size);
         }
     }
+}
+
+/* The team's repair shops, built or planned, other than the task's own. A planned shop counts before its builder sets
+ * out, as a ring could not be cleared once a building stands in it. Landing pads are ground cover.
+ */
+void TaskManageBuildings::FindShops(std::vector<Shop>& shops, TaskCreateBuilding* task) {
+    SmartList<UnitInfo>* const lists[] = {&UnitsManager_StationaryUnits, &UnitsManager_GroundCoverUnits};
+
+    shops.clear();
+
+    for (SmartList<UnitInfo>* const list : lists) {
+        for (auto it = list->Begin(), it_end = list->End(); it != it_end; ++it) {
+            if ((*it).team == m_team && TaskManageBuildings_IsRepairShop((*it).GetUnitType())) {
+                Shop shop;
+
+                shop.unit_type = (*it).GetUnitType();
+                (*it).GetBounds(&shop.bounds);
+
+                shops.push_back(shop);
+            }
+        }
+    }
+
+    for (auto it = tasks.Begin(), it_end = tasks.End(); it != it_end; ++it) {
+        if (it->Get() != task && TaskManageBuildings_IsRepairShop((*it).GetUnitType())) {
+            Shop shop;
+
+            shop.unit_type = (*it).GetUnitType();
+            (*it).GetBounds(&shop.bounds);
+
+            shops.push_back(shop);
+        }
+    }
+}
+
+/* A shop's cells and its ring are no site for another building, but stay passable ground for the exit and pathway
+ * checks.
+ */
+void TaskManageBuildings::MarkShopRings(uint16_t** construction_map, TaskCreateBuilding* task) {
+    std::vector<Shop> shops;
+
+    FindShops(shops, task);
+
+    for (const Shop& shop : shops) {
+        const Rect ring = TaskManageBuildings_GetShopRing(shop.bounds);
+
+        for (int32_t x = ring.ulx; x < ring.lrx; ++x) {
+            for (int32_t y = ring.uly; y < ring.lry; ++y) {
+                if (construction_map[x][y] < AREA_OBSTRUCTED) {
+                    construction_map[x][y] = AREA_OBSTRUCTED;
+                }
+            }
+        }
+    }
+}
+
+/* The buildings a new repair shop's ring may not hold: the team's own, built or planned, and those of other teams it
+ * sees or has detected.
+ */
+void TaskManageBuildings::FindShopObstacles(ShopSite& shop_site, TaskCreateBuilding* task) {
+    shop_site.buildings.assign(ResourceManager_MapSize.x * ResourceManager_MapSize.y, 0);
+
+    for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
+         ++it) {
+        if ((*it).GetUnitType() != CNCT_4W &&
+            ((*it).team == m_team || (*it).IsVisibleToTeam(m_team) || (*it).IsDetectedByTeam(m_team))) {
+            Rect bounds;
+
+            (*it).GetBounds(&bounds);
+
+            TaskManageBuildings_MarkCells(shop_site.buildings, bounds);
+        }
+    }
+
+    for (auto it = tasks.Begin(), it_end = tasks.End(); it != it_end; ++it) {
+        const ResourceID unit_type = (*it).GetUnitType();
+
+        if (it->Get() != task && unit_type != CNCT_4W &&
+            !(ResourceManager_GetUnit(unit_type).GetFlags() & GROUND_COVER)) {
+            Rect bounds;
+
+            (*it).GetBounds(&bounds);
+
+            TaskManageBuildings_MarkCells(shop_site.buildings, bounds);
+        }
+    }
+}
+
+/* The shop's cells and its ring hold none of the buildings.
+ */
+bool TaskManageBuildings::IsShopRingFree(const ShopSite& shop_site, Point site, int32_t unit_size) {
+    Rect bounds;
+
+    rect_init(&bounds, site.x, site.y, site.x + unit_size, site.y + unit_size);
+
+    const Rect ring = TaskManageBuildings_GetShopRing(bounds);
+
+    for (int32_t x = ring.ulx; x < ring.lrx; ++x) {
+        for (int32_t y = ring.uly; y < ring.lry; ++y) {
+            if (shop_site.buildings[y * ResourceManager_MapSize.x + x]) {
+                return false;
+            }
+        }
+    }
+
+    return true;
 }
 
 bool TaskManageBuildings::FillBlockMap(int32_t ul1, int32_t lr1, int32_t ul2, int32_t lr2, int8_t* address_a,
@@ -852,7 +1000,9 @@ bool TaskManageBuildings::IsSafeSite(uint16_t** construction_map, Point site, Re
     return result;
 }
 
-bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID unit_type, Point& site) {
+bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID unit_type, Point& site,
+                                       const ShopSite* shop_site) {
+    const int32_t unit_size = (ResourceManager_GetUnit(unit_type).GetFlags() & BUILDING) ? 2 : 1;
     Point position;
     int32_t site_value;
     int32_t best_site_value{INT32_MIN};
@@ -867,7 +1017,8 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
                 site_value = EvaluateSiteValue(construction_map, position, unit_type);
 
                 if ((!is_site_found || site_value > best_site_value) &&
-                    IsSafeSite(construction_map, position, unit_type)) {
+                    IsSafeSite(construction_map, position, unit_type) &&
+                    (!shop_site || IsShopRingFree(*shop_site, position, unit_size))) {
                     site = position;
                     best_site_value = site_value;
                     is_site_found = true;
@@ -932,8 +1083,20 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
 
     ClearBuildingAreas(construction_map, task);
     ClearPlannedBuildings(construction_map, task, unit_type, task_priority);
+    MarkShopRings(construction_map, task);
     LimitBlockSize(construction_map, unit_size);
-    result = EvaluateSite(construction_map, unit_type, site);
+
+    if (TaskManageBuildings_IsRepairShop(unit_type)) {
+        ShopSite shop_site;
+
+        FindShopObstacles(shop_site, task);
+
+        result = EvaluateSite(construction_map, unit_type, site, &shop_site);
+
+    } else {
+        result = EvaluateSite(construction_map, unit_type, site, nullptr);
+    }
+
     DeleteMap(construction_map);
 
     return result;
@@ -2650,10 +2813,23 @@ bool TaskManageBuildings::FindSiteForRadar(TaskCreateBuilding* task, Point& site
         Point location;
         int32_t access_map_value;
         int32_t best_access_map_value{INT32_MAX};
+        std::vector<Shop> shops;
 
         AILOG(log, "Find site for radar.");
 
         MouseEvent::ProcessInput();
+
+        FindShops(shops, task);
+
+        for (const Shop& shop : shops) {
+            const Rect ring = TaskManageBuildings_GetShopRing(shop.bounds);
+
+            for (location.x = ring.ulx; location.x < ring.lrx; ++location.x) {
+                for (location.y = ring.uly; location.y < ring.lry; ++location.y) {
+                    access_map(location.x, location.y) = 0;
+                }
+            }
+        }
 
         is_found = false;
 
@@ -2711,6 +2887,7 @@ bool TaskManageBuildings::FindDefenseSite(ResourceID unit_type, TaskCreateBuildi
         MarkDefenseSites(construction_map, access_map, task, value);
         ClearBuildingAreas(construction_map, task);
         ClearPlannedBuildings(construction_map, task, unit_type, task_priority);
+        MarkShopRings(construction_map, task);
         LimitBlockSize(construction_map, 1);
 
         MouseEvent::ProcessInput();
