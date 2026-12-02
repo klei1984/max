@@ -54,6 +54,12 @@ if(MINGW)
 	)
 endif()
 
+# The threat model's kernels run for every danger query of the computer players, and the play tests run debug builds,
+# so the file is optimized at least at -O2 in every configuration.
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/src/threatmodel.cpp" PROPERTIES
+	COMPILE_OPTIONS "$<$<CONFIG:Debug,MinSizeRel>:-O2>"
+)
+
 target_include_directories(${PROJECT_NAME} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src
 	${CMAKE_CURRENT_BINARY_DIR}/generated

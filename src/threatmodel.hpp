@@ -56,6 +56,11 @@ public:
     bool IsSeen(Point site, int32_t risk_level) const;
     void ChangeMineBelief(int32_t grid_x);
 
+    /* The risk level of a unit type or a unit, the kind of unit a view or a point query is for.
+     */
+    static uint16_t GetRiskLevel(ResourceID unit_type);
+    static uint16_t GetRiskLevel(UnitInfo* unit);
+
 private:
     enum : uint8_t {
         GATE_NONE,

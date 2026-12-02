@@ -61,11 +61,8 @@
 #include "world.hpp"
 #include "zonewalker.hpp"
 
-#define AIPLAYER_THREAT_MAP_CACHE_ENTRIES 10
-
 AiPlayer AiPlayer_Teams[PLAYER_TEAM_MAX - 1];
 std::unique_ptr<TerrainDistanceField> AiPlayer_TerrainDistanceField;
-ThreatMap AiPlayer_ThreatMaps[AIPLAYER_THREAT_MAP_CACHE_ENTRIES];
 
 void AiPlayer::AddBuilding(UnitInfo* unit) { FindManager(Point(unit->grid_x, unit->grid_y))->AddUnit(*unit); }
 
@@ -542,445 +539,13 @@ int32_t AiPlayer::GetTotalProjectedDamage(const SpottedUnit& target, int32_t cau
     return result;
 }
 
-void AiPlayer::UpdateMap(int16_t** map, Point position, int32_t range, int32_t damage_potential, bool normalize) {
-    Point site;
-    Point limit;
-    int32_t distance = range * range;
-    int32_t map_offset;
-    int16_t* map_address{nullptr};
-
-    site.x = std::max(position.x - range, 0) - 1;
-    site.y = 0;
-
-    limit.x = std::min(position.x + range, ResourceManager_MapSize.x - 1);
-    limit.y = 0;
-
-    for (;;) {
-        ++site.y;
-
-        if (site.y > limit.y) {
-            ++site.x;
-
-            if (site.x > limit.x) {
-                return;
-            }
-
-            map_offset = (site.x - position.x) * (site.x - position.x);
-
-            site.y = range;
-
-            while (site.y >= 0 && (site.y * site.y + map_offset) > distance) {
-                --site.y;
-            }
-
-            limit.y = std::min(site.y + position.y, ResourceManager_MapSize.y - 1);
-            site.y = std::max(position.y - site.y, 0);
-
-            map_address = &map[site.x][site.y];
-        }
-
-        if (normalize && *map_address < 0) {
-            *map_address = 0;
-        }
-
-        *map_address += damage_potential;
-        ++map_address;
-    }
-}
-
-void AiPlayer::UpdateThreatMaps(ThreatMap* threat_map, ResourceID unit_type, Point position, int32_t range,
-                                int32_t attack, int32_t shots, int32_t& ammo, bool normalize) {
-    if (shots > ammo) {
-        shots = ammo;
-    }
-
-    ammo -= shots;
-
-    int32_t damage_potential = attack * shots;
-
-    if (damage_potential > 0) {
-        if (unit_type == SUBMARNE || unit_type == CORVETTE) {
-            auto world = ResourceManager_GetActiveWorld();
-            ZoneWalker walker(position, range);
-
-            do {
-                if (world->GetSurfaceType(walker.GetGridX(), walker.GetGridY()) &
-                    (SURFACE_TYPE_WATER | SURFACE_TYPE_COAST)) {
-                    threat_map->damage_potential_map[walker.GetGridX()][walker.GetGridY()] += damage_potential;
-                    threat_map->shots_map[walker.GetGridX()][walker.GetGridY()] += shots;
-                }
-            } while (walker.FindNext());
-
-        } else {
-            UpdateMap(threat_map->damage_potential_map, position, range, damage_potential, normalize);
-            UpdateMap(threat_map->shots_map, position, range, shots, false);
-        }
-    }
-}
-
-void AiPlayer::InvalidateThreatMaps() {
-    for (auto& map : AiPlayer_ThreatMaps) {
-        map.SetRiskLevel(0);
-    }
-}
-
-void AiPlayer::DetermineDefenses(SmartList<UnitInfo>* units, int16_t** map) {
-    for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
-        if ((*it).shots > 0 && (*it).GetOrder() != ORDER_IDLE && (*it).GetOrder() != ORDER_DISABLE) {
-            int32_t unit_range = (*it).GetBaseValues()->GetAttribute(ATTRIB_RANGE);
-
-            if (!(*it).GetBaseValues()->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
-                unit_range -= 3;
-            }
-
-            if (unit_range > 0) {
-                int32_t attack_power = (-(*it).GetBaseValues()->GetAttribute(ATTRIB_ATTACK)) * (*it).shots;
-
-                UpdateMap(map, Point((*it).grid_x, (*it).grid_y), unit_range, attack_power, false);
-            }
-        }
-    }
-}
-
-// a source whose cell the team only knows as an area fires from anywhere in it, so its discs are widened by the area
-void AiPlayer::DetermineThreats(const ThreatSource& source, int32_t caution_level, ThreatMap* air_force_map,
-                                ThreatMap* ground_forces_map) {
-    if ((source.unit_flags & MOBILE_AIR_UNIT) && air_force_map->shots_map) {
-        ground_forces_map = air_force_map;
-    }
-
-    UnitValues* base_values = source.values;
-    const ResourceID unit_type = source.unit_type;
-    const Point position = source.position;
-    int32_t unit_range = base_values->GetAttribute(ATTRIB_RANGE) + source.widening;
-    int32_t attack_range = unit_range + base_values->GetAttribute(ATTRIB_ATTACK_RADIUS);
-    int32_t unit_attack = base_values->GetAttribute(ATTRIB_ATTACK);
-    int32_t unit_shots = base_values->GetAttribute(ATTRIB_ROUNDS);
-    int32_t unit_ammo = source.ammo;
-    int32_t unit_speed = base_values->GetAttribute(ATTRIB_SPEED);
-
-    switch (caution_level) {
-        case CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE: {
-            if (base_values->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
-                UpdateThreatMaps(ground_forces_map, unit_type, position, unit_range, unit_attack, source.shots,
-                                 unit_ammo, true);
-
-                int32_t movement_range = unit_speed / 2;
-
-                UpdateThreatMaps(ground_forces_map, unit_type, position, attack_range + movement_range, unit_attack,
-                                 unit_shots, unit_ammo, false);
-
-            } else {
-                UpdateThreatMaps(ground_forces_map, unit_type, position, unit_range, unit_attack, source.shots + 1,
-                                 unit_ammo, true);
-
-                for (;;) {
-                    --unit_shots;
-
-                    if (unit_shots <= 0) {
-                        break;
-                    }
-
-                    int32_t movement_range = ((unit_speed + 1) * unit_shots) / (unit_shots + 1);
-
-                    UpdateThreatMaps(ground_forces_map, unit_type, position, movement_range + attack_range, unit_attack,
-                                     1, unit_ammo, false);
-                }
-            }
-        } break;
-
-        case CAUTION_LEVEL_AVOID_ALL_DAMAGE: {
-            UpdateThreatMaps(ground_forces_map, unit_type, position, attack_range, unit_attack, unit_shots, unit_ammo,
-                             true);
-
-            int32_t movement_range = 0;
-
-            if (base_values->GetAttribute(ATTRIB_MOVE_AND_FIRE)) {
-                movement_range = unit_speed / 2;
-
-            } else {
-                movement_range = ((unit_speed + 1) * (unit_shots - 1)) / (unit_shots);
-
-                if (GameManager_PlayMode != PLAY_MODE_TURN_BASED) {
-                    movement_range = std::max<int32_t>(movement_range, source.speed);
-                }
-            }
-
-            if (movement_range > 0) {
-                UpdateThreatMaps(ground_forces_map, unit_type, position, movement_range + attack_range, unit_attack,
-                                 unit_shots, unit_ammo, false);
-            }
-
-        } break;
-
-        case CAUTION_LEVEL_AVOID_REACTION_FIRE: {
-            UpdateThreatMaps(ground_forces_map, unit_type, position, unit_range, unit_attack, source.shots, unit_ammo,
-                             false);
-        } break;
-    }
-}
-
-void AiPlayer::SumUpMaps(int16_t** map1, int16_t** map2) {
-    for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-        for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-            map1[x][y] += map2[x][y];
-        }
-    }
-}
-
-void AiPlayer::NormalizeThreatMap(ThreatMap* threat_map) {
-    for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-        for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-            if (threat_map->damage_potential_map[x][y] < 0) {
-                threat_map->damage_potential_map[x][y] = 0;
-                threat_map->shots_map[x][y] = 0;
-            }
-        }
-    }
-}
-
-bool AiPlayer::IsAbleToAttack(UnitInfo* attacker, ResourceID target_type, uint16_t team) {
-    bool result;
-
-    if (attacker->ammo > 0 && attacker->GetOrder() != ORDER_DISABLE && attacker->GetOrder() != ORDER_IDLE &&
-        attacker->hits > 0 && Access_IsValidAttackTargetType(attacker->GetUnitType(), target_type)) {
-        if (attacker->GetUnitType() != LANDMINE && attacker->GetUnitType() != SEAMINE) {
-            if ((attacker->GetUnitType() != COMMANDO && attacker->GetUnitType() != SUBMARNE) ||
-                attacker->IsVisibleToTeam(team)) {
-                result = true;
-
-            } else {
-                result = false;
-            }
-
-        } else {
-            result = false;
-        }
-
-    } else {
-        result = false;
-    }
-
-    return result;
-}
-
-// an area record by what the team knows of its attacker: a commando or submarine that the team does not see stays out,
-// as for a unit
+// an area record by what the team knows of its attacker: a commando or submarine that the team does not see stays out
 bool AiPlayer::IsAbleToAttack(const SpottedUnit& attacker, ResourceID target_type) {
     const ResourceID unit_type = attacker.GetUnitType();
 
     return attacker.GetAmmo() > 0 && !attacker.IsDisabled() && !attacker.IsIdle() && attacker.GetHits() > 0 &&
            Access_IsValidAttackTargetType(unit_type, target_type) && unit_type != LANDMINE && unit_type != SEAMINE &&
            unit_type != COMMANDO && unit_type != SUBMARNE;
-}
-
-ThreatMap* AiPlayer::GetThreatMap(int32_t risk_level, int32_t caution_level) {
-    ThreatMap* result;
-
-    if (ResourceManager_MapSize.x > 0) {
-        if (need_init) {
-            BeginTurn();
-        }
-
-        for (int32_t i = 0; i < AIPLAYER_THREAT_MAP_CACHE_ENTRIES; ++i) {
-            if (AiPlayer_ThreatMaps[i].risk_level == risk_level &&
-                AiPlayer_ThreatMaps[i].caution_level == caution_level && AiPlayer_ThreatMaps[i].team == player_team) {
-                AiPlayer_ThreatMaps[i].id = 0;
-
-                result = &AiPlayer_ThreatMaps[i];
-
-                for (int32_t j = 0; j < AIPLAYER_THREAT_MAP_CACHE_ENTRIES; ++j) {
-                    ++AiPlayer_ThreatMaps[j].id;
-                }
-
-                return result;
-            }
-        }
-
-        int32_t index = 0;
-
-        for (int32_t i = 1; i < AIPLAYER_THREAT_MAP_CACHE_ENTRIES; ++i) {
-            if (AiPlayer_ThreatMaps[index].id < AiPlayer_ThreatMaps[i].id) {
-                index = i;
-            }
-        }
-
-        AiPlayer_ThreatMaps[index].Init();
-
-        AiPlayer_ThreatMaps[index].risk_level = risk_level;
-        AiPlayer_ThreatMaps[index].armor = 0;
-        AiPlayer_ThreatMaps[index].caution_level = caution_level;
-        AiPlayer_ThreatMaps[index].team = player_team;
-        AiPlayer_ThreatMaps[index].id = 0;
-
-        for (int32_t i = 0; i < AIPLAYER_THREAT_MAP_CACHE_ENTRIES; ++i) {
-            ++AiPlayer_ThreatMaps[i].id;
-        }
-
-        BuildThreatMap(&AiPlayer_ThreatMaps[index], risk_level, caution_level, risk_level != 3);
-
-        result = &AiPlayer_ThreatMaps[index];
-
-    } else {
-        result = nullptr;
-    }
-
-    return result;
-}
-
-void AiPlayer::BuildThreatMap(ThreatMap* threat_map, int32_t risk_level, int32_t caution_level, bool apply_mask) {
-    ThreatMap air_force_threat_map;
-    const ResourceID risk_group[] = {INVALID_ID, TANK, SURVEYOR, FIGHTER, COMMANDO, COMMANDO, SUBMARNE, CLNTRANS};
-    ResourceID risk_group_unit = risk_group[risk_level];
-
-    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-        air_force_threat_map.Init();
-    }
-
-    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-        DetermineDefenses(&air_force, air_force_threat_map.damage_potential_map);
-        DetermineDefenses(&ground_forces, threat_map->damage_potential_map);
-    }
-
-    // the maps read the units themselves, so a unit that died out of sight adds no threat; an area record, which has no
-    // unit, counts with what the team knows of its attacker, over its area
-    for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-        UnitInfo* const unit = (*it).GetUnit();
-
-        if (unit) {
-            if (IsAbleToAttack(unit, risk_group_unit, player_team)) {
-                const ThreatSource source{unit->GetUnitType(), unit->flags, unit->GetBaseValues(),   unit->shots,
-                                          unit->ammo,          unit->speed, (*it).GetLastPosition(), 0};
-
-                DetermineThreats(source, caution_level, &air_force_threat_map, threat_map);
-            }
-
-        } else if ((*it).IsArea() && IsAbleToAttack(*it, risk_group_unit)) {
-            const ThreatSource source{(*it).GetUnitType(),     (*it).GetUnitFlags(), (*it).GetValues(),
-                                      (*it).GetShots(),        (*it).GetAmmo(),      (*it).GetSpeed(),
-                                      (*it).GetLastPosition(), (*it).GetAreaRadius()};
-
-            DetermineThreats(source, caution_level, &air_force_threat_map, threat_map);
-        }
-    }
-
-    if (caution_level > CAUTION_LEVEL_AVOID_REACTION_FIRE) {
-        NormalizeThreatMap(threat_map);
-        NormalizeThreatMap(&air_force_threat_map);
-        SumUpMaps(threat_map->damage_potential_map, air_force_threat_map.damage_potential_map);
-        SumUpMaps(threat_map->shots_map, air_force_threat_map.shots_map);
-    }
-
-    if (apply_mask) {
-        MaskByTeamVisibility(threat_map, risk_level);
-    }
-
-    if (risk_level != 3 && risk_level != 2 && mine_map) {
-        for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-            for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-                threat_map->damage_potential_map[x][y] += mine_map[x][y];
-
-                if (mine_map[x][y] > 0) {
-                    ++threat_map->shots_map[x][y];
-                }
-            }
-        }
-    }
-
-    if (risk_level != 3) {
-        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-            if ((*it).GetUnitType() == LANDMINE || (*it).GetUnitType() == SEAMINE) {
-                const Point position = (*it).GetLastPosition();
-
-                threat_map->damage_potential_map[position.x][position.y] +=
-                    (*it).GetValues()->GetAttribute(ATTRIB_ATTACK);
-                ++threat_map->shots_map[position.x][position.y];
-            }
-        }
-    }
-}
-
-void AiPlayer::MaskByTeamVisibility(ThreatMap* threat_map, int32_t risk_level) {
-    int32_t team_count = 0;
-    HeatMap* heat_maps[PLAYER_TEAM_MAX];
-
-    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-        if (team != player_team && UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
-            heat_maps[team_count] = UnitsManager_TeamInfo[team].heat_map.get();
-            ++team_count;
-        }
-    }
-
-    if (risk_level == 7) {
-        auto world = ResourceManager_GetActiveWorld();
-
-        for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-            for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-                if (world->GetSurfaceType(x, y) == SURFACE_TYPE_WATER) {
-                    bool is_found = false;
-
-                    for (int32_t team = 0; team < team_count; ++team) {
-                        if (heat_maps[team] && heat_maps[team]->GetStealthSea(x, y)) {
-                            is_found = true;
-                            break;
-                        }
-                    }
-
-                    if (!is_found) {
-                        threat_map->damage_potential_map[x][y] = 0x00;
-                    }
-                }
-            }
-        }
-    }
-
-    for (int32_t team = 0; team < team_count; ++team) {
-        for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-            for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-                bool is_visible = false;
-
-                if (heat_maps[team]) {
-                    if (risk_level == 6) {
-                        is_visible = heat_maps[team]->GetStealthSea(x, y) > 0;
-                    } else if (risk_level == 5 || risk_level == 4) {
-                        is_visible = heat_maps[team]->GetStealthLand(x, y) > 0;
-                    } else {
-                        is_visible = heat_maps[team]->GetComplete(x, y) > 0;
-                    }
-                }
-
-                if (is_visible) {
-                    threat_map->damage_potential_map[x][y] |= 0x8000;
-                }
-            }
-        }
-    }
-
-    if (risk_level == 4) {
-        int16_t** active_damage_potential_map = threat_map->damage_potential_map;
-
-        for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {
-            if ((*it).IsDisabled()) {
-                ZoneWalker walker((*it).GetLastPosition(), 4);
-
-                do {
-                    active_damage_potential_map[walker.GetGridX()][walker.GetGridY()] |= 0x8000;
-
-                } while (walker.FindNext());
-            }
-        }
-    }
-
-    for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {
-        for (int32_t y = 0; y < ResourceManager_MapSize.y; ++y) {
-            if (threat_map->damage_potential_map[x][y] & 0x8000) {
-                threat_map->damage_potential_map[x][y] &= ~0x8000;
-
-            } else {
-                threat_map->damage_potential_map[x][y] = 0x00;
-            }
-        }
-    }
 }
 
 WeightTable AiPlayer::GetWeightTable(ResourceID unit_type) {
@@ -2281,8 +1846,6 @@ void AiPlayer::BeginTurn() {
             AiPlayer_TerrainDistanceField = std::make_unique<TerrainDistanceField>(ResourceManager_MapSize);
         }
 
-        InvalidateThreatMaps();
-
         end_turn_retry_counter = 0;
 
         transport_orders.Clear();
@@ -2981,10 +2544,6 @@ void AiPlayer::Init(uint16_t team) {
         mine_map = nullptr;
     }
 
-    for (int32_t i = 0; i < AIPLAYER_THREAT_MAP_CACHE_ENTRIES; ++i) {
-        AiPlayer_ThreatMaps[i].SetRiskLevel(0);
-    }
-
     spotted_units.Clear();
     threat_model.Reset();
     ChangeRecords();
@@ -3400,7 +2959,7 @@ int16_t** AiPlayer::GetDamagePotentialMap(UnitInfo* unit, int32_t caution_level)
     int16_t** result;
 
     if (UpdateThreatModel()) {
-        result = threat_model.GetView(ThreatMap::GetRiskLevel(unit), unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR),
+        result = threat_model.GetView(ThreatModel::GetRiskLevel(unit), unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR),
                                       caution_level, mine_map);
 
     } else {
@@ -3417,7 +2976,7 @@ int16_t** AiPlayer::GetDamagePotentialMap(ResourceID unit_type, int32_t caution_
 
     if (UpdateThreatModel()) {
         result = threat_model.GetView(
-            ThreatMap::GetRiskLevel(unit_type),
+            ThreatModel::GetRiskLevel(unit_type),
             UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[player_team], unit_type)->GetAttribute(ATTRIB_ARMOR),
             caution_level, mine_map);
 
@@ -3463,12 +3022,12 @@ int32_t AiPlayer::GetModelDamagePotential(UnitInfo* unit, Point site, int32_t ca
 /* The sight estimate of the threat model, brought up to date.
  */
 bool AiPlayer::IsInEnemySight(UnitInfo* unit, Point site) {
-    return UpdateThreatModel() && threat_model.IsSeen(site, ThreatMap::GetRiskLevel(unit));
+    return UpdateThreatModel() && threat_model.IsSeen(site, ThreatModel::GetRiskLevel(unit));
 }
 
 // the model's damage on the site; fire at a stealthy unit counts only where an enemy is thought to detect it
 int32_t AiPlayer::QueryThreatModel(UnitInfo* unit, Point site, int32_t caution_level) const {
-    return threat_model.GetDamage(site, ThreatMap::GetRiskLevel(unit),
+    return threat_model.GetDamage(site, ThreatModel::GetRiskLevel(unit),
                                   unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level, mine_map);
 }
 
@@ -3484,31 +3043,11 @@ int32_t AiPlayer::GetCachedDamagePotential(UnitInfo* unit, Point site, int32_t c
         result = 0;
 
     } else {
-        result = threat_model.GetViewDamage(site, ThreatMap::GetRiskLevel(unit),
+        result = threat_model.GetViewDamage(site, ThreatModel::GetRiskLevel(unit),
                                             unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), caution_level);
     }
 
     return result;
-}
-
-int32_t AiPlayer::GetUnmaskedDamagePotential(UnitInfo* unit, Point site, int32_t caution_level) {
-    if (caution_level == CAUTION_LEVEL_NONE) {
-        return 0;
-    }
-
-    if (need_init || ResourceManager_MapSize.x <= 0) {
-        return -1;
-    }
-
-    ThreatMap threat_map;
-
-    threat_map.Init();
-    threat_map.armor = 0;
-
-    BuildThreatMap(&threat_map, ThreatMap::GetRiskLevel(unit), caution_level, false);
-
-    return threat_map.damage_potential_map[site.x][site.y] -
-           threat_map.shots_map[site.x][site.y] * unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR);
 }
 
 void AiPlayer::ClearZone(Zone* zone) {
@@ -3833,7 +3372,6 @@ SpottedUnit* AiPlayer::FindSpottedUnit(UnitInfo* unit) {
 void AiPlayer::UnitSpotted(UnitInfo* unit) {
     if (unit->team != player_team &&
         (!(unit->flags & GROUND_COVER) || unit->GetUnitType() == LANDMINE || unit->GetUnitType() == SEAMINE)) {
-        InvalidateThreatMaps();
         ChangeRecords();
 
         SpottedUnit* spotted_unit = FindSpottedUnit(unit);
@@ -3896,7 +3434,6 @@ void AiPlayer::AttackerUnseen(UnitInfo* attacker, Point site) {
 
     const Point center = SpottedUnit::GetAreaCenter(attacker, site);
 
-    InvalidateThreatMaps();
     ChangeRecords();
 
     for (auto it = spotted_units.Begin(), it_end = spotted_units.End(); it != it_end; ++it) {

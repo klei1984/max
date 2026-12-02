@@ -151,6 +151,63 @@ void ThreatModel::Allocate() {
 
 bool ThreatModel::IsBuilt() const { return is_built; }
 
+uint16_t ThreatModel::GetRiskLevel(ResourceID unit_type) {
+    uint16_t result;
+
+    switch (unit_type) {
+        case CLNTRANS: {
+            result = 7;
+        } break;
+
+        case SUBMARNE: {
+            result = 6;
+        } break;
+
+        case COMMANDO: {
+            result = 5;
+        } break;
+
+        case SURVEYOR: {
+            result = 2;
+        } break;
+
+        default: {
+            if (ResourceManager_GetUnit(unit_type).GetFlags() & MOBILE_AIR_UNIT) {
+                result = 3;
+
+            } else {
+                result = 1;
+            }
+        } break;
+    }
+
+    return result;
+}
+
+uint16_t ThreatModel::GetRiskLevel(UnitInfo* unit) {
+    uint16_t result;
+    int32_t team_index;
+
+    result = GetRiskLevel(unit->GetUnitType());
+
+    if (result >= 4) {
+        for (team_index = PLAYER_TEAM_RED; team_index < PLAYER_TEAM_MAX - 1; ++team_index) {
+            if (unit->team != team_index && unit->IsDetectedByTeam(team_index)) {
+                break;
+            }
+        }
+
+        if (team_index < PLAYER_TEAM_MAX - 1) {
+            result = 1;
+
+        } else if (result == 5 && unit->shots == 0) {
+            result = 4;
+        }
+    }
+
+    return result;
+}
+
 /* Every record is checked when the records changed or a new turn began, otherwise those in sight once per tick. The
  * team's own armed units are checked once per tick.
  */
