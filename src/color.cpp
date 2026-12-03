@@ -82,7 +82,7 @@ void Color_SetSystemPaletteEntry(int32_t entry, uint8_t r, uint8_t g, uint8_t b)
     color.r = r * 4;
     color.g = g * 4;
     color.b = b * 4;
-    color.a = 0;
+    color.a = SDL_ALPHA_OPAQUE;
 
     Svga_SetPaletteColor(entry, &color);
 }

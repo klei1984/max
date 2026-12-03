@@ -121,7 +121,7 @@ void movie_cb_set_palette(uint8_t* p, int32_t start, int32_t count) {
         color.r = p[PALETTE_STRIDE * i + 0] * 4;
         color.g = p[PALETTE_STRIDE * i + 1] * 4;
         color.b = p[PALETTE_STRIDE * i + 2] * 4;
-        color.a = 0;
+        color.a = SDL_ALPHA_OPAQUE;
 
         Svga_SetPaletteColor(i, &color);
     }
@@ -134,7 +134,7 @@ static void movie_init_palette(void) {
         color.r = 0;
         color.g = 0;
         color.b = 0;
-        color.a = 0;
+        color.a = SDL_ALPHA_OPAQUE;
 
         Svga_SetPaletteColor(i, &color);
     }
@@ -142,7 +142,7 @@ static void movie_init_palette(void) {
     color.r = 50;
     color.g = 50;
     color.b = 50;
-    color.a = 0;
+    color.a = SDL_ALPHA_OPAQUE;
 
     Svga_SetPaletteColor(PALETTE_SIZE - 1, &color);
 }
