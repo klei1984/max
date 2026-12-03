@@ -368,6 +368,53 @@
             }
         },
         {
+            "name": "base-steamos",
+            "hidden": true,
+            "inherits": "base-linux",
+            "description": "Self-contained package for the Steam Linux Runtime 4.0 (steamrt4). Configure it inside the steamrt4 SDK container (registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk). The package bundles the shared libraries the project builds and relies on the runtime for everything else.",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain-linux-x86_64.cmake",
+                "MAXPORT_STEAMOS_BUILD": "ON",
+                "MAX_SPLIT_DEBUG_SYMBOLS": "ON"
+            }
+        },
+        {
+            "name": "steamos-x64-debug",
+            "displayName": "SteamOS x64 Debug",
+            "inherits": "base-steamos",
+            "binaryDir": "${sourceDir}/build/steamos-x64-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "steamos-x64-relwithdebinfo",
+            "displayName": "SteamOS x64 RelWithDebInfo",
+            "inherits": "base-steamos",
+            "binaryDir": "${sourceDir}/build/steamos-x64-relwithdebinfo",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "steamos-x64-release",
+            "displayName": "SteamOS x64 Release",
+            "inherits": "base-steamos",
+            "binaryDir": "${sourceDir}/build/steamos-x64-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "steamos-x64-minsizerel",
+            "displayName": "SteamOS x64 MinSizeRel",
+            "inherits": "base-steamos",
+            "binaryDir": "${sourceDir}/build/steamos-x64-minsizerel",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "MinSizeRel"
+            }
+        },
+        {
             "name": "cross-windowsxp-x64-debug",
             "displayName": "Cross Windows XP x64 Debug",
             "inherits": "base-cross-windows",
@@ -646,6 +693,30 @@
             "inherits": "base-build",
             "configurePreset": "linux-x86-minsizerel",
             "description": "Build Linux x86 MinSizeRel"
+        },
+        {
+            "name": "steamos-x64-debug",
+            "inherits": "base-build",
+            "configurePreset": "steamos-x64-debug",
+            "description": "Build SteamOS x64 Debug"
+        },
+        {
+            "name": "steamos-x64-relwithdebinfo",
+            "inherits": "base-build",
+            "configurePreset": "steamos-x64-relwithdebinfo",
+            "description": "Build SteamOS x64 RelWithDebInfo"
+        },
+        {
+            "name": "steamos-x64-release",
+            "inherits": "base-build",
+            "configurePreset": "steamos-x64-release",
+            "description": "Build SteamOS x64 Release"
+        },
+        {
+            "name": "steamos-x64-minsizerel",
+            "inherits": "base-build",
+            "configurePreset": "steamos-x64-minsizerel",
+            "description": "Build SteamOS x64 MinSizeRel"
         },
         {
             "name": "cross-windowsxp-x64-debug",
@@ -952,6 +1023,38 @@
             "output": {
                 "outputOnFailure": true
             }
+        },
+        {
+            "name": "steamos-x64-debug",
+            "configurePreset": "steamos-x64-debug",
+            "description": "Test SteamOS x64 Debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "steamos-x64-relwithdebinfo",
+            "configurePreset": "steamos-x64-relwithdebinfo",
+            "description": "Test SteamOS x64 RelWithDebInfo",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "steamos-x64-release",
+            "configurePreset": "steamos-x64-release",
+            "description": "Test SteamOS x64 Release",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "steamos-x64-minsizerel",
+            "configurePreset": "steamos-x64-minsizerel",
+            "description": "Test SteamOS x64 MinSizeRel",
+            "output": {
+                "outputOnFailure": true
+            }
         }
     ],
     "packagePresets": [
@@ -1130,6 +1233,26 @@
             "name": "linux-x86-minsizerel",
             "configurePreset": "linux-x86-minsizerel",
             "description": "Package Linux x86 MinSizeRel"
+        },
+        {
+            "name": "steamos-x64-debug",
+            "configurePreset": "steamos-x64-debug",
+            "description": "Package SteamOS x64 Debug"
+        },
+        {
+            "name": "steamos-x64-relwithdebinfo",
+            "configurePreset": "steamos-x64-relwithdebinfo",
+            "description": "Package SteamOS x64 RelWithDebInfo"
+        },
+        {
+            "name": "steamos-x64-release",
+            "configurePreset": "steamos-x64-release",
+            "description": "Package SteamOS x64 Release"
+        },
+        {
+            "name": "steamos-x64-minsizerel",
+            "configurePreset": "steamos-x64-minsizerel",
+            "description": "Package SteamOS x64 MinSizeRel"
         },
         {
             "name": "cross-windowsxp-x64-debug",

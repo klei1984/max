@@ -250,49 +250,60 @@ bool ResourceManager_GetBasePath(std::filesystem::path& path) {
         }
 
     } else if (!std::strcmp(platform, "Linux")) {
-        const auto xdg_data_dirs = SDL_getenv("XDG_DATA_DIRS");
+        const auto base_path = SDL_GetBasePath();
 
-        if (xdg_data_dirs) {
-            std::istringstream data(xdg_data_dirs);
-            for (std::string xdg_data_dir; std::getline(data, xdg_data_dir, ':');) {
-                local_path = (std::filesystem::path(xdg_data_dir) / "max-port/").lexically_normal();
-
-                if (std::filesystem::exists(local_path, ec) && !ec) {
-                    break;
-                }
-            }
+        /* self-contained packages such as the SteamOS one keep the game files next to the executable */
+        if (base_path) {
+            local_path = std::filesystem::path(base_path).lexically_normal();
         }
 
-        if (!std::filesystem::exists(local_path, ec) || ec) {
-            local_path = std::filesystem::path("/usr/share/max-port/").lexically_normal();
+        if (!std::filesystem::exists(local_path / "PATCHES.RES", ec) || ec) {
+            const auto xdg_data_dirs = SDL_getenv("XDG_DATA_DIRS");
+
+            local_path.clear();
+
+            if (xdg_data_dirs) {
+                std::istringstream data(xdg_data_dirs);
+                for (std::string xdg_data_dir; std::getline(data, xdg_data_dir, ':');) {
+                    local_path = (std::filesystem::path(xdg_data_dir) / "max-port/").lexically_normal();
+
+                    if (std::filesystem::exists(local_path, ec) && !ec) {
+                        break;
+                    }
+                }
+            }
 
             if (!std::filesystem::exists(local_path, ec) || ec) {
-                local_path = std::filesystem::path("/usr/local/share/max-port/").lexically_normal();
+                local_path = std::filesystem::path("/usr/share/max-port/").lexically_normal();
 
                 if (!std::filesystem::exists(local_path, ec) || ec) {
-                    const auto xdg_data_home = SDL_getenv("XDG_DATA_HOME");
+                    local_path = std::filesystem::path("/usr/local/share/max-port/").lexically_normal();
 
-                    if (xdg_data_home) {
-                        local_path = (std::filesystem::path(xdg_data_home) / "max-port/").lexically_normal();
-                    }
+                    if (!std::filesystem::exists(local_path, ec) || ec) {
+                        const auto xdg_data_home = SDL_getenv("XDG_DATA_HOME");
+
+                        if (xdg_data_home) {
+                            local_path = (std::filesystem::path(xdg_data_home) / "max-port/").lexically_normal();
+                        }
 
 #if SDL_VERSION_ATLEAST(2, 0, 1)
-                    if (!std::filesystem::exists(local_path, ec) || ec) {
-                        // SDL_GetPrefPath may fail if SDL is not initialized yet
-                        auto pref_path = SDL_GetPrefPath("", "max-port");
+                        if (!std::filesystem::exists(local_path, ec) || ec) {
+                            // SDL_GetPrefPath may fail if SDL is not initialized yet
+                            auto pref_path = SDL_GetPrefPath("", "max-port");
 
-                        if (pref_path) {
-                            local_path = std::filesystem::path(pref_path).lexically_normal();
-                            SDL_free(pref_path);
+                            if (pref_path) {
+                                local_path = std::filesystem::path(pref_path).lexically_normal();
+                                SDL_free(pref_path);
+                            }
                         }
-                    }
 #endif /* SDL_VERSION_ATLEAST(2, 0, 1) */
+                    }
                 }
             }
-        }
 
-        if (!std::filesystem::exists(local_path, ec) || ec) {
-            local_path = std::filesystem::current_path(ec).lexically_normal();
+            if (!std::filesystem::exists(local_path, ec) || ec) {
+                local_path = std::filesystem::current_path(ec).lexically_normal();
+            }
         }
     }
 

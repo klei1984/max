@@ -155,12 +155,22 @@ if(UNIX)
 	set(CPACK_SOURCE_GENERATOR "TGZ")
 
 	include(GNUInstallDirs)
-	set(GAME_INSTALL_PATH "${CMAKE_INSTALL_DATADIR}/max-port")
 
-	if(MAXPORT_FLATPAK_BUILD)
-		set(GAME_INSTALL_LIB_PATH "${CMAKE_INSTALL_LIBDIR}")
+	# The SteamOS package is one folder for a Steam depot: the game and its files at the top, the bundled libraries in
+	# lib. It targets the Steam Linux Runtime 4.0 (steamrt4) and is built in its SDK.
+	if(MAXPORT_STEAMOS_BUILD)
+		set(GAME_INSTALL_PATH ".")
+		set(GAME_INSTALL_LIB_PATH "lib")
+		set(CPACK_GENERATOR "TGZ")
+		set(CPACK_SYSTEM_NAME "SteamOS-x86_64")
 	else()
-		set(GAME_INSTALL_LIB_PATH "${CMAKE_INSTALL_LIBDIR}/max-port")
+		set(GAME_INSTALL_PATH "${CMAKE_INSTALL_DATADIR}/max-port")
+
+		if(MAXPORT_FLATPAK_BUILD)
+			set(GAME_INSTALL_LIB_PATH "${CMAKE_INSTALL_LIBDIR}")
+		else()
+			set(GAME_INSTALL_LIB_PATH "${CMAKE_INSTALL_LIBDIR}/max-port")
+		endif()
 	endif()
 
 	set(DEP_BIN_DIRS)
@@ -188,7 +198,6 @@ if(UNIX)
 	endforeach()
 
 	if(DEP_LIBRARY_REGEXES)
-		install(CODE "set(CMAKE_INSTALL_PREFIX \"${CMAKE_INSTALL_PREFIX}\")")
 		install(CODE "set(GAME_INSTALL_LIB_PATH \"${GAME_INSTALL_LIB_PATH}\")")
 		install(CODE "set(DEP_BIN_DIRS \"${DEP_BIN_DIRS}\")")
 		install(CODE "set(DEP_LIBRARY_REGEXES \"${DEP_LIBRARY_REGEXES}\")")
@@ -237,16 +246,22 @@ if(UNIX)
 		]])
 	endif()
 
-	if(MAXPORT_FLATPAK_BUILD)
-		set(MAXPORT_LAUNCHER_DIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}")
-	elseif(MAXPORT_PKGMAKE_BUILD)
-		set(MAXPORT_LAUNCHER_DIR "/usr/bin")
+	if(MAXPORT_STEAMOS_BUILD)
+		set(MAXPORT_LAUNCHER_DIR ".")
+		set(MAXPORT_INSTALL_RPATH "$ORIGIN/${GAME_INSTALL_LIB_PATH}")
 	else()
-		set(MAXPORT_LAUNCHER_DIR "/usr/games")
+		if(MAXPORT_FLATPAK_BUILD)
+			set(MAXPORT_LAUNCHER_DIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}")
+		elseif(MAXPORT_PKGMAKE_BUILD)
+			set(MAXPORT_LAUNCHER_DIR "/usr/bin")
+		else()
+			set(MAXPORT_LAUNCHER_DIR "/usr/games")
+		endif()
+
+		set(MAXPORT_INSTALL_RPATH "$ORIGIN/../${GAME_INSTALL_LIB_PATH};$ORIGIN")
 	endif()
 
-	set_target_properties(${PROJECT_NAME} PROPERTIES
-		INSTALL_RPATH "$ORIGIN/../${GAME_INSTALL_LIB_PATH};$ORIGIN")
+	set_target_properties(${PROJECT_NAME} PROPERTIES INSTALL_RPATH "${MAXPORT_INSTALL_RPATH}")
 
 	install(TARGETS ${PROJECT_NAME}
 		CONFIGURATIONS ${CMAKE_BUILD_TYPE}
@@ -257,7 +272,7 @@ if(UNIX)
 
 	if(MAXPORT_FLATPAK_BUILD)
 		configure_file("${CMAKE_SOURCE_DIR}/flatpak/metainfo.xml.in" "${CMAKE_BINARY_DIR}/metainfo.xml" @ONLY)
-	else()
+	elseif(NOT MAXPORT_STEAMOS_BUILD)
 		install(FILES "${CMAKE_BINARY_DIR}/max-port.desktop"
 			DESTINATION "${CMAKE_INSTALL_DATADIR}/applications"
 		)
