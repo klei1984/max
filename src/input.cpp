@@ -294,6 +294,11 @@ void GNW_process_message(void) {
                 Remote_Deinit();
                 ResourceManager_ExitGame(EXIT_CODE_THANKS);
             } break;
+            /* application quit commands, SIGINT and SIGTERM end the game at once */
+            case SDL_EVENT_QUIT: {
+                Remote_Deinit();
+                ResourceManager_Exit();
+            } break;
         }
     }
 }

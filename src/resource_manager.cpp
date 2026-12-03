@@ -468,6 +468,9 @@ void ResourceManager_InitResources() {
 }
 
 void ResourceManager_InitSDL() {
+    /* closing the window exits with the logos, so it must not also send SDL_EVENT_QUIT */
+    SDL_SetHint(SDL_HINT_QUIT_ON_LAST_WINDOW_CLOSE, "0");
+
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, _(cf05), _(438a), nullptr);
         SDL_Log("%s", _(438a));
