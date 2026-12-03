@@ -536,9 +536,16 @@ void TaskManageBuildings::ClearPlannedBuildings(uint16_t** construction_map, Tas
                 }
             }
         }
+    }
 
-        if ((*it).GetUnitType() == BRIDGE) {
-            construction_map[(*it).grid_x][(*it).grid_y] = AREA_OBSTRUCTED;
+    /* No building but a connector stands on a bridge, so every bridge the team knows is no site, lowered or raised. */
+    SmartList<UnitInfo>* const lists[] = {&UnitsManager_GroundCoverUnits, &UnitsManager_StationaryUnits};
+
+    for (SmartList<UnitInfo>* const list : lists) {
+        for (auto it = list->Begin(), it_end = list->End(); it != it_end; ++it) {
+            if ((*it).GetUnitType() == BRIDGE && ((*it).team == m_team || (*it).IsDetectedByTeam(m_team))) {
+                construction_map[(*it).grid_x][(*it).grid_y] = AREA_OBSTRUCTED;
+            }
         }
     }
 
