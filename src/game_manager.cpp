@@ -2355,31 +2355,33 @@ uint16_t GameManager_GetUnitListChecksum(SmartList<UnitInfo>* units, uint16_t te
     return crc_checksum;
 }
 
+uint16_t GameManager_GetUnitsChecksum() {
+    uint16_t crc_checksum = 0xFFFF;
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
+        crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_GroundCoverUnits, team, crc_checksum);
+    }
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
+        crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_MobileLandSeaUnits, team, crc_checksum);
+    }
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
+        crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_StationaryUnits, team, crc_checksum);
+    }
+
+    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
+        crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_MobileAirUnits, team, crc_checksum);
+    }
+
+    return crc_checksum;
+}
+
 bool GameManager_CheckDesync() {
     bool result;
 
     if (Remote_IsNetworkGame) {
-        uint16_t crc_checksum;
-
-        crc_checksum = 0xFFFF;
-
-        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-            crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_GroundCoverUnits, team, crc_checksum);
-        }
-
-        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-            crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_MobileLandSeaUnits, team, crc_checksum);
-        }
-
-        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-            crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_StationaryUnits, team, crc_checksum);
-        }
-
-        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-            crc_checksum = GameManager_GetUnitListChecksum(&UnitsManager_MobileAirUnits, team, crc_checksum);
-        }
-
-        if (Remote_CheckDesync(GameManager_PlayerTeam, crc_checksum)) {
+        if (Remote_CheckDesync(GameManager_PlayerTeam, GameManager_GetUnitsChecksum())) {
             result = true;
 
         } else {

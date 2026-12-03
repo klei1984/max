@@ -40,6 +40,7 @@ void GameManager_ProcessState(bool process_tick, bool clear_mouse_events = true)
 bool GameManager_ProcessTick(bool render_screen);
 void GameManager_GuiSwitchTeam(uint16_t team);
 bool GameManager_LoadGame(int32_t save_slot, Color* palette_buffer);
+uint16_t GameManager_GetUnitsChecksum();
 void GameManager_NotifyEvent(UnitInfo* unit, int32_t event);
 void GameManager_SelectBuildSite(UnitInfo* unit);
 void GameManager_EnableMainMenu(UnitInfo* unit);
