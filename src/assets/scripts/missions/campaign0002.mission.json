@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Campaign",
+	"mission": "SAVE2.CAM",
+	"hash": [
+		"4fd41542e802db515bc92a1afc1a0676ac7052e20f7ce2890f6b4fa748789506"
+	],
+	"title": {
+		"text": {
+			"en-US": "Heart of the Matter",
+			"fr-FR": "Coeur du Sujet",
+			"de-DE": "Mittendrin",
+			"it-IT": "Il Nocciolo della Faccenda",
+			"es-ES": "El fondo del asunto",
+			"ru-RU": "Сердце материи",
+			"hu-HU": "Napfényesben Úszó Szigetek"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Maintain the research lab for 30 turns\n\nPlanet: Valentine's Planet\nClan: Musashi\n\nNotes: Axis has a research facility on this planet which has discovered some interesting aspects of the meteor that created the gigantic Lake Corazon. Advance elements of your forces have taken over the base. You must defend it against the two clans currently fighting over the planet, Axis and Ayer's Hand, until the researchers can get all the information necessary.\n\n",
+			"fr-FR": "Objectif: Maintenir le laboratoire de recherche pendant 30 tours\n\nPlanète: Planète Valentine\nClan: Musashi\n\nNotes: Les Axes possèdent sur cette planète un bâtiment de recherche qui a découvert quelques aspects intéressants du météore qui a donné naissance au gigantesque Lac Corazon. Des éléments avancés de vos troupes ont envahi la base. Vous devez la défendre contre les deux clans qui combattent actuellement sur la planète, Les Axes et La Main d'Ayer, jusqu'à ce que les chercheurs puissent obtenir toutes les informations nécessaires.\n\n",
+			"de-DE": "Ziel: Das Forschungslabor für 30 Runden zu bewahren.\n\nPlanet: Valentins Planet\nClan: Musashi\n\nAnmerkungen: Axis hat eine Forschungseinrichtung auf diesem Planeten, die einige interessante Aspekte \nüber den Meteor, durch den der gigantische Corazon-See entstanden ist, herausgefunden hat.\nFührungselemente Ihrer Armeen haben die Basis erobert. Sie müssen sie gegen zwei Clans verteidigen, \ndie zur Zeit um den Planeten kämpfen, Axis und Ayer's Hand, bis die Forscher alle notwendigen \nInformationen bekommen können.\n\n",
+			"it-IT": "Obiettivo: Mantenere il laboratorio di ricerche per 30 turni.\n\nPianeta: Pianeta di Valentine\nClan: Musashi\n\nNote: L'Asse dispone di un centro di ricerche su questo pianeta che ha scoperto interessanti  \nparticolarità della meteora che ha creato il gigantesco Lago Corazon. Elementi avanzati  \ndelle tue forze hanno occupato la base. Adesso devi difenderla contro i due clan  \nattualmente in lotta per il pianeta: l'Asse e la Mano di Ayer, finché i ricercatori non si saranno     \nprocurati tutte le informazioni necessarie.\n\n",
+			"es-ES": "Objetivo: Conservar el laboratorio durante 30 turnos\n\nPlaneta: Planeta de Valentín\n\nClan: Musashi\n\nNotas: Axis tiene en este planeta un centro de investigación que ha descubierto interesantes aspectos del meteoro que creó el gigantesco lago Corazón. Una avanzada de tus fuerzas ha tomado la base y deberá defenderla contra Axis y La Mano de Aye, que se encuentran luchando actualmente en el planeta, hasta que los investigadores puedan obtener la información necesaria.\n\n",
+			"ru-RU": "Цель:  Удержите в своих руках лабораторию 30 ходов \n\nПланета : Валентин\nКлан : Мусачи\n\nПримечания: Аксис высадился на этой планете и она ему очень понравилась . На эту планету когда то упал метеор в результате чего получилось гигантское озеро . Вы должны устоять 30 ходов против двух кланов которые борятся за эту планету , пока исследователи все разузнают о природе метеорита .\n\n",
+			"hu-HU": "Cél: Tartsd meg a kutatóközpontot 30 körön át\n\nBolygó: Valentinusz Bolygó\nKlán: Muszasi\n\nMegjegyzések: A Tengelyhatalmak kutatóközpontot működtet ezen a bolygón, ahol érdekes adatokat találtak arról a meteorról, amely létrehozta az óriási Szívtavat. Csapataid előretolt egységei elfoglalták a létesítményt. Most meg kell védened azt a két, a bolygóért harcoló klán – Tengelyhatalmak és Ayer Keze – támadásaival szemben, amíg a kutatók minden szükséges információt begyűjtenek.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WC002"
+}

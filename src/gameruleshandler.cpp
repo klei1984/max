@@ -33,7 +33,6 @@ bool GameRulesHandler::LoadScript(const Mission& mission) {
     bool result;
 
     if (m_interpreter) {
-        m_game_rules_script.clear();
         Scripter::DestroyContext(m_interpreter);
     }
 
@@ -43,9 +42,8 @@ bool GameRulesHandler::LoadScript(const Mission& mission) {
         Scripter::ScriptParameters arguments;
         Scripter::ScriptParameters results;
         std::string error;
-        std::string script = Scripter::LoadDefaultGameRules();
 
-        if (Scripter::RunScript(static_cast<void*>(m_interpreter), script, arguments, results, &error)) {
+        if (Scripter::RunScript(m_interpreter, SC_L0001, arguments, results, &error)) {
             if (mission.HasGameRules()) {
                 arguments.clear();
                 results.clear();
@@ -53,9 +51,7 @@ bool GameRulesHandler::LoadScript(const Mission& mission) {
 
                 (void)Scripter::SetTimeBudget(m_interpreter);
 
-                m_game_rules_script = mission.GetGameRules();
-
-                if (Scripter::RunScript(m_interpreter, m_game_rules_script, arguments, results, &error)) {
+                if (Scripter::RunScript(m_interpreter, mission.GetGameRules(), arguments, results, &error)) {
                     result = true;
 
                 } else {
@@ -98,7 +94,7 @@ ResourceID GameRulesHandler::GetBuilderType(const uint16_t team, const ResourceI
     SDL_assert(m_interpreter);
 
     if (m_interpreter) {
-        if (Scripter::RunScript(m_interpreter, "return max_get_builder_type(...)", args, results, &error)) {
+        if (Scripter::CallFunction(m_interpreter, "max_get_builder_type", args, results, &error)) {
             if (results.size() == 1) {
                 auto builder_type = static_cast<ResourceID>(std::get<int64_t>(results[0]));
 
@@ -132,7 +128,7 @@ bool GameRulesHandler::IsBuildable(const uint16_t team, const ResourceID unit_ty
     SDL_assert(m_interpreter);
 
     if (m_interpreter) {
-        if (Scripter::RunScript(m_interpreter, "return max_is_buildable(...)", args, results, &error)) {
+        if (Scripter::CallFunction(m_interpreter, "max_is_buildable", args, results, &error)) {
             if (results.size() == 1) {
                 result = static_cast<ResourceID>(std::get<bool>(results[0]));
             }
@@ -155,7 +151,7 @@ std::vector<ResourceID> GameRulesHandler::GetBuildableUnits(const uint16_t team,
     SDL_assert(m_interpreter);
 
     if (m_interpreter) {
-        if (Scripter::RunScript(m_interpreter, "return max_get_buildable_units(...)", args, results, &error)) {
+        if (Scripter::CallFunction(m_interpreter, "max_get_buildable_units", args, results, &error)) {
             if (results.size() == 1) {
                 const auto table = std::get<Scripter::ScriptTable>(results[0]);
 
@@ -180,12 +176,11 @@ bool GameRulesHandler::InitClanLoadoutRules() {
     if (clans) {
         for (const auto& clan_id : clans->GetClanKeys()) {
             if (clans->HasLoadoutRules(clan_id)) {
-                const std::string clan_script = clans->GetLoadoutRules(clan_id);
                 Scripter::ScriptParameters arguments;
                 Scripter::ScriptParameters results;
                 std::string error;
 
-                if (!Scripter::RunScript(m_interpreter, clan_script, arguments, results, &error)) {
+                if (!Scripter::RunScript(m_interpreter, clans->GetLoadoutRules(clan_id), arguments, results, &error)) {
                     SDL_Log("%s.", error.c_str());
 
                     return false;
@@ -210,7 +205,7 @@ bool GameRulesHandler::GetMissionLoadout(const uint16_t team, const std::string&
         Scripter::ScriptParameters script_results{Scripter::ScriptTable{}, Scripter::ScriptTable{}};
         std::string error;
 
-        if (Scripter::RunScript(m_interpreter, "return max_get_mission_loadout(...)", args, script_results, &error)) {
+        if (Scripter::CallFunction(m_interpreter, "max_get_mission_loadout", args, script_results, &error)) {
             if (script_results.size() == 2) {
                 const auto units_table = std::get<Scripter::ScriptTable>(script_results[0]);
                 const auto cargos_table = std::get<Scripter::ScriptTable>(script_results[1]);

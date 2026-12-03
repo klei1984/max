@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE4.TRA",
+	"hash": [
+		"28b444c0e8d92f9fd89894b5527d15c08249075d8107865dd72261cd049d2ac4"
+	],
+	"title": {
+		"text": {
+			"en-US": "Surveying",
+			"fr-FR": "Exploration",
+			"de-DE": "Begutachten",
+			"it-IT": "Ricognizione",
+			"es-ES": "Rastreo",
+			"ru-RU": "Осмотр",
+			"hu-HU": "Felmérés"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective:  Use your Surveyor to find an area rich in resources and construct a Mining Station.\n\nUse your Surveyor to search for resources.  The second mining station must produce at least 10 Raw Materials a turn to complete the mission.\n\nOnce you have found a suitable spot, move your constructor to that location and build a Mining Station.  Also build a power generator for the new mining station.\n\n",
+			"fr-FR": "Objectif: Utilisez votre Sondeur pour trouver un emplacement riche en ressources et construisez une Station Minière.\n\nUtilisez votre Sondeur pour chercher des ressources. La seconde station minière doit produire au moins 10 minerais par tour pour terminer la mission.\n\nLorsque vous aurez trouvé un emplacement adéquat, déplacez-y votre constructeur et bâtissez une Station Minière. Construisez aussi un générateur d'énergie pour la nouvelle station minière.\n\n",
+			"de-DE": "Ziel: Benutzen Sie einen Gutachter, um eine ressourcenreiches Gebiet zu finden und bauen Sie ein \nBergwerk.\n\nBenutzen Sie Ihren Gutachter, um nach Ressourcen zu suchen. Das zweite Bergwerk muß mindestens 10 \nMaterialien pro Runde produzieren, um die Mission zu erfüllen.\n\nSobald Sie den geeigneten Ort gefunden haben, bewegen Sie Ihren Konstrukteur dorthin und bauen Sie ein \nBergwerk. Bauen Sie auch einen Energie-Generator für das neue Bergwerk. \n\n",
+			"it-IT": "Ricognizione.\n\nObiettivo della missione: Utilizzare il Ricognitore per trovare un'area ricca di risorse e costruire una \nStazione Mineraria. Utilizza il tuo Ricognitore per cercare risorse. Per completare la missione, la seconda \nstazione mineraria deve produrre almeno 10 materiali per turno. Quando avrai trovato un punto adatto, \nsposta il tuo costruttore in quella località e costruisci una Stazione Mineraria. Costruisci anche un \ngeneratore d'energia per la nuova Stazione Mineraria.\n\n",
+			"es-ES": "Objetivo: Use el rastreador para buscar una zona rica en recursos y construye una estación minera.\n\nUse el rastreador para buscar recursos. La segunda estación minera debe producir al menos diez unidades de materia prima por turno.\n\nUna vez que hayas encontrado el lugar adecuado, desplaza hasta él el constructor y construye una estación minera. Debes edificar un generador para la nueva estación.\n\n",
+			"ru-RU": "Цель: Используйте вашего Инспектора, чтобы найти область богатую  ресурсами  и создайте Шахту.\n\nИспользуйте вашего Инспектора, чтобы найти ресурсы.  Шахта должна выработать 10 единиц сырья за ход чтобы завершить миссию.\n\nКак только Вы обнаруживали пригодное место , переместите вашего конструктора в это место и постройте Шахту .  Также постройте генератор энергии  для новой шахты.\n\n",
+			"hu-HU": "Cél: Használd a Felmérőt, hogy erőforrásban gazdag területet találj, majd építs egy Bányászállomást.\n\nHasználd a Felmérőt az erőforrások felkutatására. A második Bányászállomásnak legalább 10 Nyersanyagot kell termelnie körönként a küldetés teljesítéséhez.\n\nMiután megfelelő helyet találtál, irányítsd oda az Építőjárművet, és építs egy Bányászállomást. Építs egy Generátort is az új Bányászállomás energiaellátásához.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT004",
+	"game_rules": "SC_RT004"
+}

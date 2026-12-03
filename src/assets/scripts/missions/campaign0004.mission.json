@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Campaign",
+	"mission": "SAVE4.CAM",
+	"hash": [
+		"14e710e0a9c3c5ee017bb7f3b492f996892cf27e9943566858339216d0b955b8"
+	],
+	"title": {
+		"text": {
+			"en-US": "Stone Cold Deadly",
+			"fr-FR": "D'un Froid Mortel",
+			"de-DE": "Eiskalt und tödlich",
+			"it-IT": "Freddo come la Morte",
+			"es-ES": "Mortal de necesidad",
+			"ru-RU": "Каменный холод",
+			"hu-HU": "Kőkemény Halál"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Capture Cooler in 50 turns\n\nPlanet: Cooler\nClan: Crimson Path\n\nNotes: The Chosen have established control of the central continent of Cooler.  Unfortunately, our surreptitious surveys have found that Cooler is an excellent source of minerals we need to implement the master plan. We have found an uncurious Concord sponsor to allow you to take over the planet as if it was a normal takeover.\n\n",
+			"fr-FR": "Objectif: Capturer la Glacière en 50 tours\n\nPlanète: Glacière\nClan: Voie de Colère\n\nNotes: Les Elus contrôlent le continent central de la Glacière. Malheureusement, nos sondeurs clandestins ont trouvé que la Glacière est une excellente source de minerais dont nous avons besoin pour l'exécution du plan principal. Nous avons trouvé un protecteur discret de la Concorde pour vous permettre de prendre la planète comme si c'était une prise normale. \n\n",
+			"de-DE": "Ziel: Kühler innerhalb 50 Runden einnehmen\n\nPlanet: Kühler\nClan: Crimson Weg\n\nAnmerkungen: Die Auserwählten haben Kontrolle über den zentralen Kontinenten von Kühler. \nLeider haben unsere geheimen Gutachter herausgefunden, daß Kühler eine exzellente Mineralienquelle ist. \nWir haben einen nicht neugierigen Concord-Wohltäter gefunden, der Ihnen erlaubt, den Planeten zu \nübernehmen, als ob es eine normale Übernahme wäre.\n\n",
+			"it-IT": "Obiettivo: Catturare Ghiacciaia\n\nPianeta: Ghiacciaia\nClan: Sentiero Scarlatto\n \nNote: I Prescelti hanno imposto il loro controllo sul continente centrale di Ghiacciaia.  Sfortunatamente le nostre ispezioni hanno riscontrato che Ghiacciaia è un eccellente fonte di minerali che ci servono per portare a segno il nostro progetto. Abbiamo scoperto un sostenitore della Concordia che ti permetterà di impadronirti del pianeta come se fosse una normale operazione di occupazione.\n\n",
+			"es-ES": "Objetivo: Capturar Nevera en 50 turnos.\n\nPlaneta: Nevera\n\nClan: Sendero Carmesí\n\nNotas: Los Elegidos han establecido su control en el continente central de Nevera, pero nuestras inspecciones han descubierto que Nevera es una excelente fuente de minerales necesarios para el plan maestro.\n\nHemos encontrado un patrocinador de la Concordia que te ayudará a tomar control del planeta.\n\n",
+			"ru-RU": "Цель: Захватите Кулер за 50 ходов \n\nПланета: Кулер\nКлан : Путь Кримсона\n\nПримечания: Избранные захватили Кулер .  К несчастью, наши исследования обнаружили, что Кулер - отличный источник минералов , которые нам очень нужны . Но наши консулы никак не могут договориться с Избранными .\n\n",
+			"hu-HU": "Cél: Foglald el a Fagyasztó nevű bolygót 50 körön belül\n\nBolygó: Fagyasztó\nKlán: Fényes Ösvény\n\nMegjegyzések: A Kiválasztottak átvették az uralmat a Fagyasztó bolygó központi kontinense felett. Sajnálatos módon titkos felméréseink kimutatták, hogy a Fagyasztó kiváló forrása azoknak az ásványoknak, amelyekre szükségünk van a fő terv megvalósításához. Sikerült találnunk egy közömbös Konkord szponzort, aki lehetővé teszi, hogy úgy vedd át az irányítást a bolygó felett, mintha egy szokványos megszállásról lenne szó.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WC004"
+}

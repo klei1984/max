@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Campaign",
+	"mission": "SAVE6.CAM",
+	"hash": [
+		"3c5d41a8ced0b0a9561560a235038ed6d5534e13e90ad510299b04f37b78ca1c"
+	],
+	"title": {
+		"text": {
+			"en-US": "Repel Boarders",
+			"fr-FR": "Repousser l'Abordage",
+			"de-DE": "Die Grenzen halten",
+			"it-IT": "Abbordaggio Respinto",
+			"es-ES": "Repeler abordajes",
+			"ru-RU": "Пансионеры",
+			"hu-HU": "Az Erősítés Visszaverése"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Destroy the invaders in 100 turns\n\nPlanet: New Luzon\nClan: Von Griffin\n\nNotes: Ayer's Hand troops have just landed on the mainland. Our information is that this is just a regular colonization operation. They don't seem to realize that we are here for any other purpose. They must be driven off the planet.\n\n",
+			"fr-FR": "Objectif: Détruisez les envahisseurs en 100 tours\n\nPlanète: Nouveau Luzon\nClan: Von Griffin\n\nNotes: Les troupes de la Main d'Ayer viennent juste de débarquer sur la planète. Nos informations disent que ceci n'est qu'une opération de colonisation normale. Ils ne semblent pas réaliser que nous sommes ici pour un autre projet. Ils doivent être conduit au-dehors de la planète.\n\n",
+			"de-DE": "Ziel: Die Eindringlinge innerhalb 100 Runden eliminieren\n\nPlanet: Neu Luzon\nClan: Von Griffen\n\nAnmerkungen: Truppen des Clans Ayers Hand sind gerade auf dem Festland gelandet. \nUnserer Berichten nach ist dies nur eine übliche Kolonisierungsoperation. Sie scheinen es \nnicht zu wissen, daß wir zu irgendeinem anderen Zweck hier sind. Sie müssem vom \nPlanet vertrieben werden.\n\n",
+			"it-IT": "Obiettivo:  Distruggere gli invasori in 100 turni.\n\nPianeta: Nuova Luzon\nClan:  Von Griffin\n \nNota:  Le truppe di Mano di Ayer sono appena atterrate.  Le nostre informazioni sono soltanto una normale operazione di colonizzazione.  Non sembrano rendersi conto che noi siamo qui per qualsiasi altro scopo.  \n\nDebbono essere espulsi dal pianeta.\n\n\n",
+			"es-ES": "Objetivo: Destruir a los invasores en 100 turnos\n\nPlaneta: Nueva Luzon\n\nClan: Von Griffin\n\nNotas: Las tropas de la Mano de Aye acaban de aterrizar en tierra firme. Nos comunican que es sólo una colonización normal. No parecen darse cuenta de que estamos aquí con otro propósito. Deben ser expulsados del planeta.\n\n",
+			"ru-RU": "Цель: Уничтожьте захватчиков за 100 ходов\n\nПланета: Новый Лазон\nКлан: Вон Гриф\n\nПримечания: Войска Руки Акса высадились на метерик .По данным разведки это хорошо спланированное вторжение  . Они, кажется, не понимают что мы здесь уже обосновались. Мы должны править этой планетой .\n\n",
+			"hu-HU": "Cél: Pusztítsd el a betolakodókat 100 körön belül\n\nBolygó: Új-Luzon\nKlán: Griff Vérvonal\n\nMegjegyzés: Az Ayer Keze csapatai épp most szálltak partra a fő kontinensen. Információink szerint ez egy szokványos kolonizációs műveletnek tűnik. Úgy fest, nem is sejtik, hogy más célból is jelen vagyunk a bolygón. El kell űznöd őket innen.\n\n"
+		}
+	}
+}

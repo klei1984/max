@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE5.TRA",
+	"hash": [
+		"0e9619e645bb16ea93e231c1bbdc54839f1eefebad1e23dba01ae29597ccf355"
+	],
+	"title": {
+		"text": {
+			"en-US": "Seek & Destroy",
+			"fr-FR": "Chercher  & Détruire",
+			"de-DE": "Suchen & Zerstören",
+			"it-IT": "Cerca & Distruggi",
+			"es-ES": "Buscar y destruir",
+			"ru-RU": "Иск. & Уничтож",
+			"hu-HU": "Keresés és Megsemmisítés"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective:  Crush the Enemy.\n\nUse your Scouts to find the enemy's complex, then destroy his Mining Station.\n\n",
+			"fr-FR": "Objectif: Ecraser l'ennemi.\n\nUtilisez vos Eclaireurs pour trouver le complexe ennemi, détruisez ensuite son Exploitation Minière.\n\n",
+			"de-DE": "Ziel: Vernichten Sie den Feind.\n\nBenutzen Sie Ihre Späher, um den feindlichen Komplex zu finden, dann zerstören Sie das feindliche \nBergwerk.\n\n\n",
+			"it-IT": "Cerca e distruggi \n \nObiettivo della missione: Annientare il nemico. \n \nUtilizza i tuoi Scout per individuare il Complesso del nemico, poi distruggi la sua Stazione Mineraria. \" \n \n\n",
+			"es-ES": "Objetivo: Aplastar al enemigo\n\nUse los exploradores para encontrar el complejo enemigo y destruya su estacíon minera.\n\n",
+			"ru-RU": "Цель: Уничтожьте Неприятеля.\n\nИспользуйте вашего  Разведчикв, чтобы найти вражеский  комплекс, затем уничтожьте его Шахту.\n\n",
+			"hu-HU": "Cél: Semmisítsd meg az ellenséget.\n\nHasználd a Felderítőidet, hogy megtaláld az ellenség bázisát, majd pusztítsd el a Bányászállomását.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT005",
+	"game_rules": "SC_RT005"
+}

@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE1.TRA",
+	"hash": [
+		"24c19a1201ad24cfdc0c4cfc158596a505284992e57b34d65f2ddc2b243ce549"
+	],
+	"title": {
+		"text": {
+			"en-US": "Mining and Storage",
+			"fr-FR": "Minière et Stockage",
+			"de-DE": "Rohstoffabbau und Lagerung",
+			"it-IT": "Estrazione e Magazzinaggio",
+			"es-ES": "Minería y almacenamiento",
+			"ru-RU": "Шахты и хранилища",
+			"hu-HU": "Bányászat és Tárolás"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Acquire 1 Material and 1 Fuel\n\nUse the Engineer to Build 1 Materials Storage building and 1 Fuel Tank. Be sure to connect the storage buildings to the mining station, or they won't fill.\n\n",
+			"fr-FR": "Objectif: Obtenir 1 Bâtiment de Stockage du Minerai et un Bâtiment de Stockage du Carburant.\n\nUtilisez l'Engin du Génie pour construire 1 Bâtiment de Stockage du Minerai et 1 Bâtiment de Stockage du Carburant. N'oubliez pas de relier les bâtiments de stockage à l'Exploitation Minière, sinon ils ne se rempliront pas.\n\n",
+			"de-DE": "Ziel: 1 Material und 1 Treibstoff beschaffen.\n\nBenutzen Sie das Pionier-Fahrzeug, um 1 Material-Lager-Gebäude und 1 Treibstoff-Lager-Gebäude zu \nbauen. Achten Sie darauf, die Lagergebäude an das Bergwerk anzuschließen, anderenfalls werden sie nicht gefüllt.\n\n",
+			"it-IT": "Estrazione e immagazzinamento\n\nObiettivo della missione: Acquisire 1 punto Materiali, 1 punto Combustibile.Utilizza l'Ingegnere per costruire 1 Magazzino Materiali e 1 Magazzino Combustibile. Assicurati di collegare i magazzini alla stazione mineraria, o non si riempiranno.\n\n",
+			"es-ES": "Objetivo: Adquirir una unidad de material y otra de combustible\n\nUse el ingeniero para construir una instalación de almacenamiento de material y un tanque de combustible.\n\nNo olvides conectar los almacenes a la estación minera.\n\n",
+			"ru-RU": "Цель: Получить 1 единицу сырья и 1 единицу топлива\n\nИспользуйте Монтажную Установку, чтобы построить одно Хранилище Сырья и один Топливный Танк. Обязательно подключите хранилища к РД-Станции, иначе они не будут заполняться.\n\n",
+			"hu-HU": "Cél: Szerezz 1 egység nyersanyagot és 1 egység üzemanyagot\n\nHasználd a Mérnökjárművet 1 Raktáregység és 1 Üzemanyagtartály megépítéséhez. Ügyelj arra, hogy a raktározó egységeket csatlakoztasd a Bányászállomáshoz, különben nem töltődnek fel.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT001",
+	"game_rules": "SC_RT001"
+}

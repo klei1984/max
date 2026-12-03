@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE3.SCE",
+	"hash": [
+		"89d813b5fbe05dbb0c2c4e625de70a962460047389b322f7d64e85a85d606506"
+	],
+	"title": {
+		"text": {
+			"en-US": "The Long Short Cut",
+			"fr-FR": "Le Long Raccourci",
+			"de-DE": "Die lange Abkürzung",
+			"it-IT": "La lunga scorciatoia",
+			"es-ES": "El largo atajo",
+			"ru-RU": "Длинный макрос",
+			"hu-HU": "A Leghosszabb Rövid út"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Win in 20 turns\n\nPlanet: Hammerhead\nClan: Ayer's Hand\n\nNotes: The side with the most points by turn 20 will be declared victorious. The green team controlled by the computer has 2 eco-spheres, as well as a number of vehicle plants operating. The human side has only one eco-sphere operating and no production capability.\n\nThe game must be won with the force already in place.  Red team does enjoy four refineries and a significant refined gold credit available for instant upgrades. The only way to come on top in points by turn 20 appears to be to destroy the 2 enemy eco-spheres. The question though, in light of the green team's formidable defenses, is how?\n\n",
+			"fr-FR": "Objectif: Gagner en 20 tours\n\nPlanète: Tête de Marteau\nClan: La Main d'Ayer\n\nNotes: Le clan qui aura le plus de points au bout du 20ème tour sera déclaré vainqueur. L'équipe verte contrôlée par ordinateur a deux éco-sphères, et un certain nombre d'usines de véhicules en fonctionnement. Le côté humain n'a qu'une seule éco-sphère en fonctionnement et pas de capacité de production. Le jeu doit être gagné avec les forces actuellement en place. L'Equipe Rouge dispose de quatre raffineries et d'un crédit substantiel en or raffiné pour des mises à jour immédiates. La seule manière d'arriver premier aux points pour le 20ème tour semble être de détruire les 2 éco-sphères ennemies. La seule question, compte tenu des défenses formidables de votre adversaire, est de savoir comment?\n\n",
+			"de-DE": "Ziel: In 20 Runden gewinnen\n\nPlanet: Hammerkopf\nClan: Ayers Hand\n\nAnmerkungen: Spiel endet nach 20 Runden. Die Seite mit dem höchsten Ökosphärenergebnis nach 20 \nRunden gewinnt. Das grüne, vom Computer kontrollierte Team betreibt zwei Ökosphären sowie eine \nAnzahl von Fahrzeugfabriken. Die menschliche Seite betreibt nur eine Ökosphäre und keine \nProduktionseinrichtung.\nSie müssen mit der bereits vorhandenen Armee gewinnen. Das rote Team besitzt vier Raffinerien und hat \neine beachtliche Menge Goldpunkte für sofortige Upgrades zur Verfügung. Der einzige Weg, um nach 20 \nRunden zu führen, ist, die feindlichen Ökosphären zu zerstören. Die Frage in Anbetracht der perfekten \nVerteidigung des grünen Teams ist allerdings, wie?\n\n",
+			"it-IT": "La lunga scorciatoia \n \nIl gioco termina in 20 turni. Verrà dichiarata vincitrice la parte col maggior punteggio al termine di 20 turni. La squadra rossa controllata dal computer ha 2 ecosfere oltre a numerosi impianti di veicoli in funzione. Il giocatore umano dispone di una sola ecosfera funzionante e non ha capacità di produzione.\n\nIl gioco deve essere vinto con le forze disponibili. La squadra verde dispone di quattro raffinerie e di un significativo credito in oro per aggiornamenti istantanei. L'unico modo per vincere ai punti al termine del 20  turno sembra essere quello di distruggere le 2 ecosfere nemiche. Ma alla luce delle formidabili difese della squadra verde ci si chiede \"come fare?\"\n\n",
+			"es-ES": "Objetivo: Ganar en 20 turnos\n\nPlaneta: Cabeza de martillo\n\nClan: La Mano de Aye\n\nNotas: Ganará el equipo que tenga la mayor puntuación al llegar al turno 20. El equipo verde, controlado por el ordenador, tiene dos ecosferas varias fábricas de vehículos. El jugador humano tiene sólo una ecosfera, y carece de capacidad de producción.\n\nLa victoria se alcanzará usando la fuerza ya existente. El equipo rojo posee cuatro refinerías y muchos créditos de oro refinado para mejoras. La única manera de obtener la mayor puntuación en el turno 20 consiste en destruir dos ecosferas enemigas. La cuestión, dadas las considerables defensas del equipo verde, es cómo hacerlo.\n\n",
+			"ru-RU": "Цель: Выиграйте за 20 ходов \n\nПланета:  Молот-рыба\nКлан: Рука Эйера\n\nПримечания: Игрог который к 20 ходу будет иметь наилучшее положение победит .\n\n",
+			"hu-HU": "Cél: Győzz 20 körön belül\n\nBolygó: Pörölyfej\nKlán: Ayer Keze\n\nMegjegyzés: Az a fél nyer, amelyik a 20. kör végére a legtöbb pontot szerzi. A számítógép által irányított zöld csapatnak 2 ökoszférája működik, valamint több járműgyárat is üzemeltet. Az emberi oldal mindössze egy működő ökoszférával rendelkezik, és nincs termelési kapacitása.\n\nA játékot kizárólag a már meglévő egységekkel lehet megnyerni. A vörös csapat viszont rendelkezik négy finomítóval, valamint jelentős hitelkerettel a már feldolgozott aranytartalékáért cserébe amit azonnali fejlesztésekre fordíthat. Úgy tűnik, az egyetlen reális út a győzelemhez az, ha sikerül megsemmisíteni a két ellenséges ökoszférát. A kérdés csak az: hogyan — tekintettel a zöld csapat figyelemre méltó védelmi erejére?\n\n"
+		}
+	}
+}

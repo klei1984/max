@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Campaign",
+	"mission": "SAVE5.CAM",
+	"hash": [
+		"04fb40113d068f81eae2b9701545c4fe049635fbe382ab61cce0209db2a81d10"
+	],
+	"title": {
+		"text": {
+			"en-US": "Slaughter Shore",
+			"fr-FR": "Rivage du Massacre",
+			"de-DE": "Todesküste",
+			"it-IT": "La Spiaggia del Massacro",
+			"es-ES": "El litoral del exterminio",
+			"ru-RU": "Резня",
+			"hu-HU": "A Mészárlás Partja"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Gain Control of the entire planet in 150 turns\n\nPlanet: Splatterscape\nClan: Crimson Path\n\nNotes: While we have the raw materials for the new weapons, our own industrial facilities are not adequate to use them.  We must capture some concord facilities.\n\nSplatterscape is directly controlled by a Concord member. It has many facilities amongst the human population. The Seven Knights clansmen have been put in charge of the defenses of this planet. You land on an out-of-the-way island. You must build yourself up before you are spotted.\n\nCurrent intelligence states the alien has no vehicle plants. The Seven Knights have one constructor and one engineer.\n\n",
+			"fr-FR": "Objectif: Prendre le contrôle de toute la planète en 150 tours\n\nPlanète: Ecume des Siècles\nClan: Voie de Colère\n\nNotes: Alors que nous avons le minerai pour les nouvelles armes, nos propres équipements industriels ne sont pas adaptés à leur utilisation. Nous devons capturer des équipements de la Concorde. L'Ecume des siècles est directement contrôlée par un membre de la Concorde. Elle a beaucoup de bâtiments industriels parmi la population humaine. Les membres du clan des Sept Chevaliers ont été chargé de la défense de cette planète. Vous débarquez dans une île perdue. Vous devez vous renforcer avant d'être repéré.\n\nLes renseignements actuels indiquent que les aliens n'ont pas d'usines de véhicules. Les Sept Chevaliers ont un constructeur et un engin du génie.\n\n",
+			"de-DE": "Ziel: Kontrolle über den gesamten Planeten innerhalb 150 Runden zu gewinnen.\n\nPlanet: Splittersünde\nClan: Crimson Weg\n\nAnmerkungen: Obwohl wir die Rohstoffe für die neuen Waffen haben, sind unsere eigenen Fabriken nicht \nin der Lage, sie zu nutzen. Wir müssen einige Einrichtungen der Concord einnehmen.\nSplittersünde wird direkt von einem Concord-Mitglied kontrolliert. Es hat viele Einrichtungen unter der \nmenschlichen Bevölkerung. Die Clan-Mitglieder der Sieben Ritter wurden mit der Verteidigung des \nPlaneten beauftragt. Sie landen auf einer abseits gelegenen Insel. Sie müssen sich selbst aufbauen, bevor \nSie entdeckt werden.\n\nDer Geheimdienst berichtet, daß die Aliens keine Fahrzeugfabriken haben. Die Sieben Ritter haben einen \nKonstrukteur und ein Pionierfahrzeug.\n\n",
+			"it-IT": "Obiettivo: Ottenere il controllo dell'intero pianeta.\n\nPianeta: Splatter\nClan: Sentiero Scarlatto\n \nNote: Pur disponendo delle materie prime per le nuove armi, non abbiamo impianti industriali in grado di utilizzarli. Dobbiamo catturare quindi alcuni impianti della Concordia.\n\nSplatter è controllato direttamente da un membro della Concordia. Ci sono molti impianti disseminati tra la popolazione umana. I membri del Clan dei Sette Cavalieri sono stati messi a capo delle difese di questo pianeta. Tu sbarchi su un'isoletta fuori mano e devi costituire la tua forza d'attacco prima di venire individuato.\n \nIl controspionaggio dice che gli alieni non hanno impianti di veicoli. I Sette Cavalieri dispongono di un costruttore e di un ingegnere.\n\n",
+			"es-ES": "Objetivo: Obtener el control de todo el planeta en 150 turnos\n\nPlaneta: Paisaje salpicado\n\nClan: Sendero Carmesí\n\nNotas: A pesar de que tenemos materia prima para las nuevas armas, nuestras instalaciones industriales no pueden usarlas. Debemos capturar instalaciones de la Concordia.  Este planeta está controlado directamente por un miembro de la Concordia. Tiene muchas instalaciones entre la población humana. Los Siete Caballeros está al mando de las defensas. Tú aterrizarás en una isla apartada, y deberás equiparte bien antes de que te descubran.  Según los informes de espionaje, los alienígenas no tienen fábricas de vehículos. Los Siete Caballeros tienen un constructor y un ingeniero.\n\n",
+			"ru-RU": "Цель: Захватите планету за 150 ходов \n\nПланета: Сплаттерскейп \nКлан:Путь Кримсона  \n\nПримечания: Пока у нас есть материалы для производства нового оружия, нам не нужны новые шахты .  Мы должны немного поставить на место членов Союза .\nСплаттерСкейп управляется членом Союза . У него на этой планете большие силы . Семь Рыцарей дорого заплатили за попытку взять эту планету . Вы приземлитесь  на отдаленном острове. Вы должны построиться прежде, чем Вас засекут.\nНаша разведка показала что у чужака нет завода производящего бронетехнику . У Семи Рыцарей есть  один конструктор и один инженер.\n\n",
+			"hu-HU": "Cél: Szerezd meg az irányítást a bolygó teljes területe felett 150 körön belül\n\nBolygó: Véres Gázlók\nKlán: Fényes Ösvény\n\nMegjegyzések: Bár rendelkezünk a nyersanyagokkal az új fegyverekhez, saját ipari létesítményeink nem elegendőek azok feldolgozásához. El kell foglalnunk néhány konkord létesítményt.\n\nA Véres Gázlók bolygó közvetlenül egy konkord tag irányítása alatt áll. Számos létesítmény található itt az emberek lakta területeken. A bolygó védelmét a Hét Lovag klán látja el. Egy félreeső szigeten szállsz partra. Meg kell erősödnöd, még mielőtt felfedeznek.\n\nA jelenlegi hírszerzési jelentések szerint az idegen szponzornak nincs járműgyára. A Hét Lovagnak egy építőjárműve és egy mérnökjárműve van.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WC005"
+}

@@ -1,0 +1,60 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Help File Schema",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"language"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"copyright": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"license": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"language": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-zA-Z0-9]{4}$": {
+					"type": "object",
+					"patternProperties": {
+						"^[a-z]{2}-[A-Z]{2}$": {
+							"type": "string"
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		}
+	},
+	"additionalProperties": false
+}

@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE8.MPS",
+	"hash": [
+		"87984122cc9d8096b40a4fba1479f285cc6eb4288852dd3a01a1b304b87cde58"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #8",
+			"fr-FR": "Scénario #8",
+			"de-DE": "Szenario #8",
+			"it-IT": "Scenario #8",
+			"es-ES": "Escenario #8",
+			"ru-RU": "Сценарий #8",
+			"hu-HU": "Hadművelet #8"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the most points by turn 150\n\nPlanet: High Impact\n\nRed Team: Ayer's Hand\nGreen Team: Musashi\nBlue Team: Sacred Eights\nGrey Team: Von Griffin\n\n",
+			"fr-FR": "Objectif: Posséder le taux de points le plus élevé avant le 150ième tour.\n\nPlanète: Super Impact\n\nEquipe Rouge: La Main d'Ayer\nEquipe Verte: Musashi\nEquipe Bleue: Les Huits Sacrés\nEquipe Grise: Von Griffin\n\n",
+			"de-DE": "Ziel: Nach 150 Runden die meisten Punkte erzielen\n\nPlanet: Harter Aufprall\n\nRotes Team: Ayers Hand\nGrünes Team: Musashi\nBlaues Team: Heilige Acht\nGraues Team: Von Griffin\n\n",
+			"it-IT": "Obiettivo : Avere la maggior parte di punti entro il turno 150\n\nPianeta : Grande Impatto\n\nSquadra Rossa : Mano di Ayers\nSquadra Verde : Musashi\nSquadra Blu : I Sacri Otto\nSquadra Grigia : Von Griffin\n\n",
+			"es-ES": "Objetivo: Tener la mayor cantidad de puntos en el turno 150\n\nPlaneta: Impacto total\n\nEquipo rojo:  La Mano de Aye\n\nEquipo verde: Musashi\n\nEquipo azul:  Los Ocho Sagrados\n\nEquipo gris:  Von Griffin\n\n",
+			"ru-RU": "Задача: Быть лучшим после 150 ходов\n\nПланета: Хай Импакт\n\nКрасный Клан : Рука Айера\nЗеленый Клан : Мусачи\nКлан Синих   : Проклятые Восемь\nКлан Серых   : Вон Гриффин\n\n",
+			"hu-HU": "Cél: A legtöbb pont megszerzése a 150. körre\n\nBolygó: Pusztító Becsapódás\n\nVörös Csapat: Ayer Keze\nZöld Csapat: Muszasi\nKék Csapat: Szent Nyolcak\nSzürke Csapat: Griff Vérvonal\n\n"
+		}
+	}
+}

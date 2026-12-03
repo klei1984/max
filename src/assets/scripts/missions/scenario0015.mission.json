@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE15.SCE",
+	"hash": [
+		"a8a27b3913511e67ceac3f0da093e1d123cbc776a55340e996a49b2ff2ee3714"
+	],
+	"title": {
+		"text": {
+			"en-US": "Playing Catch Up",
+			"fr-FR": "Jouer la Récupération",
+			"de-DE": "Nachholen",
+			"it-IT": "Gioco al Recupero",
+			"es-ES": "A contrarreloj",
+			"ru-RU": "Поймался",
+			"hu-HU": "Lemaradásból támadni"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Be the first to attain an eco-sphere rating of 150\n\nPlanet: Hammerhead\nClan: Musashi\n\nNotes: Your first and only mining station supplies only 4 units of fuel per turn. Thanks to intelligence reports received prior to landing, the fuel situation was expected so you do have some fuel reserves brought down in fuel transport trucks. What was not expected is the level of Sacred Eight activity detected since the landing. This clearly indicates you were late to arrive and your enemy now enjoys a head start.\n\nYou must either find fuel resources and build up your colony or destroy the enemy colony using your fuel reserve and take over their fuel resources.\n\n",
+			"fr-FR": "Objectif: Etre le premier à atteindre un taux d'éco-sphère de 150\n\nPlanète: Tête de Marteau\nClan: Musashi\n\nNotes: Votre première et unique mine fournit seulement 4 unités de carburant par tour. Grâce aux rapports de renseignements reçus avant le largage, la situation de carburant était prévue donc vous avez des réserves qui vous sont envoyées par camion-citerne. Ce qui n'était pas prévu était le niveau d'activité des Huit Sacrés depuis le largage. Ceci indique clairement que vous avez mis du temps à arriver. Maintenant votre ennemi possède une avance.\n\nVous devez soit trouver des ressources en carburant et développer votre colonie, soit détruire la colonie ennemie en exploitant votre réserve et en pillant leurs ressources de carburant.\n\n",
+			"de-DE": "Ziel: Als erster ein Ökosphärenergebnis von 150 zu erreichen.\n\nWelt: Hammerkopf\nClan: Musashi\n\nAnmerkungen: Ihr erstes und einziges Bergwerk liefert nur 4 Treibstoffeinheiten pro Runde. Dank \ngeheimer Informationen vor der Landung, war die Treibstoffsituation bekannt, und Sie haben \nTreibstoffreserven auf Treibstoff-Lkws mitgebracht. Die Aktivitäten der Heiligen Acht waren allerdings \nnicht bekannt. Diese zeigen klar an, daß Sie zu spät angekommen sind, und Ihr Feind nun im Vorteil ist.\n\nSie müssen entweder Treibstoffressourcen finden und Ihre Kolonie aufbauen, oder die feindliche Kolonie \nzerstören und ihre Treibstoffreserven übernehmen.\n\n",
+			"it-IT": "Obiettivo: Raggiungere per primi un punteggio ecosfera pari a 150. \n\nPianeta: Incudine \nClan: Musashi \n\nNote: La tua prima e unica stazione mineraria fornisce solo 4 unità di combustibile a turno. Grazie ai\nrapporti del controspionaggio ricevuti prima dell'atterraggio, ti aspettavi un problema col combustibile per \ncui hai fatto affluire riserve di combustibile con autocisterne. Non ti aspettavi però il livello di attività dei \nSacri Otto individuata solo dopo l'atterraggio. Ciò indica che sei arrivato in ritardo e il tuo nemico ora gode \ndi un certo vantaggio. \n\nAdesso devi trovare risorse di combustibile e sviluppare la tua colonia o distruggere la colonia nemica\nutilizzando la tua scorta di combustibile e impadronendoti delle loro riserve.\n\n",
+			"es-ES": "Objetivo: Ser el primero en obtener una puntuación de 150 en ecosferas.\n\nPlaneta: Cabeza de martillo\n\nClan: Musashi\n\nNotas: Tu primera y única estación minera suministra sólo cuatro unidades de combustible por turno.  Gracias a los informes de espionaje recibidos sabes que se espera que lleguen reservas de combustible en camiones externas. Lo que no te esperas era el nivel de actividad de Los Ocho Sagrados detectado desde el aterrizaje. Esto indica claramente que has llegado tarde y el enemigo goza ahora de ventaja.\n\nPuedes buscar jallamiento de combustible y construir su colonia, o elimine la colonia enemiga con las reservas y tome el control de las suyas.\n\n",
+			"ru-RU": "Цель: Первым достигнуть 150 единиц экосферы \n\nПланета: Молот-рыба\nКлан: Муссачи\n\nПримечания: без примечаний \n\n",
+			"hu-HU": "Cél: Érd el elsőként a 150-es ökoszféra értéket\n\nBolygó: Pörölyfej\nKlán: Muszasi\n\nMegjegyzés: Az első és egyetlen bányád mindössze 4 egységnyi üzemanyagot termel körönként. A partraszállás előtt szerzett hírszerzési jelentések alapján erre számítani lehetett, ezért némi üzemanyag-tartalékot is hoztatok magatokkal szállító teherautókban. Ami váratlanul ért, az a Szent Nyolcak meglepően magas aktivitása, amelyet azóta észleltetek. Egyértelmű, hogy ők előbb érkeztek, és már komoly előnyben vannak.\n\nKét lehetőséged van: vagy felfedezel új üzemanyagforrásokat, és kiépíted a kolóniádat, vagy felhasználod a meglévő tartalékot, megsemmisíted az ellenséges kolóniát, és elveszed az ő készleteiket.\n\n"
+		}
+	}
+}

@@ -87,10 +87,10 @@ public:
     [[nodiscard]] bool GetDefeatInfo(Story& story) const;
 
     [[nodiscard]] bool HasWinLossConditions() const;
-    [[nodiscard]] std::string GetWinLossConditions() const;
+    [[nodiscard]] ResourceID GetWinLossConditions() const;
 
     [[nodiscard]] bool HasGameRules() const;
-    [[nodiscard]] std::string GetGameRules() const;
+    [[nodiscard]] ResourceID GetGameRules() const;
 
     [[nodiscard]] static std::string Mission_Sha256(const std::filesystem::path& path);
 };

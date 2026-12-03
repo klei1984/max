@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE12.SCE",
+	"hash": [
+		"68a5a75a9de28b428e20a2f8dfd9e471c1cacbd745da5742c3169fc83dad2e08"
+	],
+	"title": {
+		"text": {
+			"en-US": "Sneaky Sub",
+			"fr-FR": "Sous-Marin Sournois",
+			"de-DE": "Schleichfahrt",
+			"it-IT": "Sommergibile Insidioso",
+			"es-ES": "Submarino escurridizo",
+			"ru-RU": "Субмарина",
+			"hu-HU": "Alattomos Tengeralattjáró"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: The first force to gain an eco-sphere rating of 100 wins\n\nPlanet: Sandspit\nClan: Von Griffin\n\nNotes: Your principal resources are a powerful force of scanners, subs, and infiltrators. You cannot stand up to the Seven Knights in a straight fight, and all they need to do to win is keep the eco-spheres they have intact.  A plan based on stealth and sneak attacks may work.\n\n",
+			"fr-FR": "Objectif: Etre la première force à obtenir un taux d'éco-sphère de 100 victoires\n\nPlanète: Trou dans le Sable\nClan: Von Griffin\n\nNotes: Vos principales ressources sont constituées par une force puissante de scanners, de sous-marins et d'infiltrateurs. Dans un combat direct vous ne pouvez pas vous opposer aux Sept Chevaliers car tout ce dont ils ont besoin pour gagner est de conserver leurs éco-sphères intactes. Un plan reposant sur une action furtive et des attaques surprises peut réussir.\n\n\n",
+			"de-DE": "Ziel: Die erste Armee mit einem Ökosphärenergebnis von 100 gewinnt. \n\nWelt: Sandbank\nClan: Von Griffin\n\nAnmerkungen: Ihre Hauptressourcen sind eine starke Armee von Scannern, U-Booten und Infiltratoren. Sie \nkönnen Sieben Rittern nicht in einem direkten Kampf standhalten. Alles, was sie tun müssen, um zu \ngewinnen, ist, ihre Okosphäre intakt zu halten. Ein auf heimlichen Angriffen basierender Plan könnte \nfunktionieren. \n\n",
+			"it-IT": "Obiettivo: Vince la prima forza che raggiunge un punteggio ecosfera di 100. \n\nMondo: Banco di Sabbia \nClan: Von Griffin \n\nNote: Le tue principali risorse sono una possente forza di scanner, sommergibili e infiltratori. Non sei in grado di fronteggiare i Sette Cavalieri in un combattimento in campo aperto e a loro, per vincere, basta mantenere intatte le ecosfere di cui dispongono. Un piano basato su attacchi furtivi potrebbe funzionare.\n\n",
+			"es-ES": "Objetivo: Ganara el primero en alcanzar una calificación de 100 en ecosferas.\n\nPlaneta: Hoyo en la arena\n\nClan: Von Griffin\n\nNotas: Tu recurso principal es una potente fuerza de rastreadores, submarinos e infiltrados. No podrás resistir a los Siete Caballeros en una pelea cuerpo a cuerpo, y todo lo que necesitan es mantener intactas sus ecosferas. Se recomienda un plan basado en la fortavilidad y ataques por sorpresa.\n\n\n",
+			"ru-RU": "Цель: Первый кто получит 100 единиц экосферы выиграет \n\nПланета: Сандспит\nКлан: Вон Гриффин\n\nПримечания: Ваши главные силы - мощные сканеры, подлодки и инфильтраторы. Вы не можете встать Семи Рыцарям на дороге , и все что им нужно сделать это сохранить свои Экосферы .  План базирующийся на внезапных атаках может сработать .\n\n",
+			"hu-HU": "Cél: Az első erő, amely eléri a 100-as ökoszféra-értéket, győz\n\nBolygó: Homokzátony\nKlán: Griff Vérvonal\n\nMegjegyzés: Fő erőforrásaid egy ütőképes egységcsoport: szkennerek, tengeralattjárók és beszivárgó egységek. Nyílt harcban esélyed sincs a Hét Lovag ellen — nekik csak meg kell tartaniuk meglévő ökoszféráikat a győzelemhez. Egy, a rejtőzködésre és alattomos támadásokra építő terv azonban fordíthat a helyzeten.\n\n"
+		}
+	}
+}

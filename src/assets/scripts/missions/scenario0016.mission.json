@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE16.SCE",
+	"hash": [
+		"5e24064600898e7d044da7f418d3c895f8255a81542f90b8c6a335b49c441d58"
+	],
+	"title": {
+		"text": {
+			"en-US": "Defense of the Realm",
+			"fr-FR": "Défense du Royaume",
+			"de-DE": "Verteidigung des Landes",
+			"it-IT": "Difesa del reame",
+			"es-ES": "Defensa del dominio",
+			"ru-RU": "Защита по Русски",
+			"hu-HU": "A Birodalom Védelme"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest eco-sphere rating by the end of turn 30 \n\nPlanet: Bottleneck\nClan: Seven Knights\n\nNotes: You have an eco-sphere, a mining station, and a power station. It is guarded by some fixed defensive works. You also have a small mobile force including both land and air units.\n\nThe Musashi Clan has scouted your position, and now an overwhelming assault force of ground-based units backed up by some aircraft and intelligence assets is coming to kill your eco-sphere and take over the planet.\n\n",
+			"fr-FR": "Objectif: Avoir le taux d'éco-sphère le plus élevé après la fin du 30ème tour.\n\nPlanète: Goulot d'Etranglement\nClan: Sept Chevaliers\n\nNotes: Vous avez une éco-sphère, une station minière et une station d'énergie. Elle est gardée par une artillerie fixe. Vous avez également une petite force mobile comprenant à la fois des unités terrestres et des unités aériennes.\n\nLe clan Musashi a repéré votre position et maintenant, une force d'assaut impressionnante d'unités terrestres appuyées par des avions et des unités de renseignements, s'approche pour tuer votre éco-sphère et s'emparer de la planète.\n\n",
+			"de-DE": "Ziel: Nach 30 Runden das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Engpaß\nClan: Sieben Ritter\n\nAnmerkungen: Sie haben eine Ökosphäre, ein Bergwerk und eine Energie-Station, die von einigen \nstationären Verteidigungseinheiten bewacht werden. Sie haben auch eine kleine mobile Armee, die sowohl \nLand- als auch Lufteinheiten umfaßt.\nDer Musashi Clan hat Ihre Position herausgefunden. Eine große Angriffsarmee mit vielen Panzern und \nmobiler Artillerie, einigen Jägern. Er kommt, um die Ökosphäre zu zerstören und den Planet zu \nübernehmen.\n\n",
+			"it-IT": "Obiettivo: Raggiungere il più alto punteggio ecosfera entro la fine del 30 turno \n\nPianeta: Grave Ostacolo \nClan I Sette Cavalieri\n\nNote: Tu disponi di un'ecosfera, una stazione mineraria e una centrale elettrica. Questa è protetta da opere\ndifensive fisse. Disponi anche di una piccola forza mobile comprendente sia unità terrestri, sia unità navali.  \nIl Clan Musashi  ha uno scout nel raggio radar dell'ecosfera, e una forza d'assalto composta da molti carri \narmati e artiglieria mobile, un paio di caccia e forse uno scanner. Sta venendo a distruggere l'ecosfera.\n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en ecosferas al final del turno 30\n\nPlaneta: Cuello de botella\n\nClan: Siete Caballeros\n\nNotas: Tienes una ecosfera, una estación minera y una central eléctrica, así como defensas estáticas de protección. También posees una pequeña fuerza móvil con unidades terrestres y aéreas.  El clan Musashi ha detectado tu posición con exploradores y envía una abrumadora fuerza de unidades terrestres respaldada por aviones y efectivos de espionaje, para destruir tu ecosfera y apoderarse del planeta.\n\n",
+			"ru-RU": "Цель: Получить после 50 ходов лучшую экосферу \n\nПланета: Горлышко \nКлан: Семь Рыцарей\n\nПримечания: У вас есть эко-сфера,шахта и электростанция. Это охраняется некоторыми защитными объектами . У вас также есть небольшой мобильный объект чтобы вы могли покататься и развеяться .\n\nКлан Муссачи нашел вашу позицию, и будет на вас нападать .\n\n",
+			"hu-HU": "Cél: Legyen tiéd a legmagasabb ökoszféra-érték a 30. kör végére\n\nBolygó: Szűk Átkelő\nKlán: Hét Lovag\n\nMegjegyzések: Rendelkezel egy ökoszférával, egy bányászállomással és egy erőművel. Ezeket néhány állandó védelmi létesítmény őrzi. Ezen felül van egy kisebb mobil sereged is, amely szárazföldi és légi egységeket egyaránt tartalmaz.\n\nA Muszasi Klán már felderítette a pozíciódat és most egy elsöprő csapásmérő haderővel közelít feléd földi, légi és beszivárgó egységekkel egyaránt, hogy megsemmisítse az ökoszférádat és elfoglalja a bolygót.\n\n"
+		}
+	}
+}

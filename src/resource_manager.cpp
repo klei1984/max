@@ -23,6 +23,7 @@
 
 #include <SDL3/SDL.h>
 
+#include <algorithm>
 #include <format>
 #include <fstream>
 #include <memory>
@@ -50,6 +51,7 @@
 #include "order_log.hpp"
 #include "paths_manager.hpp"
 #include "randomizer.hpp"
+#include "rpk/rpk_encoding.hpp"
 #include "screendump.h"
 #include "scripter.hpp"
 #include "settings.hpp"
@@ -152,10 +154,6 @@ Point ResourceManager_MinimapWindowOffset;
 double ResourceManager_MinimapWindowScale;
 uint8_t* ResourceManager_MainmapBgImage;
 int32_t ResourceManager_MainmapZoomLimit;
-
-const uint8_t ResourceManager_GenericTable[32] = {0x6c, 0x57, 0x36, 0xe6, 0x81, 0xe0, 0x72, 0x8a, 0xd3, 0xd9, 0xff,
-                                                  0x54, 0x48, 0x3a, 0xcd, 0x75, 0xd5, 0x0d, 0xe9, 0xe7, 0x7a, 0x57,
-                                                  0xae, 0xeb, 0x61, 0x16, 0xb0, 0x35, 0x55, 0x62, 0xed, 0xd1};
 
 std::filesystem::path ResourceManager_FilePathGameData;
 std::filesystem::path ResourceManager_FilePathGameBase;
@@ -686,6 +684,21 @@ uint8_t* ResourceManager_ReadResource(ResourceID id) {
     return resource_buffer;
 }
 
+std::string ResourceManager_ReadEncodedResource(const ResourceID id) {
+    const uint32_t size = ResourceManager_GetResourceSize(id);
+    uint8_t* const data = ResourceManager_ReadResource(id);
+    std::string text;
+
+    if (data) {
+        Rpk::Decode(data, size);
+        text.assign(reinterpret_cast<const char*>(data), size);
+
+        delete[] data;
+    }
+
+    return text;
+}
+
 uint8_t* ResourceManager_LoadResource(ResourceID id) {
     uint8_t* resource_buffer;
 
@@ -772,10 +785,10 @@ ResourceID ResourceManager_GetResourceID(std::string id) {
         ResourceManager_ResourceIDLUT = std::make_unique<std::unordered_map<std::string, ResourceID>>();
 
         for (size_t i = 0; i < RESOURCE_E; ++i) {
-            const std::string key = ResourceManager_ResourceIdList[i];
-            const ResourceID value = static_cast<ResourceID>(i);
-
-            (*ResourceManager_ResourceIDLUT)[key] = value;
+            /* Numbers of dropped resources have no name. */
+            if (ResourceManager_ResourceIdList[i]) {
+                (*ResourceManager_ResourceIDLUT)[ResourceManager_ResourceIdList[i]] = static_cast<ResourceID>(i);
+            }
         }
     }
 
@@ -864,17 +877,9 @@ FILE* ResourceManager_OpenFileResource(const ResourceID id, const ResourceType t
 }
 
 ResourceID ResourceManager_GetResourceID(int32_t index) {
-    char buffer[9];
+    const char* const tag = ResourceManager_ResItemTable[index].tag;
 
-    memset(buffer, 0, sizeof(buffer));
-    SDL_memcpy(buffer, ResourceManager_ResItemTable[index].tag, sizeof(ResourceManager_ResItemTable[index].tag));
-    for (int32_t i = 0; i < RESOURCE_E; ++i) {
-        if (!strncmp(buffer, ResourceManager_ResourceIdList[i], sizeof(buffer))) {
-            return static_cast<ResourceID>(i);
-        }
-    }
-
-    return INVALID_ID;
+    return ResourceManager_GetResourceID(std::string(tag, std::find(tag, tag + sizeof(res_index::tag), '\0')));
 }
 
 void ResourceManager_Realloc(ResourceID id, uint8_t* buffer, int32_t data_size) {

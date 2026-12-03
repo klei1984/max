@@ -1,0 +1,117 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"sfx_types": {
+			"type": "object",
+			"description": "Sound effect type metadata (persistent/infinite_looping flags)",
+			"patternProperties": {
+				"^(idle|water_idle|drive|water_drive|stop|water_stop|transform|building|shrink|expand|turret|fire|hit|expload|power_consumption_start|power_consumption_end|land|take)$": {
+					"type": "object",
+					"properties": {
+						"persistent": {
+							"type": "boolean",
+							"description": "Whether sound persists across unit state changes"
+						},
+						"infinite_looping": {
+							"type": "boolean",
+							"description": "Whether sound loops indefinitely"
+						}
+					},
+					"required": [
+						"persistent",
+						"infinite_looping"
+					]
+				}
+			}
+		},
+		"default_sound_effects": {
+			"type": "object",
+			"description": "Default/fallback sound effects used when unit-specific sounds are missing",
+			"patternProperties": {
+				"^(idle|water_idle|drive|water_drive|stop|water_stop|transform|building|shrink|expand|turret|fire|hit|expload|power_consumption_start|power_consumption_end|land|take)$": {
+					"type": "object",
+					"properties": {
+						"resource_id": {
+							"type": "string",
+							"description": "Resource ID for the sound file"
+						},
+						"volume": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100,
+							"description": "Volume level (0-100%)"
+						}
+					},
+					"required": [
+						"resource_id",
+						"volume"
+					]
+				}
+			}
+		},
+		"units": {
+			"type": "object",
+			"description": "Unit definitions",
+			"patternProperties": {
+				"^[A-Z0-9_]+$": {
+					"type": "object",
+					"properties": {
+						"gender": {
+							"$ref": "#/definitions/localized_gender"
+						},
+						"sound_effects": {
+							"type": "object",
+							"description": "Unit-specific sound overrides (sparse - only non-default sounds)",
+							"patternProperties": {
+								"^(idle|water_idle|drive|water_drive|stop|water_stop|transform|building|shrink|expand|turret|fire|hit|expload|power_consumption_start|power_consumption_end|land|take)$": {
+									"type": "object",
+									"properties": {
+										"resource_id": {
+											"type": "string"
+										},
+										"volume": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 100
+										}
+									},
+									"required": [
+										"resource_id",
+										"volume"
+									]
+								}
+							}
+						}
+					},
+					"additionalProperties": true
+				}
+			}
+		}
+	},
+	"required": [
+		"units",
+		"sfx_types",
+		"default_sound_effects"
+	],
+	"definitions": {
+		"localized_gender": {
+			"type": "object",
+			"description": "Grammatical gender of the unit name, per locale. Selects one of the three translations of every message that names a unit. Each localized release of the original carried its own table; only the locales whose release did so are listed, everything else falls back to en-US.",
+			"patternProperties": {
+				"^[a-z]{2,3}(-[A-Z]{2})?$": {
+					"type": "string",
+					"enum": [
+						"N",
+						"M",
+						"F"
+					]
+				}
+			},
+			"required": [
+				"en-US"
+			],
+			"additionalProperties": false
+		}
+	}
+}

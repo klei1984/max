@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE13.SCE",
+	"hash": [
+		"1e6fab79997f536c0c8de6230a445c0c4545f7bf6a22cb06a49a2d189dd443dd"
+	],
+	"title": {
+		"text": {
+			"en-US": "Battle at Sea",
+			"fr-FR": "Bataille Navale",
+			"de-DE": "Kampf auf See",
+			"it-IT": "Battaglia in Mare",
+			"es-ES": "Batalla en el mar",
+			"ru-RU": "Морской Бой",
+			"hu-HU": "Tengeri Ütközet"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: The highest eco-sphere rating at the end of 50 turns wins\n\nPlanet:     Freckles\nClan:      Crimson Path\n\nNotes: Though normally not allowed, this time both M.A.X. Commanders are commanding units of the same Clan. Both boast powerful sea units. A sea battle to control the inner sea is imminent. To win you must quickly determine the enemy strengths and weaknesses and adjust shipyard production accordingly. \n\n",
+			"fr-FR": "Objectif: Celui qui a le taux d'éco-sphère le plus élevé après le 50ème tour gagne\n\nPlanète: Taches de Rousseur\nClan: Voie de Colère\n\nNotes: Bien que cela soit normalement interdit, les deux chefs de M.A.X. commandent des unités du même clan. Toutes deux se vantent d'une flotte puissante. Une bataille navale pour prendre le contrôle de la mer intérieure est imminente. Pour la gagner, vous devez déterminer rapidement les forces et les faiblesses ennemies et ajuster la production des chantiers navals en conséquence.\n\n",
+			"de-DE": "Ziel: Das höchste Ökosphärenergebnis nach 50 Runden gewinnt.\n\nWelt: Sommersprossen\nClan: Crimson Weg\n\nAnmerkungen: Obwohl normalerweise nicht erlaubt, kommandieren diesmal beide M.A.X. \nKommandanten Einheiten desselben Clans. Beide haben starke See-Einheiten. Eine Seeschlacht, um das \ninnere Meer zu kontrollieren, ist unvermeidlich. Um zu gewinnen, müssen Sie schnell die Stärken und \nSchwächen des Gegners herausfinden und die Schiffswerftproduktion daran anpassen.\n\n",
+			"it-IT": "Obiettivo: Vince il maggior punteggio ecosfera al termine di 50 turni. \n\nMondo: Maculato \nClan: Sentiero Scarlatto \n\nEntrambi i Comandanti di M.A.X. si trovano nuovamente a guidare unità dello stesso Clan. Entrambi possono vantare potenti unità navali. E imminente una battaglia per il controllo del mare interno. Per vincere devi rapidamente accertare i punti forti e deboli del nemico e regolare di conseguenza la produzione dei cantieri navali.\n\n",
+			"es-ES": "Objetivo: Ganará el que tenga la máxima puntuación en ecosferas al cabo de 50 turnos\n\nPlaneta:  Pecas\n\nClan:  Sendero Carmesí\n\nNotas: Aunque esto no se permite normalmente, los dos Comandantes de M.A.X. dirigirán unidades del mismo clan. Las dos sustentan un gran poderío marítimo, lo que implica una inminente batalla naval. Para ganar deberás determinar los puntos fuertes y débiles del enemigo y regular en consecuencia la producción del astillero.\n\n",
+			"ru-RU": "Цель: Получить после 50 ходов лучшую экосферу \n\nПланета: Веснушка\nКлан: Путь Кримсона\n\nПримечания: Хотя это ненормально, но на этот раз оба M.A.X. Командира командуют устройствами одного клана . Оба хвастаются своими мощными кораблями . Это будет битва на воде .\n\n",
+			"hu-HU": "Cél: A játék 50. körének végére a legmagasabb ökoszféra-értékkel rendelkező fél nyer\n\nBolygó: Szeplők\nKlán: Fényes Ösvény\n\nMegjegyzés: Bár általában tiltott, ezúttal mindkét M.A.X. Parancsnok ugyanazon Klán egységeit irányítja. Mindkét fél félelmetes tengeri egységekkel rendelkezik. A belső tenger fölötti uralomért vívott tengeri csata elkerülhetetlen. A győzelemhez gyorsan fel kell mérned az ellenség erősségeit és gyengeségeit, majd ezekhez igazítani a hajógyárak termelését."
+
+		}
+	}
+}

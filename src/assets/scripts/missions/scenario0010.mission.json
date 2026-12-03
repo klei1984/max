@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE10.SCE",
+	"hash": [
+		"fd20cfe181b1da9871da3134c97f6476d49b0f589b0f3a5abd3ceed0a5fedb48"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scout Horde",
+			"fr-FR": "Horde de Scouts",
+			"de-DE": "Spähtruppe",
+			"it-IT": "Orda di Scout",
+			"es-ES": "Horda de exploradores",
+			"ru-RU": "Скауты",
+			"hu-HU": "Felderítő Horda"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: To have the highest eco-sphere rating at the end of 30 turns\n\nPlanet: Long Floes\nClan: Sacred Eights\n\nNotes: The Ayer's Hand must be defeated with scouts alone.\n\n",
+			"fr-FR": "Objectif: Avoir le taux d'éco-sphère le plus élevé à la fin du 30ème tour.\n\nPlanète: Plaques de Glace\nClan: Les Huit Sacrés\n\nNotes: La Main d'Ayer doit être vaincue par des éclaireurs.\n\n",
+			"de-DE": "Ziel: Das höchste Ökosphärenergebnis nach 30 Runden zu haben\n\nPlanet: Lange Eisschollen\nClan: Heilige Acht\n\nAnmerkungen: Ayers Hand müssen Sie allein mit Spähern besiegen.\n\n",
+			"it-IT": "Obiettivo: Ottenere il massimo punteggio ecosfera entro il 30  turno \n\nMondo: Lingue di Ghiaccio \nClan: I Sacri Otto\n\nNote: Tu disponi di 2 impianti di veicoli leggeri e di un'orda di scout già costruiti. Non sono disponibili altri veicoli da combattimento né costruttori. La Mano di Ayer deve essere sconfitta dai soli scout.\n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en ecosferas al cabo de 30 turnos\n\nPlaneta: Témpanos interminables\n\nClan: Los Ocho Sagrados\n\nNotas: El clan La Mano de Aye debe ser vencido sólo con exploradores.\n\n",
+			"ru-RU": "Цель: Получить после 30 ходов лучшую экосферу \n\nПланета: Лонг Фло\nКлан : Проклятые Восемь \n\nПримечания: Рука Айера должна быть уничтожена одними скаутами .\n\n",
+			"hu-HU": "Cél: Legyen a legmagasabb ökoszféra-értéked a 30. kör végére\n\nBolygó: Végtelen Jégmezők\nKlán: Szent Nyolcak\n\nMegjegyzés: Ayer Kezét kizárólag felderítők segítségével kell térdre kényszeríteni.\n\n"
+		}
+	}
+}

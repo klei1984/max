@@ -1,0 +1,674 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Settings File Schema",
+	"type": "object",
+	"required": [
+		"$schema",
+		"settings"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"settings": {
+			"type": "object",
+			"properties": {
+				"DEBUG": {
+					"type": "object",
+					"properties": {
+						"debug": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"all_visible": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"disable_fire": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"quick_build": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"real_time": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"exclude_range": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"proximity_range": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"log_file_debug": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"ai_log_filter": {
+							"type": "string"
+						},
+						"ai_log_entry_limit": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"order_log": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"timer_mode": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"raw_normal_low": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"raw_normal_high": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"raw_concentrate_low": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"raw_concentrate_high": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"raw_concentrate_seperation": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"raw_concentrate_diffusion": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"fuel_normal_low": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"fuel_normal_high": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"fuel_concentrate_low": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"fuel_concentrate_high": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"fuel_concentrate_seperation": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"fuel_concentrate_diffusion": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"gold_normal_low": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"gold_normal_high": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"gold_concentrate_low": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"gold_concentrate_high": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"gold_concentrate_seperation": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"gold_concentrate_diffusion": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"mixed_resource_seperation": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"min_resources": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"max_resources": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"attack_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"shots_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"range_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"armor_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"hits_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"speed_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"scan_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"cost_factor": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"steal_percent": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"disable_percent": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"max_percent": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"step_percent": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"repair_turns": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"alien_seperation": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"alien_unit_value": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"red_team_strategy": {
+							"type": "string",
+							"enum": [
+								"random",
+								"defensive",
+								"missiles",
+								"air",
+								"sea",
+								"scout horde",
+								"tank horde",
+								"fast attack",
+								"combined arms",
+								"espionage"
+							]
+						},
+						"green_team_strategy": {
+							"type": "string",
+							"enum": [
+								"random",
+								"defensive",
+								"missiles",
+								"air",
+								"sea",
+								"scout horde",
+								"tank horde",
+								"fast attack",
+								"combined arms",
+								"espionage"
+							]
+						},
+						"blue_team_strategy": {
+							"type": "string",
+							"enum": [
+								"random",
+								"defensive",
+								"missiles",
+								"air",
+								"sea",
+								"scout horde",
+								"tank horde",
+								"fast attack",
+								"combined arms",
+								"espionage"
+							]
+						},
+						"gray_team_strategy": {
+							"type": "string",
+							"enum": [
+								"random",
+								"defensive",
+								"missiles",
+								"air",
+								"sea",
+								"scout horde",
+								"tank horde",
+								"fast attack",
+								"combined arms",
+								"espionage"
+							]
+						},
+						"alien_team_strategy": {
+							"type": "string",
+							"enum": [
+								"random",
+								"defensive",
+								"missiles",
+								"air",
+								"sea",
+								"scout horde",
+								"tank horde",
+								"fast attack",
+								"combined arms",
+								"espionage"
+							]
+						}
+					},
+					"additionalProperties": false
+				},
+				"SETUP": {
+					"type": "object",
+					"properties": {
+						"player_name": {
+							"type": "string"
+						},
+						"player_clan": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 8
+						},
+						"intro_movie": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"music_level": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"movie_level": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"fx_sound_level": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"voice_level": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 100
+						},
+						"disable_music": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"disable_fx": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"disable_voice": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"disable_movie": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"auto_save": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"game_file_number": {
+							"type": "integer",
+							"minimum": 1
+						},
+						"demo_turns": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"enhanced_graphics": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"last_campaign": {
+							"type": "integer",
+							"minimum": 1
+						},
+						"language": {
+							"type": "string",
+							"pattern": "^[a-z]{2}-[A-Z]{2}$"
+						},
+						"voiceover": {
+							"type": "string",
+							"pattern": "^[a-z]{2}-[A-Z]{2}$"
+						},
+						"game_data": {
+							"type": "string"
+						},
+						"mouse_wheel_sensitivity": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 10
+						},
+						"disable_subtitles": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"subtitle_text_color": {
+							"type": "integer"
+						},
+						"subtitle_outline_color": {
+							"type": "integer"
+						},
+						"subtitle_bg_color": {
+							"type": "integer"
+						},
+						"complex_grid_overlay": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"screenshot_format": {
+							"type": "string",
+							"enum": ["pcx", "bmp", "png"]
+						}
+					},
+					"additionalProperties": false
+				},
+				"OPTIONS": {
+					"type": "object",
+					"properties": {
+						"world": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 23
+						},
+						"timer": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"endturn": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"start_gold": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"play_mode": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"victory_type": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"victory_limit": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"opponent": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 5
+						},
+						"raw_resource": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"fuel_resource": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"gold_resource": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"alien_derelicts": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						}
+					},
+					"additionalProperties": false
+				},
+				"PREFERENCES": {
+					"type": "object",
+					"properties": {
+						"effects": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"click_scroll": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"quick_scroll": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"fast_movement": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"follow_unit": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"auto_select": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"enemy_halt": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						}
+					},
+					"additionalProperties": false
+				},
+				"TEAMS": {
+					"type": "object",
+					"properties": {
+						"red_team_name": {
+							"type": "string"
+						},
+						"green_team_name": {
+							"type": "string"
+						},
+						"blue_team_name": {
+							"type": "string"
+						},
+						"gray_team_name": {
+							"type": "string"
+						},
+						"alien_team_name": {
+							"type": "string"
+						},
+						"red_team_player": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 4
+						},
+						"green_team_player": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 4
+						},
+						"blue_team_player": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 4
+						},
+						"gray_team_player": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 4
+						},
+						"alien_team_player": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 4
+						},
+						"red_team_clan": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 8
+						},
+						"green_team_clan": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 8
+						},
+						"blue_team_clan": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 8
+						},
+						"gray_team_clan": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 8
+						},
+						"alien_team_clan": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 8
+						}
+					},
+					"additionalProperties": false
+				},
+				"AUDIO_SETTINGS": {
+					"type": "object",
+					"properties": {
+						"audio_device_name": {
+							"type": "string"
+						},
+						"audio_device_id": {
+							"type": "integer"
+						},
+						"channels_reversed": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						}
+					},
+					"additionalProperties": false
+				},
+				"GRAPHICS_SETTINGS": {
+					"type": "object",
+					"properties": {
+						"display_index": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"screen_mode": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"disable_ar_correction": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"scale_quality": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 2
+						},
+						"window_width": {
+							"type": "integer",
+							"minimum": 640
+						},
+						"window_height": {
+							"type": "integer",
+							"minimum": 480
+						},
+						"dialog_center_mode": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"max_frame_rate": {
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					"additionalProperties": false
+				},
+				"NETWORK_SETTINGS": {
+					"type": "object",
+					"properties": {
+						"transport": {
+							"type": "string"
+						},
+						"host_address": {
+							"type": "string"
+						},
+						"host_port": {
+							"type": "integer",
+							"minimum": 1024,
+							"maximum": 65535
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		}
+	},
+	"additionalProperties": false
+}

@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE12.MPS",
+	"hash": [
+		"9e57ebf688b754f89417feabfe79539596487a11d05771834766aa85d53265fa"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #12",
+			"fr-FR": "Scénario #12",
+			"de-DE": "Szenario #12",
+			"it-IT": "Scenario #12",
+			"es-ES": "Escenario #12",
+			"ru-RU": "Сценарий #12",
+			"hu-HU": "Hadművelet #12"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the most points by turn 50\n\nPlanet: Sandspit\n\nAll teams play the Seven Knights Clan\n\n",
+			"fr-FR": "Objectif: Posséder le taux de points le plus élevé avant le 50ième tour.\n\nPlanète: Trou dans le sable\n\nToutes les équipes jouent le clan des Septs Chevaliers.\n\n",
+			"de-DE": "Ziel: Nach 50 Runden die meisten Punkte erzielen\n\nPlanet: Sandbank\n\nAlle Teams spielen als sieben Ritter Clan\n\n",
+			"it-IT": "Obiettivo : Avere la maggior parte di punti entro il turno 50\n\nPianeta : Banco di Sabbia\n\nTutte le squadre giocano contro \"I Sette Cavalieri\"\n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en el turno 50\n\nPlaneta: Hoyo en la arena\n\nTodos los equipos juegan para el clan Siete Caballeros\n\n",
+			"ru-RU": "Задача: Быть первым после 50-го хода\n\nПланета: Сандспит\n\nВсе кланы играют за Восемь Рыцарей\n\n",
+			"hu-HU": "Cél: A legtöbb pont megszerzése az 50. kör végére\n\nBolygó: Homokzátony\n\nMinden csapat a Hét Lovag Klánt képviseli\n\n"
+		}
+	}
+}

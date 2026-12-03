@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE24.SCE",
+	"hash": [
+		"b2b391e19d8e399ac5f907b159119ffd13ceb5e8afda127b763216dbae2d3070"
+	],
+	"title": {
+		"text": {
+			"en-US": "D-Day",
+			"fr-FR": "Jour-J",
+			"de-DE": "D-Day",
+			"it-IT": "D-Day",
+			"es-ES": "Día D",
+			"ru-RU": "Д-Дэй",
+			"hu-HU": "A Végső Partraszállás"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Destroy enemy eco-spheres in 30 turns\n\nPlanet: Ice Berg\nClan: Musashi\n\nNotes: The Seven Knights are well-entrenched on the Southern most island. They have no air force to oppose you, but the naval invasion you are about to initiate will be far from easy.\n\n",
+			"fr-FR": "Objectif: Détruire les éco-sphères ennemies en 30 tours\n\nPlanète: Iceberg\nClan: Musashi\n\nNotes: Les Sept Chevaliers se sont bien retranchés dans la plupart des îles du sud. Ils n'ont aucune force aérienne contre vous, mais l'invasion navale que vous êtes sur le point d'amorcer est loin d'être gagnée.\n\n",
+			"de-DE": "Ziel: In 30 Runden feindliche Ökosphären zu vernichten.\n\nPlanet: Eisberg\nClan: Musashi\n\nAnmerkungen: Die Sieben Ritter haben sich auf der südlichsten Insel niedergelassen. Sie haben zwar keine \nLuftwaffe zur Verteidigung, aber der Marineangriff, den Sie starten wollen, wird trotzdem alles andere als \nleicht sein.\n\n",
+			"it-IT": "Obiettivo: Distruggere le ecosfere nemiche in 30 turni. \n\nPianeta: Iceberg \nClan: Musashi \n \nNote: I Sette Cavalieri sono ben trincerati sull'isola più a sud. Non hanno una forza aerea da opporti, ma l'invasione navale che stai per lanciare sarà tutt'altro che facile.\n\n",
+			"es-ES": "Objetivo: Destruir las ecosferas enemigas en 30 turnos\n\nPlaneta: Iceberg\n\nClan: Musashi\n\nNotas: Los Siete Caballeros están atrincherados en la isla del sur. No tienen fuerza aérea para hacerte frente, pero no pienses que la invasión naval que estás a punto de desencadenar será fácil.\n\n",
+			"ru-RU": "Цель: Уничтожьте экосферу противника за 30 ходов \n\nПланета: Ледяной Берг\nКлан: Musashi\n\nПримечания: Семь Рыцарей опять обосновались на острове . У них нет военно-воздушных сил, чтобы противопоставить Вам, но морское вторжение понесет значительные потери.\n\n",
+			"hu-HU": "Cél: Pusztítsd el az ellenséges ökoszférákat 30 körön belül\n\nBolygó: Jéghegy\nKlán: Muszasi\n\nMegjegyzések: A Hét Lovag szilárdan beásta magát a legdélebbi szigeten. Nincs légerejük, amivel ellenállhatnának, de a haditengerészeti invázió, amit most kezdesz meg, közel sem lesz egyszerű."
+		}
+	},
+	"winloss_conditions": "SC_WS024"
+}

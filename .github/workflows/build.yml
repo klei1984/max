@@ -67,7 +67,7 @@ jobs:
             test -f /usr/share/doc/kitware-archive-keyring/copyright ||
             sudo rm /usr/share/keyrings/kitware-archive-keyring.gpg
             sudo apt-get install kitware-archive-keyring
-            sudo apt install -y git file build-essential cmake=$CMAKE_APT_VERSION ninja-build ccache wget gettext p7zip-full libasound2-dev libpulse-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libdbus-1-dev libgl-dev libegl-dev libudev-dev
+            sudo apt install -y git file build-essential cmake=$CMAKE_APT_VERSION ninja-build ccache fontforge-nox wget gettext p7zip-full libasound2-dev libpulse-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libdbus-1-dev libgl-dev libegl-dev libudev-dev
 
       -  name: Checkout
          uses: actions/checkout@v7
@@ -166,7 +166,7 @@ jobs:
             test -f /usr/share/doc/kitware-archive-keyring/copyright ||
             sudo rm /usr/share/keyrings/kitware-archive-keyring.gpg
             sudo apt-get install kitware-archive-keyring
-            sudo apt-get install -y git file build-essential cmake=$CMAKE_APT_VERSION debmake dh-make gcc-multilib g++-multilib ninja-build:i386 ccache wget gettext p7zip-full libasound2-dev:i386 libpulse-dev:i386 libx11-dev:i386 libxext-dev:i386 libxcursor-dev:i386 libxrandr-dev:i386 libxfixes-dev:i386 libxi-dev:i386 libxss-dev:i386 libxtst-dev:i386 libxkbcommon-dev:i386 libwayland-dev:i386 wayland-protocols libdecor-0-dev:i386 libdbus-1-dev:i386 libgl-dev:i386 libegl-dev:i386 libudev-dev:i386
+            sudo apt-get install -y git file build-essential cmake=$CMAKE_APT_VERSION debmake dh-make gcc-multilib g++-multilib ninja-build:i386 ccache fontforge-nox wget gettext p7zip-full libasound2-dev:i386 libpulse-dev:i386 libx11-dev:i386 libxext-dev:i386 libxcursor-dev:i386 libxrandr-dev:i386 libxfixes-dev:i386 libxi-dev:i386 libxss-dev:i386 libxtst-dev:i386 libxkbcommon-dev:i386 libwayland-dev:i386 wayland-protocols libdecor-0-dev:i386 libdbus-1-dev:i386 libgl-dev:i386 libegl-dev:i386 libudev-dev:i386
 
       -  name: Checkout
          uses: actions/checkout@v7
@@ -263,7 +263,7 @@ jobs:
             test -f /usr/share/doc/kitware-archive-keyring/copyright ||
             sudo rm /usr/share/keyrings/kitware-archive-keyring.gpg
             sudo apt-get install kitware-archive-keyring
-            sudo apt-get install -y git file build-essential binutils-mingw-w64-x86-64 g++-mingw-w64-x86-64 gcc-mingw-w64-x86-64 ninja-build cmake=$CMAKE_APT_VERSION ccache nsis gettext p7zip-full
+            sudo apt-get install -y git file build-essential binutils-mingw-w64-x86-64 g++-mingw-w64-x86-64 gcc-mingw-w64-x86-64 ninja-build cmake=$CMAKE_APT_VERSION ccache fontforge-nox nsis gettext p7zip-full
 
       -  name: Checkout
          uses: actions/checkout@v7
@@ -362,7 +362,7 @@ jobs:
             test -f /usr/share/doc/kitware-archive-keyring/copyright ||
             sudo rm /usr/share/keyrings/kitware-archive-keyring.gpg
             sudo apt-get install kitware-archive-keyring
-            sudo apt-get install -y git file build-essential binutils-mingw-w64-i686 g++-mingw-w64-i686 gcc-mingw-w64-i686 ninja-build:i386 cmake=$CMAKE_APT_VERSION ccache nsis gettext p7zip-full
+            sudo apt-get install -y git file build-essential binutils-mingw-w64-i686 g++-mingw-w64-i686 gcc-mingw-w64-i686 ninja-build:i386 cmake=$CMAKE_APT_VERSION ccache fontforge-nox nsis gettext p7zip-full
 
       -  name: Checkout
          uses: actions/checkout@v7
@@ -451,7 +451,7 @@ jobs:
 
       -  name: Setup Dependencies
          run: |
-            pacman -S --noconfirm git mingw-w64-ucrt-x86_64-toolchain p7zip mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-nsis mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-ccache make
+            pacman -S --noconfirm git mingw-w64-ucrt-x86_64-toolchain p7zip mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-nsis mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-ccache mingw-w64-ucrt-x86_64-fontforge make
 
       -  name: Checkout
          uses: actions/checkout@v7
@@ -544,7 +544,7 @@ jobs:
 
       -  name: Setup Dependencies
          run: |
-            pacman -S --noconfirm git mingw-w64-i686-toolchain p7zip mingw-w64-i686-cmake mingw-w64-i686-ninja mingw-w64-i686-gettext mingw-w64-i686-ccache make
+            pacman -S --noconfirm git mingw-w64-i686-toolchain p7zip mingw-w64-i686-cmake mingw-w64-i686-ninja mingw-w64-i686-gettext mingw-w64-i686-ccache mingw-w64-ucrt-x86_64-fontforge make
 
       -  name: Checkout
          uses: actions/checkout@v7
@@ -647,7 +647,7 @@ jobs:
             test -f /usr/share/doc/kitware-archive-keyring/copyright ||
             sudo rm /usr/share/keyrings/kitware-archive-keyring.gpg
             sudo apt-get install kitware-archive-keyring
-            sudo apt install -y file build-essential cmake=$CMAKE_APT_VERSION ninja-build wget gettext p7zip-full libasound2-dev libpulse-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libdbus-1-dev libgl-dev libegl-dev libudev-dev
+            sudo apt install -y file build-essential cmake=$CMAKE_APT_VERSION ninja-build fontforge-nox wget gettext p7zip-full libasound2-dev libpulse-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libdbus-1-dev libgl-dev libegl-dev libudev-dev
 
       -  name: Download source package
          uses: actions/download-artifact@v8
@@ -748,7 +748,7 @@ jobs:
             url="https://github.com/klei1984/${GH_REPO}"
             license=("MIT")
             depends=("glibc" "gcc-libs")
-            makedepends=("git" "cmake" "gcc" "ninja" "wget" "gettext" "p7zip" "libx11" "libxext" "libxcursor" "libxrandr" "libxfixes" "libxi" "libxss" "libxtst" "libxkbcommon" "wayland" "wayland-protocols" "libdecor" "alsa-lib" "libpulse" "dbus" "libglvnd")
+            makedepends=("git" "cmake" "gcc" "ninja" "fontforge" "wget" "gettext" "p7zip" "libx11" "libxext" "libxcursor" "libxrandr" "libxfixes" "libxi" "libxss" "libxtst" "libxkbcommon" "wayland" "wayland-protocols" "libdecor" "alsa-lib" "libpulse" "dbus" "libglvnd")
             source=("\$pkgname::git+file://$GITHUB_WORKSPACE#commit=$GITHUB_SHA")
             provides=("\$pkgname")
             conflicts=("\$pkgname")

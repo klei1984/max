@@ -1,0 +1,446 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"clans": {
+		"Clan A": {
+			"name": {
+				"en-US": "The Chosen",
+				"fr-FR": "Les Elus",
+				"de-DE": "Die Auserwählten",
+				"it-IT": "I Prescelti",
+				"es-ES": "Los Eligidos",
+				"ru-RU": "Избранные",
+				"hu-HU": "A Kiválasztottak"
+			},
+			"description": {
+				"en-US": "Better Air Units:",
+				"fr-FR": "Meilleures Unités Aériennes:",
+				"de-DE": "Bessere Luft-Einheiten:",
+				"it-IT": "Migliori unità aeree:",
+				"es-ES": "Unidades aereas mejoradas:",
+				"ru-RU": "Лучшие летчики:",
+				"hu-HU": "Fejlettebb légi egységek:"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN1LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"AWAC": {
+						"Scan range": 2
+					},
+					"FIGHTER": {
+						"Attack range": 1,
+						"Turns to build": -1
+					},
+					"AIRTRANS": {
+						"Movement points": 4
+					},
+					"BOMBER": {
+						"Attack rating": 4,
+						"Turns to build": -1
+					},
+					"AIRPLT": {
+						"Turns to build": -5
+					}
+				}
+			}
+		},
+		"Clan B": {
+			"name": {
+				"en-US": "Crimson Path",
+				"fr-FR": "Voie de Colère",
+				"de-DE": "Crimson Weg",
+				"it-IT": "Sentiero Scarlatto",
+				"es-ES": "Sendero Carmesi",
+				"ru-RU": "Рыжики",
+				"hu-HU": "Fényes Ösvény"
+			},
+			"description": {
+				"en-US": "Better Sea Units:",
+				"fr-FR": "Meilleures Unités Navales:",
+				"de-DE": "Bessere See-Einheiten:",
+				"it-IT": "Migliori unità navali:",
+				"es-ES": "Unidades navales mejoradas:",
+				"ru-RU": "Лучшие моряки:",
+				"hu-HU": "Fejlettebb haditengerészeti egységek:"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN2LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"MSSLBOAT": {
+						"Attack range": 1,
+						"Turns to build": -1
+					},
+					"FASTBOAT": {
+						"Movement points": 2,
+						"Scan range": 1
+					},
+					"CORVETTE": {
+						"Movement points": 2,
+						"Armor rating": 1
+					},
+					"BATTLSHP": {
+						"Armor rating": 2,
+						"Hit points": 4,
+						"Attack range": 1
+					},
+					"SUBMARNE": {
+						"Attack rating": 4,
+						"Movement points": 2,
+						"Turns to build": -1
+					},
+					"SEATRANS": {
+						"Movement points": 2
+					},
+					"CARGOSHP": {
+						"Movement points": 2
+					},
+					"SHIPYARD": {
+						"Turns to build": -5
+					}
+				}
+			}
+		},
+		"Clan C": {
+			"name": {
+				"en-US": "Von Griffin",
+				"fr-FR": "Von Griffin",
+				"de-DE": "Von Griffin",
+				"it-IT": "Von Griffin",
+				"es-ES": "Von Griffin",
+				"ru-RU": "Фон Гриффон",
+				"hu-HU": "Griff Vérvonal"
+			},
+			"description": {
+				"en-US": "Improved Espionage:",
+				"fr-FR": "Espionnage amélioré:",
+				"de-DE": "Bessere Spionage:",
+				"it-IT": "Spionaggio perfezionato:",
+				"es-ES": "Espionage mejorada:",
+				"ru-RU": "Лучшие шпионы:",
+				"hu-HU": "Fejlesztett kémtevékenység:"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN3LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"SCANNER": {
+						"Scan range": 4,
+						"Movement points": 1
+					},
+					"SCOUT": {
+						"Scan range": 2,
+						"Movement points": 2,
+						"Attack rating": 2
+					},
+					"SUBMARNE": {
+						"Scan range": 2,
+						"Movement points": 2,
+						"Attack rating": 4
+					},
+					"COMMANDO": {
+						"Scan range": 1,
+						"Movement points": 1,
+						"Experience": 2,
+						"Turns to build": -1
+					},
+					"RADAR": {
+						"Scan range": 6
+					},
+					"AWAC": {
+						"Scan range": 4,
+						"Movement points": 2
+					},
+					"CLNTRANS": {
+						"Armor rating": 1,
+						"Hit points": 2,
+						"Movement points": 2
+					}
+				}
+			}
+		},
+		"Clan D": {
+			"name": {
+				"en-US": "Ayer's Hand",
+				"fr-FR": "La Main d'Ayer",
+				"de-DE": "Ayers Hand",
+				"it-IT": "Mano di Ayer",
+				"es-ES": "Mano de Ayer",
+				"ru-RU": "Рукоглазы",
+				"hu-HU": "Ayer Keze"
+			},
+			"description": {
+				"en-US": "Better Missile Units:",
+				"fr-FR": "Meilleures Unités de Missile:",
+				"de-DE": "Bessere Missilen-Einheiten:",
+				"it-IT": "Migliori unità missilistiche:",
+				"es-ES": "Unidades Lanzamisiles mejoradas:",
+				"ru-RU": "Лучшие ракетчики:",
+				"hu-HU": "Fejlettebb rakétaegységek:"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN4LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"ROCKTLCH": {
+						"Attack range": 1,
+						"Attack rating": 2,
+						"Turns to build": -2
+					},
+					"MISSLLCH": {
+						"Attack range": 1,
+						"Attack rating": 2,
+						"Turns to build": -2
+					},
+					"ANTIMSSL": {
+						"Attack range": 1,
+						"Attack rating": 2,
+						"Turns to build": -2
+					},
+					"MSSLBOAT": {
+						"Attack range": 1,
+						"Attack rating": 2,
+						"Turns to build": -2
+					}
+				}
+			}
+		},
+		"Clan E": {
+			"name": {
+				"en-US": "Musashi",
+				"fr-FR": "Musashi",
+				"de-DE": "Musashi",
+				"it-IT": "Mushasi",
+				"es-ES": "Musashi",
+				"ru-RU": "Мусорщики",
+				"hu-HU": "Muszasi"
+			},
+			"description": {
+				"en-US": "Better Armored Vehicles:",
+				"fr-FR": "Meilleurs Véhicules Blindés:",
+				"de-DE": "Bessere gepanzerte Fahrzeuge:",
+				"it-IT": "Migliori veicoli corazzati:",
+				"es-ES": "Vehiculos con blindaje mejorado:",
+				"ru-RU": "Лучшие бронеходы:",
+				"hu-HU": "Fejlettebb páncélozott járművek:"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN5LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"GUNTURRT": {
+						"Attack rating": 4,
+						"Armor rating": 2,
+						"Hit points": 4
+					},
+					"TANK": {
+						"Attack rating": 4,
+						"Armor rating": 2,
+						"Hit points": 4,
+						"Movement points": 1
+					},
+					"BATTLSHP": {
+						"Attack rating": 4,
+						"Armor rating": 2,
+						"Hit points": 8,
+						"Attack range": 1
+					},
+					"CLNTRANS": {
+						"Armor rating": 2,
+						"Hit points": 4,
+						"Movement points": 1
+					}
+				}
+			}
+		},
+		"Clan F": {
+			"name": {
+				"en-US": "Sacred Eights",
+				"fr-FR": "Les Huit sacrés",
+				"de-DE": "Heilige Acht",
+				"it-IT": "I Sacri Otto",
+				"es-ES": "Ochos Sagrados",
+				"ru-RU": "Восьмерочники",
+				"hu-HU": "Szent Nyolcak"
+			},
+			"description": {
+				"en-US": "Better Fast Units:",
+				"fr-FR": "Meilleures Unités Rapides:",
+				"de-DE": "Bessere Schnell-Einheiten:",
+				"it-IT": "Migliori unità rapide:",
+				"es-ES": "Unidades mejoradas en rapidez:",
+				"ru-RU": "Самые резвые:",
+				"hu-HU": "Fejlettebb gyorsreagálású egységek:"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN6LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"FASTBOAT": {
+						"Attack range": 1,
+						"Movement points": 2
+					},
+					"SP_FLAK": {
+						"Attack range": 1,
+						"Movement points": 2
+					},
+					"BOMBER": {
+						"Attack rating": 2,
+						"Movement points": 2
+					},
+					"ARTILLRY": {
+						"Attack rating": 4,
+						"Movement points": 2,
+						"Attack range": 1,
+						"Turns to build": -2
+					},
+					"SCOUT": {
+						"Attack rating": 2,
+						"Movement points": 2
+					},
+					"CORVETTE": {
+						"Attack rating": 2,
+						"Movement points": 2
+					}
+				}
+			}
+		},
+		"Clan G": {
+			"name": {
+				"en-US": "7 Knights",
+				"fr-FR": "Sept Chevaliers",
+				"de-DE": "7 Ritter",
+				"it-IT": "I 7 Cavalieri",
+				"es-ES": "7 caballeros",
+				"ru-RU": "7 Рыцарей",
+				"hu-HU": "Hét Lovag"
+			},
+			"description": {
+				"en-US": "Better Defense:",
+				"fr-FR": "Meilleure Défense:",
+				"de-DE": "Bessere Verteidigung:",
+				"it-IT": "Migliore difesa:",
+				"es-ES": "Defensa mejorada:",
+				"ru-RU": "Лучшие Защитники:",
+				"hu-HU": "Fejlettebb védelem:"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN7LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"RADAR": {
+						"Scan range": 2
+					},
+					"SEAMINE": {
+						"Attack rating": 8
+					},
+					"ANTIMSSL": {
+						"Attack range": 1,
+						"Attack rating": 2,
+						"Turns to build": -1
+					},
+					"GUNTURRT": {
+						"Attack rating": 4,
+						"Armor rating": 2,
+						"Hit points": 4
+					},
+					"LANDMINE": {
+						"Attack rating": 8
+					},
+					"ARTYTRRT": {
+						"Attack range": 1,
+						"Attack rating": 2
+					},
+					"ANTIAIR": {
+						"Attack range": 1,
+						"Attack rating": 2
+					}
+				}
+			}
+		},
+		"Clan H": {
+			"name": {
+				"en-US": "Axis Inc.",
+				"fr-FR": "Les Axes",
+				"de-DE": "Axis Inc.",
+				"it-IT": "Axis Inc.",
+				"es-ES": "Axis Inc.",
+				"ru-RU": "Осюки",
+				"hu-HU": "Tengelyhatalmak"
+			},
+			"description": {
+				"en-US": "Extra constructors and engineers (depends on budget):",
+				"fr-FR": "Extra Constructeurs et engins du génie (selon le budget):",
+				"de-DE": "Zusätzliche Konstrukteure und Pioniere (abhängig vom budget):",
+				"it-IT": "Costruttori e ingegneri aggiuntivi (dipende dal budget):",
+				"es-ES": "Mas constructores y ingenieros:",
+				"ru-RU": "Суперконструкторы и инженеры (зависит от бюджета):",
+				"hu-HU": "További építő- és mérnökjárművek (költségvetéstől függően):"
+			},
+			"logo": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": "CLN8LOGO"
+				}
+			},
+			"advantages": {
+				"credits": 0,
+				"attributes": {
+					"LANDPLT": {
+						"Turns to build": -4
+					},
+					"LIGHTPLT": {
+						"Turns to build": -2
+					}
+				}
+			},
+			"loadout_rules": "SC_LOADH"
+		}
+	}
+}

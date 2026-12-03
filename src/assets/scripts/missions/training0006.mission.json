@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE6.TRA",
+	"hash": [
+		"708d7744c99175ec2680861433632b8640fc4e139a142ad609c362edee51651c"
+	],
+	"title": {
+		"text": {
+			"en-US": "Material Transfer",
+			"fr-FR": "Transfert de Matériel",
+			"de-DE": "Material Transfer",
+			"it-IT": "Trasferimento Materiali",
+			"es-ES": "Transferencia de materiales",
+			"ru-RU": "Перемещ.Матералов",
+			"hu-HU": "Alapanyag átvitel"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Engineer must be building a gun turret when the turn ends.\n\nYour sole engineer is down to 4 raw materials. The material storage unit is too far to reach in one turn to resupply directly from it and start building on the first turn. Fortunately M.A.X allows transfer of materials to flow through any part of the complex, as long as the connectivity exists. In other words, your engineer can resupply by just moving next to the closest structure that has connection to material reserves.\n\nMove your engineer next to the nearest connector. Now select the storage unit or the mining station. Click again to display its commands and select \"Transfer\". Now click on your engineer to designate the other participant. Adjust values until both participants in the transfer operation have the desired levels. Note that this mechanism allows transferring both to and from.\n\n",
+			"fr-FR": "Objectif: L'Engin du Génie doit construire une tourelle à tir avant la fin du tour.\n\nVotre seul Engin du Génie possède seulement 4 matières premières. L'usine de stockage de matériaux est trop loin pour être localiser en un tour, pour le transfert et pour la construction pendant le premier tour. Heureusement que M.A.X. vous permet de transférer des matériaux à travers n'importe quelle unité, tant qu'il y a des connecteurs entre eux. En un mot, votre Engin du Génie peut se placer près de n'importe quelle unité qui est connectée à l'usine de stockage de matériaux.\n\nDéplacez votre Engin du génie auprès d'un connecteur le plus près. Sélectionnez l'unité de stockage ou l'exploitation minière. Cliquez sur celle-ci pour voir les options, et sélectionnez \"Tranfert\"; puis cliquez sur votre Engin du Génie pour désigner où le transfert doit être opérer. Ajuster les valeurs désirées pour le transfert. Notez que ce système peut s'effectuer pour ou de l'unité.\n\n",
+			"de-DE": "Ziel: Pionierfahrzeug muß zum Rundenende beim Bau eines Gefechtsturms sein.\n\nIhr einziges Pionierfahrzeug hat nur noch 4 Rohmaterialien. Die Materiallager-Einheit ist zu weit entfernt, \num innerhalb einer Runde Nachschub zu bekommen und mit dem Bau zu beginnen. Zum Glück können \nSie in M.A.X. Materialien durch jeden Teil des Komplexes transferieren, solange Verbindungen bestehen. \nDies bedeutet, daß Sie ihren Konstrukteur aufladen können, indem Sie ihn einfach neben die \nnächstgelegene Struktur bewegen, die an Materialreserven angeschlossen ist.\n\nBewegen Sie Ihr Pionierfahrzeug neben die nächste Koppelung. Nun wählen Sie diese Lagereinheit oder \ndas Bergwerk. Klicken Sie erneut, um die Kommandos zu sehen und wählen Sie \"Transfer\". Klicken sie \nnun auf Ihre Pionierfahrzeug, um den anderen Teilnehmer anzuzeigen. Passen Sie die Werte an, bis beide \nTeilnehmer des Transfers das gewünschte Niveau haben. Beachten Sie, daß dieser Mechanismus es erlaubt, \nsowohl zu als auch von Ihnen zu transferieren.\n\n",
+			"it-IT": "Obiettivo: L'ingegnere deve costruire una torretta con cannone alla fine del turno. \n \nNote: Il tuo unico ingegnere dispone di soli 4 unità di materie prime. Il magazzino materiali è troppo \nlontano per poterlo raggiungere in un solo turno e riapprovvigionarsi direttamente da esso per avviare la \ncostruzione al primo turno. Fortunatamente M.A.X. permette il trasferimento di materiale attraverso ogni \nparte del complesso, fintanto che esistono le connessioni. In altre parole, il tuo ingegnere può rifornirsi \nsemplicemente accostandosi alla struttura più vicina collegata con le scorte di materiali. Porta il tuo \ningegnere nei pressi del più vicino connettore. Quindi scegli l'unità magazzino o la stazione mineraria. \nClicca di nuovo per visualizzare i comandi e seleziona \"Trasferisci\" (\"Trasfer.\"). Poi clicca sull'ingegnere\nper designare l'altro partecipante. Regola i valori finché entrambi i partecipanti all'operazione di \ntrasferimento non avranno raggiunto i livelli desiderati. Nota che questo meccanismo ti permette di operare \nil trasferimento nei due sensi. \n\n",
+			"es-ES": "Objetivo: El ingeniero deberá estar construyendo una torreta de cañones cuando termine el turno.\n\nTu único ingeniero tiene sólo cuatro unidades de materia prima. El almacén está muy lejos, y no puedes alcanzarlo en un turno para reabastecerte directamente y dar comienzo a la construcción, pero M.A.X. permite transferir material en el complejo, mientras haya una conexión, así que el ingeniero puede reabastecerse poniéndose junto a la estructura más cercana que esté conectada a las reservas de material.  Desplaza el ingeniero al lado del conector más próximo. Ahora, selecciona el almacén o la mina.  Haz \n\n",
+			"ru-RU": "Цель: Инженер, должен построить пушку до конца хода .\n\nВаш единственный инженер  имеет 4  единицы сырья. Хранилище сырья  слишком далеко чтобы достичь его за ход . К счастью M.A.X позволяет передавать материалы через любую часть комплекса, пока  существует связность . Другими словами, ваш инженер может дойти до ближайшей структуры и подсоединиться к ней .\n\nПереместите вашего инженера к ближайшему строению . Теперь выберите устройство хранения или шахту. Убедитесь что сказанное нами чистая правда .\n\n",
+			"hu-HU": "Cél: Mire véget ér a kör, a Mérnökjárműnek Ágyútorony építéssel kell foglalkoznia.\n\nAz egyetlen Mérnökjárművednek már csak 4 nyersanyaga maradt. A Raktáregység túl messze van ahhoz, hogy egy kör alatt odaérjen a jármű és közvetlenül onnan töltődjön fel, és még az első körben elkezdje az építkezést. Szerencsére a M.A.X. lehetővé teszi az anyagátvitelt a komplexum bármely részén keresztül, amennyiben az összeköttetés biztosított. Más szavakkal, a Mérnöjármű akkor is újratölthető, ha csak a legközelebbi, a Raktáregységhez kapcsolódó építmény mellé mozgatod.\n\nMozgasd a Mérnökjárművet a legközelebbi csatlakozási ponthoz. Ezután válaszd ki a Raktáregységet vagy a Bányászállomást. Kattints rá újra, hogy megjelenjenek a parancsai, és válaszd az „Átvitel” lehetőséget. Ezután kattints a Mérnökjárművedre, hogy kijelöld az átvitel másik résztvevőjét. Állítsd be az értékeket úgy, hogy mindkét résztvevőnél a kívánt mennyiség jelenjen meg. Fontos megjegyezni, hogy ez a mechanizmus lehetővé teszi az oda- és visszairányú átvitelek végrehajtását is.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT006",
+	"game_rules": "SC_RT006"
+}

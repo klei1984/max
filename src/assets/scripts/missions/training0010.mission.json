@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE10.TRA",
+	"hash": [
+		"166c5137eca626b85916f39b10b6fdc3fd9b5ff2d7fd5e5544c6396c851b4371"
+	],
+	"title": {
+		"text": {
+			"en-US": "Victory Points",
+			"fr-FR": "Points de Victoire",
+			"de-DE": "Siegpunkte",
+			"it-IT": "Punti Vittoria",
+			"es-ES": "Puntos de victoria",
+			"ru-RU": "Единиц Победы",
+			"hu-HU": "Győzelmi pontok"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Earn one point\n\nAn Eco-Sphere will generate 1 point each turn that it operates. It needs 1 power per turn, plus one work team. You should know about power by now. Teams are created by building Habitats. Each new habitat causes additional colonists to arrive, and 3 more teams become available to operate Eco-spheres, Training Halls, and/or Research labs.\n\nSince you start with neither a habitat nor a Eco-Sphere, you need to put both your constructors to work at once to build a habitat and an Eco-Sphere. Use your engineers to build one more power generator and connectors as needed. \"Start\" the Eco-Sphere as soon as it is built. Defend your complex against enemy attacks during construction.\n\n",
+			"fr-FR": "Objectif: Gagner un pointx\n\nUne éco-sphère produit 1 point par tour quand elle fonctionne. Elle a besoin d'une énergie par tour et d'une équipe de travail. Arrivé à ce point, vous devez connaître le fonctionnement de l'énergie. Les équipes sont créées en construisant des habitats. Chaque nouvel habitat attire des colons supplémentaires et trois équipes nouvelles arrivent pour faire fonctionner les Eco-sphères, les Halls d'entraînement et/ou les Centres de recherches.\n\nPuisque vous commencez sans habitat ni éco-sphère vous avez besoin de mettre vos deux constructeurs au travail immédiatement pour construire l'un et l'autre. Utilisez vos engins du génie pour construire un générateur d'énergie supplémentaire et les raccordements nécessaires. Lancer l'eco-sphère dès qu'elle est construite. Défendez votre complexe contre les ennemies pendant la construction.\n\n",
+			"de-DE": "Ziel: Einen Punkt.\n\nEine Ökosphäre produziert 1 Punkt pro Runde, die sie läuft. Sie benötigt 1 Energieeinheit pro Runde und \nein Arbeitsteam. Sie sollten nun über Energie Bescheid wissen. Teams entstehen durch das Bauen von \nBehausungen. Jede neue Behausung zieht neue Kolonisten an, so daß 3 neue Teams verfügbar sind, um \nÖkosphären, Trainingshallen und/oder Forschungszentren zu betreiben.\n\nDa Sie ohne Behausung und Ökosphäre beginnen, müssen Sie Ihre beiden Konstrukteure gleichzeitig \neinsetzen, um beides zu bauen. Benutzen Sie Ihre Pionierfahrzeuge, um einen neuen Energie-Generator \nund benötigte Koppelungen zu bauen. \"Starten\" Sie die Ökosphäre, sobald sie gebaut ist. Verteidigen Sie \nIhren Komplex während des Baus gegen feindliche Angriffe.\n\n\n\n",
+			"it-IT": "Obiettivo: Guadagna uno o più punti \n \nUn'Ecosfera genererà 1 punto per ogni turno in cui opera. Essa necessita di 1 unità di energia, e di una squadra di lavoro. Ormai dovresti sapere tutto sull'energia. Le Squadre si creano costruendo Habitat. Ogni nuovo habitat provoca l'arrivo di nuovi coloni, e si rendono disponibili 3 nuove squadre per il funzionamento di Ecosfere, Sale d'addestramento e/o Laboratori di ricerca. Poiché cominci senza un solo habitat né un'ecosfera, dovrai mettere immediatamente al lavoro i tuoi costruttori per costruire un habitat e un'ecosfera. Utilizza i tuoi ingegneri per costruire un altro generatore d'energia e i connettori che servono. \"Avvia\" l'Ecosfera non appena costruita. Durante la costruzione difendi il tuo complesso dagli attacchi del nemico.\n\n",
+			"es-ES": "Objetivo: Ganar un punto\n\nCada ecosfera genera un punto por cada turno en que está en funcionamiento. Necesitas una unidad de electricidad por turno, más un equipo de trabajo. Ya deberías saber bastante sobre la energía. Los equipos se van creando al construir hábitats. Cada hábitat nuevo propicia la llegada de nuevos colonos, y tres nuevos equipos están disponibles para hacer funcionar ecosferas, centros de entrenamiento y laboratorios de investigación.\n\nDado que empezarás sin hábitats ni ecosferas, tendrás que poner a los dos constructores a trabajar a la vez en la construcción de un hábitat y una ecosfera. Use los inigéñieros para construir más generadores y conectores a medida que se necesiten. Tan pronto como la ecosfera haya sido construida, pulsa \"Comenzar\". Defiende el complejo de los ataques enemigos durante la construcción.\n\n",
+			"ru-RU": "Цель: Заработайте одну единицу\n\nEco-Сфера генерирует единицу  каждый ход пока работает . Ему нужна единица мощности за ход , плюс одна рабочая группа. Вы должны узнать все разузнать о мощности. Группы рабочих прибывают на планету после того как вы построите Дома . \n\nДля начала вам нужно поставить обоих конструкторов строить дома и экосферу . Используйте ваших инженеров, чтобы построить еще один генератор энергии и трубопроводов по вкусу . Запустите экосферу после постройки .Защитите ваш комплекс от вражеских атак .\n\n",
+			"hu-HU": "Cél: Szerezz egy pontot\n\nEgy Ökoszféra minden működő körben 1 pontot termel. Működéséhez körönként 1 egység energia és egy munkacsapat szükséges. Az energia működéséről már tudnod kell. A csapatokat Lakóegységek építésével biztosíthatod. Minden új lakóegység új telepeseket vonz, és 3 új munkacsapat válik elérhetővé, amelyek Ökoszférákat, Kiképzőcsarnokokat vagy Kutatóközpontokat üzemeltethetnek.\n\nMivel kezdetben sem Lakóegységed, sem Ökoszférád nincs, mindkét Építőjárművet azonnal munkára kell fognod: az egyik építsen Lakóegységet, a másik Ökoszférát. Az egyik Mérnökjárművel építs még egy Generátort, és szükség szerint Összekötőket. Indítsd el az Ökoszférát, amint elkészült. Az építkezés ideje alatt védd meg a komplexumodat az ellenséges támadásoktól.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT010",
+	"game_rules": "SC_RT010"
+}

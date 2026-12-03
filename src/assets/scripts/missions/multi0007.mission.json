@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE7.MPS",
+	"hash": [
+		"6ff33d83005c12bbf77c85001082c4bdce7eb0a88a9d50ed4942bba4c99eb61b"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #7",
+			"fr-FR": "Scénario #7",
+			"de-DE": "Szenario #7",
+			"it-IT": "Scenario #7",
+			"es-ES": "Escenario #7",
+			"ru-RU": "Сценарий #7",
+			"hu-HU": "Hadművelet #7"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Be the first team with 500 eco-sphere rating\n\nPlanet: Middle Sea\n\nAll teams play the Chosen Clan\n\n",
+			"fr-FR": "Objectif: Etre la première équipe à atteindre un taux d'écosphère de 500.\n\nPlanète: Mer Centrale\n\nToutes les équipes jouent le clan des Elus.\n\n",
+			"de-DE": "Ziel: Das erste Team mit einem Ökosphäre-Ergebnis von 500\n\nPlanet: Mittleres Meer\n\nAlle Teams spielen als die Auserwählte\n\n",
+			"it-IT": "Obiettivo : Devi essere la prima squadra a raggiungere 500 punti di valutazione della Ecosfera\n\nPianeta : Mare di Mezzo\n\nTutte le squadre giocano contro \"I Prescelti\" \n\n",
+			"es-ES": "Objetivo: Ser el primer equipo con una puntuación en ecosferas de 500\n\nPlaneta: Mar central\n\nTodos los equipos juegan para el clan de Los Elegidos\n\n",
+			"ru-RU": "Задача: Быть первым кланом набравшим 500 единиц экосферы\n\nПланета: Среднее Море\n\nВсе играют за Избранных\n\n",
+			"hu-HU": "Cél: Légy az első csapat, amely eléri az 500-as ökoszféra értéket\n\nBolygó: Középső-tenger\n\nMinden csapat a Kiválasztottak Klánt képviseli\n\n"
+		}
+	}
+}

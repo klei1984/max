@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE21.SCE",
+	"hash": [
+		"a8e8ee9909371170eb44069995f52ec3f44a42db658b6bc9c1cb0db56cad2bec"
+	],
+	"title": {
+		"text": {
+			"en-US": "Tank Horde",
+			"fr-FR": "Horde de Tanks",
+			"de-DE": "Panzertruppe",
+			"it-IT": "Orda di Carri Armati",
+			"es-ES": "Horda de tanques",
+			"ru-RU": "Танки",
+			"hu-HU": "Tank Horda"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Defend the base against The Musashi Tank Horde for 30 turns\n\nPlanet: Ultima Thule\nClan: Sacred Eight\n\nNotes: Elements of the Musashi Clan are advancing on your position from all sides. You have only mine layers, assault guns, and upgraded scouts with which to defend your eco-spheres.\n\n",
+			"fr-FR": "Objectif: Défendre la base contre la Horde des Blindés des Musashi pendant 30 tours\n\nPlanète: L'Ultime Thulé\nClan: Les Huit Sacrés\n\nNotes: Des éléments du clan Musashi progressent vers votre position, venant de tous les côtés. Vous n'avez que des poseurs de mines, des fusils d'assaut et des éclaireurs sophistiqués pour défendre vos éco-sphères. \n\n",
+			"de-DE": "Ziel: Verteidigen Sie die Basis gegen die Panzerhorde der Musashi für 30 Runden.\n\nWelt: Letzte Thule\nClan: Heilige Acht\n\nAnmerkungen: Musashi Clan Elemente nähern sich Ihrer Position von allen Seiten. Sie haben nur \nMinenleger, Sturmgeschütze und aufgerüstete Späher, um Ihre Ökosphären zu schützen.\n\n",
+			"it-IT": "Obiettivo: Difendere la base contro l'orda dei carri armati Musashi per 30 turni. \n\nPianeta: Ultima Thule \nClan: I Sacri Otto \n\nNote: Elementi del Clan Musashi stanno confluendo da ogni lato sulla tua postazione. Per la difesa delle tue ecosfere disponi solo di posamine, cannoni d'assalto e scout aggiornati.\n\n",
+			"es-ES": "Objetivo: Defender la base contra la horda de tanques Musashi durante 30 turnos\n\nPlaneta: Ultima Thule\n\nClan: Ocho Sagrados\n\nNotas: Ciertos elementos de Musashi avanzan hacia tu posición desde todos los flancos. Sólo tienes colocadores de minas, cañones de asalto y exploradores mejorados para defender tus ecosferas.\n\n",
+			"ru-RU": "Цель: Удержите базу 30 ходов \n\nПланета: Последняя\nКлан: Проклятые Восемь\n\nПримечания: Клан Мусачи лезет на вас со всех сторон . Вы имеете только  передвижную шахту  и еще несколько незначащих объектов .\n\n",
+			"hu-HU": "Cél: Védd meg a bázist a Muszasi Tank Horda ellen 30 körön keresztül\n\nBolygó: A Legvéső Határ\nKlán: Szent Nyolcak\n\nMegjegyzés: A Muszasi klán egységei minden irányból a pozíciód felé törnek. Csak aknászok, rohamlövegek és fejlesztett felderítők állnak rendelkezésedre, hogy megvédd az ökoszféráidat."
+		}
+	}
+}

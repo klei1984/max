@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE14.SCE",
+	"hash": [
+		"da5d002ab0dcc133c163678592e4b459fe6275feea8e84edc481f97e424a447a"
+	],
+	"title": {
+		"text": {
+			"en-US": "Their Finest Hour",
+			"fr-FR": "Leur Meilleur Moment",
+			"de-DE": "Ihre besten Stunden",
+			"it-IT": "La loro Ora più Bella",
+			"es-ES": "Su mejor momento",
+			"ru-RU": "Лучшие Часы",
+			"hu-HU": "Tengeri Ütközet"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest Eco-sphere rating after 30 turns\n\nPlanet: Middle Sea\nClan: The Chosen\n\nNotes: You have an impressive air force. But so does the Crimson Path. Furthermore, the enemy also has a navy and it is coming your way. Most of your complex is placed close to the shore and this makes it vulnerable to naval bombardment. You must somehow stop the Path before they get your assets within their range.\n\n",
+			"fr-FR": "Objectif: Avoir le taux d'éco-sphère le plus élevé après le 30ème tour.\n\nPlanète: Mer Centrale\nClan: Les Elus\n\nNotes: Vous possédez une aviation considérable. Mais c'est également le cas pour la Voie de Colère. De plus, l'ennemi possède également une flotte et celle-ci se dirige vers vous. L'essentiel de votre complexe se trouve près de la côte ce qui le rend vulnérable à l'artillerie navale. Vous devez d'une manière ou d'une autre arrêter la Voie avant que vos forces se trouvent à portée de ses canons.\n\n\n",
+			"de-DE": "Ziel: Nach 30 Runden das beste Ökosphärenergebnis zu haben.\n\nWelt: Mittleres Meer\nClan: Die Auserwählten\n\nAnmerkungen: Sie haben eine eindrucksvolle Luftarmee. Aber der Crimson Weg ebenso. Außerdem hat \nder Feind eine Marine, die in Ihre Richtung kommt . Der größte Teil Ihres Komplexes befindet sich dicht \nam Ufer, was ihn sehr empfindlich gegen Marineangriffe macht. Sie müssen den purpurroten Weg \nirgendwie stoppen, bevor Sie in Reichweite Ihres Komplexes kommen.\n\n",
+			"it-IT": "Obiettivo: Raggiungere il più alto punteggio ecosfera dopo 30 turni. \n\nMondo: Mare di Mezzo \nClan: I Prescelti \n\nNote: Tu disponi di una forza aerea notevole. Ma così pure Sentiero Scarlatto. Inoltre il nemico possiede\nanche una flotta e ti sta venendo incontro. La maggior parte del tuo complesso è situata vicino alla costa e \nquesto lo rende vulnerabile a un bombardamento navale. Devi in qualche modo fermare Sentiero Scarlatto \nprima che arrivi a tiro del tuo complesso.\n",
+			"es-ES": "Objetivo: Tener la mayor calificación en ecosferas al cabo de 30 turnos.\n\nPlaneta: Mar central\n\nClan: Los Elegidos\n\nNotas: Tienes una impresionante fuerza aérea, pero también la tienen los de Sendero Carmesí. Además, el enemigo tiene marina y la ha mandado hacia ti. La mayor parte del complejo está cerca de la costa, por lo que es vulnerable al bombardeo naval. Será necesario detener a Sendero de alguna forma antes de que tenga tus fuerzas a tiro.\n\n\n",
+			"ru-RU": "Цель: Получить после 50 ходов лучшую экосферу \n\nПланета: Миддл Си\nКлан: Избранные\n\nПримечания: У вас есть впечатляющие военно-воздушные силы. Но у неприятеля тоже . Кроме того, неприятель также имеет военно-морской флот и он приплывет к вам в гости. Большинство ваших комплексов установлены близко к берегу и это делает егоо уязвимым дял бомбардировки с моря . Вы должны как-нибудь остановить врага прежде чем к вам приплывут его корабли .\n\n",
+			"hu-HU": "Cél: 30 kör után a legmagasabb Ökoszféra-érték elérése\n\nBolygó: Középső-tenger\nKlán: A Kiválasztottak\n\nMegjegyzések: Jelentős légi haderő áll rendelkezésedre. De ugyanez elmondható a Fényes Ösvényről is. Ráadásul az ellenség tengeri flottával is rendelkezik, és már úton van feléd. Komplexumod nagy része a part közelében helyezkedik el, így különösen sebezhető a tüzérségi bombázással szemben. Valahogy meg kell állítanod az Ösvényt, mielőtt elérik és megsemmisítik az infrastruktúrádat."
+		}
+	}
+}

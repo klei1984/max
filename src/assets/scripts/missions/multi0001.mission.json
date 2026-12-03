@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE1.MPS",
+	"hash": [
+		"2e5e7be790f4a03d85fe3943220e13040894fb7ef94455e425f10d0a5fb3388d"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #1",
+			"fr-FR": "Scénario #1",
+			"de-DE": "Szenario #1",
+			"it-IT": "Scenario #1",
+			"es-ES": "Escenario #1",
+			"ru-RU": "Сценарий #1",
+			"hu-HU": "Hadművelet #1"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Be in the lead after 80 turns\n\nPlanet:  Bottleneck\n\nAll teams play the Sacred Eights\n\n",
+			"fr-FR": "Objectif: Mener la victoire après 80 tours.\n\nPlanète:  Goulot d'étranglement\n\nToutes les équipes jouent le clan des Huits Sacrés. \n\n",
+			"de-DE": "Ziel: Nach 80 Runden der Anführer sein\n\nPlanet:  Engpaß\n\nAlle Teams spielen als heilige Acht\n\n",
+			"it-IT": "Obiettivo : Stare in vantaggio dopo 80 turni\n\nPianeta : Grave Ostacolo\n\nTutte le squadre giocano contro \"I Sacri Otto\"\n\n",
+			"es-ES": "Objetivo: Estar en cabeza al cabo de 80 turnos\n\nPlaneta: Cuello de botella\n\nTodos los equipos juegan para Los Ocho Sagrados\n\n",
+			"ru-RU": "Задача: Быть первым через 80 ходов\n\nПланета:  Боттлнек\n\nВсе играют за Проклятую Восьмерку\n\n",
+			"hu-HU": "Cél: Vezess a 80. kör végére\n\nBolygó: Szűk Átkelő\n\nMinden csapat a Szent Nyolcak Klánt képviseli\n\n"
+		}
+	}
+}

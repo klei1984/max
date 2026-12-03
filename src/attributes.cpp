@@ -53,22 +53,7 @@ Attributes::Attributes() : m_attributes(std::make_unique<std::unordered_map<std:
 
 Attributes::~Attributes() {}
 
-[[nodiscard]] std::string Attributes::LoadSchema() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_SCHEA);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_SCHEA);
-
-    SDL_assert(file_size && file_base);
-
-    for (size_t i = 0; i < file_size; ++i) {
-        file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-    }
-
-    std::string schema(reinterpret_cast<const char*>(file_base), file_size);
-
-    delete[] file_base;
-
-    return schema;
-}
+[[nodiscard]] std::string Attributes::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEA); }
 
 [[nodiscard]] bool Attributes::LoadScript(const std::string& script) {
     bool result{false};
@@ -114,23 +99,9 @@ Attributes::~Attributes() {}
 }
 
 [[nodiscard]] bool Attributes::LoadResource() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_ATTRI);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_ATTRI);
-    bool result{false};
+    const std::string contents = ResourceManager_ReadEncodedResource(SC_ATTRI);
 
-    if (file_size && file_base) {
-        for (size_t i = 0; i < file_size; ++i) {
-            file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-        }
-
-        std::string contents(reinterpret_cast<const char*>(file_base), file_size);
-
-        result = LoadScript(contents);
-
-        delete[] file_base;
-    }
-
-    return result;
+    return !contents.empty() && LoadScript(contents);
 }
 
 [[nodiscard]] bool Attributes::GetUnitAttributes(const std::string unit_id, UnitAttributes* const attributes) {

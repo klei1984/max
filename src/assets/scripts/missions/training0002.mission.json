@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE2.TRA",
+	"hash": [
+		"964a248d6ba1e4595366712f11f7a7800474225a61f73117e7f5cfcd7642eb08"
+	],
+	"title": {
+		"text": {
+			"en-US": "Factory & Structures",
+			"fr-FR": "Usines & Structures",
+			"de-DE": "Fabriken & Strukturen",
+			"it-IT": "Fabbrica & Strutture",
+			"es-ES": "Fábricas y estructuras",
+			"ru-RU": "Заводы & Структуры",
+			"hu-HU": "Gyárak és Építmények"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Construct a Light Vehicle Plant and a Gun Turret.\n\nUse the constructor to build the Light Vehicle Plant and the engineer to build the Gun Turret.\n\n",
+			"fr-FR": "Objectif: Construire une Usine de Véhicules Légers et une Tourelle de Tir. \n\nUtilisez le Constructeur pour construire une Usine de Véhicules Légers et l'Engin du Génie pour construire la Tourelle de Tir.\n\n\n",
+			"de-DE": "Ziel: Konstruieren Sie eine Leicht-Fahrzeug-Fabrik und einen Gefechtsturm.\n\nBenutzen Sie den Konstrukteur, um die Leicht-Fahrzeug-Fabrik zu bauen und das Pionier-Fahrzeug, um \nden Gefechtsturm zu bauen.\n\n\n\n",
+			"it-IT": "Fabbrica e Strutture \n \nObiettivo della missione: Costruire un impianto di Veicoli Leggeri e una Torretta con cannone. Utilizza il costruttore per edificare l'impianto di Veicoli Leggeri e l'ingegnere per costruire la Torretta con cannone.\n",
+			"es-ES": "Objetivo: Construir una fábrica de vehículos ligeros y una torreta de cañones.\n\nUse el constructor para la fábrica de vehículos ligeros, y el ingeniero para la torreta de cañones.\n\n\n",
+			"ru-RU": "Цель: Постройте Завод Легких Машин и Пушку .\n\nИспользуйте конструктора, чтобы построить Завод Легких Машин и инженера, чтобы построить Пушку .\n\n",
+			"hu-HU": "Cél: Építs egy Könnyűjármű-üzemet és egy Ágyútoronyot.\n\nHasználd az építőjárművet a Könnyűjármű-üzem megépítéséhez és a mérnökjárművet az Ágyútorony megépítéséhez.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT002",
+	"game_rules": "SC_RT002"
+}

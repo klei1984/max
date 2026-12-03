@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE1.SCE",
+	"hash": [
+		"c8985d85117e72a1f7e821e220374cfa504bd1f955c5811d3be1be1f8e20646f"
+	],
+	"title": {
+		"text": {
+			"en-US": "Fast & Furious",
+			"fr-FR": "Rapide & Furieux",
+			"de-DE": "Schnell & Furios",
+			"it-IT": "Il Lampo e il Tuono",
+			"es-ES": "Rápido y furioso",
+			"ru-RU": "Быстр& Сильно",
+			"hu-HU": "Sebesség és erő"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Having the best eco-sphere rating after 30 turns\n\nPlanet: Ultima Thule\nClan: Sacred Eights\n\nNotes: It is not supposed to happen, but both you and the other MAX Commander are commanding Sacred Eights units. You each possess greatly improved Assault guns, though the improvements are different for each of you. You must devise tactics that will get the most out of the superiority of your Assault guns in order to prevail against difficult odds.\n\n",
+			"fr-FR": "Objectif: Avoir le taux d'éco-sphère le plus élevé après 30 tours\n\nPlanète: L'Ultime Thulé\nClan: Les Huit Sacrés\n\nNotes: Cela n'est pas censé arriver mais vous-même et un autre commandant M.A.X. sont placés à la tête des unités des Huit Sacrés. Vous possédez chacun des fusils d'assaut perfectionnés bien que les perfectionnements soient différents pour chacun de vous. Vous devez concevoir les tactiques qui exploiteront au mieux la supériorité de vos fusils d'assaut respectifs afin de triompher de risques élevés.\n\n",
+			"de-DE": "Ziel: Nach 30 Runden das beste Ökosphärenergebnis zu haben.\n\nPlanet: Letzte Thule\nClan: Heilige Acht\n\nAnmerkungen: Es war nicht geplant, aber sowohl Sie als auch ein anderer M.A.X. Kommandant \nkommandieren Einheiten der Heiligen Acht. Sie besitzen beide verbesserte Sturmgeschütze, obwohl die \nVerbesserungen unterschiedlich sind. Sie müssen Taktiken anwenden, die das Meiste aus der \nÜberlegenheit Ihrer Sturmgeschütze herausholt.\n\n",
+			"it-IT": "Obiettivo: Raggiungere il miglior punteggio ecosfera dopo 30 turni. \n\nPianeta: Ultima Thule \nClan: I Sacri Otto \n\nNote: Non dovrebbe accadere, ma sia tu che l'altro Comandante di M.A.X. state comandando unità dei Sacri otto. Ognuno di voi possiede cannoni d'assalto fortemente migliorati, anche se tali miglioramenti differiscono in un caso dall'altro. Ora devi escogitare una tattica che sfrutti al meglio la superiorità dei tuoi cannoni d'assalto per spuntarla in una situazione piuttosto difficile.\n\n",
+			"es-ES": "Objetivo: Tener la mejor calificación en ecosferas en 30 turnos\n\nPlaneta: Ultima Thule\n\nClan: Los Ocho Sagrados\n\nNotas: Se supone que no debe ser así, pero tanto tú como el otro Comandante MAX dirigen las unidades de los Ocho Sagrados. Cada uno posee cañones de asalto muy mejorados, aunque estas mejoras son diferentes en cada caso. Para poder superar las adversidades deberás diseñar tácticas que saquen pleno rendimiento a esos cañones.\n\n",
+			"ru-RU": "Цель: Получите наилучшую экосферу после  30 ходов\n\nПланета: Последняя \nКлан: Проклятые Восемь\n\nПримечания: Не предполагается что это случится  но Вы как и другой Командир MAXа командуете на этой планете объектами . Каждый из вас обладает прекрасным оружием . Вы должны разработать тактику при которой вы сможете победить вашего противника .\n\n",
+			"hu-HU": "Cél: Rendelkezz a legjobb ökoszféra-értékeléssel 30 kör után\n\nBolygó: A Legvégső Határ\nKlán: Szent Nyolcak\n\nMegjegyzés: Bár nem lenne szabad előfordulnia, te és a másik M.A.X. Parancsnok is a Szent Nyolcak egységeit irányítjátok. Mindkettőtöknek jelentősen továbbfejlesztett Rohamlövegei vannak, bár a fejlesztések különbözőek. Olyan taktikákat kell kidolgoznod, amelyek a lehető legjobban kihasználják a Rohamlövegeid fölényét, hogy győzhess a nehéz körülmények ellenére is.\n\n"
+		}
+	}
+}

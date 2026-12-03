@@ -1,0 +1,4364 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"units": {
+		"COMMTWR": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "COMMTWR",
+			"shadow": "S_COMMTW",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_COMMT",
+			"portrait": "P_TRANSP",
+			"icon": "I_TRANSP",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0x79a5",
+			"plural_name": "0x08ad",
+			"description": "0x9ed6",
+			"sound_effects": {
+				"building": {
+					"resource_id": "MONOP10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MONOP15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MONOP16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "MONOP17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "MONOP18",
+					"volume": 60
+				}
+			}
+		},
+		"POWERSTN": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "POWERSTN",
+			"shadow": "S_POWERS",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_POWERS",
+			"portrait": "P_POWSTN",
+			"icon": "I_POWSTN",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0x1c9b",
+			"plural_name": "0x1522",
+			"description": "0x1a05",
+			"sound_effects": {
+				"building": {
+					"resource_id": "POWST10",
+					"volume": 80
+				},
+				"hit": {
+					"resource_id": "POWST15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "POWST16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "POWST17",
+					"volume": 80
+				},
+				"power_consumption_end": {
+					"resource_id": "POWST18",
+					"volume": 80
+				}
+			}
+		},
+		"POWGEN": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "POWGEN",
+			"shadow": "S_POWGEN",
+			"data": "D_SMLBLD",
+			"flics_animation": "F_POWGEN",
+			"portrait": "P_POWGEN",
+			"icon": "I_POWGEN",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xbbf4",
+			"plural_name": "0x7084",
+			"description": "0x7ed6",
+			"tutorial_description": "0xfbcd",
+			"sound_effects": {
+				"building": {
+					"resource_id": "POWGN10",
+					"volume": 40
+				},
+				"hit": {
+					"resource_id": "POWGN15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "POWGN16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "POWGN17",
+					"volume": 40
+				},
+				"power_consumption_end": {
+					"resource_id": "POWGN18",
+					"volume": 40
+				}
+			}
+		},
+		"BARRACKS": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "BARRACKS",
+			"shadow": "S_BARRAC",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_BARRAC",
+			"portrait": "P_BARRCK",
+			"icon": "I_BARRCK",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_LAND",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0xc8d3",
+			"plural_name": "0x10c9",
+			"description": "0x5a81",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "BARRA15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "BARRA16",
+					"volume": 80
+				}
+			}
+		},
+		"SHIELDGN": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "SHIELDGN",
+			"shadow": "S_SHIELD",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_SHIELD",
+			"portrait": "P_SHIELD",
+			"icon": "I_SHIELD",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x5ea2",
+			"plural_name": "0x5a91",
+			"description": "0x4582",
+			"sound_effects": {
+				"building": {
+					"resource_id": "GOLDR10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "GOLDR15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "GOLDR16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "GOLDR17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "GOLDR18",
+					"volume": 60
+				}
+			}
+		},
+		"RADAR": {
+			"flags": [
+				"ANIMATED",
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "RADAR",
+			"shadow": "S_RADAR",
+			"data": "D_RADAR",
+			"flics_animation": "F_RADAR",
+			"portrait": "P_RADAR",
+			"icon": "I_RADAR",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x524f",
+			"plural_name": "0x3184",
+			"description": "0xa5d2",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "RADAR13",
+					"volume": 40
+				},
+				"hit": {
+					"resource_id": "RADAR15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "RADAR16",
+					"volume": 80
+				}
+			}
+		},
+		"ADUMP": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "ADUMP",
+			"shadow": "S_ADUMP",
+			"data": "D_SMLBLD",
+			"flics_animation": "F_ADUMP",
+			"portrait": "P_SMSTOR",
+			"icon": "I_SMSTOR",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0xc2d8",
+			"plural_name": "0x5053",
+			"description": "0x53b3",
+			"tutorial_description": "0x656d",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "SSTOR15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SSTOR16",
+					"volume": 80
+				}
+			}
+		},
+		"FDUMP": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "FDUMP",
+			"shadow": "S_FDUMP",
+			"data": "D_SMLBLD",
+			"flics_animation": "F_FDUMP",
+			"portrait": "P_SMFUEL",
+			"icon": "I_SMFUEL",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_FUEL",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0x93dc",
+			"plural_name": "0x51d9",
+			"description": "0xe1a5",
+			"tutorial_description": "0x75d4",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "SFUEL15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SFUEL16",
+					"volume": 80
+				}
+			}
+		},
+		"GOLDSM": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "GOLDSM",
+			"shadow": "S_GOLDSM",
+			"data": "D_SMLBLD",
+			"flics_animation": "F_GOLDSM",
+			"portrait": "P_SMVLT",
+			"icon": "I_SMVLT",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_GOLD",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x282f",
+			"plural_name": "0x4340",
+			"description": "0x760c",
+			"tutorial_description": "0x8672",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "SGOLD15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SGOLD16",
+					"volume": 80
+				}
+			}
+		},
+		"DEPOT": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "DEPOT",
+			"shadow": "S_DEPOT",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_DEPOT",
+			"portrait": "P_DEPOT",
+			"icon": "I_DEPOT",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_LAND",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xf830",
+			"plural_name": "0xe8a8",
+			"description": "0xa135",
+			"tutorial_description": "0x731e",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "DEPOT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "DEPOT16",
+					"volume": 80
+				}
+			}
+		},
+		"HANGAR": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "HANGAR",
+			"shadow": "S_HANGAR",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_HANGAR",
+			"portrait": "P_HANGAR",
+			"icon": "I_HANGAR",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_AIR",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x66ad",
+			"plural_name": "0x43a4",
+			"description": "0x42ec",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "HANGR15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "HANGR16",
+					"volume": 80
+				}
+			}
+		},
+		"DOCK": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE"
+			],
+			"sprite": "DOCK",
+			"shadow": "S_DOCK",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_DOCK",
+			"portrait": "P_DOCK",
+			"icon": "I_DOCK",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_SEA",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x49c1",
+			"plural_name": "0x5d61",
+			"description": "0x1c3b",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "DOCK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "DOCK16",
+					"volume": 80
+				}
+			}
+		},
+		"CNCT_4W": {
+			"flags": [
+				"CONNECTOR_UNIT",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE"
+			],
+			"sprite": "CNCT_4W",
+			"shadow": "S_CNCT4W",
+			"data": "D_SMLBLD",
+			"flics_animation": "F_CNCT4W",
+			"portrait": "P_CONNEC",
+			"icon": "I_CONNEC",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x8f0d",
+			"plural_name": "0xc3d2",
+			"description": "0xc971",
+			"tutorial_description": "0x9736"
+		},
+		"LRGRUBLE": {
+			"flags": [
+				"GROUND_COVER",
+				"BUILDING",
+				"STATIONARY"
+			],
+			"sprite": "LRGRUBLE",
+			"shadow": "S_LRGRBL",
+			"data": "D_LRGRBL",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x53d5"
+		},
+		"SMLRUBLE": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY"
+			],
+			"sprite": "SMLRUBLE",
+			"shadow": "S_SMLRBL",
+			"data": "D_SMLRBL",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xd9e7"
+		},
+		"LRGTAPE": {
+			"flags": [
+				"GROUND_COVER",
+				"BUILDING",
+				"STATIONARY",
+				"SELECTABLE"
+			],
+			"sprite": "LRGTAPE",
+			"shadow": "INVALID_ID",
+			"data": "D_LRGRBL",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xf243"
+		},
+		"SMLTAPE": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY",
+				"SELECTABLE"
+			],
+			"sprite": "SMLTAPE",
+			"shadow": "INVALID_ID",
+			"data": "D_LRGRBL",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xb9f3"
+		},
+		"LRGSLAB": {
+			"flags": [
+				"GROUND_COVER",
+				"BUILDING",
+				"STATIONARY"
+			],
+			"sprite": "LRGSLAB",
+			"shadow": "S_LRGSLA",
+			"data": "D_LRGSLA",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x6cdf"
+		},
+		"SMLSLAB": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY"
+			],
+			"sprite": "SMLSLAB",
+			"shadow": "S_SMLSLA",
+			"data": "D_DEFALT",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x155f"
+		},
+		"LRGCONES": {
+			"flags": [
+				"GROUND_COVER",
+				"BUILDING",
+				"STATIONARY"
+			],
+			"sprite": "LRGCONES",
+			"shadow": "S_LRGCON",
+			"data": "D_DEFALT",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xa325"
+		},
+		"SMLCONES": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY"
+			],
+			"sprite": "SMLCONES",
+			"shadow": "S_SMLCON",
+			"data": "D_DEFALT",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x3fd7"
+		},
+		"ROAD": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY",
+				"SELECTABLE"
+			],
+			"sprite": "ROAD",
+			"shadow": "S_ROAD",
+			"data": "D_DEFALT",
+			"flics_animation": "F_ROAD",
+			"portrait": "P_ROAD",
+			"icon": "I_ROAD",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0xa22e",
+			"plural_name": "0x02e7",
+			"description": "0x4d4a",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "ROAD15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ROAD16",
+					"volume": 80
+				}
+			}
+		},
+		"LANDPAD": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE"
+			],
+			"sprite": "LANDPAD",
+			"shadow": "S_LANDPA",
+			"data": "D_DEFALT",
+			"flics_animation": "F_LANDPA",
+			"portrait": "P_LANDPD",
+			"icon": "I_LANDPD",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_AIR",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0xbe71",
+			"plural_name": "0xb393",
+			"description": "0x2627",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "LPAD15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "LPAD16",
+					"volume": 80
+				}
+			}
+		},
+		"SHIPYARD": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"CONSTRUCTOR_UNIT",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE"
+			],
+			"sprite": "SHIPYARD",
+			"shadow": "S_SHIPYA",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_SHIPYA",
+			"portrait": "P_SHIPYD",
+			"icon": "I_SHIPYD",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xbc7b",
+			"plural_name": "0xc323",
+			"description": "0x29b9",
+			"sound_effects": {
+				"building": {
+					"resource_id": "SUNIT10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "SUNIT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SUNIT16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "SUNIT17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "SUNIT18",
+					"volume": 60
+				}
+			}
+		},
+		"LIGHTPLT": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"CONSTRUCTOR_UNIT",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "LIGHTPLT",
+			"shadow": "S_LIGHTP",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_LIGHTP",
+			"portrait": "P_LGHTPL",
+			"icon": "I_LGHTPL",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0xeebb",
+			"plural_name": "0x27ca",
+			"description": "0x5250",
+			"tutorial_description": "0x381d",
+			"sound_effects": {
+				"building": {
+					"resource_id": "LVP10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "LVP15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "LVP16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "LVP17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "LVP18",
+					"volume": 60
+				}
+			}
+		},
+		"LANDPLT": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"CONSTRUCTOR_UNIT",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "LANDPLT",
+			"shadow": "S_LANDPL",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_LANDPL",
+			"portrait": "P_HVYPLT",
+			"icon": "I_HVYPLT",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0xca88",
+			"plural_name": "0x43e4",
+			"description": "0xe9d2",
+			"tutorial_description": "0x70ae",
+			"sound_effects": {
+				"building": {
+					"resource_id": "HVP10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "HVP15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "HVP16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "HVP17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "HVP18",
+					"volume": 60
+				}
+			}
+		},
+		"SUPRTPLT": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "SUPRTPLT",
+			"shadow": "S_SUPRTP",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_SUPRTP",
+			"portrait": "P_LIFESP",
+			"icon": "I_LIFESP",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			}
+		},
+		"AIRPLT": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"CONSTRUCTOR_UNIT",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "AIRPLT",
+			"shadow": "S_AIRPLT",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_AIRPLT",
+			"portrait": "P_AIRPLT",
+			"icon": "I_AIRPLT",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0x751e",
+			"plural_name": "0x331b",
+			"description": "0x784f",
+			"sound_effects": {
+				"building": {
+					"resource_id": "AUNIT10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "AUNIT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "AUNIT16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "AUNIT17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "AUNIT18",
+					"volume": 60
+				}
+			}
+		},
+		"HABITAT": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "HABITAT",
+			"shadow": "S_HABITA",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_HABITA",
+			"portrait": "P_HABITA",
+			"icon": "I_HABITA",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0x97e9",
+			"plural_name": "0xc2e2",
+			"description": "0x73ae",
+			"sound_effects": {
+				"building": {
+					"resource_id": "DORMI10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "DORMI15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "DORMI16",
+					"volume": 80
+				}
+			}
+		},
+		"RESEARCH": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "RESEARCH",
+			"shadow": "S_RESEAR",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_RESEAR",
+			"portrait": "P_RESEAR",
+			"icon": "I_RESEAR",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xe531",
+			"plural_name": "0xe103",
+			"description": "0xfa10",
+			"sound_effects": {
+				"building": {
+					"resource_id": "RESEAR10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "RESEAR15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "RESEAR16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "RESEAR17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "RESEAR18",
+					"volume": 60
+				}
+			}
+		},
+		"GREENHSE": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "GREENHSE",
+			"shadow": "S_GREENH",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_GREENH",
+			"portrait": "P_GREENH",
+			"icon": "I_GREENH",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0x5972",
+			"plural_name": "0x4b34",
+			"description": "0x6182",
+			"sound_effects": {
+				"building": {
+					"resource_id": "ECOSP10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ECOSP15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ECOSP16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "ECOSP17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "ECOSP18",
+					"volume": 60
+				}
+			}
+		},
+		"RECCENTR": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "RECCENTR",
+			"shadow": "S_RECCEN",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_RECCEN",
+			"portrait": "P_RECCTR",
+			"icon": "I_RECCTR",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x79b5",
+			"plural_name": "0x6006"
+		},
+		"TRAINHAL": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "TRAINHAL",
+			"shadow": "S_TRAINH",
+			"data": "D_LRGBLD",
+			"flics_animation": "F_TRAINH",
+			"portrait": "P_TRNHLL",
+			"icon": "I_TRNHLL",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "F"
+			},
+			"singular_name": "0x30c9",
+			"plural_name": "0xaaad",
+			"description": "0xc11b",
+			"sound_effects": {
+				"building": {
+					"resource_id": "TRAIN10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "TRAIN15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "TRAIN16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "TRAIN17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "TRAIN18",
+					"volume": 60
+				}
+			}
+		},
+		"WTRPLTFM": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE"
+			],
+			"sprite": "WTRPLTFM",
+			"shadow": "S_WTRPLT",
+			"data": "D_DEFALT",
+			"flics_animation": "F_WTRPLT",
+			"portrait": "P_WATER",
+			"icon": "I_WATER",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "F"
+			},
+			"singular_name": "0x9a30",
+			"plural_name": "0xcbf4",
+			"description": "0x75fb",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "WPLAT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "WPLAT16",
+					"volume": 80
+				}
+			}
+		},
+		"GUNTURRT": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "GUNTURRT",
+			"shadow": "S_GUNTUR",
+			"data": "D_FIXED",
+			"flics_animation": "F_GUNTUR",
+			"portrait": "P_GUNTUR",
+			"icon": "I_GUNTUR",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0xe1c0",
+			"plural_name": "0x5cd9",
+			"description": "0x6fae",
+			"tutorial_description": "0x0fc3",
+			"sound_effects": {
+				"fire": {
+					"resource_id": "FGUN14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "FGUN15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "FGUN16",
+					"volume": 80
+				}
+			}
+		},
+		"ANTIAIR": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "ANTIAIR",
+			"shadow": "S_ANTIAI",
+			"data": "D_ANTIAI",
+			"flics_animation": "F_ANTIAI",
+			"portrait": "P_FXAA",
+			"icon": "I_FXAA",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0x4cb4",
+			"plural_name": "0x3764",
+			"description": "0x5282",
+			"sound_effects": {
+				"fire": {
+					"resource_id": "FANTI14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "FANTI15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "FANTI16",
+					"volume": 80
+				}
+			}
+		},
+		"ARTYTRRT": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "ARTYTRRT",
+			"shadow": "S_ARTYTR",
+			"data": "D_FIXED",
+			"flics_animation": "F_ARTYTR",
+			"portrait": "P_ARTYTR",
+			"icon": "I_ARTYTR",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "M"
+			},
+			"singular_name": "0x6689",
+			"plural_name": "0x64b7",
+			"description": "0x96b3",
+			"sound_effects": {
+				"fire": {
+					"resource_id": "FARTY14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "FARTY15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "FARTY16",
+					"volume": 80
+				}
+			}
+		},
+		"ANTIMSSL": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"STANDALONE",
+				"REQUIRES_SLAB",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "ANTIMSSL",
+			"shadow": "S_ANTIMS",
+			"data": "D_FIXED",
+			"flics_animation": "F_ANTIMS",
+			"portrait": "P_FXROCK",
+			"icon": "I_FXROCK",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xf5c8",
+			"plural_name": "0x24cb",
+			"description": "0xd8d2",
+			"sound_effects": {
+				"fire": {
+					"resource_id": "FROCK14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "FROCK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "FROCK16",
+					"volume": 80
+				}
+			}
+		},
+		"BLOCK": {
+			"flags": [
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"STANDALONE"
+			],
+			"sprite": "BLOCK",
+			"shadow": "S_BLOCK",
+			"data": "D_SMLBLD",
+			"flics_animation": "F_BLOCK",
+			"portrait": "P_BLOCK",
+			"icon": "I_BLOCK",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x65a8",
+			"plural_name": "0x703f",
+			"description": "0xc75e",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "BLOCK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "BLOCK16",
+					"volume": 80
+				}
+			}
+		},
+		"BRIDGE": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE"
+			],
+			"sprite": "BRIDGE",
+			"shadow": "S_BRIDGE",
+			"data": "D_BRIDGE",
+			"flics_animation": "F_BRIDGE",
+			"portrait": "P_BRIDGE",
+			"icon": "I_BRIDGE",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x3892",
+			"plural_name": "0xd982",
+			"description": "0x0886",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "BRIDG15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "BRIDG16",
+					"volume": 80
+				}
+			}
+		},
+		"MININGST": {
+			"flags": [
+				"BUILDING",
+				"STATIONARY",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"REQUIRES_SLAB"
+			],
+			"sprite": "MININGST",
+			"shadow": "S_MINING",
+			"data": "D_MINING",
+			"flics_animation": "F_MINING",
+			"portrait": "P_MINING",
+			"icon": "I_MINING",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0x72a5",
+			"plural_name": "0xb41b",
+			"description": "0x0777",
+			"tutorial_description": "0x5a0e",
+			"sound_effects": {
+				"building": {
+					"resource_id": "MSTAT10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MSTAT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MSTAT16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "MSTAT17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "MSTAT18",
+					"volume": 60
+				}
+			}
+		},
+		"LANDMINE": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "LANDMINE",
+			"shadow": "S_LANDMI",
+			"data": "D_DEFALT",
+			"flics_animation": "F_LANDMI",
+			"portrait": "P_LANDMN",
+			"icon": "I_LANDMN",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0xa2c3",
+			"plural_name": "0xee79",
+			"description": "0x3b31",
+			"sound_effects": {
+				"expload": {
+					"resource_id": "LMINE16",
+					"volume": 80
+				}
+			}
+		},
+		"SEAMINE": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY",
+				"UPGRADABLE",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SEAMINE",
+			"shadow": "INVALID_ID",
+			"data": "D_DEFALT",
+			"flics_animation": "F_SEAMIN",
+			"portrait": "P_SEAMIN",
+			"icon": "I_SEAMIN",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0xa309",
+			"plural_name": "0xe7f8",
+			"description": "0x470d",
+			"sound_effects": {
+				"expload": {
+					"resource_id": "CMINE16",
+					"volume": 80
+				}
+			}
+		},
+		"LNDEXPLD": {
+			"flags": [
+				"EXPLODING",
+				"ANIMATED",
+				"STATIONARY"
+			],
+			"sprite": "LNDEXPLD",
+			"shadow": "INVALID_ID",
+			"data": "D_UEXPLD",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x4e33"
+		},
+		"AIREXPLD": {
+			"flags": [
+				"EXPLODING",
+				"ANIMATED",
+				"STATIONARY"
+			],
+			"sprite": "AIREXPLD",
+			"shadow": "INVALID_ID",
+			"data": "D_UEXPLD",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x4e33"
+		},
+		"SEAEXPLD": {
+			"flags": [
+				"EXPLODING",
+				"ANIMATED",
+				"STATIONARY"
+			],
+			"sprite": "SEAEXPLD",
+			"shadow": "INVALID_ID",
+			"data": "D_UEXPLD",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x4e33"
+		},
+		"BLDEXPLD": {
+			"flags": [
+				"EXPLODING",
+				"ANIMATED",
+				"STATIONARY"
+			],
+			"sprite": "BLDEXPLD",
+			"shadow": "INVALID_ID",
+			"data": "D_BEXPLD",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x4e33"
+		},
+		"HITEXPLD": {
+			"flags": [
+				"EXPLODING",
+				"ANIMATED",
+				"STATIONARY"
+			],
+			"sprite": "HITEXPLD",
+			"shadow": "INVALID_ID",
+			"data": "D_SEXPLD",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x4e33",
+			"sound_effects": {
+				"hit": {
+					"resource_id": "EMPTYLND",
+					"volume": 80
+				},
+				"expload": {
+					"resource_id": "EMPTYWTR",
+					"volume": 80
+				}
+			}
+		},
+		"MASTER": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "MASTER",
+			"shadow": "S_MASTER",
+			"data": "D_MOBILE",
+			"flics_animation": "F_MASTER",
+			"portrait": "P_MASTER",
+			"icon": "I_MASTER",
+			"armory_portrait": "A_MASTER",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x4ef8",
+			"plural_name": "0x603b",
+			"description": "0xb66a",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "MASTR1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "MASTR5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "MASTR7",
+					"volume": 60
+				},
+				"transform": {
+					"resource_id": "MASTR15",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MASTR9",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MASTR16",
+					"volume": 80
+				}
+			}
+		},
+		"CONSTRCT": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"CONSTRUCTOR_UNIT",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "CONSTRCT",
+			"shadow": "S_CONSTR",
+			"data": "D_AMPHIB",
+			"flics_animation": "F_CONSTR",
+			"portrait": "P_CONTRC",
+			"icon": "I_CONTRC",
+			"armory_portrait": "A_CONTRC",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x7a39",
+			"plural_name": "0x3b10",
+			"description": "0xd28e",
+			"tutorial_description": "0xaafe",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "CONST1",
+					"volume": 20
+				},
+				"water_idle": {
+					"resource_id": "CONST2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "CONST5",
+					"volume": 60
+				},
+				"water_drive": {
+					"resource_id": "CONST6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "CONST7",
+					"volume": 60
+				},
+				"water_stop": {
+					"resource_id": "CONST8",
+					"volume": 60
+				},
+				"building": {
+					"resource_id": "CONST10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "CONST15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "CONST16",
+					"volume": 80
+				}
+			}
+		},
+		"SCOUT": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SCOUT",
+			"shadow": "S_SCOUT",
+			"data": "D_AMPHIB",
+			"flics_animation": "F_SCOUT",
+			"portrait": "P_SCOUT",
+			"icon": "I_SCOUT",
+			"armory_portrait": "A_SCOUT",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x8a1d",
+			"plural_name": "0x95a3",
+			"description": "0xb2bb",
+			"tutorial_description": "0x1ccb",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "SCOUT1",
+					"volume": 20
+				},
+				"water_idle": {
+					"resource_id": "SCOUT2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "SCOUT5",
+					"volume": 40
+				},
+				"water_drive": {
+					"resource_id": "SCOUT6",
+					"volume": 40
+				},
+				"stop": {
+					"resource_id": "SCOUT7",
+					"volume": 40
+				},
+				"water_stop": {
+					"resource_id": "SCOUT8",
+					"volume": 40
+				},
+				"fire": {
+					"resource_id": "SCOUT14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "SCOUT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SCOUT16",
+					"volume": 80
+				}
+			}
+		},
+		"TANK": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "TANK",
+			"shadow": "S_TANK",
+			"data": "D_TANK",
+			"flics_animation": "F_TANK",
+			"portrait": "P_TANK",
+			"icon": "I_TANK",
+			"armory_portrait": "A_TANK",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xc0b2",
+			"plural_name": "0xca60",
+			"description": "0xd58b",
+			"tutorial_description": "0x809e",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "TANK1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "TANK5",
+					"volume": 50
+				},
+				"stop": {
+					"resource_id": "TANK7",
+					"volume": 50
+				},
+				"fire": {
+					"resource_id": "TANK14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "TANK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "TANK16",
+					"volume": 80
+				}
+			}
+		},
+		"ARTILLRY": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "ARTILLRY",
+			"shadow": "S_ARTILL",
+			"data": "D_FIRING",
+			"flics_animation": "F_ARTILL",
+			"portrait": "P_ARTY",
+			"icon": "I_ARTY",
+			"armory_portrait": "A_ARTY",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xbaf1",
+			"plural_name": "0x301e",
+			"description": "0x3a41",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ASGUN1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ASGUN5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ASGUN7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "ASGUN14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ASGUN15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ASGUN16",
+					"volume": 80
+				}
+			}
+		},
+		"ROCKTLCH": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "ROCKTLCH",
+			"shadow": "S_ROCKTL",
+			"data": "D_FIRING",
+			"flics_animation": "F_ROCKTL",
+			"portrait": "P_ROCKET",
+			"icon": "I_ROCKET",
+			"armory_portrait": "A_ROCKET",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xdcf4",
+			"plural_name": "0xa685",
+			"description": "0x03cb",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "RLNCH1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "RLNCH5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "RLNCH7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "RLNCH14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "RLNCH15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "RLNCH16",
+					"volume": 80
+				}
+			}
+		},
+		"MISSLLCH": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "MISSLLCH",
+			"shadow": "S_MISSLL",
+			"data": "D_FIRING",
+			"flics_animation": "F_MISSLL",
+			"portrait": "P_MISSIL",
+			"icon": "I_MISSIL",
+			"armory_portrait": "A_MISSIL",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x3fa5",
+			"plural_name": "0xc263",
+			"description": "0x0aa6",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "MSLNC1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "MSLNC5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "MSLNC7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "MSLNC14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MSLNC15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MSLNC16",
+					"volume": 80
+				}
+			}
+		},
+		"SP_FLAK": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SP_FLAK",
+			"shadow": "S_FLAK",
+			"data": "D_SP_FLK",
+			"flics_animation": "F_FLAK",
+			"portrait": "P_AA",
+			"icon": "I_AA",
+			"armory_portrait": "A_AA",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xb6ef",
+			"plural_name": "0xa3da",
+			"description": "0x051d",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "MANTI1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "MANTI5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "MANTI7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "MANTI14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MANTI15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MANTI16",
+					"volume": 80
+				}
+			}
+		},
+		"MINELAYR": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "MINELAYR",
+			"shadow": "S_MINELA",
+			"data": "D_MOBILE",
+			"flics_animation": "F_MINELA",
+			"portrait": "P_MNELAY",
+			"icon": "I_MNELAY",
+			"armory_portrait": "A_MNELAY",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xc838",
+			"plural_name": "0xd26f",
+			"description": "0x45c2",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "MLAYER1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "MLAYER5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "MLAYER7",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MLAYER15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MLAYER16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "MLAYER17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "MLAYER18",
+					"volume": 60
+				}
+			}
+		},
+		"SURVEYOR": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SURVEYOR",
+			"shadow": "S_SURVEY",
+			"data": "D_AMPHIB",
+			"flics_animation": "F_SURVEY",
+			"portrait": "P_SURVEY",
+			"icon": "I_SURVEY",
+			"armory_portrait": "A_SURVEY",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x5bc4",
+			"plural_name": "0x8def",
+			"description": "0xf3a3",
+			"tutorial_description": "0xd2c2",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "SURVY1",
+					"volume": 20
+				},
+				"water_idle": {
+					"resource_id": "SURVY2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "SURVY5",
+					"volume": 40
+				},
+				"water_drive": {
+					"resource_id": "SURVY6",
+					"volume": 40
+				},
+				"stop": {
+					"resource_id": "SURVY7",
+					"volume": 40
+				},
+				"water_stop": {
+					"resource_id": "SURVY8",
+					"volume": 40
+				},
+				"hit": {
+					"resource_id": "SURVY15",
+					"volume": 40
+				},
+				"expload": {
+					"resource_id": "SURVY16",
+					"volume": 60
+				}
+			}
+		},
+		"SCANNER": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT",
+				"SPINNING_TURRET"
+			],
+			"sprite": "SCANNER",
+			"shadow": "S_SCANNE",
+			"data": "D_SCANNR",
+			"flics_animation": "F_SCANNE",
+			"portrait": "P_SCANNR",
+			"icon": "I_SCANNR",
+			"armory_portrait": "A_SCANNR",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x71d4",
+			"plural_name": "0xe812",
+			"description": "0x2643",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "SCAN1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "SCAN5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "SCAN7",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "SCAN15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SCAN16",
+					"volume": 80
+				}
+			}
+		},
+		"SPLYTRCK": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SPLYTRCK",
+			"shadow": "S_SPLYTR",
+			"data": "D_MOBILE",
+			"flics_animation": "F_SPLYTR",
+			"portrait": "P_SPLYTR",
+			"icon": "I_SPLYTR",
+			"armory_portrait": "A_SPLYTR",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x9dff",
+			"plural_name": "0xc597",
+			"description": "0xd932",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "MTRUK1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "MTRUK5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "MTRUK7",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MTRUK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MTRUK16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "MTRUK17",
+					"volume": 60
+				}
+			}
+		},
+		"GOLDTRCK": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "GOLDTRCK",
+			"shadow": "S_GOLDTR",
+			"data": "D_MOBILE",
+			"flics_animation": "F_GOLDTR",
+			"portrait": "P_GOLDTR",
+			"icon": "I_GOLDTR",
+			"armory_portrait": "A_GOLDTR",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_GOLD",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xe4c1",
+			"plural_name": "0x23bb",
+			"description": "0x65cf",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "GTRUK1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "GTRUK5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "GTRUK7",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "GTRUK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "GTRUK16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "GTRUK17",
+					"volume": 60
+				}
+			}
+		},
+		"ENGINEER": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"CONSTRUCTOR_UNIT",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "ENGINEER",
+			"shadow": "S_ENGINE",
+			"data": "D_AMPHIB",
+			"flics_animation": "F_ENGINE",
+			"portrait": "P_ENGINR",
+			"icon": "I_ENGINR",
+			"armory_portrait": "A_ENGINR",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xd933",
+			"plural_name": "0x373a",
+			"description": "0x52b5",
+			"tutorial_description": "0x3fec",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ENGIN1",
+					"volume": 20
+				},
+				"water_idle": {
+					"resource_id": "ENGIN2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ENGIN5",
+					"volume": 60
+				},
+				"water_drive": {
+					"resource_id": "ENGIN6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ENGIN7",
+					"volume": 60
+				},
+				"water_stop": {
+					"resource_id": "ENGIN8",
+					"volume": 60
+				},
+				"building": {
+					"resource_id": "ENGIN10",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ENGIN15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ENGIN16",
+					"volume": 80
+				}
+			}
+		},
+		"BULLDOZR": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "BULLDOZR",
+			"shadow": "S_BULLDO",
+			"data": "D_MOBILE",
+			"flics_animation": "F_BULLDO",
+			"portrait": "P_BULLDZ",
+			"icon": "I_BULLDZ",
+			"armory_portrait": "A_BULLDZ",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xfac3",
+			"plural_name": "0x5be1",
+			"description": "0x3876",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "BULL1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "BULL5",
+					"volume": 40
+				},
+				"stop": {
+					"resource_id": "BULL7",
+					"volume": 40
+				},
+				"building": {
+					"resource_id": "BULL10",
+					"volume": 40
+				},
+				"hit": {
+					"resource_id": "BULL15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "BULL16",
+					"volume": 80
+				}
+			}
+		},
+		"REPAIR": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "REPAIR",
+			"shadow": "S_REPAIR",
+			"data": "D_MOBILE",
+			"flics_animation": "F_REPAIR",
+			"portrait": "P_REPAIR",
+			"icon": "I_REPAIR",
+			"armory_portrait": "A_REPAIR",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0xf152",
+			"plural_name": "0x156b",
+			"description": "0x8fdf",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "REPAIR1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "REPAIR5",
+					"volume": 40
+				},
+				"stop": {
+					"resource_id": "REPAIR7",
+					"volume": 40
+				},
+				"hit": {
+					"resource_id": "REPAIR15",
+					"volume": 40
+				},
+				"expload": {
+					"resource_id": "REPAIR16",
+					"volume": 60
+				},
+				"power_consumption_start": {
+					"resource_id": "REPAIR17",
+					"volume": 40
+				}
+			}
+		},
+		"FUELTRCK": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "FUELTRCK",
+			"shadow": "S_FUELTR",
+			"data": "D_MOBILE",
+			"flics_animation": "F_FUELTR",
+			"portrait": "P_FUELTR",
+			"icon": "I_FUELTR",
+			"armory_portrait": "A_FUELTR",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_FUEL",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x3753",
+			"plural_name": "0x7dd4",
+			"description": "0xf5be",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "FTRUK1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "FTRUK5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "FTRUK7",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "FTRUK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "FTRUK16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "FTRUK17",
+					"volume": 60
+				}
+			}
+		},
+		"CLNTRANS": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "CLNTRANS",
+			"shadow": "S_CLNTRA",
+			"data": "D_MOBILE",
+			"flics_animation": "F_CLNTRA",
+			"portrait": "P_COLNST",
+			"icon": "I_COLNST",
+			"armory_portrait": "A_COLNST",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_LAND",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x66e9",
+			"plural_name": "0x93e1",
+			"description": "0xa28a",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "APC1",
+					"volume": 20
+				},
+				"water_idle": {
+					"resource_id": "APC2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "APC5",
+					"volume": 60
+				},
+				"water_drive": {
+					"resource_id": "APC6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "APC7",
+					"volume": 60
+				},
+				"water_stop": {
+					"resource_id": "APC8",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "APC15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "APC16",
+					"volume": 80
+				}
+			}
+		},
+		"COMMANDO": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "COMMANDO",
+			"shadow": "S_COMMAN",
+			"data": "D_COMMAN",
+			"flics_animation": "F_COMMAN",
+			"portrait": "P_COMMAN",
+			"icon": "I_COMMAN",
+			"armory_portrait": "A_COMMAN",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x38df",
+			"plural_name": "0x6b15",
+			"description": "0xcc81",
+			"sound_effects": {
+				"drive": {
+					"resource_id": "INFIL5",
+					"volume": 20
+				},
+				"fire": {
+					"resource_id": "INFIL14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "INFIL15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "INFIL16",
+					"volume": 80
+				}
+			}
+		},
+		"INFANTRY": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "INFANTRY",
+			"shadow": "S_INFANT",
+			"data": "D_INFANT",
+			"flics_animation": "F_INFANT",
+			"portrait": "P_INFANT",
+			"icon": "I_INFANT",
+			"armory_portrait": "A_INFANT",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "F"
+			},
+			"singular_name": "0xad96",
+			"plural_name": "0x461c",
+			"description": "0x8061",
+			"sound_effects": {
+				"drive": {
+					"resource_id": "INFAN5",
+					"volume": 20
+				},
+				"fire": {
+					"resource_id": "INFAN14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "INFAN15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "INFAN16",
+					"volume": 80
+				}
+			}
+		},
+		"FASTBOAT": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "FASTBOAT",
+			"shadow": "S_FASTBO",
+			"data": "D_ESCORT",
+			"flics_animation": "F_FASTBO",
+			"portrait": "P_ESCORT",
+			"icon": "I_ESCORT",
+			"armory_portrait": "A_ESCORT",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "F"
+			},
+			"singular_name": "0x4cc2",
+			"plural_name": "0x363b",
+			"description": "0x365d",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ESCRT2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ESCRT6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ESCRT8",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "ESCRT14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ESCRT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ESCRT16",
+					"volume": 80
+				}
+			}
+		},
+		"CORVETTE": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "CORVETTE",
+			"shadow": "S_CORVET",
+			"data": "D_FIRING",
+			"flics_animation": "F_CORVET",
+			"portrait": "P_CORVET",
+			"icon": "I_CORVET",
+			"armory_portrait": "A_CORVET",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0x0f0c",
+			"plural_name": "0xeb92",
+			"description": "0x916e",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "CORVT2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "CORVT6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "CORVT8",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "CORVT14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "CORVT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "CORVT16",
+					"volume": 80
+				}
+			}
+		},
+		"BATTLSHP": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "BATTLSHP",
+			"shadow": "S_BATTLS",
+			"data": "D_BATTLS",
+			"flics_animation": "F_BATTLS",
+			"portrait": "P_GUNBT",
+			"icon": "I_GUNBT",
+			"armory_portrait": "A_GUNBT",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "F",
+				"it-IT": "F"
+			},
+			"singular_name": "0x4ae7",
+			"plural_name": "0x9cbf",
+			"description": "0xfe06",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "GUNBT2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "GUNBT6",
+					"volume": 40
+				},
+				"stop": {
+					"resource_id": "GUNBT8",
+					"volume": 40
+				},
+				"fire": {
+					"resource_id": "GUNBT14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "GUNBT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "GUNBT16",
+					"volume": 80
+				}
+			}
+		},
+		"SUBMARNE": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SUBMARNE",
+			"shadow": "S_SUBMAR",
+			"data": "D_SUB",
+			"flics_animation": "F_SUBMAR",
+			"portrait": "P_SUB",
+			"icon": "I_SUB",
+			"armory_portrait": "A_SUB",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x5662",
+			"plural_name": "0x358f",
+			"description": "0x06b2",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "SUB2",
+					"volume": 40
+				},
+				"drive": {
+					"resource_id": "SUB6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "SUB8",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "SUB14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "SUB15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SUB16",
+					"volume": 80
+				}
+			}
+		},
+		"SEATRANS": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SEATRANS",
+			"shadow": "S_SEATRA",
+			"data": "D_MOBILE",
+			"flics_animation": "F_SEATRA",
+			"portrait": "P_SEATRN",
+			"icon": "I_SEATRN",
+			"armory_portrait": "A_SEATRN",
+			"land_type": [
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_LAND",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "F"
+			},
+			"singular_name": "0x2b1a",
+			"plural_name": "0xfb02",
+			"description": "0xf368",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "STRANS2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "STRANS6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "STRANS8",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "STRANS15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "STRANS16",
+					"volume": 80
+				}
+			}
+		},
+		"MSSLBOAT": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "MSSLBOAT",
+			"shadow": "S_MSSLBO",
+			"data": "D_FIRING",
+			"flics_animation": "F_MSSLBO",
+			"portrait": "P_MSLCR",
+			"icon": "I_MSLCR",
+			"armory_portrait": "A_MSLCR",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xee2f",
+			"plural_name": "0x76ab",
+			"description": "0xac8d",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "MSLCR2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "MSLCR6",
+					"volume": 40
+				},
+				"stop": {
+					"resource_id": "MSLCR8",
+					"volume": 40
+				},
+				"fire": {
+					"resource_id": "MSLCR14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "MSLCR15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "MSLCR16",
+					"volume": 80
+				}
+			}
+		},
+		"SEAMNLYR": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "SEAMNLYR",
+			"shadow": "S_SEAMNL",
+			"data": "D_MOBILE",
+			"flics_animation": "F_SEAMNL",
+			"portrait": "P_SEAMNL",
+			"icon": "I_SEAMNL",
+			"armory_portrait": "A_SEAMNL",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xefbe",
+			"plural_name": "0xf511",
+			"description": "0x24e7",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "SMINE2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "SMINE6",
+					"volume": 40
+				},
+				"stop": {
+					"resource_id": "SMINE8",
+					"volume": 40
+				},
+				"hit": {
+					"resource_id": "SMINE15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "SMINE16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "SMINE17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "SMINE18",
+					"volume": 60
+				}
+			}
+		},
+		"CARGOSHP": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "CARGOSHP",
+			"shadow": "S_CARGOS",
+			"data": "D_MOBILE",
+			"flics_animation": "F_CARGOS",
+			"portrait": "P_CARGOS",
+			"icon": "I_CARGOS",
+			"armory_portrait": "A_CARGOS",
+			"land_type": [
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST"
+			],
+			"cargo_type": "CARGO_TYPE_RAW",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xa04b",
+			"plural_name": "0x48bb",
+			"description": "0x2a9f",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "CSHIP2",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "CSHIP6",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "CSHIP8",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "CSHIP15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "CSHIP16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "CSHIP17",
+					"volume": 60
+				}
+			}
+		},
+		"FIGHTER": {
+			"flags": [
+				"MOBILE_AIR_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "FIGHTER",
+			"shadow": "S_FIGHTE",
+			"data": "D_FIRING",
+			"flics_animation": "F_FIGHTE",
+			"portrait": "P_FIGHTR",
+			"icon": "I_FIGHTR",
+			"armory_portrait": "A_FIGHTR",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST",
+				"SURFACE_TYPE_AIR"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xfe5b",
+			"plural_name": "0xc8fd",
+			"description": "0x71d6",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "FIGHT1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "FIGHT5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "FIGHT7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "FIGHT14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "FIGHT15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "FIGHT16",
+					"volume": 80
+				},
+				"land": {
+					"resource_id": "FIGHT19",
+					"volume": 30
+				},
+				"take": {
+					"resource_id": "FIGHT20",
+					"volume": 30
+				}
+			}
+		},
+		"BOMBER": {
+			"flags": [
+				"MOBILE_AIR_UNIT",
+				"UPGRADABLE",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "BOMBER",
+			"shadow": "S_BOMBER",
+			"data": "D_FIRING",
+			"flics_animation": "F_BOMBER",
+			"portrait": "P_BOMBER",
+			"icon": "I_BOMBER",
+			"armory_portrait": "A_BOMBER",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST",
+				"SURFACE_TYPE_AIR"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x62eb",
+			"plural_name": "0xa8d9",
+			"description": "0xca13",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ATACK1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ATACK5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ATACK7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "ATACK14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ATACK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ATACK16",
+					"volume": 80
+				},
+				"land": {
+					"resource_id": "ATACK19",
+					"volume": 30
+				},
+				"take": {
+					"resource_id": "ATACK20",
+					"volume": 30
+				}
+			}
+		},
+		"AIRTRANS": {
+			"flags": [
+				"MOBILE_AIR_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT"
+			],
+			"sprite": "AIRTRANS",
+			"shadow": "S_AIRTRA",
+			"data": "D_MOBILE",
+			"flics_animation": "F_AIRTRA",
+			"portrait": "P_AIRTRN",
+			"icon": "I_AIRTRN",
+			"armory_portrait": "A_AIRTRN",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST",
+				"SURFACE_TYPE_AIR"
+			],
+			"cargo_type": "CARGO_TYPE_LAND",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x4195",
+			"plural_name": "0x883c",
+			"description": "0x60d7",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ATRANS1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ATRANS5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ATRANS7",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ATRANS15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ATRANS16",
+					"volume": 80
+				},
+				"power_consumption_start": {
+					"resource_id": "ATRANS17",
+					"volume": 60
+				},
+				"power_consumption_end": {
+					"resource_id": "ATRANS18",
+					"volume": 60
+				},
+				"land": {
+					"resource_id": "ATRANS19",
+					"volume": 30
+				},
+				"take": {
+					"resource_id": "ATRANS20",
+					"volume": 30
+				}
+			}
+		},
+		"AWAC": {
+			"flags": [
+				"MOBILE_AIR_UNIT",
+				"UPGRADABLE",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT",
+				"SPINNING_TURRET"
+			],
+			"sprite": "AWAC",
+			"shadow": "S_AWAC",
+			"data": "D_AWAC",
+			"flics_animation": "F_AWAC",
+			"portrait": "P_AWAC",
+			"icon": "I_AWAC",
+			"armory_portrait": "A_AWAC",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST",
+				"SURFACE_TYPE_AIR"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "F",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xd91c",
+			"plural_name": "0x4044",
+			"description": "0x9b5d",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "AWAC1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "AWAC5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "AWAC7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "AWAC14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "AWAC15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "AWAC16",
+					"volume": 80
+				},
+				"land": {
+					"resource_id": "AWAC19",
+					"volume": 30
+				},
+				"take": {
+					"resource_id": "AWAC20",
+					"volume": 30
+				}
+			}
+		},
+		"JUGGRNT": {
+			"flags": [
+				"MOBILE_SEA_UNIT",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT",
+				"REGENERATING_UNIT"
+			],
+			"sprite": "JUGGRNT",
+			"shadow": "S_JUGGRN",
+			"data": "D_FIRING",
+			"flics_animation": "F_JUGGRN",
+			"portrait": "P_JUGGER",
+			"icon": "I_JUGGER",
+			"armory_portrait": "A_JUGGER",
+			"land_type": [
+				"SURFACE_TYPE_WATER"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "F"
+			},
+			"singular_name": "0x1801",
+			"plural_name": "0x48c0",
+			"description": "0x9f7c",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "JUGGR1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "JUGGR5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "JUGGR7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "JUGGR14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "JUGGR15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "JUGGR16",
+					"volume": 80
+				}
+			}
+		},
+		"ALNTANK": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"TURRET_SPRITE",
+				"SENTRY_UNIT",
+				"REGENERATING_UNIT"
+			],
+			"sprite": "ALNTANK",
+			"shadow": "S_ALNTAN",
+			"data": "D_ALTANK",
+			"flics_animation": "F_ALNTAN",
+			"portrait": "P_ALNTAN",
+			"icon": "I_ALNTAN",
+			"armory_portrait": "A_ALNTAN",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "M",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0xb952",
+			"plural_name": "0x1cff",
+			"description": "0x91b3",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ALNTK1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ALNTK5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ALNTK7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "ALNTK14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ALNTK15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ALNTK16",
+					"volume": 80
+				}
+			}
+		},
+		"ALNASGUN": {
+			"flags": [
+				"MOBILE_LAND_UNIT",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT",
+				"REGENERATING_UNIT"
+			],
+			"sprite": "ALNASGUN",
+			"shadow": "S_ALNASG",
+			"data": "D_FIRING",
+			"flics_animation": "F_ALNASG",
+			"portrait": "P_ALNASG",
+			"icon": "I_ALNASG",
+			"armory_portrait": "A_ALNASG",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x0ca9",
+			"plural_name": "0xbde7",
+			"description": "0x0a15",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ALNAG1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ALNAG5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ALNAG7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "ALNAG14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ALNAG15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ALNAG16",
+					"volume": 80
+				}
+			}
+		},
+		"ALNPLANE": {
+			"flags": [
+				"MOBILE_AIR_UNIT",
+				"HAS_FIRING_SPRITE",
+				"FIRES_MISSILES",
+				"ELECTRONIC_UNIT",
+				"SELECTABLE",
+				"SENTRY_UNIT",
+				"REGENERATING_UNIT"
+			],
+			"sprite": "ALNPLANE",
+			"shadow": "S_ALNPLA",
+			"data": "D_FIRING",
+			"flics_animation": "F_ALNPLA",
+			"portrait": "P_ALNPLA",
+			"icon": "I_ALNPLA",
+			"armory_portrait": "A_ALNPLA",
+			"land_type": [
+				"SURFACE_TYPE_LAND",
+				"SURFACE_TYPE_WATER",
+				"SURFACE_TYPE_COAST",
+				"SURFACE_TYPE_AIR"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "M",
+				"de-DE": "N",
+				"fr-FR": "M",
+				"it-IT": "M"
+			},
+			"singular_name": "0x1d38",
+			"plural_name": "0xa44c",
+			"description": "0x0f27",
+			"sound_effects": {
+				"idle": {
+					"resource_id": "ALNPL1",
+					"volume": 20
+				},
+				"drive": {
+					"resource_id": "ALNPL5",
+					"volume": 60
+				},
+				"stop": {
+					"resource_id": "ALNPL7",
+					"volume": 60
+				},
+				"fire": {
+					"resource_id": "ALNPL14",
+					"volume": 60
+				},
+				"hit": {
+					"resource_id": "ALNPL15",
+					"volume": 60
+				},
+				"expload": {
+					"resource_id": "ALNPL16",
+					"volume": 80
+				},
+				"land": {
+					"resource_id": "ALNPL19",
+					"volume": 30
+				},
+				"take": {
+					"resource_id": "ALNPL20",
+					"volume": 30
+				}
+			}
+		},
+		"ROCKET": {
+			"flags": [
+				"MISSILE_UNIT"
+			],
+			"sprite": "ROCKET",
+			"shadow": "INVALID_ID",
+			"data": "D_TORPDO",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x3fa1"
+		},
+		"TORPEDO": {
+			"flags": [
+				"GROUND_COVER",
+				"MISSILE_UNIT"
+			],
+			"sprite": "TORPEDO",
+			"shadow": "INVALID_ID",
+			"data": "D_TORPDO",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x6e71"
+		},
+		"ALNMISSL": {
+			"flags": [
+				"MISSILE_UNIT"
+			],
+			"sprite": "ALNMISSL",
+			"shadow": "INVALID_ID",
+			"data": "D_ALNMSL",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xa415"
+		},
+		"ALNTBALL": {
+			"flags": [
+				"MISSILE_UNIT"
+			],
+			"sprite": "ALNTBALL",
+			"shadow": "INVALID_ID",
+			"data": "D_ALNPBL",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x5e53"
+		},
+		"ALNABALL": {
+			"flags": [
+				"MISSILE_UNIT"
+			],
+			"sprite": "ALNABALL",
+			"shadow": "INVALID_ID",
+			"data": "D_ALNPBL",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xb88e"
+		},
+		"RKTSMOKE": {
+			"flags": [
+				"EXPLODING",
+				"ANIMATED",
+				"MISSILE_UNIT"
+			],
+			"sprite": "RKTSMOKE",
+			"shadow": "INVALID_ID",
+			"data": "D_SMOKE",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xcd46"
+		},
+		"TRPBUBLE": {
+			"flags": [
+				"GROUND_COVER",
+				"EXPLODING",
+				"ANIMATED",
+				"MISSILE_UNIT"
+			],
+			"sprite": "TRPBUBLE",
+			"shadow": "INVALID_ID",
+			"data": "D_BUBBLE",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_ALL"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xc498"
+		},
+		"HARVSTER": {
+			"flags": [
+				"STATIONARY"
+			],
+			"sprite": "HARVSTER",
+			"shadow": "S_HARVST",
+			"data": "D_DEFALT",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0x154f"
+		},
+		"WALDO": {
+			"flags": [
+				"GROUND_COVER",
+				"STATIONARY"
+			],
+			"sprite": "WALDO",
+			"shadow": "INVALID_ID",
+			"data": "D_DEFALT",
+			"flics_animation": "INVALID_ID",
+			"portrait": "INVALID_ID",
+			"icon": "INVALID_ID",
+			"armory_portrait": "INVALID_ID",
+			"land_type": [
+				"SURFACE_TYPE_LAND"
+			],
+			"cargo_type": "CARGO_TYPE_NONE",
+			"gender": {
+				"en-US": "N",
+				"de-DE": "N",
+				"fr-FR": "N",
+				"it-IT": "N"
+			},
+			"singular_name": "0xf2b2"
+		}
+	},
+	"sfx_types": {
+		"idle": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"water_idle": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"drive": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"water_drive": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"stop": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"water_stop": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"transform": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"building": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"shrink": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"expand": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"turret": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"fire": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"hit": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"expload": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"power_consumption_start": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"power_consumption_end": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"land": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"take": {
+			"persistent": true,
+			"infinite_looping": false
+		}
+	},
+	"default_sound_effects": {
+		"idle": {
+			"resource_id": "GEN_IDLE",
+			"volume": 20
+		},
+		"water_idle": {
+			"resource_id": "WGN_IDLE",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "GEN_DRVE",
+			"volume": 60
+		},
+		"water_drive": {
+			"resource_id": "WGN_DRVE",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "GEN_STOP",
+			"volume": 60
+		},
+		"water_stop": {
+			"resource_id": "WGN_STOP",
+			"volume": 60
+		},
+		"transform": {
+			"resource_id": "GEN_XFRM",
+			"volume": 60
+		},
+		"building": {
+			"resource_id": "GEN_BLDG",
+			"volume": 60
+		},
+		"shrink": {
+			"resource_id": "GEN_SHNK",
+			"volume": 30
+		},
+		"expand": {
+			"resource_id": "GEN_XPND",
+			"volume": 30
+		},
+		"turret": {
+			"resource_id": "GEN_TRRT",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "GEN_FIRE",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "GEN_HIT",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "GEN_XPLD",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "GEN_PRCS",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "GEN_PRCE",
+			"volume": 60
+		},
+		"land": {
+			"resource_id": "GEN_LAND",
+			"volume": 60
+		},
+		"take": {
+			"resource_id": "GEN_TAKE",
+			"volume": 60
+		}
+	}
+}

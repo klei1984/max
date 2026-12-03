@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE9.SCE",
+	"hash": [
+		"83c1492d9c0125a217aaf7ba10d9d47a4a1429c0a50fe5ea6828054c1be9d23e"
+	],
+	"title": {
+		"text": {
+			"en-US": "One Bullet",
+			"fr-FR": "Une Balle",
+			"de-DE": "Eine Kugel",
+			"it-IT": "Una Pallottola",
+			"es-ES": "Una bala",
+			"ru-RU": "Одна пуля",
+			"hu-HU": "Egyetlen Töltény"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: To lead in points by no later than turn 20\n\nPlanet: High impact\nClan: Musashi\n\nNotes: The Axis has a fortress surrounded by water. Both sides have an Eco-Sphere but the Seven Knights has had one longer and has a higher rating. With the very limited resources that are available, you must find a way to destroy the enemy eco-sphere and achieve the objective.\n \nHints: Note that the Missile Crawler has only one missile and there is no way to reload your units. Also note that your single tank is an extremely powerful model with super enhancements. Make sure your plan uses each shot you get in an intelligent way. Don't waste ammo on secondary targets.\n\n",
+			"fr-FR": "Objectif: Etre premier en points avant le 20ème tour.\n\nPlanète: Super Impact\nClan: Musashi\n\nNotes: Les Axes ont une forteresse entourée de douves. Les deux côtés ont une eco-sphère, mais les Sept Chevaliers en ont eu depuis plus longtemps, et leurs éco-sphères ont un taux plus élevé. Avec des ressources limitées, vous devez trouver le moyen de réaliser votre objectif et de détruire les éco-sphères ennemies. Conseils: N'oubliez pas que le Lance-Missile ne peut tirer qu'une fois et qu'il n'y a pas moyen de le recharger. Notez aussi que votre tank est très puissant et très perfectionné. Assurez-vous que votre plan prévoit de tirer le meilleur parti de chacun de vos coups et qu'il ne gaspille pas vos ressources sur des cibles secondaires.\n\n",
+			"de-DE": "Ziel: Bis spätestens zur 20. Runde nach Punkten zu führen\n\nPlanet: Harter Aufprall\nClan: Musashi\n\nAnmerkungen: Der Axis hat eine von Wasser umgebene Burg. Beide Seiten haben eine Ökosphäre, aber \nSieben Ritter haben ihre schon länger und daher ein besseres Ergebnis. Mit den begrenzten Ressourcen \nmüssen Sie einen Weg finden, die feindliche Ökosphäre zu zerstören und das Ziel zu erfüllen.\nHinweise: Beachten Sie, daß der mobile Missilenwerfer nur eine Missile hat und es keinen Weg gibt, ihre \nEinheiten aufzuladen. Allerdings ist Ihr Panzer ein sehr starkes Modell mit Superverbesserungen. Gehen \nSie sicher, daß jeder Schuß sitzt. Vergeuden Sie keine Munition.\n\n",
+			"it-IT": "Obiettivo: Essere in testa al punteggio non più tardi del 20 turno. \n\nPianeta: Impatto \nClan: Musashi \n\nNote: Il clan dei Sette Cavalieri ha una fortezza circondata dall'acqua. Entrambe le parti hanno\nun'ecosfera, ma il clan dei Sette Cavalieri l'ha da più tempo e ha un punteggio più elevato. Con le \nlimitatissime risorse disponibili, devi trovare il modo di distruggere l'ecosfera del nemico e conseguire \nl'obiettivo. \n\nConsigli: Nota che il Lanciamissili Mobile possiede solo un missile e non hai modo di ricaricare le tue\nunità. Tieni presente inoltre che il tuo unico carro armato è un modello estremamente potente dotato di \nsuperpotenziamenti. Assicurati che il tuo piano sfrutti in modo intelligente ogni colpo. Non sprecare \nmunizioni su bersagli secondari.\n\n",
+			"es-ES": "Objetivo: Llevar la ventaja en puntos sin pasar del turno 20\n\nPlaneta: Impacto total\n\nClan: Musashi\n\nNotas: Axis Inc. tiene una fortaleza rodeada de agua. Los dos contendientes tienen una ecosfera, pero los Siete Caballeros la construyeron hace más tiempo, por lo que tiene mayor calificación. Con los escasos recursos disponibles deberás encontrar la manera de destruir la ecosfera enemiga y así conseguir el objetivo.\n\nPistas: Observa que el lanzamisiles móvil tiene un solo misil y no hay manera de recargar las unidades.  Observa también que tu único tanque es un modelo extremadamente potente con estupendas mejoras.  Cerciórate de que tu plan aprovecha cada disparo disponible de una manera inteligente. No malgastes munición en objetivos secundarios.\n\n",
+			"ru-RU": "Цель: Лидировать в точках до 20 хода\n\nПланета: Высокая\nКлан: Мусачи\n\nПримечания: Аксисы имеют крепость окруженную ос всех сторон водой . Обе стороны имеют Эко-Сферу но Семь Рыцарей  раньше здесь высадились \n\nНамеки: Запомните что в ракетомете только одна ракета.\n\n",
+			"hu-HU": "Cél: Vezess pontszámban legkésőbb a 20. kör végére\n\nBolygó: Pusztító Becsapódás\nKlán: Muszasi\n\nMegjegyzések: A Tengelyhatalmak egy vízzel körülvett erődöt birtokolnak. Mindkét fél rendelkezik ökoszférával, de a Hét Lovag már korábban létesítette a sajátját, így annak értéke magasabb. A rendkívül korlátozott erőforrások ellenére meg kell találnod a módját, hogy elpusztítsd az ellenség ökoszféráját, és teljesítsd a küldetést.\n\nTippek: Ne feledd, hogy a lánctalpas rakétavetőnek csak egyetlen rakétája van, és nincs lehetőség újratölteni az egységeidet. Azt is vedd figyelembe, hogy az egyetlen tankod egy rendkívül erős, szuperfejlesztett modell. Gondoskodj róla, hogy minden lövésed értékes célpontot találjon el. Ne pazarold a lőszert másodlagos célpontokra.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WS009"
+}

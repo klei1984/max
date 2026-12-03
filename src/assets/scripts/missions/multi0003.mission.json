@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE3.MPS",
+	"hash": [
+		"f57997258f167cd8843a469c87ca8d0b0cb9a205d96c4a9e0ad861eeac8b3c17"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #3",
+			"fr-FR": "Scénario #3",
+			"de-DE": "Szenario #3",
+			"it-IT": "Scenario #3",
+			"es-ES": "Escenario #3",
+			"ru-RU": "Сценарий #3",
+			"hu-HU": "Hadművelet #3"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the most points by turn 75\n\nPlanet:  Cooler\n\nAll teams play the Musahi Clan\n\n",
+			"fr-FR": "Objectif: Posséder le taux de points le plus élevé avant le 75ième tour.\n\nPlanète:  Le Refroidisseur\n\nToutes les équipes jouent le clan Musashi.\n\n",
+			"de-DE": "Ziel: Nach 75 Runden die meisten Punkte erzielen\n\nPlanet:  Kühler\n\nAlle Teams spielen als Musashi Clan\n\n",
+			"it-IT": "Obiettivo : Avere la maggior parte di punti entro il turno 75.\n\nPianeta : Ghiacciaia\n\nTutte le squadre giocano contro il Clan \"Musashi\". \n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en el turno 75\n\nPlaneta: Nevera\n\nTodos los equipos juegan para el clan Musashi\n\n",
+			"ru-RU": "Задача: Стать лучшим после 75 хода\n\nПланета:  Кулер\n\nВсе играют за Мусачи\n\n",
+			"hu-HU": "Cél: Legyen tiéd a legtöbb pont a 75. kör végére\n\nBolygó: Fagyasztó\n\nMinden csapat a Muszasi Klánt képviseli\n\n"
+		}
+	}
+}

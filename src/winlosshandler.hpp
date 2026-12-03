@@ -28,7 +28,7 @@
 #include "mission.hpp"
 
 class WinLossHandler {
-    std::string m_script;
+    ResourceID m_script{INVALID_ID};
     void* m_interpreter{nullptr};
 
 public:

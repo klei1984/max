@@ -1,0 +1,100 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Attributes File Schema",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"attributes"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"attributes": {
+			"type": "object",
+			"minProperties": 93,
+			"maxProperties": 93,
+			"additionalProperties": {
+				"type": "object",
+				"required": [
+					"Turns to build",
+					"Hit points",
+					"Armor rating",
+					"Attack rating",
+					"Move and fire",
+					"Movement points",
+					"Attack range",
+					"Shots per turn",
+					"Scan range",
+					"Storage capacity",
+					"Ammunition",
+					"Blast radius"
+				],
+				"properties": {
+					"Turns to build": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Hit points": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Armor rating": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Attack rating": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Move and fire": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Movement points": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Attack range": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Shots per turn": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Scan range": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Storage capacity": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Ammunition": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"Blast radius": {
+						"type": "integer",
+						"minimum": 0
+					}
+				},
+				"additionalProperties": false
+			}
+		}
+	},
+	"additionalProperties": false
+}

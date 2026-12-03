@@ -75,8 +75,6 @@ struct ImageMultiHeader {
     struct ImageMultiFrameHeader* frames[];
 };
 
-extern const uint8_t ResourceManager_GenericTable[32];
-
 extern std::filesystem::path ResourceManager_FilePathGameData;
 extern std::filesystem::path ResourceManager_FilePathGameBase;
 extern std::filesystem::path ResourceManager_FilePathGamePref;
@@ -111,6 +109,7 @@ void ResourceManager_InitResources();
 void ResourceManager_ExitGame(int32_t error_code);
 void ResourceManager_Exit();
 uint8_t* ResourceManager_ReadResource(ResourceID id);
+[[nodiscard]] std::string ResourceManager_ReadEncodedResource(const ResourceID id);
 uint8_t* ResourceManager_LoadResource(ResourceID id);
 uint32_t ResourceManager_GetResourceSize(ResourceID id);
 int32_t ResourceManager_ReadImageHeader(ResourceID id, struct ImageBigHeader* buffer);

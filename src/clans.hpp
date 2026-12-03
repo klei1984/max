@@ -44,7 +44,7 @@ struct ClanMedia {
 };
 
 struct ClanScriptBlock {
-    std::string script;
+    ResourceID script{INVALID_ID};
 };
 
 using ClanTextBlock = std::unordered_map<std::string, std::string>;
@@ -114,7 +114,7 @@ public:
     void SetLanguage(const std::string& language);
 
     [[nodiscard]] bool HasLoadoutRules(const std::string& clan_id) const;
-    [[nodiscard]] std::string GetLoadoutRules(const std::string& clan_id) const;
+    [[nodiscard]] ResourceID GetLoadoutRules(const std::string& clan_id) const;
     [[nodiscard]] std::string GetName(const std::string& clan_id) const;
     [[nodiscard]] std::string GetDescription(const std::string& clan_id) const;
     [[nodiscard]] int32_t GetCredits(const std::string& clan_id) const;

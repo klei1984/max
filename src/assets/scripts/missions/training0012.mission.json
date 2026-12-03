@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE12.TRA",
+	"hash": [
+		"fd2db0fdd8a98bb3016c16fec90b1f680e78a83910e345b4e0162c45a35386cf"
+	],
+	"title": {
+		"text": {
+			"en-US": "Mines",
+			"fr-FR": "Mines",
+			"de-DE": "Minen",
+			"it-IT": "Mine",
+			"es-ES": "Minas",
+			"ru-RU": "Шахты",
+			"hu-HU": "Aknák"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Place a mine anywhere on the map, and detect and destroy one enemy mine.\n\nBuild a mine layer in your Light Vehicle plant. Load it with Materials as you learned in Training mission 9. Double click to select \"Place\" command and move the unit.\n\nUse your infiltrator to detect enemy mines. Alternately, your surveyor or your mine layer can also perform the same function. When an enemy mine is detected, it will remain visible under regular scan. Move a scout or a tank in range to shoot at the mine.\n\n",
+			"fr-FR": "Objectif: Placer une exploitation minière où vous voulez et détectez une mine ennemie pour la détruire\n\nConstruisez un poseur de mines dans votre usine de véhicules légers. Stockez-la en minerai comme vous l'avez appris pendant la Mission d'Entraînement 9. Double cliquez pour sélectionner la commande \"Larguer\" et faites bouger votre unité.\n\nUtiliser votre infiltrateur pour détecter les mines ennemies. Vous pouvez aussi faire exécuter cette mission par votre sondeur ou votre poseur de mines. Quand une mine ennemie est détectée, elle restera visible sous le rayon du scanner. Déplacez un éclaireur ou un tank à portée pour tirer sur la mine.\n\n",
+			"de-DE": "Ziel: Plazieren Sie irgendwo auf der Karte eine Mine und entdecken und zerstören Sie eine feindliche \nMine.\n\nBauen Sie einen Minenleger in Ihrer Leichtfahrzeug-Fabrik. Beladen Sie ihn mit Materialien, wie Sie in \nTrainings-Mission 9 gelernt haben. Doppelklicken Sie, um den Befehl \"Ablegen\" auszuwählen und \nbewegen Sie die Einheit.\n\nBenutzen Sie Ihren Infiltrator, um feindliche Minen zu entdecken. Alternativ kann auch Ihr Gutachter oder \nIhr Minenleger dieselbe Funktion ausführen. Wenn eine feindliche Mine entdeckt wurde, wird sie bei \nnormalem Scan sichtbar bleiben. Bewegen Sie einen Späher oder einen Panzer in Reichweite, um die Mine \nabzuschießen.\n\n",
+			"it-IT": "Obiettivo: Collocare una mina in un punto qualsiasi della mappa e individuare e distruggere una mina nemica. \n\nCostruisci un posamine nel tuo impianto di Veicoli Leggeri. Caricalo di materiali come hai imparato a fare nella Missione d'Addestramento 9. Fa doppio clic per selezionare il comando \"Colloca\" e sposta l'unità.\n\nUtilizza il tuo infiltratore per individuare le mine nemiche. La stessa funzione può essere eseguita dal tuo ricognitore o dal tuo posamine. Una volta che una mina nemica è stata individuata, rimane visibile anche ad una ricognizione normale. Sposta uno scout o un carro armato nel raggio d'azione per sparare alla mina.\n\n",
+			"es-ES": "Objetivo: Colocar una mina en cualquier lugar, y detectar y destruir una mina enemiga.\n\nConstruye un colocador de minas en la fábrica de vehículos ligeros. Cárgalo de la forma que hemos visto en la misión 9. Haz doble clic para seleccionar \"Colocar\" y mueve la unidad.\n\nUse el infiltrador para detectar las minas enemigas. También puedes usar el rastreador o el colocador de minas para esto. Cuando se detecta una mina enemiga, ésta permanece visible al rastreo normal. Lleva un explorador o un tanque a la distancia suficiente para disparar contra la mina.\n\n",
+			"ru-RU": "Цель: Постройте шахту и уничтожьте одну вражескую шахту .\n\nПостройте мобильную шахту на заводе легких машин . Загрузите его  Материалами как Вас учили на 9-ой миссии .  Переместите объект .\n\nИспользуйте ваш инфильтратор  чтобы обнаружить вражеские шахты. Когда вражеская шахта будет обнаружена то она останется видимой . Помесите там несколько боевых объектов для того чтобы уничтожить их .\n\n",
+			"hu-HU": "Cél: Helyezz el egy Aknát a térképen bárhol, és észlelj, majd semmisíts meg egy ellenséges Aknát.\n\nÉpíts egy Aknászót a Könnyűjármű-üzemben. Töltsd fel Nyersanyaggal, ahogy a 9. kiképzőküldetésben tanultad. Kattints duplán az egységre a „Telepítés” parancs kiválasztásához, majd mozgasd azt.\n\nHasználd a Beszivárgó Egységet az ellenséges aknák felderítésére. Alternatív megoldásként a Felmérő vagy az Aknász is képes erre. Ha egy ellenséges aknát észleltél, az ezután a szokásos látómezőben is látható marad. Mozgasd a Felderítőt vagy a Tankot a közelébe, hogy megsemmisíthesd az aknát.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT012",
+	"game_rules": "SC_RT012"
+}

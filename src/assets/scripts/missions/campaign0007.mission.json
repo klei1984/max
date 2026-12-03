@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Campaign",
+	"mission": "SAVE7.CAM",
+	"hash": [
+		"a5104619925d10fa1c6a361ffee06a3a8d1c3f93a42d4540d4c5edf7b23673c3",
+		"1d9da84128776d1bc264f26f1381d19c16dead2c0af9bba9dfe9433853a8f00e"
+	],
+	"title": {
+		"text": {
+			"en-US": "Bastion of Rebellion",
+			"fr-FR": "Bastion de la Rébellion",
+			"de-DE": "Bastion der Rebellion",
+			"it-IT": "Il Bastione della Rivolta",
+			"es-ES": "Bastión de rebelión",
+			"ru-RU": "Бастион восстания",
+			"hu-HU": "A Lázadás Védőbástyája"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Defense of the planet against extensive invasion. Have highest eco-sphere rating by turn 100.\n\nPlanet: New Luzon\nClan: Crimson Path\n\nNotes: Our Von Griffin compatriots were savagely reduced defending the planet against the Ayer's Hand. We must take over from them and defend New Luzon against the incoming Chosen clansmen. Be very careful, we think they have been given Concord level weapons to use.\n\n",
+			"fr-FR": "Objectif: Défendez la planète contre les forces invasions. Possédez le taux d'éco-sphère le plus élevé avant le 100ème tour.\n\nPlanète: Nouveau Luzon\nClan: Voie de Colère\n\nNotes: Nos amis Von Griffin ont été bléssés sauvagement en défendant la planète contre les troupes de la Main d'Ayer. Nous devons les aider et défendre Nouveau Luzon contre les hommes du clan des Elus. Soyez prudent, nous pensons qu'ils possèdent des armes Concordes à utiliser contre vous.\n\n",
+			"de-DE": "Ziel: Den Planet vor einer Invasion verteidigen. Nach 100 Runden das höchste \nÖkosphäre-Ergebnis haben.\n\nPlanet: Neu Luzon\nClan: Crimson Weg\n\nAnmerkungen: Die Anzahl unserer Von Griffen Landsmänner wurde beim Verteidigen \ndes Planets vor dem Clan Ayers Hand brutal reduziert. Wir müssen bei der Verteidigung \nNeu Luzons vor der Auserwähten übernehmen. Seien Sie äußerst vorsichtig, wir glauben, \nsie haben Waffen der Concord Klasse erhalten.\n\n",
+			"it-IT": "Obiettivo:  La difesa del pianeta contro invasione estensiva.  Fate in modo di avere la piu alta quotazione arrivando al centesimo turno.\n\nPianeta:  Nuova Luzon\nClan:     Sentierno Scarlatto\n \nNota:  I nostri compatrioti di Von Griffin sono stati selvaggiamente ridotti difendendo il pianeta contro la Mano di Ayer.  Noi dobbiamo sostituirli e difendere \"New Lurzon\" contro I provenienti scelti \"clansmen\".\n\nState attenti pensiamo che a loro sono state date armi di livello Concord da usare.\n\n",
+			"es-ES": "Objetivo: Defender el planeta de una invasión a gran escala. Tener la mayor calificación en ecosferas en el turno 100.\nPlaneta: Nueva Luzon\n\nClan: Sendero Carmesí\n\nNotas: Nuestros compatriotas Von Griffin fueron reducidos al defender el planeta contra la Mano de Aye. Debemos derrocarlos y defender Nueva Luzon del clan de Los Elegidos, que está en camino. Ten mucho cuidado; creemos que están equipados con armamento de la Concordia.\n\n",
+			"ru-RU": "Цель: Защитите планету от вторжения . Вам дается на это 100 ходов .\n\nПланета: Новый Лазон\nКлан: Путь Кримсона\n\nПримечания: Наши союзники Ван Грифы стойко боролись против Руки Акса . Мы должны победить их и защитить  Новый Лазон от Избранных . Будьте осторожны  - ваши противники хорошо вооружены.\n\n",
+			"hu-HU": "Cél: A bolygó védelme a kiterjedt invázió ellen. Rendelkezz a legmagasabb ökoszféra-értékkel a 100. kör végére.\n\nBolygó: Új-Luzon\nKlán: Fényes Ösvény\n\nMegjegyzés: A bolygót védő Griff Vérvonalbeli bajtársainkat brutálisan megverte az Ayer Keze. Nekünk kell átvennünk tőlük a helyőrséget, és megvédenünk Új-Luzont a közeledő Kiválasztottak Klán harcosaitól. Légy nagyon óvatos, úgy véljük, hogy Konkord szintű fegyvereket kaptak szponzoraiktól.\n\n"
+		}
+	}
+}

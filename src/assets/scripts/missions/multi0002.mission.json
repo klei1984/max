@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE2.MPS",
+	"hash": [
+		"9613d3557d29385acccf006a0e0dfba50ab5cdf7e40e385e9b68b56057f3b69c"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #2",
+			"fr-FR": "Scénario #2",
+			"de-DE": "Szenario #2",
+			"it-IT": "Scenario #2",
+			"es-ES": "Escenario #2",
+			"ru-RU": "Сценарий #2",
+			"hu-HU": "Hadművelet #2"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the most points by turn 150\n\nPlanet:  Iron Cross\n\nRed Team: The Chosen\nGreen Team: Von Griffin\nBlue Team : Ayer's Hand\nGrey Team: Sacred Eights\n\n",
+			"fr-FR": "Objectif: Posséder le taux de points le plus élevé avant le 150ième.\n\nPlanète: Croix de fer\n\nEquipe Rouge: Les Elus\nEquipe Verte: Von Griffin\nEquipe Bleue : La Main d'Ayer\nEquipe Grise: Les Huits Sacrés\n\n",
+			"de-DE": "Ziel: Nach 150 Runden die meisten Punkte erzielen\n\nPlanet:  Eisenkreuz\n\nRotes Team: Die Auserwählte\nGrünes Team: Von Griffin\nBlaues Team : Ayers Hand\nGraues Team: Heilige Acht\n\n",
+			"it-IT": "Obiettivo : Avere la maggior parte di punti entro il turno 150\n\nPianeta : Croce di Ferro\n\nSquadra Rossa : I Prescelti\nSquadra Verde : Von Griffin\nSquadra Blu : Mano di Ayers\nSquadra Grigia : I Sacri Otto\n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en el turno 150\n\nPlaneta:  Cruz de hierro\n\nEquipo rojo: Los Elegidos\n\nEquipo verde: Von Griffin\n\nEquipo azul : La Mano de Aye\n\nEquipo gris: Los Ocho Sagrados\n\n",
+			"ru-RU": "Задача: Быть лучшим после 150 ходов\n\nПланета :  Айрон Кросс\n\nКрасный Клан: Избранные\nЗеленый Клан: Вон Гриффин\nСиний Клан  : Рука Айера\nСерый Клан  : Восемь Проклятых\n\n",
+			"hu-HU": "Cél: Legyen tiéd a legtöbb pont a 150. kör végére\n\nBolygó: Vaskereszt\n\nVörös Csapat: A Kiválasztottak\nZöld Csapat: Griff Vérvonal\nKék Csapat: Ayer Keze\nSzürke Csapat: Szent Nyolcak\n\n"
+		}
+	}
+}

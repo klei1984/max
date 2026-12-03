@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE5.SCE",
+	"hash": [
+		"62d4ca2ca15324cb16f4d49a6beecf8b1fda2fe6f28519f5c63077a6f2834f2f"
+	],
+	"title": {
+		"text": {
+			"en-US": "The Wall",
+			"fr-FR": "Le Mur",
+			"de-DE": "Die Wand",
+			"it-IT": "La Muraglia",
+			"es-ES": "El muro",
+			"ru-RU": "Стена",
+			"hu-HU": "A Fal"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest eco-sphere rating at the end of 40 turns\n\nPlanet: Great Divide\nClan: Musashi\n\nNotes: Clan Seven Knights are dug in behind a formidable defensive wall.  Lack of sea and air units prevent a flank attack, so punching through the wall with a frontal assault is probably the only feasible plan.\n\n",
+			"fr-FR": "Objectif: Avoir le taux éco-sphère le plus élevé au bout de 40 tours.\n\nPlanète: Grande Frontière\nClan: Musashi\n\nNotes: Le clan des Sept Chevaliers s'est fortifié en construisant un mur formidable. Vous avez des unités aériennes et terrestres ainsi qu'un groupe d'infanterie important. Vous n'avez pas d'unités navales. En fait, vous n'avez pas de capacité de production pour de nouvelles forces mécaniques mais vous avez deux bâtiments d'entraînement capables de fournir davantage d'infanterie et d'infiltrateurs. Le défaut de forces navales empêche une attaque de flan. Donc, réaliser une percée frontale est probablement le seul plan envisageable.\n\n",
+			"de-DE": "Ziel: Nach 40 Runden das höchste Ökosphärenergebnis zu erzielen.\n\nPlanet: Großer Graben\nClan: Musashi\n\nAnmerkungen: Der Clan Sieben Ritter ist hinter einer Verteidigungsmauer versteckt. Sie haben Luft- und \nLandeinheiten sowie eine große Infanterie. Sie haben keine See-Einheiten. Tatsächlich haben Sie keine \nProduktionsmöglichkeit für neue Mech Einheiten, aber Sie haben 2 Trainingshallen, die zusätzliche \nInfanterie und Infiltratoren liefern können. Mangel an See-Einheiten sorgt Flankenangriffen vor, so daß der \neinzige vertretbare Plan ist, mit einem Frontalgeschütz direkt durch die Mauer zu brechen.\n\n",
+			"it-IT": "Obiettivo:  Conseguire il più alto punteggio ecosfera al termine di 40 turni.\n\nPianeta: Grande Muraglia\nClan: Musashi\n\nNote: Il clan dei Sette Cavalieri è asserragliato dietro una formidabile muraglia difensiva. Tu disponi di\nunità di terra e di aria, oltre a un grosso nucleo di fanteria. Non hai unità di mare. Anzi, non hai capacità di\nproduzione per costruire nuove unità mech, ma disponi di due sale d'addestramento che possono fornire\naltri fanti e infiltratori. La mancanza di unità di mare ti impedisce di attaccare sui fianchi, per cui l'unico\npiano possibile è probabilmente quello che contempla un assalto frontale.\n\n",
+			"es-ES": "Objetivo: Obtener la mayor puntuación en ecosferas al cabo de 40 turnos\n\nPlaneta: Gran frontera\n\nClan: Musashi\n\nNotas: Los Siete Caballeros está protegido por una impresionante barrera defensiva. La falta de unidades navales y aéreas imposibilita un ataque por los flancos, así que el único plan viable es el asalto frontal.\n\n",
+			"ru-RU": "Цель: Получить после 50 ходов лучшую экосферу \n\nПланета: Большой Облом\nКлан: Мусачи\n\nПримечания: Клан Семи Рыцарей тупо защищается . У вас мало авиации поэтому попробуйте отвлечь силы врага и напасть неожиданно основными силами .\n\n",
+			"hu-HU": "Cél: Legyen tiéd a legmagasabb ökoszféra-érték a 40. kör végére\n\nBolygó: Nagy Hasadék\nKlán: Muszasi\n\nMegjegyzés: A Hét Lovag klán masszív védelmi fal mögött ásta be magát. Tengeri és légi egységek hiányában a megkerülő támadás kizárt – valószínűleg az egyetlen járható út egy frontális áttörés.\n\n"
+		}
+	}
+}

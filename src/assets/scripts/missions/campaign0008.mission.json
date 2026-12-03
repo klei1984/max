@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Campaign",
+	"mission": "SAVE8.CAM",
+	"hash": [
+		"0891d72f39acbf972d72168060e99fdcd5dd5b571d2fee711b2b21f98ae67327"
+	],
+	"title": {
+		"text": {
+			"en-US": "Bright Hope",
+			"fr-FR": "Fol Espoir",
+			"de-DE": "Strahlende Hoffnung",
+			"it-IT": "Luminosa Speranza",
+			"es-ES": "Brillante esperanza",
+			"ru-RU": "Надежда",
+			"hu-HU": "Fénylő Reménysugár"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Capture and preserve at least 4 Alien units.  All R&D Labs must also remain intact.\n\nPlanet: Valentine's Planet\nClan: Musashi\n\nNotes: The Concord definitely knows there is something wrong on this planet, but we can not move the Labs without losing all of our work.  An invasion force of predominantly Alien fighting units has landed.  They are closing in on our facilities from all sides.  Our force is desperately outnumbered and outgunned.  A slight edge may be the sizable refined gold credit and in the training halls we possess.  Our cause relies on you to successfully defend our labs and to capture some of the Alien units for our scientists to examine.\n\n",
+			"fr-FR": "Objectif: Capturer et garder au moins 4 unités aliens. Eliminez tous les unités ennemis envahisseurs. Tous les laboratoires de recherches et de développements doivent être intacts.\n\nPlanète: Planète Valentine\nClan: Musashi\n\nNotes: Le Concorde sait définitivement qu'il y a quelque chose qui ne va pas sur cette planète, mais nous ne pouvons pas déplacer les laboratoires, perdant tous nos travaux. Une force invasion d'unités de combat aliens a débarqué. Ils nous entourent de tous les côtés. Notre force est désespérément faible ainsi que notre armement. Nous pouvons peut-être avoir une chance du côté de l'or et dans les Halls d'entraînement que nous possédons. Notre succès repose sur vous si vous réussissez à défendre nos laboratoires et capturer quelques unités aliens pour une examination scientifique.\n\n",
+			"de-DE": "Ziel: Nehmen Sie ein und behalten Sie mindestens 4 außerirdische Einheiten, und \neliminieren Sie alle kämpfenden Einheiten. Alle Forschungs- und Entwicklungslabore \nmüssen intakt bleiben.\n\nPlanet: Valentins Planet\nClan: Musashi\n\nAnmerkungen: Der Concord weiß ohne Zweifel, daß auf diesem Planet etwas los ist. \nAber wir können die Labore nicht umziehen, ohne unsere ganze Arbeit zu verlieren. Die \nInvasionskräfte, die hauptsächlich aus außerirdischen Kampfeinheiten besteht, ist \ngelandet. Sie nähern von allen Seiten unsere Anlage. Unsere Seite ist zahlenmäßig weit \nunterlegen. Unsere refiniertes Gold Kredit und Trainingshallen könnten einen kleinen \nUnterschied ausmachen. Um durchzukommen, müssen Sie unsere Labore erfolgreich \nverteidigen und einige außerirdischen Einheiten einnehmen, die von unseren \nWissenschaftlern untersucht werden könnten.\n\n",
+			"it-IT": "Obiettivo:  Catturate e conservate almeno 4 unita aliene e eliminate tutte le unita nemiche invadenti.  Tutti I laboratori di ricerca e sviluppo debbono anche rimanere intatti.\n\nPianeta: Valentinos\nClan:  Musashi.\n \nNota:  Il Concord decisamente sa che ce qualcosa che non va nel pianeta, ma noi non possiamo trasferire I laboratori senza perdere tutto il nostro lavoro.  Una forza d'invasione predominante di unita combattenti di alien e atterata.  Si stanno avicinando alle nostre apparechiature da tutte le parti.  La nostra forza e' disperatamente superata di numero e di armi.  Un vantaggio puo essere la quantita di oro rifinito e le Sale d'Addestramento in nostro possesso.  La nostra causa e' affidata a te nell difendere con successo I nostri laboratori e di catturare alcune unita aliene da far esaminare ai nostri scenziati.\n\n",
+			"es-ES": "Objetivo: Capturar y conservar por lo menos cuatro unidades alienígenas, y defender los laboratorios, que deben permanecer intactos.\n\nPlaneta: de Valentín\n\nClan: Musashi\n\nNotas: La Concordia ha descubierto que estamos en este planeta, pero no podemos cambiar de sitio los laboratorios sin perder todo el trabajo. Ha aterrizado una fuerza invasora compuesta por unidades de combate alienígenas, que está poniendo cerco a nuestras instalaciones. Nos sobrepasan ampliamente en número y armas. Una ventaja podría ser la reserva de oro refinado y los centros de entrenamiento que poseemos. Defiende nuestros laboratorios y captura algunas unidades alienígenas para que nuestros científicos las examinen.\n\n",
+			"ru-RU": "Цель: Захватите и сохраните по крайней мере 4 вражеских объекта и сохраните  Научно-исследовательские Лаборатории.  Все Лаборатории должны также остаться целыми.\n\nПланета: Валентин\nКлан : Мусачи\n\nПримечания: Мы знаем что на этой планете творятся странные вещи но мы не можем убрать наши лаборатории без потери всей работы . Боевые объекты чужаков высаживаются .  Они прилетают в невероятных количествах.  Причем превосходят наши войска как по численности так и по вооружению .   Но мы все равно надеемся на вас что вы защитите наши лаборатории и спасете нашу работу . И если вам повезет то и захватите несколько вражеских объектов в качестве трофеев чтобы нашим ученым было над чем работать .\n\n",
+			"hu-HU": "Cél: Fogj el és biztosíts legalább négy idegen egységet. Minden Kutatóközpont épségben kell maradjon.\n\nBolygó: Valentinusz Bolygó\nKlán: Muszasi\n\nMegjegyzés: A Konkord egyértelműen tudja, hogy valami nincs rendben ezen a bolygón, de ha megpróbáljuk kiüríteni a laborokat, azzal minden eddigi kutatásunk odavész. Egy főként idegen harci egységekből álló inváziós haderő már partra is szállt, és minden irányból közelítenek létesítményeinkhez. Erőink kétségbeejtően alulmaradnak mind létszámban, mind tűzerőben. Egyetlen reménysugárunk a jelentős finomított aranytartalék és a kiképzőcsarnokok, melyek segítségével még lehet esélyünk. Küldetésed sikere létfontosságú: meg kell védened a laborokat, és el kell foglalnod néhány idegen egységet, hogy tudósaink megvizsgálhassák őket."
+		}
+	},
+	"winloss_conditions": "SC_WC008"
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE7.SCE",
+	"hash": [
+		"5cdcf90a191921635a645eea1c4070842b03f82cfbdb146bba4457e86903cd91",
+		"fae6b52ce64bf2248b08ebdc3614210fe1c7e0a1e9219a0131cb36a92e049eca"
+	],
+	"title": {
+		"text": {
+			"en-US": "Golden Opportunity",
+			"fr-FR": "Occasion en Or",
+			"de-DE": "Goldene Gelegenheit",
+			"it-IT": "Aurea Opportunità",
+			"es-ES": "Oportunidad de oro",
+			"ru-RU": "Богатство",
+			"hu-HU": "Kihagyhatatlan Lehetőség"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Be the first to attain an eco-sphere rating of 500\n\nPlanet: Flash Point\nClan: 7 Knights\n\nNotes: You start with many constructors, engineers, and refineries already available. All you need to do is find and mine plenty of gold and it should be no trouble to create a force to wrest control of this world from the Sacred Eight. Unfortunately, this is a low density world. Gold seems very hard to find.\n\n",
+			"fr-FR": "Objectif: Etre premier à atteindre un taux d'éco-sphère de 500.\n\nPlanète: Mise à feu\nClan: Les Sept Chevaliers\n\nNotes: Vous commencerez avec de nombreux constructeurs, engins du génie et raffineries. Tout ce que vous avez à trouver est une mine pleine d'or après quoi il vous sera facile  de créer une armée capable de prendre le contrôle de ce monde aux Huit Sacrés. Malheureusement c'est un monde à faible densité. L'or parait bien difficile à trouver.\n\n",
+			"de-DE": "Ziel: Als erster ein Ökosphärenergebnis von 500 zu erzielen.\n\nPlanet: Blitzpunkt\nClan: 7 Ritter\n\nAnmerkungen: Sie starten mit vielen Konstrukteuren, Pionierfahrzeugen, und Raffinerien. Alles, was Sie \ntun müssen, ist, eine reiche Goldmine zu finden, und es sollte keine Mühe bereiten, eine Armee zu bauen \nund die Kontrolle über diese Welt von den Heiligen Acht zu übernehmen. Leider scheint Gold schwer zu \nfinden zu sein.\n\n",
+			"it-IT": "Obiettivo: Raggiungere per primi un punteggio ecosfera pari a 500. \n\nPianeta: Punto Critico \nClan: I Sette Cavalieri \n\nNote: Inizi avendo già a disposizione molti costruttori, ingegneri e raffinerie. Ora ti basta trovare ed\nestrarre molto oro e non dovrebbe essere difficile creare una forza d'intervento per strappare il controllo di \nquesto mondo ai Sacri Otto. Purtroppo, questo è un mondo a bassa densità. Scoprire l'oro sembra \nun'impresa molto difficile.\n\n",
+			"es-ES": "Objetivo: Ser el primero en obtener una calificación de 80 en ecosferas\n\nPlaneta: Punto de ignición\n\nClan: Los Siete Caballeros\n\nNotas: Empezarás con muchos constructores, ingenieros y refinerías. Lo que tienes que hacer es extraer mucho oro, para crear una fuerza capaz de arrebatar este mundo a Los Ocho Sagrados. Por desgracia, éste es un mundo con baja densidad.  Sera difícil encontrar oro.\n\n",
+			"ru-RU": "Цель: Достигните первым 500 единиц экосферы \n\nПланета: Луч Света\nКлан : 7 Рыцарей\n\nПримечания: В начале у вас есть много конструкторов, инженеров, и заводов . Все что  Вам нужно сделать - обнаружить шахту и золото . К несчастью этот мир очень беден. \n\n",
+			"hu-HU": "Cél: Érd el elsőként az 500-as ökoszféra-értéket\n\nBolygó: Gyújtópont\nKlán: Hét Lovag\n\nMegjegyzések: Számos építőjárművel, mérnökjárművel és finomítóval indulsz. Csak annyit kell tenned, hogy bőséges aranylelőhelyet találsz és termelsz ki, és akkor gond nélkül felépíthetsz egy olyan haderőt, amely képes elragadni ezt a világot a Szent Nyolcaktól. A gond csak az, hogy ez egy alacsony ásványsűrűségű világ. Az arany rendkívül ritka.\n\n"
+		}
+	}
+}

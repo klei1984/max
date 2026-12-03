@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE8.SCE",
+	"hash": [
+		"1aa8d83146e5a31ebc8efeed4f9e63f9ab48b326cd7ea3bb4c74eb696a5e8b0d"
+	],
+	"title": {
+		"text": {
+			"en-US": "Man versus Machine",
+			"fr-FR": "Homme contre Machine",
+			"de-DE": "Mensch gegen Maschine",
+			"it-IT": "Uomo contro Macchina",
+			"es-ES": "Hombre contra máquina",
+			"ru-RU": "Человек и Машина",
+			"hu-HU": "Ember a Gép Ellen"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest eco-sphere rating at the 50th turn.\n\nPlanet: Long Passage\nClan: Von Griffin\n\nNotes: The enemy is on the attack with tanks and rocket launchers. You have a handful of infiltrators, infantry units, and a few scouts.\n\nYou start with more eco-spheres in operation. If you are able to defend the eco-spheres with the all-human force you have against Musashi's assault by tanks and rocket launchers you should win.\n\nCan it be done? Can human units prevail against these war machines?\n\n",
+			"fr-FR": "Objectif: Avoir le taux d'éco-sphère le plus élevé après le 50ème tour.\n\nPlanète: Le Grand Passage\nClan: Von Griffin\n\nNotes: L'ennemi est passé à l'attaque avec des tanks et des lance-missiles. Vous disposez d'une poignée d'infiltrateurs, de troupes d'infanterie et de quelques éclaireurs.\n\nAu départ, vous disposez davantage d'éco-sphères qui fonctionnent. Si vous êtes capable de défendre les éco-sphères avec la force entièrement humaine que vous commandez contre l'assaut des tanks et des lance-missiles de Musashi, vous devriez gagner. Est-ce possible? Les unités humaines peuvent-elles vaincre ces machines de guerre?\n\n",
+			"de-DE": "Ziel: In der 50. Runde das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Lange Passage\nClan: Von Griffin\n\nAnmerkungen: Der Feind greift mit Panzern und Raketenwerfern an. Sie haben eine Handvoll Infiltratoren, \nInfanterie-Einheiten und einige Späher.\n\nSie starten mit mehr Ökosphären in Betrieb. Wenn Sie in der Lage sind, die Ökosphäre mit all Ihren \nmenschlichen Armeen gegen Musashi's Panzer- und Raketenwerfer-Angriffe zu verteidigen, sollten Sie \ngewinnen.\nIst dies zu schaffen? Können menschliche Einheiten diesen Kriegsmaschinen Widerstand leisten?\n\n",
+			"it-IT": "Obiettivo: Raggiungere il più alto punteggio ecosfera al 50  turno. \n\nPianeta: Lungo Passaggio\nClan Von Griffin \n\nNote: Il nemico è all'attacco con carri armati e lanciarazzi. Tu disponi di un manipolo di infiltratori, unità\ndi fanteria e alcuni scout.\n\nCominci con un maggior numero di ecosfere attive. Se riuscirai a difendere le ecosfere con le sole forze \numane di cui disponi, contro l'assalto di Musashi condotto con carri armati e lanciarazzi, dovresti vincere \nentro il 50  turno. \n\nE possibile? Le unità umane riusciranno a prevalere contro queste macchine da guerra?\n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en ecosferas en el turno 50.\n\nPlaneta: Largo pasaje\n\nClan: Von Griffin\n\nNotas: El enemigo está atacando con tanques y lanzacohetes. Tienes un puñado de infiltrados y unidades de infantería, y unos cuantos exploradores.\n\nAl empezar tienes mas ecosferas en funcionamiento. Si puedes defenderlas del ataque de Musashi, con tanques y lanzacohetes, usando sólo tus fuerzas humanas, ganarás.\n\n¿Es posible? ¿Pueden las unidades humanas prevalecer contra esas máquinas de guerra?\n\n",
+			"ru-RU": "Цель: Получить после 50 ходов лучшую экосферу \n\nПланета: Длинный Проход\nКлан : Вон Гриффин\n\nПримечания:  Это очень сложный уровень . Ничего не посоветуешь. Уничтожат вас как козявок.\n\n",
+			"hu-HU": "Cél: Legyen a legmagasabb ökoszféra-értéked az 50. kör végére.\n\nBolygó: Hosszú Átjáró\nKlán: Griff Vérvonal\n\nMegjegyzések: Az ellenség tankokkal és rakétavetőkkel támad. Neked csak néhány felderítőd és maroknyi beszivárgó, illetve gyalogsági egységed van.\n\nTöbb működő ökoszférával indulsz. Ha képes vagy megvédeni őket az általad irányított, kizárólag emberi erőkből álló csapattal a Muszasi tank- és rakétatámadásai ellen, győzhetsz.\n\nLehetséges ez egyáltalán? Felülkerekedhet egy maroknyi ember a harci gépeken?\n\n"
+		}
+	}
+}

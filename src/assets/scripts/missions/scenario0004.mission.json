@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE4.SCE",
+	"hash": [
+		"920f0327b807a9a52981b698c994ccab9582a803c2916ee1ecec3c603cf0ae79"
+	],
+	"title": {
+		"text": {
+			"en-US": "Planes from Hell",
+			"fr-FR": "Avions de l'Enfer",
+			"de-DE": "Flugzeuge der Hölle",
+			"it-IT": "Bombardieri dall'Inferno",
+			"es-ES": "Aviones del infierno",
+			"ru-RU": "Планы Ада",
+			"hu-HU": "Pokoli Gépek"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: to have the highest eco-sphere rating in 35 turns\n\nPlanet: Sandspit\nClan: Crimson Path\n\nNotes: You have no production but you do have gold credit for upgrades. Your opponent, The Chosen colony is known to have an awesome air force.\n\n",
+			"fr-FR": "Objectif: Posséder le taux d'éco-sphère le plus élevé en 35 tours.\n\nPlanète: Le Trou de Sable\nClan: Voie de Colère\n\nNotes: Le Joueur n'a pas de production mais possède des crédits d'or pour les mises à jour. Votre opposant, la colonie des Elus sont réputés pour sa puissante force aérienne.\n\n",
+			"de-DE": "Ziel: Nach 35 Runden das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Sandbank\nClan: Crimson Weg\n\nAnmerkungen: Sie haben keine Produktion, aber Goldpunkte für Upgrades. Der Gegner, die Auserwählten, \nist dafür berüchtigt, eine gewaltige Luftarmee zu besitzen.\n\n",
+			"it-IT": "Bombardieri da Inferno. \n \nLe ecosfere nemiche devono essere distrutte entro 35 turni. Vince chi ha guadagnato più punti entro il 35 turno.\n\nNon hai produzione ma disponi di crediti oro per gli aggiornamenti. Si sa che la colonia dei Prescelti possiede una terrificante forza aerea. \n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en ecosferas en 35 turnos\n\nPlaneta: Hoyo en la arena\n\nClan: Sendero Carmesí\n\nNotas: Careces de producción, pero tienes créditos en oro para hacer mejoras tu oponente, Los Elegidos, se sabe que tiene una poderosa fuerza aérea.\n\n",
+			"ru-RU": "Цель: Получить после 50 ходов лучшую экосферу \n\nПланета: Сандспит\nКлан: Путь Кримсона \n\nПримечания: У вас нет продукции но у вас есть золотой кредит для модернизаций. Ваш оппонент, Избранный ,  имеет грозные военно-воздушные силы.\n\n",
+			"hu-HU": "Cél: Legyen tiéd a legmagasabb ökoszféra-érték 35 körön belül\n\nBolygó: Homokzátony\nKlán: Fényes Ösvény\n\nMegjegyzés: Nincs termelésed, de rendelkezel aranyfedezettel a fejlesztésekhez. Ellenfeled, a Kiválasztottak kolóniája hírhedt a légierejéről.\n\n"
+		}
+	}
+}

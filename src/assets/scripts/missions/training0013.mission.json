@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE13.TRA",
+	"hash": [
+		"ab169e63d7d0f03f2b2c640d9fcbc1dfb94810c9e378556d3468d153c7659ba9"
+	],
+	"title": {
+		"text": {
+			"en-US": "Repairing",
+			"fr-FR": "En Réparation",
+			"de-DE": "Reparieren",
+			"it-IT": "Riparazioni",
+			"es-ES": "Reparaciones",
+			"ru-RU": "Ремонт",
+			"hu-HU": "Javítás"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Restore all damaged tanks back to perfect health.\n\nNote the three tanks at the southern end of your complex. All three have taken damage, indicated by lower hit points. To see the hit points of all your units press the \"Hits\" button on the left side panel. Yellow hit bar indicates 50% or more damage. red when 75% percent or more damage.\n\nRepair units can perform repairs on the field. Move one of the two repair units you have next to the tanks and select the \"Repair\" command by double clicking. Now click on adjacent units in need of repair. Repairs cost materials which vary depending on the severity of the damage.\n\nAlternately, tanks can be brought into depots for repairs.\n\n",
+			"fr-FR": "Objectif: Restaurer tous les tanks endommagés et les remettre à neuf.\n\nLes trois tanks à l'extrémité sud de votre complexe ont été endommagés, ce qui est indiqué par une note coup plus basse. Pour voir la note coup de toutes vos unités, appuyez sur le bouton \"Coups\" sur le panneau de gauche. Une barre jaune indique 50% de dommages ou plus, une barre rouge 75% ou plus.\n\nLes unités de Réparation peuvent exécuter des réparations sur le terrain. Déplacez l'une des deux unités de réparations que vous avez pour la placer à côté des tanks et sélectionnez la commande \"Réparer\" de la manière habituelle. Maintenant, cliquez sur les unités qui ont besoin de réparation. Les réparations coûtent du minerai en fonction de la gravité des dommages. \n\nVous pouvez aussi emmener vos tanks au dépôt pour les réparer. \n\n",
+			"de-DE": "Ziel: Reparieren Sie alle beschädigten Panzer, so daß sie wieder wie neu sind.\n\nAnmerkungen: Die drei Panzer am südlichen Ende Ihres Komplexes sind beschädigt worden, wie durch \nweniger Trefferpunkte angezeigt wird. Um die Trefferpunkte all Ihrer Einheiten zu sehen, drücken Sie den \n\"Treffer\"-Button auf der linken Seite der Leiste. Ein gelber Trefferbalken bedeutet einen Schaden\nvon 50% oder mehr, ein roter 75 % oder mehr.\n\nReparier-Einheiten können auf dem Feld Reparaturen durchführen. Bewegen Sie eine Ihrer zwei Reparier-\nEinheiten neben die Panzer und wählen sie auf gewohnte Weise \"Reparieren\". Klicken Sie nun auf \nnahegelegene Einheiten, die repariert werden müssen. Reparaturenmaterialkosten sind abhängig von der \nSchwere des Schadens.\n\nAls Alternative können Tanks für Reparaturen ins Depot gebracht werden.\n\n",
+			"it-IT": "Obiettivo: Riportare tutti i carri armati danneggiati in perfetto stato di efficienza. \n\nNote: I tre carri armati nell'estremità meridionale del tuo complesso sono stati danneggiati, come indica un\nbasso numeri di centri. Per vedere il conteggio dei centri di tutte le tue unità clicca sul bottone \"Centri\" sul \npannello di sinistra. Una barra dei centri gialla indica il 50% o più di danni, una barra rossa indica che i \ndanni sono del 75% o superiori. Le unità riparazioni possono effettuare riparazioni sul campo. Sposta una \ndelle due unità riparazioni che hai vicino ai carri armati e seleziona il comando \"Ripara\" alla solita \nmaniera. Poi clicca sulle unità adiacenti che necessitano riparazioni. Le riparazioni costano materiali che \nvariano a seconda della gravità dei danni da riparare. Le unità riparazioni possono portare un carico \nmassimo di 30 unità di materiali.  In alternativa, si possono portare a riparare i carri armati nei depositi.\n\n",
+			"es-ES": "Objetivo: Restablecer el buen estado de todos los tanques dañados.\n\nObserva los tres tanques que hay en el sur de tu complejo. Los tres han recibido daños, indicados por puntos de impacto, que se pueden ver pulsando el botón \"Impactos\" del panel de la izquierda. La barra amarilla de impactos indica un 50% o más de daños; la roja, un 75% o más de daños.  Las unidades de reparación pueden llevar a cabo reparaciones en campaña, a un precio que depende de la seriedad de los daños. Desplaza una unidade de reparación y selecciona \"Reparar\" con un doble clic. Ahora haz clic en las unidades contiguas que necesiten reparaciones. Los tanques también se pueden reparar en los talleres.\n\n",
+			"ru-RU": "Цель: Восстановите все поврежденные танки.\n\nЕсть три танка в южной части вашего комплекса . Все три подверглись нападению. Чтобы увидеть количество жизней - нажмите на соответствующую кнопку .\n\nРемнтник может починить их . Переместите один  ремонтник к бакам  и выберите \"Ремонт\" . Стоимость ремаонта зависит от количества повреждений .\n\nТанки так же можно ввести в гараж для того чтобы их исправить .\n\n",
+			"hu-HU": "Cél: Állítsd helyre az összes sérült tankot hibátlan állapotúra.\n\nVizsgáld meg a három tankot a komplexumod déli részén. Mindhárom sérült, amit az alacsonyabb életerőpontok jeleznek. Az összes egységed életerejét a bal oldali panelen található „Állapot” gombra kattintva tekintheted meg. A sárga állapotjelző 50% vagy nagyobb sérülést, a piros 75% vagy nagyobb sérülést jelez.\n\nA Javítóegységek a harctéren is képesek javításokat végezni. Mozgasd az egyik meglévő két Javítóegységedet a tankok mellé, majd kattints duplán a „Javítás” parancs kiválasztásához. Ezután kattints a szomszédos, javításra szoruló egységekre. A javítás Nyersanyagba kerül, a költség a sérülés mértékétől függ.\n\nAlternatív megoldásként a tankokat a Depóban is meg lehet javítani.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT013",
+	"game_rules": "SC_RT013"
+}

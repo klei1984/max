@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE10.MPS",
+	"hash": [
+		"a29856db9a28c9f64dca45cad767ebc31669e7b39b85ef9feb7a06ff303bf948"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #10",
+			"fr-FR": "Scénario #10",
+			"de-DE": "Szenario #10",
+			"it-IT": "Scenario #10",
+			"es-ES": "Escenario #10",
+			"ru-RU": "Сценарий #10",
+			"hu-HU": "Hadművelet #10"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Be the first team to achieve 500 eco-sphere rating\n\nPlanet:  Hammerhead\n\nRed Team:   Ayer's Hand\nGreen Team: Musashi\nBlue Team:  Seven Knights\nGrey Team:  Sacred Eights\n\n",
+			"fr-FR": "Objectif: Etre la première équipe à atteindre un taux d'écosphère de 500.\n\nPlanète:  Tête de marteau\n\nEquipe Rouge:   La Main d'Ayer\nEquipe Verte: Musashi\nEquipe Bleue:  Septs Chevaliers\nEquipe Grise:  Les Huits Sacrés\n\n",
+			"de-DE": "Ziel: Das erste Team mit einem Ökosphäre-Ergebnis von 500\n\nPlanet:  Hammerkopf\n\nRotes Team:   Ayers Hand\nGrünes Team: Musashi\nBlaues Team:  Sieben Ritter\nGraues Team:  Heilige Acht\n\n",
+			"it-IT": "Obiettivo : Devi essere la prima squadra a raggiungere 500 punti di valutazione della Ecosfera\n\nPianeta : Incudine\n\nSquadra Rossa : Mano di Ayers\nSquadra Verde : Musashi\nSquadra Blu : I Sette Cavalieri\nSquadra Grigia : I Sacri Otto\n\n",
+			"es-ES": "Objetivo: Ser el primero en alcanzar una calificacion de 500 en ecosferas\n\nPlaneta: Cabeza de martillo\n\nEquipo rojo:  La Mano de Aye\nEquipo verde: Musashi\nEquipo azul:  Siete Caballeros\nEquipo gris:  Los Ocho Sagrados\n\n",
+			"ru-RU": "Задача: Победителем будет тот кто наберет  500 единиц в екосфере\n\nПланета:  Хаммерхед\n\nКрасный Клан: Рука Эйера\nЗеленый Клан: Мусачи\nСиний Клан  : Семь Рыцарей\nСерый Клан  : Проклятая Восьмерка\n\n",
+			"hu-HU": "Cél: Legyél az első csapat, amely eléri az 500-as ökoszféra-értékelést\n\nBolygó: Pörölyfej\n\nVörös csapat: Ayer Keze\nZöld csapat: Muszasi\nKék csapat: Hét Lovag\nSzürke csapat: Szent Nyolcak\n\n"
+		}
+	}
+}

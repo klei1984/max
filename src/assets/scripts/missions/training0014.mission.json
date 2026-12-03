@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE14.TRA",
+	"hash": [
+		"49a8abab703cef9101b6733668d8b0ccb6d67faac02c38a5bf4dc7532960563b"
+	],
+	"title": {
+		"text": {
+			"en-US": "Reloading",
+			"fr-FR": "En Rechargement",
+			"de-DE": "Laden",
+			"it-IT": "Ricaricamento",
+			"es-ES": "Recargas",
+			"ru-RU": "Загрузка",
+			"hu-HU": "Újratöltés"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Reload ammo to all tanks with less than maximum rounds.\n\nNote your Tanks 3, 6, and 7 don't have their full ammo. To find the tanks click on \"Names\" display on the left panel which will display ID numbers of all the units along with their names.\n\nYou can reload them either in the depot or with the supply truck. Load the tanks into the depot.  Select the depot, and click on the \"Activate\" button.  This will display the interior of the depot.  From this menu you can reload the tanks individually, or you can click \"reload all\". Now \"activate all\" and they are back on the field.\n\nThe supply truck will reload any adjacent unit while its materials cargo lasts. Note that filling each unit with ammunition costs one material in either the depot or the supply truck.\n\n",
+			"fr-FR": "Objectif: Réapprovisionner en munitions tous les tanks qui n'ont pas leur pleine capacité de tir.\n\nNotez que vos tanks 3, 6 et 7 ne sont pas pleins en munitions. Pour trouver les tanks, cliquez sur l'affichage \"Noms\" sur le panneau gauche qui affichera les numéros d'identité de toutes les unités le long de leurs noms.\n\nVous pouvez réapprovisionner vos tanks au dépôt ou avec le camion d'approvisionnement. Pour le dépôt, appuyez sur \"Remplir tous\" puis \"Activer tous\" et vos blindés sont de retour sur le terrain.\n\nLe camion d'approvisionnement remplira toutes les unités tant qu'il a encore du stock. Notez que les munitions sont comptabilisées en minerais.\n\n",
+			"de-DE": "Ziel: Alle Panzer in weniger als maximalen Runden mit Munition aufladen.\n\nAnmerkungen: Ihre Panzer 3, 6, und 7 haben keine volle Munition. Um die Panzer zu finden, klicken Sie \nauf die \"Namen\"- Anzeige auf der linken Leiste, was die ID-Nummern Ihrer Einheiten und ihre Namen \nanzeigen wird.\n\nSie können Sie entweder im Depot oder durch einen Versorgungs-Lkw aufladen. Wenn im Depot, wählen \nsie das Depot und wählen Sie den Befehl \"Aktivieren\". Wählen Sie dann \"Alle Aufladen\". Dann \"Alle \nAktivieren\", und sie sind zurück auf dem Feld.\n\nDer Versorgungs-Lkw wird alle nahegelegenen Einheiten aufladen, solange seine Ladung reicht. Beachten \nSie, daß Munitionskosten in Materialien berechnet werden.\n\n",
+			"it-IT": "Obiettivo: Rifornire di munizioni tutti i carri armati che non hanno munizionamento completo\n\nNote: I tuoi carri armati 3, 6 e 7 non hanno un carico di munizioni completo. Per trovare i carri armati \nclicca sul visualizzatore \"Nomi\" sul pannello sinistro che riporta i numeri identificativi di tutte le unità \ninsieme ai loro nomi. Li potrai ricaricare o nel deposito o mediante autocarro rifornimenti. Se scegli il \ndeposito, seleziona il deposito e il comando d'attivazione. Poi premi su \"Ricarica tutto\". Quindi \"Attiva \ntutto\" e i carri armati torneranno in campo. L'autocarro rifornimento ricaricherà ogni unità adiacente \nfinché avrà munizioni a disposizione. Nota che il costo delle munizioni viene conteggiato tra i \nmateriali.\n\n",
+			"es-ES": "Objetivo: Recargar todos los tanques que no tengan plena capacidad de tiro.\n\nObserva que los tanques 3, 6 y 7 no tienen la munición al completo. Para encontrarlos haz clic en \"Nombres\", en el panel de la izquierda, y verás los números y nombres de todas las unidades.\n\nPodrás escoger entre reabastecer las unidades en el taller o con el camión de suministro. Lleva los tanques al taller. Selecciona el taller y haz clic en el botón \"Activar\". Esto mostrará el interior del taller. Desde este menú podrás recargar los tanques individualmente, o a todos a la vez con \"Recarg. todo\".\n\nEl camión de suministro reabastecerá las unidades contiguas mientras tenga material. La recarga de cada unidad consume una unidad de material del taller o del camión.\n\n",
+			"ru-RU": "Цель: Перезарядить все танки .\n\nВаши танки 3,6,7  нуждаются в боеприпасах  . Чтобы найти их выбирите  \"Имя\" на левой панели .\n\nВы можете перезагрузить их или в депо или подвести к ним боеприпасы . Введите танки в депо .  Выберите депо, и нажмите на кнопку \"Активизация\".  Вы войдете внутрь депо .  Там вы можете перезарядить ваши танки по одному , или все сразу . Теперь  активизируйте все танки .\n\nС грузовиками подвозящими боеприпасы разбирайтесь сами .\n\n",
+			"hu-HU": "Cél: Töltsd újra a lőszert minden tankba, amelynek kevesebb a lőszere, mint a maximális mennyiség.\n\nHa megnézed a 3-as, 6-os és 7-es tanknak hiányzik lőszere. Az egységek könnyebb azonosításához kattints a bal oldali panelen a „Nevek” gombra, amely megmutatja az összes egység nevét és azonosítószámát.\n\nA tankokat újratöltheted a depóban vagy az Ellátó Teherautóval. Töltsd be a tankokat a depóba. Válaszd ki a depót, majd kattints az „Aktiválás” gombra. Ekkor megjelenik a depó belső nézete. Ebből a menüből egyenként is újratöltheted a tankokat, vagy rákattinthatsz az „összes újratöltése” opcióra. Ezután válaszd az „összes aktiválása” lehetőséget, hogy visszakerüljenek a csatatérre.\n\nAz Ellátó Teherautó is újratöltheti a szomszédos egységeket a nyersanyagkészlete erejéig. Ne feledd, minden egység újratöltése egy nyersanyagba kerül, akár a depóban, akár az ellátó járművel.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT014",
+	"game_rules": "SC_RT014"
+}

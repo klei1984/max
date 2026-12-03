@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE4.MPS",
+	"hash": [
+		"d4c0610ceb8370f2d16d8d1c412a6b5efa98f3b8f7f7527b60c97fd74d0ed09f"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #4",
+			"fr-FR": "Scénario #4",
+			"de-DE": "Szenario #4",
+			"it-IT": "Scenario #4",
+			"es-ES": "Escenario #4",
+			"ru-RU": "Сценарий #4",
+			"hu-HU": "Hadművelet #4"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the most points by turn 50\n\nPlanet:  Islandia\n\nAll teams play the Crimson Path Clan\n\n",
+			"fr-FR": "Objectif: Posséder le taux de points le plus élevé avant le 50ième tour.\n\nPlanète:  Islandia\n\nToutes les équipes jouent le clan de la Voie de la Colère.\n\n",
+			"de-DE": "Ziel: Nach 50 Runden die meisten Punkte erzielen\n\nPlanet:  Islandia\n\nAlle Teams spielen als Crimson Path Clan\n\n",
+			"it-IT": "Obiettivo : Avere la maggior parte di punti entro il turno 50\n\nPianeta : Islandia\n\nTutte le squadre giocano contro il clan \"Asse\" \n\n",
+			"es-ES": "Objetivo: Tener la mayor puntuación en el turno 50\n\nPlaneta:  Islandia\n\nTodos los equipos juegan para el clan Sendero Carmesí\n\n",
+			"ru-RU": "Задача: Стать лучшим после 50 ходов\n\nПланета:  Исландия\n\nВсе играют за клан Кримсона\n\n",
+			"hu-HU": "Cél: Legyen tiéd a legtöbb pont az 50. kör végére\n\nBolygó: Szigetvilág\n\nMinden csapat a Fényes Ösvény Klánt képviseli\n\n"
+		}
+	}
+}

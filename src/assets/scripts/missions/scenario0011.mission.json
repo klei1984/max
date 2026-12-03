@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE11.SCE",
+	"hash": [
+		"b1d99c48a3f308abd1ed4bded276c5b24e5da0f00300795ed20445f98a182388"
+	],
+	"title": {
+		"text": {
+			"en-US": "The Last Ditch",
+			"fr-FR": "Le Dernier Fossé",
+			"de-DE": "Die letzte Schlucht",
+			"it-IT": "L'Ultima Spiaggia",
+			"es-ES": "La última zanja",
+			"ru-RU": "Последний",
+			"hu-HU": "Az utolsó védvonal"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: An eco-sphere rating of 60 \n\nPlanet:     Hammerhead\nClan:      Ayer's hand\n\nNotes: You have a higher eco-sphere rating. But you are seriously outnumbered. Vicious Musashi tanks are coming in for the kill. If they can be stopped from destroying any of your eco-spheres, victory should follow. Creative use of air transport may help accomplish your task.\n\n",
+			"fr-FR": "Objectif: Avoir un taux d'éco-sphère de 60\n\nPlanète: Tête de Marteau\nClan: La Main d'Ayer\n\nNotes: Vous avez un taux d'éco-sphère plus élevé mais vous êtes confronté à des nombres très supérieurs. Les tanks Musashi sont vicieux et ils déboulent pour vous assassiner. Si vous pouvez les arrêter dans la destruction de vos éco-sphères, vous remporterez la victoire. Une utilisation créative du transport aérien pourrait vous y aider.\n\n",
+			"de-DE": "Ziel: Ein Ökosphärenergebnis von 60\n\nWelt: Hammerkopf\nClan: Ayers Hand\n\nAnmerkungen: Sie haben ein höheres Ökosphärenergebnis. Aber Sie sind ernsthaft in Gefahr. Gemeine \nMusashi Panzer nähern sich. Wenn sie gestoppt werden können, sollte der Sieg folgen. Kreativer Einsatz \nvon Transportflugzeugen könnte hilfreich sein.\n\n",
+			"it-IT": "Obiettivo Un punteggio ecosfera di 60\n\nMondo: Incudine \nClan: Mano di Ayer\n\nNota: Tu disponi di un punteggio ecosfera più alto. Ma sei gravemente inferiore di numero. I terrificanti carri armati Musashi si avvicinano per sterminarti. Se si riuscirà a impedire loro di distruggere le tue ecosfere, potresti conseguire la vittoria. Potrebbe aiutarti l'uso creativo degli aerei da trasporto.\n\n",
+			"es-ES": "Objetivo: Una calificación de 60 en ecosferas\n\nPlaneta:     Cabeza de martillo\n\nClan:      La Mano de Aye\n\nNotas: Posees una calificación superior en ecosferas, pero te sobrepasan en número. Se aproximan feroces tanques Musashi para el golpe final. Si puedes evitar que destruyan tus ecosferas, la victoria será fácil. El uso imaginativo de los transportes aéreos te puede ayudar a conseguirlo.\n\n",
+			"ru-RU": "Цель: Получить после 60 ходов лучшую экосферу \n\nПланета:  Молот-рыба\nКлан: Рука Айера\n\nПримечания: У вас хорошая экосфера . Но у вас мало боевых объектов . Скоро к вам приползут проклятые Мусачи на своих танках . Если они не уничтожат ваши Экосферы то вы победите . Творческое использование авиатранспорта может помочь выполнить ваше задание.\n\n",
+			"hu-HU": "Cél: Érj el 60-as ökoszféra-értéket\n\nBolygó: Pörölyfej\nKlán: Ayer Keze\n\nMegjegyzés: Jelenleg előnyben vagy ökoszféra-érték tekintetében. De a túlerő megsemmisítő. A Muszasi klán vérszomjas tankjai könyörtelenül törnek előre. Ha sikerül megakadályozni, hogy elpusztítsák bármelyik ökoszférádat, van esély a győzelemre. A légi szállítás kreatív használata döntő lehet a túléléshez.\n\n"
+		}
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Campaign",
+	"mission": "SAVE3.CAM",
+	"hash": [
+		"c5fb0253b5116b0b5dc7ab5edc197ff798b6cfc355b961c4ea98864fabc569ad"
+	],
+	"title": {
+		"text": {
+			"en-US": "Element of Import",
+			"fr-FR": "Elément d'Import",
+			"de-DE": "Wichtiges Element",
+			"it-IT": "Elemento Fondamentale",
+			"es-ES": "De importación",
+			"ru-RU": "Импорт элементов",
+			"hu-HU": "Kritikus Nyersanyag"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Capture two material trucks intact in 40 turns\n\nPlanet: Three Rings\nClan: Sacred Eights\n\nNotes: The Ayer's Hand mining complex on Three Rings is known to be extracting rare mineral ores we need for our weapons Research.  Preliminary surveillance has reported 5 trucks in the area, each loaded with the ore.  Capture two of the five trucks.\n\n",
+			"fr-FR": "Objectif: Capturer intactes les 2 camions de réserve en 40 tours\n\nPlanète: Trois Anneaux\nClan: Les Huit Sacrés\n\nNotes: Les résultats de la recherche indiquent que, à notre connaissance, certains minerais trouvés sur Trois Anneaux doivent être minés. L'établissement minier de La Main d'Ayer dans cette zone extrait actuellement le minerai comme sous-produit de son activité normale.\n\nVous devez capturer 2 des 5 camions transportant les minerais. \n\n",
+			"de-DE": "Ziel: Nehmen Sie zwei Material-Lkws innerhalb 40 Runden intakt ein.\n\nPlanet: Drei Ringe\nClan: Heilige Acht\n\nAnmerkungen: Die Forschungsergebnisse zeigen an, daß bestimmte gefundene Materialien unseres \nWissens nach nur auf Drei Ringen abgebaut werden müssen.\nDie Bergwerke von Ayer's Hand in dieser Gegend fördern das Erz als Nebenprodukt ihrer normalen \nAktivität.\nSie müssen zwei der fünf Lkws, in denen sich zur Zeit das Material befindet, einnehmen.\n\n",
+			"it-IT": "Obiettivo: Catturare intatti tutti e cinque degli autocarri carichi di materiali.\n\nPianeta: Tre Anelli\nClan: I sacri Otto\n\nNote: I risultati delle ricerche indicano che sono stati trovati certi minerali; da quanto ne sappiamo questi possono essere estratti solo sui Tre Anelli. L'estrazione di minerali dalla miniera della Mano di Ayer presente nella zona è solo un'attività collaterale del clan.\n\nTu devi catturare tutti e cinque degli autocarri che trasportano i  materiali. Non è tollerabile neanche la distruzione di un autocarro. Abbiamo bisogno di tutti e cinque carichi intatti.\n\n",
+			"es-ES": "Somos el Consejo Secreto para la Libertad, una organización de M.A.X. Los comandantes desean que la \nhumanidad sea miembro de pleno derecho de la Concordia. A medida que los miembros de la Concordia se \nhan hecho decadentes, han ido dejando los cargos analíticos y de responsabilidad en manos humanas. Por \nlo menos estamos en posición de actuar. Desgraciadamente, sólo cuatro clanes apoyan nuestros esfuerzos: \nSendero Carmesí, Musashi, Los Ocho Sagrados y Von Griffin. Los otros cuatro clanes prefieren seguir \nsometiéndose a la voluntad de los maestros de la Concordia.\n\nMientras la Concordia sea capaz de destruir las grandes naves que contienen la mayor parte de nuestra \npoblación y todas nuestras instalaciones principales de fabricación, tendrán rehenes a los que no podemos \nponer en peligro. Durante siglos hemos buscado la forma de sobreguardar las grandes naves. Por fin, \ncreemos que hemos encontrado la forma de proporcionarles, por lo menos, la oportunidad de luchar.\n\nEl Consejo ha recibido informes secretos según los cuales hay antiguos artefactos desconocidos a la \nConcordia en varios planetas cuya supremacía se disputa. Si conseguimos este conocimiento tendremos la \nherramienta que nos permitirá proteger las grandes naves y negociar con la Concordia desde una posición de fuerza.\n\n",
+			"ru-RU": "Цель: Захватите два важных груза за 40 ходов \n\nПланета: Три Кольца\nКлан: Восемь Проклятых\n\nПримечания: Сканирование поверхности обнаружило что эта планета богата минералами которые присутствуют из известных планет только на этой . На этой планете есть также другой клан который уже обосновался на этой планете .\n\n",
+			"hu-HU": "Cél: Foglalj el két ellátó teherautó épségben 40 körön belül\n\nBolygó: Három Gyűrű\nKlán: Szent Nyolcak\n\nMegjegyzések: Az Ayer Keze bányászati komplexuma a Három Gyűrű nevű bolygón ritka ásványokat termel ki, amelyek létfontosságúak fegyverfejlesztési kutatásainkhoz. Az előzetes felderítés öt teherautót észlelt a körzetben, mindegyik tele értékes ércszállítmánnyal. Szerezz meg legalább kettőt az ötből, sértetlen állapotban.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WC003"
+}

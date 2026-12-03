@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE19.SCE",
+	"hash": [
+		"a223762f13ced61a5cd325bab4d72da5ffcb8d26c145042f2e9579a660ed3390"
+	],
+	"title": {
+		"text": {
+			"en-US": "To The Death",
+			"fr-FR": "A mort",
+			"de-DE": "Zu den Toten",
+			"it-IT": "Fino alla Morte",
+			"es-ES": "A muerte",
+			"ru-RU": "К Смерти",
+			"hu-HU": "Mindhalálig"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Be the first combatant on the world to have an eco-rating of 120\n\nWorld: Peak-a-Boo\nClan: Crimson Path\n\nNotes: The final battle against both The Chosen and Ayer's Hand is at hand. On this world, control of ships and aircraft is essential.\n\n",
+			"fr-FR": "Objectif: Soyez le premier combattant du monde à posséder un taux éco-sphère égal à 120\n\nPlanète: Coucou\nClan: Voie de Colère\n\nNotes: La bataille finale contre Les Elus et La Main d'Ayer est proche. Dans ce monde, le contrôle de la marine et de l'aviation est essentiel.\n\n",
+			"de-DE": "Ziel: Der erste Kämpfer auf der Welt mit einem Ökosphärenergebnis von 120 zu sein.\n\nWelt: Versteckspiel\nClan: Crimson Weg\n\nAnmerkungen: Die End-Schlacht gegen beide, die Auserwählten und Ayers Hand steht bevor. Auf dieser \nWelt ist die Kontrolle über Schiffe und Flugzeuge unerläßlich.\n\n",
+			"it-IT": "Obiettivo: Essere l'unico combattente del mondo ad avere un eco-punteggio. \n\nMondo: Mira \nClan: Sentiero Scarlatto\n\nNote: Lo scontro finale contro i Prescelti e la Mano di Ayer è vicino. Su questo mondo, è essenziale il controllo delle navi e degli aerei.\n\n",
+			"es-ES": "Objetivo: Ser el primer combatiente en tener una puntuación de 120 en ecosferas \n\nPlaneta: Veo, veo\n\nClan: Sendero Carmesí\n\nNotas: La batalla final contra Los Elegidos y La Mano de Aye está al la mano. En este mundo es esencial el control de los buques y aviones.\n\n",
+			"ru-RU": "Цель: Станьте первым кто наберет 120 единиц экосферы \n\nМир: Пик-a-Бу\nКлан: Путь Кримсона\n\nПримечания: Вы будете биться против двух кланов . В этом мире, корабли и авиация бесполезна.\n\n",
+			"hu-HU": "Cél: Legyél te az első harcoló fél ezen a világon, aki eléri a 120-as ökoszféra-értéket\n\nBolygó: Kukucs-Csúcs\nKlán: Fényes Ösvény\n\nMegjegyzés: A végső csata elérkezett a Kiválasztottak és Ayer Keze ellen. Ezen a világon a légtér és a nyílt tengerek fölötti uralom dönt mindenről.\n\n"
+		}
+	}
+}

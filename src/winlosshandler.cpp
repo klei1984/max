@@ -31,7 +31,7 @@ bool WinLossHandler::LoadScript(const Mission& mission) {
     bool result;
 
     if (m_interpreter) {
-        m_script.clear();
+        m_script = INVALID_ID;
         Scripter::DestroyContext(m_interpreter);
     }
 
@@ -40,12 +40,7 @@ bool WinLossHandler::LoadScript(const Mission& mission) {
     if (m_interpreter) {
         (void)Scripter::SetTimeBudget(m_interpreter);
 
-        if (mission.HasWinLossConditions()) {
-            m_script = mission.GetWinLossConditions();
-
-        } else {
-            m_script = Scripter::LoadDefaultWinLossConditions();
-        }
+        m_script = mission.HasWinLossConditions() ? mission.GetWinLossConditions() : SC_L0002;
 
         result = true;
 

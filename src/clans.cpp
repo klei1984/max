@@ -42,11 +42,12 @@ static inline std::string Clans_GetText(const ClanTextBlock& text, const std::st
 }
 
 void from_json(const json& j, ClanScriptBlock& m) {
-    j.get_to(m.script);
     std::string error;
 
-    if (!Scripter::TestScript(m.script, &error)) {
-        throw std::runtime_error((std::string("LUA script syntax error: ") + error).c_str());
+    m.script = Scripter::FindScript(j.get<std::string>(), &error);
+
+    if (m.script == INVALID_ID) {
+        throw std::runtime_error(error);
     }
 }
 
@@ -167,7 +168,9 @@ void from_json(const json& j, ClanObject& m) {
         throw std::runtime_error("No default language in text block");
     }
 
-    j.at("loadout_rules").get_to(m.loadout_rules);
+    if (j.contains("loadout_rules")) {
+        j.at("loadout_rules").get_to(m.loadout_rules);
+    }
 
     const auto& advantages = j.at("advantages");
 
@@ -220,22 +223,7 @@ Clans::KeyIterator Clans::KeyRange::begin() const { return KeyIterator(m_map->be
 
 Clans::KeyIterator Clans::KeyRange::end() const { return KeyIterator(m_map->end()); }
 
-[[nodiscard]] std::string Clans::LoadSchema() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_SCHEC);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_SCHEC);
-
-    SDL_assert(file_size && file_base);
-
-    for (size_t i = 0; i < file_size; ++i) {
-        file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-    }
-
-    std::string schema(reinterpret_cast<const char*>(file_base), file_size);
-
-    delete[] file_base;
-
-    return schema;
-}
+[[nodiscard]] std::string Clans::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEC); }
 
 [[nodiscard]] bool Clans::LoadScript(const std::string& script) {
     bool result{false};
@@ -281,23 +269,9 @@ Clans::KeyIterator Clans::KeyRange::end() const { return KeyIterator(m_map->end(
 }
 
 [[nodiscard]] bool Clans::LoadResource() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_CLANS);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_CLANS);
-    bool result{false};
+    const std::string contents = ResourceManager_ReadEncodedResource(SC_CLANS);
 
-    if (file_size && file_base) {
-        for (size_t i = 0; i < file_size; ++i) {
-            file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-        }
-
-        std::string contents(reinterpret_cast<const char*>(file_base), file_size);
-
-        result = LoadScript(contents);
-
-        delete[] file_base;
-    }
-
-    return result;
+    return !contents.empty() && LoadScript(contents);
 }
 
 void Clans::SetLanguage(const std::string& language) { m_language = language; }
@@ -306,14 +280,14 @@ void Clans::SetLanguage(const std::string& language) { m_language = language; }
     if (m_clans) {
         auto it = m_clans->find(clan_id);
         if (it != m_clans->end()) {
-            return !it->second.loadout_rules.script.empty();
+            return it->second.loadout_rules.script != INVALID_ID;
         }
     }
 
     return false;
 }
 
-[[nodiscard]] std::string Clans::GetLoadoutRules(const std::string& clan_id) const {
+[[nodiscard]] ResourceID Clans::GetLoadoutRules(const std::string& clan_id) const {
     if (m_clans) {
         auto it = m_clans->find(clan_id);
         if (it != m_clans->end()) {
@@ -321,7 +295,7 @@ void Clans::SetLanguage(const std::string& language) { m_language = language; }
         }
     }
 
-    return std::string();
+    return INVALID_ID;
 }
 
 [[nodiscard]] int32_t Clans::GetCredits(const std::string& clan_id) const {

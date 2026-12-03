@@ -30,6 +30,7 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "rpk/rpk_encoding.hpp"
 #include "scripter.hpp"
 #include "sha2.h"
 
@@ -56,7 +57,7 @@ struct TextBlock {
 };
 
 struct ScriptBlock {
-    std::string script;
+    ResourceID script;
 };
 
 struct StoryBlock {
@@ -333,11 +334,12 @@ void from_json(const json& j, TextBlock& m) {
 }
 
 void from_json(const json& j, ScriptBlock& m) {
-    j.get_to(m.script);
     std::string error;
 
-    if (!Scripter::TestScript(m.script, &error)) {
-        throw std::runtime_error((std::string("LUA script syntax error: ") + error).c_str());
+    m.script = Scripter::FindScript(j.get<std::string>(), &error);
+
+    if (m.script == INVALID_ID) {
+        throw std::runtime_error(error);
     }
 }
 
@@ -502,8 +504,8 @@ bool Mission::GetDefeatInfo(Story& story) const {
 
 bool Mission::HasWinLossConditions() const { return m_mission->winloss_conditions.has_value(); }
 
-std::string Mission::GetWinLossConditions() const {
-    return (m_mission->winloss_conditions.has_value()) ? m_mission->winloss_conditions.value().script : "return false";
+ResourceID Mission::GetWinLossConditions() const {
+    return (m_mission->winloss_conditions.has_value()) ? m_mission->winloss_conditions.value().script : INVALID_ID;
 }
 
 bool Mission::HasGameRules() const { return m_mission->game_rules.has_value(); }
@@ -511,38 +513,18 @@ bool Mission::HasGameRules() const { return m_mission->game_rules.has_value(); }
 std::string Mission::GetScript() const { return m_mission->script; }
 
 std::unique_ptr<std::vector<uint8_t>> Mission::GetBinaryScript() const {
-    auto buffer = std::make_unique<std::vector<uint8_t>>(m_mission->script.size());
+    auto buffer = std::make_unique<std::vector<uint8_t>>(m_mission->script.begin(), m_mission->script.end());
 
-    if (buffer) {
-        for (size_t i = 0; i < buffer->size(); ++i) {
-            (*buffer)[i] =
-                m_mission->script[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-        }
-    }
+    Rpk::Encode(buffer->data(), buffer->size());
 
     return buffer;
 }
 
-std::string Mission::GetGameRules() const {
-    return (m_mission->game_rules.has_value()) ? m_mission->game_rules.value().script : "return false";
+ResourceID Mission::GetGameRules() const {
+    return (m_mission->game_rules.has_value()) ? m_mission->game_rules.value().script : INVALID_ID;
 }
 
-std::string Mission::LoadSchema() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_SCHEM);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_SCHEM);
-
-    SDL_assert(file_size && file_base);
-
-    for (size_t i = 0; i < file_size; ++i) {
-        file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-    }
-
-    std::string script(reinterpret_cast<const char*>(file_base), file_size);
-
-    delete[] file_base;
-
-    return script;
-}
+std::string Mission::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEM); }
 
 bool Mission::LoadBuffer(const std::string& script) {
     bool result{false};
@@ -574,9 +556,7 @@ bool Mission::LoadBuffer(const std::string& script) {
 [[nodiscard]] bool Mission::LoadBinaryBuffer(const std::vector<uint8_t>& script) {
     auto decoded_script = script;
 
-    for (size_t i = 0; i < decoded_script.size(); ++i) {
-        decoded_script[i] = decoded_script[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-    }
+    Rpk::Decode(decoded_script.data(), decoded_script.size());
 
     std::string jscript(decoded_script.begin(), decoded_script.end());
 

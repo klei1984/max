@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE11.MPS",
+	"hash": [
+		"77465bebe8cefdb3329c802fa55ac42ce531a99a201d20adce84c0db29446955"
+	],
+	"title": {
+		"text": {
+			"en-US": "Scenario #11",
+			"fr-FR": "Scénario #11",
+			"de-DE": "Szenario #11",
+			"it-IT": "Scenario #11",
+			"es-ES": "Escenario #11",
+			"ru-RU": "Сценарий #11",
+			"hu-HU": "Hadművelet #11"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest rating after 200 turns.\n\nPlanet:  Peak-a-boo\n\nRed team:   The Chosen\nGreen Team: Crimson Path\nBlue team:  The Chosen\nGrey Team:  Crimson Path\n\n",
+			"fr-FR": "Objectif: Posséder le taux de points le plus élevé avant le 200ième tour.\n\nPlanète:  Coucou\n\nEquipe Rouge:   Les Elus\nEquipe Verte: Voie de Colère\nEquipe Bleue:  Les Elus\nEquipe Grise:  Voie de Colère\n\n\n",
+			"de-DE": "Ziel: Nach 200 Runden die meisten Punkte erzielen\n\nPlanet:  Versteckspiel\n\nRotes Team:   die Auserwählte\nGrünes Team: Crimson Weg\nBlaues Team:  die Auserwählte\nGraues Team:  Crimson Weg\n\n",
+			"it-IT": "Obiettivo : Avere la maggior parte di punti entro il turno 200\n\nPianeta : Mira\n\nSquadra Rossa : I Prescelti\nSquadra Verde : Asse\nSquadra Blu : I Prescelti\nSquadra Grigia : Asse \n\n",
+			"es-ES": "Objetivo: Tener la calificación más alta al cabo de 200 turnos.\n\nPlaneta: Veo, veo\n\nEquipo rojo:  Los Elegidos\nEquipo verde: Sendero Carmesí\nEquipo azul:  Los Elegidos\nEquipo gris:  Sendero Carmesí\n\n",
+			"ru-RU": "Задача: Быть лучшим через 200 ходов .\n\nПланета :  Пик-а-бу\n\nКрасный Клан: Избранные\nЗеленый Клан: Путь Кримсона\nСиний Клан  : Избранные\nСерый Клан  : Путь Кримсона\n\n",
+			"hu-HU": "Cél: A legmagasabb értékelés elérése a 200. kör végére.\n\nBolygó: Kukucs-Csúcs\n\nVörös csapat: A Kiválasztottak\nZöld csapat: Fényes Ösvény\nKék csapat: A Kiválasztottak\nSzürke csapat: Fényes Ösvény\n\n"
+		}
+	}
+}

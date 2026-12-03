@@ -1,0 +1,168 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Clans File Schema",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"clans"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"clans": {
+			"type": "object",
+			"minProperties": 1,
+			"additionalProperties": {
+				"type": "object",
+				"required": [
+					"name",
+					"description",
+					"logo",
+					"advantages"
+				],
+				"properties": {
+					"name": {
+						"$ref": "#/definitions/localized_text"
+					},
+					"description": {
+						"$ref": "#/definitions/localized_text"
+					},
+					"logo": {
+						"$ref": "#/definitions/media"
+					},
+					"advantages": {
+						"type": "object",
+						"required": [
+							"credits",
+							"attributes"
+						],
+						"properties": {
+							"credits": {
+								"type": "integer"
+							},
+							"attributes": {
+								"type": "object",
+								"additionalProperties": {
+									"type": "object",
+									"properties": {
+										"Turns to build": {
+											"type": "integer"
+										},
+										"Hit points": {
+											"type": "integer"
+										},
+										"Armor rating": {
+											"type": "integer"
+										},
+										"Attack rating": {
+											"type": "integer"
+										},
+										"Move and fire": {
+											"type": "integer"
+										},
+										"Movement points": {
+											"type": "integer"
+										},
+										"Attack range": {
+											"type": "integer"
+										},
+										"Shots per turn": {
+											"type": "integer"
+										},
+										"Scan range": {
+											"type": "integer"
+										},
+										"Storage capacity": {
+											"type": "integer"
+										},
+										"Ammunition": {
+											"type": "integer"
+										},
+										"Blast radius": {
+											"type": "integer"
+										},
+										"Experience": {
+											"type": "integer"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						},
+						"additionalProperties": false
+					},
+					"loadout_rules": {
+						"$ref": "#/definitions/script_resource"
+					}
+				},
+				"additionalProperties": false
+			}
+		}
+	},
+	"additionalProperties": false,
+	"definitions": {
+		"localized_text": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-z]{2,3}(-[A-Z]{2})?$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"media": {
+			"type": "object",
+			"properties": {
+				"copyright": {
+					"type": "string"
+				},
+				"license": {
+					"type": "string"
+				},
+				"resource": {
+					"type": "object",
+					"properties": {
+						"id": {
+							"type": "string"
+						},
+						"file": {
+							"type": "string"
+						}
+					},
+					"anyOf": [
+						{
+							"required": [
+								"id"
+							]
+						},
+						{
+							"required": [
+								"file"
+							]
+						}
+					]
+				}
+			},
+			"required": [
+				"resource"
+			]
+		},
+		"script_resource": {
+			"type": "string",
+			"pattern": "^[A-Z0-9_]{1,8}$"
+		}
+	}
+}

@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE17.SCE",
+	"hash": [
+		"659fe1ab6d696a5dacaf4572d5180158e1707965045a82c5a40f9fe13668cbbd"
+	],
+	"title": {
+		"text": {
+			"en-US": "The King Must Die",
+			"fr-FR": "Le roi doit mourir",
+			"de-DE": "Der König muß sterben",
+			"it-IT": "Il Re deve Morire",
+			"es-ES": "El Rey debe morir",
+			"ru-RU": "Король умрет !",
+			"hu-HU": "Az Uralkodónak Pusztulnia Kell"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest eco-sphere rating by the end of turn 20\n\nPlanet: Bottleneck\nClan: Musashi\n\nNotes: The Seven Knights have been established longer on the planet. He has many fixed defenses and a small mobile force. You have a much larger mobile force. You must destroy the foe's eco-sphere to that you can establish dominance of the planet.\n\n",
+			"fr-FR": "Objectif: Avoir le taux d'éco-sphère le plus élevé à la fin du 20ème tour.\n\nPlanète: Goulot d'Etranglement\nClan: Musashi\n\nNotes: Les Sept Chevaliers sont établis depuis plus longtemps que les autres sur la planète. Ce clan a de nombreuses défenses fixes et une petite force mobile. La vôtre est beaucoup plus grande. Vous devez détruire l'éco-sphère de l'adversaire afin d'établir votre domination sur la planète.\n\n",
+			"de-DE": "Ziel: Nach 20 Runden das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Engpaß\nClan: Musashi\n\nAnmerkungen: Die Sieben Ritter sind schon länger auf diesem Planeten. Sie haben viele feste \nVerteidigungen und eine kleine mobile Armee. Sie haben eine viel größere mobile Armee. Sie müssen die \nfeindliche Sphäre zerstören, um den Planeten zu dominieren.\n\n",
+			"it-IT": "Obiettivo: Raggiungere il più alto punteggio ecosfera entro la fine del 20  turno \n\nPianeta: Grave Ostacolo \nClan: I Sette Cavalieri\n\nNote: Il Clan dei Sette Cavalieri si è stabilito da più tempo di te sul pianeta. Il clan dispone di molte difese\nfisse e di una piccola forza mobile. La tua forza mobile è molto più ampia. Ora devi distruggere l'ecosfera \ndel nemico per stabilire la tua supremazia sul pianeta.\n\n",
+			"es-ES": "Objetivo: Tener la máxima puntuación en ecosferas al final del turno 20\n\nPlaneta: Cuello de botella\n\nClan: Musashi\n\nNotas: Hace ya tiempo que los Siete Caballeros están establecidos en el planeta. Tiene muchas defensas fijas y una pequeña fuerza móvil. Tu fuerza móvil es mucho mayor. Deberás destruir la ecosfera enemiga para poder dominar el planeta.\n\n",
+			"ru-RU": "Цель: Получить после 20 ходов лучшую экосферу \n\nПланета: Горлышко \nКлан : Мусачи\n\nПримечания: Семь Рыцарей появились здесь раньше чем вы. Он здесьзакрепились и понаделали себе техники . У вас все равно больше техники . Вы должны уничтожить Экосферу противника.\n\n",
+			"hu-HU": "Cél: Legyen a tiéd a legmagasabb ökoszféra-érték a 20. kör végére\n\nBolygó: Szűk Átkelő\nKlán: Muszasi\n\nMegjegyzés: A Hét Lovag régóta berendezkedett ezen a bolygón. Sok állandó védelmi létesítménye van, valamint egy kisebb mozgó egységekből álló hadereje. A te sereged jóval nagyobb, de kizárólag mozgó egységekből áll. Meg kell semmisítened az ellenség ökoszféráját, hogy átvehesd a bolygó feletti uralmat.\n\n"
+		}
+	}
+}

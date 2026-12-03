@@ -1,0 +1,91 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "subtitle_schema.json",
+	"title": "M.A.X. Subtitle Schema",
+	"description": "Schema for M.A.X. video subtitle files with multi-language support",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"subtitle"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"description": "Reference to this schema file"
+		},
+		"author": {
+			"type": "object",
+			"description": "Author attribution per language",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"copyright": {
+			"type": "object",
+			"description": "Copyright notice per language",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"license": {
+			"type": "object",
+			"description": "License information per language",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"subtitle": {
+			"type": "object",
+			"description": "Container for language-specific subtitle tracks",
+			"minProperties": 1,
+			"additionalProperties": {
+				"type": "array",
+				"description": "Array of caption entries for a specific language",
+				"items": {
+					"type": "object",
+					"description": "A single caption entry with timing and text",
+					"required": [
+						"start",
+						"end",
+						"caption"
+					],
+					"properties": {
+						"start": {
+							"type": "integer",
+							"description": "Start frame index (0-based)",
+							"minimum": 0
+						},
+						"end": {
+							"type": "integer",
+							"description": "End frame index (exclusive, must be > start)",
+							"minimum": 1
+						},
+						"caption": {
+							"type": "string",
+							"description": "Subtitle text to display",
+							"minLength": 1
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"propertyNames": {
+				"pattern": "^[a-z]{2}-[A-Z]{2}$",
+				"description": "Language tags must be in format like 'en-US', 'de-DE'"
+			}
+		}
+	},
+	"additionalProperties": false
+}

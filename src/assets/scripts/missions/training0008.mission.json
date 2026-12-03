@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE8.TRA",
+	"hash": [
+		"dbea01e3013b81bacafa1c834b2b26b05fc8cc225b4d88f2687812eb488e7c11"
+	],
+	"title": {
+		"text": {
+			"en-US": "Mining for Gold",
+			"fr-FR": "Extraction pour l'or",
+			"de-DE": "Goldsuche",
+			"it-IT": "Estrazione dell'oro",
+			"es-ES": "Búsqueda de oro",
+			"ru-RU": "Добыча золота",
+			"hu-HU": "Aranybányászat"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Store gold in storage\n\nMove your surveyor around your complex until you locate gold deposits.  Use your constructor to build a mine positioned above the spot with gold.  Have your engineers build a gold vault, a new power generator, and connectors that connect all the new structures to the rest.\n\nUse your tanks and scouts to defend your construction site. Mission ends when your new mining station transfers at least 1 unit of unrefined gold into storage vault.\n\n",
+			"fr-FR": "Objectif: Stocker de l'or\n\nDéplacez votre sondeur autour de votre complexe afin de localiser des gisements d'or. Utilisez votre constructeur pour construire une Exploitation Minière placée au-dessus du gisement. Faites construire par vos engins du génie un coffre pour l'or, une nouvelle centrale d'énergie et des connecteurs pour raccorder toutes les nouvelles structure au reste.\n\nUtilisez vos tanks et vos éclaireurs pour défendre votre chantier de construction. La mission s'arrête quand votre nouvelle exploitation minière est capable de transférer au moins 1 unité d'or brut au stockage.\n\n",
+			"de-DE": "Ziel: Lagern Sie Gold.\n\nAnmerkungen: Bewegen Sie Ihren Gutachter solange umher, bis Sie eine Goldader entdecken. Bauen Sie \nmit Ihrem Konstrukteur eine Mine über der Goldader. Bauen Sie mit Ihren Pionierfahrzeugen einen \nGoldtresor, eine neue Energie-Station und Koppelungen, die alle neuen Strukturen an die restlichen \nanschließen.\n\nBenutzen Sie Ihre Panzer und Späher, um den Gebäudekomplex zu verteidigen. Die Mission endet, wenn \nIhr neues Bergwerk mindestens eine Einheit unraffiniertes Gold in das Lager tranferiert.\n\n",
+			"it-IT": "Obiettivo: Immagazzinare l'oro nei depositi \n \nNote: Esplora la zona attorno al tuo complesso spostando i ricognitori finché non avrai individuato \ngiacimenti d'oro. Usa il costruttore per costruire una  miniera proprio sopra il giacimento. Dai tuoi \ningegneri fa' costruire un caveau dell'oro, una nuova centrale elettrica e i connettori per collegare tutte le \nnuove strutture al resto. Utilizza i carri armati e gli scout per difendere il tuo cantiere. La missione termina \nquando la tua nuova stazione mineraria avrà trasferito almeno 1 unità di oro grezzo nel magazzino.\n\n",
+			"es-ES": "Objetivo: Conservar oro en el almacén\n\nDesplase el rastreador por el complejo hasta encontrar yacimientos de oro. Use el constructor para colocar una mina sobre el lugar que tenga oro. Haz que tus ingenieros construyan un depósito de oro, un nuevo generador eléctrico, y conectores que conecten las nuevas estructuras a las demás.\n\nUse los tanques y los exploradores para defender el lugar de la construcción. La misión termina cuando tu nueva estación minera transfiere por lo menos una unidad de oro sin refinar al depósito.\n\n",
+			"ru-RU": "Цель: Поместите Золото в хранилище \n\nПеремещайте вашего инспектора вдоль комплекса пока вы не найдете запасы золота .  Используйте вашего конструктора, чтобы построить шахту рядом с этим местом .  Пусть тогда ваши инженеры строят хранилище золота , новый генератор энергии и соедининия .\n\nИспользуйте ваши танки и скаута , чтобы защитить вашу строительную площадку. Миссия заканчивается, когда ваша новая шахта станция передаст по крайней мере 1 единицу  неочищенного золота в хранилище .\n\n",
+			"hu-HU": "Cél: Arany elraktározása\n\nMozgasd a Felderítőt a komplexumod körül, amíg aranylelőhelyet nem találsz. Használd az Építőjárművet, hogy bányát építs az aranylelőhely fölé. A mérnökjárművek segítségével építtess egy Aranytárolót, egy új Generátort, valamint összekötőket, amelyek összekötik az új építményeket a meglévő rendszerrel.\n\nHasználd a Tankokat és Felderítőket az építkezési terület védelmére. A küldetés akkor ér véget, amikor az új bányászállomás legalább 1 egység finomítatlan aranyat juttat a raktárba.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT008",
+	"game_rules": "SC_RT008"
+}

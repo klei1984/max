@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE3.TRA",
+	"hash": [
+		"09f2722bf6b01c7b5f3e2be43ce9affeb232e18621df662c6d789c15f2ef6f9d"
+	],
+	"title": {
+		"text": {
+			"en-US": "Power & Construction",
+			"fr-FR": "Energie & Construction",
+			"de-DE": "Energie & Konstruktion",
+			"it-IT": "Energia & Costruzioni",
+			"es-ES": "Energía y construcción",
+			"ru-RU": "Энергия & Постройки",
+			"hu-HU": "Energiaellátás és Gyártás"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Build a power generator to operate the Light Vehicle Plant, then build 3 Scouts.  Construct a Heavy Vehicle Plant.\n\nUse your engineer to build a Power Generator.  Be sure it's connected. Once complete, use your Light Vehicle Plant to build 3 Scouts. Meanwhile, use your constructor to build a Heavy Vehicle Plant.\n\n",
+			"fr-FR": "Objectif: Construire un générateur d'énergie pour faire fonctionner l'Usine de Véhicules Légers puis construire 3 Eclaireurs. Construire une Usine de Véhicules Lourds.\n\nUtilisez votre Engin du Génie pour construire un Générateur d'Energie. Vérifiez qu'il est connecté. Une fois cela fait, utilisez votre Usine de Véhicules Légers pour construire 3 Eclaireurs. Dans le même temps, utilisez votre Constructeur pour bâtir une Usine de Véhicules Lourds.\n\n",
+			"de-DE": "Ziel: Bauen Sie einen Energie-Generator, um die Leicht-Fahrzeug-Fabrik zu betreiben, dann bauen Sie drei Späher. Bauen sie eine Schwer-Fahrzeug-Fabrik.\n\nBenutzen Sie Ihr Pionier-Fahrzeug, um einen Energie-Generator zu bauen. Achten Sie darauf, daß er angeschlossen ist. Wenn fertiggestellt, benutzen Sie Ihre Leicht-Fahrzeug-Fabrik, um 3 Späher zu bauen. Unterdessen benutzen Sie Ihren Konstrukteur, um eine Schwer-Fahrzeug-Fabrik zu bauen.\n\n",
+			"it-IT": "Energia e Costruzione Veicoli\n\nObiettivo della missione: Costruire un generatore d'energia per far funzionare l'impianto di Veicoli \nLeggeri quindi costruire 3 Scout.  Costruire un impianto di Veicoli Pesanti.Utilizza il tuo ingegnere per \ncostruire un Generatore d'energia. Assicurati che sia collegato. Una volta completato, utilizza il tuo \nimpianto di \"Veicoli Leggeri per costruire 3 Scout. Intanto, utilizza il tuo costruttore per edificare un impianto di Veicoli Pesanti\n\n",
+			"es-ES": "Objetivo: Construir un generador para la fábrica de vehículos ligeros y hacer tres exploradores. Construir una fábrica de vehículos pesados.\n\nConstruya un generador con el ingeniero y conéctalo. Usa la fábrica de vehículos ligeros para construir tres exploradores, y el constructor para hacer una fábrica de vehículos pesados.\n\n",
+			"ru-RU": "Цель: Постройте генератор энергии , чтобы обслуживать Завод Легких Машин , затем постройте  3 Разведчиков.  Постройте Завод Тяжелых Машин.\n\nИспользуйте вашего инженера, чтобы построить Генератор Энергии .  Убедитесь, что энергия идет куда надо . Теперь постройте еще три скаута . Тем временем, используйте вашего конструктора,для постройки  Завода Тяжелых  Машин.\n\n",
+			"hu-HU": "Cél: Építs egy Generátort a Könnyűjármű-üzem működtetéséhez, majd építs 3 Felderítőt. Ezután építs egy Nehézjármű-üzemet.\n\nHasználd a Mérnökjárművedet egy Generátor megépítéséhez. Győződj meg róla, hogy csatlakoztatva van. Miután elkészült, használd a Könnyűjármű-üzemet 3 Felderítő megépítésére. Eközben a Építőjárműveddel építs egy Nehézjármű-üzemet.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT003",
+	"game_rules": "SC_RT003"
+}

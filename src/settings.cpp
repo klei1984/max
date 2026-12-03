@@ -170,22 +170,7 @@ Settings::Settings()
 
 Settings::~Settings() { (void)Save(); }
 
-[[nodiscard]] std::string Settings::LoadSchema() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_SCHES);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_SCHES);
-
-    SDL_assert(file_size && file_base);
-
-    for (size_t i = 0; i < file_size; ++i) {
-        file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-    }
-
-    std::string schema(reinterpret_cast<const char*>(file_base), file_size);
-
-    delete[] file_base;
-
-    return schema;
-}
+[[nodiscard]] std::string Settings::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHES); }
 
 static bool Settings_IsDefinedKey(const std::vector<std::pair<std::string, Settings::SettingDefinition>>& definitions,
                                   const std::string& key) {

@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE6.SCE",
+	"hash": [
+		"e11c5dd4f456c3c9f8ed1f657b4c530bafba3cc34e21842b0aa3728d3b58c377"
+	],
+	"title": {
+		"text": {
+			"en-US": "Stuck in the Middle",
+			"fr-FR": "Bloqué au Milieu",
+			"de-DE": "In der Mitte festgefahren",
+			"it-IT": "Di nuovo nella Morsa",
+			"es-ES": "Pillado en medio",
+			"ru-RU": "Дырка в середине",
+			"hu-HU": "Két tűz között"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: The first combatant to gain an eco-sphere rating of 50 wins.\n\nPlanet: Iron Cross\nClan: Axis\n\nNotes: You have a large force without scouting components or defensive works. You have a complete set of factories but they have been cut off from power. You have no engineers and one Constructor. You also have several eco-spheres scattered over a large continent. Two opponents with seriously upgraded weaponry have landed on opposite sides of  the world map from each other. Each apparently wants your section of the planet. You are in the middle.  You must hold off the invaders until your constructor can get a Power Station working and you can get reinforcements made.\n\n",
+			"fr-FR": "Objectif: Le premier combattant qui obtient un taux d'éco-sphère de 50 gagne.\n\nPlanète: Croix de fer\nClan: Les Axes\n\nNotes: Vous disposez d'une force importante dépourvue d'éléments éclaireurs et d'ouvrages défensifs. Vous avez un ensemble complet d'usines mais elles ont été débranchées de l'énergie. Vous n'avez pas d'engin du génie et un seul constructeur. Vous avez par ailleurs plusieurs éco-sphères réparties sur un vaste continent. Deux adversaires avec des armements très modernes ont été largués en des points opposés de la carte du monde. Chacun semble vouloir conquérir votre section de la planète. Vous êtes au milieu. Vous devez retenir les envahisseurs jusqu'à ce que votre constructeur réussisse à faire fonctionner une centrale d'énergie et que vous puissiez fabriquer des renforts.\n\n\n",
+			"de-DE": "Ziel: Als erster Kämpfer ein Ökosphärenergebnis von 50 zu erreichen.\n\nPlanet: Eisenkreuz\nClan: Axis\n\nAnmerkungen: Sie haben eine große Armee ohne Späher oder Verteidigung. Sie haben einen kompletten \nSatz Fabriken, aber sie sind nicht an Energie angeschlossen. Sie haben keine Pionierfahrzeuge und nur \neinen Konstrukteur. Sie haben auch mehrere Ökosphären über dem Kontinent verteilt. Zwei Gegner mit \nernsthaft aufgerüsteten Waffen sind an entgegengesetzten Enden der Weltkarte gelandet. Jeder will \noffensichtlich Ihren Teil des Planeten. Sie sind in der Mitte. \n\nSie müssen die Eindringlinge aufhalten, bis Ihr Konstrukteur eine Energie-Station betriebsfähig macht und\nSie Verstärkungen durchführen können.\n\n\n",
+			"it-IT": "Obiettivo: Vince chi raggiungerà per primo un punteggio ecosfera di 50. \n\nPianeta: Croce di Ferro \nClan: Asse \n\nNote: Disponi di vaste forze, ma prive di mezzi d'esplorazione e di opere difensive. Possiedi un gruppo \ncompleto di fabbriche, ma l'energia elettrica è stata interrotta. Non hai ingegneri e disponi di un solo \nCostruttore. Hai anche diverse ecosfere sparpagliate su un grande continente. Due avversari con \narmamento potentemente aggiornato sono atterrati alle estremità opposte della mappa del mondo. Ognuno \nvuole la tua parte del pianeta. E tu ti trovi stretto in una morsa. \n\nOra dovrai contenere gli invasori fin quando il tuo costruttore non riuscirà a mettere in funzione una \nCentrale elettrica e potrai produrre rinforzi.\n",
+			"es-ES": "Objetivo: Ser el primer combatiente que gane una calificación en ecosferas de 50.\n\nPlaneta: Cruz de hierro\n\nClan: Axis Inc.\n\nNotas: Posees una gran fuerza, desprovista de exploradores y defensas. Tienes asimismo una amplia gama de fábricas, pero les han cortado el suministro eléctrico. No tienes ingenieros; sólo un constructor. También tienes varias ecosferas diseminadas por un gran continente. Dos oponentes dotados de armamento muy mejorado han aterrizado en lugares opuestos del mapa. Al parecer, los dos quieren la sección del planeta que controlas tú, y estás en el medio. Deberás mantener a raya a los invasores hasta que el constructor pueda poner en funcionamiento una central eléctrica y así conseguir refuerzos.\n\n\n",
+			"ru-RU": "Цель: Получить после 50 ходов лучшую экосферу\n\nПланета : Айрон Кросс\nКлан: Аксис\n\nПримечания: У вас есть большие силы для нападения . У вас есть полный комплект заводов но нет генераторов . У вас нет инженеров и один Конструктор. У вас также есть различные eco-сферы разбросанные по большому континенту . На вас будет нападать с двух сторон . \n\n",
+			"hu-HU": "Cél: Az első harcoló fél, aki eléri az 50-es ökoszféra-értéket, megnyeri a küldetést.\n\nBolygó: Vaskereszt\nKlán: Tengelyhatalmak\n\nMegjegyzések: Jelentős haderő áll rendelkezésedre, de nincs köztük sem felderítő egység, sem kiépített védelmi vonal. Az összes üzemtípus a birtokodban van, de áramellátás nélkül használhatatlanok. Mérnökjárműved nincs, és csupán egyetlen Építőjárműved van.\n\nSzámos ökoszférád szétszórtan helyezkedik el egy hatalmas kontinensen. Két komoly fejlesztésekkel megerősített ellenfél a világ térképének ellentétes oldalain landolt — mindkettő a te szektorodra pályázik.\n\nKét tűz közé kerültél. Ki kell tartanod az invázió ellen, amíg az Építőjárműved működésbe nem hoz egy Erőművet, és meg nem kezdheted az utánpótlás gyártását.\n\n"
+		}
+	}
+}

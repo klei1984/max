@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE23.SCE",
+	"hash": [
+		"c312c771a8c560f3a51bf3db5f63877f7c2d58bbe76bed8bf7d0446129a3298c"
+	],
+	"title": {
+		"text": {
+			"en-US": "Beachhead",
+			"fr-FR": "Tête de Pont",
+			"de-DE": "Landekopf",
+			"it-IT": "Testa di Ponte",
+			"es-ES": "Cabeza de playa",
+			"ru-RU": "Кретин",
+			"hu-HU": "Hídfőállás"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest eco-rating within 100 turns\n\nPlanet: Ice Berg\nClan: Crimson Path\n\nNotes: Seven Knights defend their island in their usual formidable fashion.  Can you successfully secure a beachhead against them? \n\n",
+			"fr-FR": "Objectif: Avoir le taux éco-sphère le plus élevé au bout de 100 tours\n\nPlanète: Iceberg\nClan: Voie de Colère\n\nNotes: Les Sept Chevaliers défendent leur île en employant d'énormes moyens, comme à leur habitude. Pouvez-vous réussir à construire une tête de pont malgré cela? \n\n",
+			"de-DE": "Ziel: Nach 100 Runden das höchste Ökosphärenergebnis zu erzielen.\n\nPlanet: Eisberg\nClan: Crimson Weg\n\nAnmerkungen: Sieben Ritter verteidigen ihre Insel in ihrer gewohnten exzellenten Weise. \nKönnen Sie erfolgreich einen Landekopf von ihnen sichern?\n\n",
+			"it-IT": "Obiettivo: Registrare il massimo eco-punteggio entro 100 turni. \n\nPianeta: Iceberg \nClan: Sentiero Scarlatto \n \nNote: I Sette Cavalieri difendono la loro isola con la consueta abilità. \nRiuscirai ad assicurare una testa di ponte contro di loro? \n\n",
+			"es-ES": "Objetivo: Tener la máxima calificación en ecosferas en 100 turnos.\n\nPlaneta: Iceberg\n\nClan: Sendero Carmesí\n\nNotas: Los Siete Caballeros están defendiendo su isla con la eficacia habitual. ¿Puedes establecer una cabeza de playa segura contra ellos?\n\n",
+			"ru-RU": "Задание: Иметь высший эко-рейтинг в течение 100 ходов\n\nСложность: Высокая\nПланета: Айсберг\nКлан: Рыжики\n\nПомни: Клан Семи Рыцарей обороняет их остров своим обычным ужасным манером.\nСможете успешно противостоять им?\n\n",
+			"hu-HU": "Cél: Legyen a tiéd a legmagasabb ökoszféra-érték 100 körön belül\n\nBolygó: Jéghegy\nKlán: Fényes Ösvény\n\nMegjegyzés: A Hét Lovag a szokásos, rettenetes módon védi szigetét. Sikerülhet-e hídfőállást kiépítened ellenük?\n\n"
+		}
+	}
+}

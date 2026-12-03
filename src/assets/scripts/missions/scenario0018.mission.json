@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE18.SCE",
+	"hash": [
+		"f115e93d4a52ba9a28939a651d85914ada0ca020153058929724c5ce80fb64bb"
+	],
+	"title": {
+		"text": {
+			"en-US": "Covert",
+			"fr-FR": "Opération secrète",
+			"de-DE": "Deckung",
+			"it-IT": "In Segreto",
+			"es-ES": "Clandestino",
+			"ru-RU": "Скрыто",
+			"hu-HU": "Titkos Hadművelet"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Destroy the enemy reseach facility\n\nPlanet: Peak-a-Boo\nClan: Von Griffin\n\nNotes: Our information shows that a renegade association connected with the Concord is operating a highly advanced reseach facility in this island complex. They have engaged elements of the Seven Knights Clan to defend it. Destroy it utterly.\n\n",
+			"fr-FR": "Objectif: Détruire les installations de recherche de l'ennemi\n\nPlanète: Coucou\nClan: Von Griffin\n\nNotes: Nos informations indiquent qu'une association de déserteurs en contact avec la Concorde exploite une installation de recherche très sophistiquée dans le complexe de cette île. Ils ont recruté des éléments du clan des Sept Chevaliers pour la défendre. Détruisez-la entièrement.\n\n",
+			"de-DE": "Ziel: Die feindlichen Forschungseinrichtungen zu zerstören.\n\nWelt: Versteckspiel\nClan: Von Griffin\n\nAnmerkungen: Unsere Information zeigt, daß eine mit der Concord verbundene Rebellenorganisation eine \nhochentwickelte Forschungseinrichtung in diesem Inselkomplex betreibt. Sie benutzen Elemente des Clans \nSieben Ritter zur Verteidigung. Zerstören Sie sie völlig.\n\n",
+			"it-IT": "Obiettivo: Distruggere il centro di ricerca del nemico \n\nMondo: Mira \nClan: Von Griffin \n \nNote: Le nostre informazioni mostrano che un'associazione di rinnegati collegata alla Concordia sta \noperando in un centro di ricerca molto avanzato nel complesso di quest'isola. Per difenderlo sono stati \ningaggiati elementi del Clan dei Sette Cavalieri. Devi annientarlo totalmente \n\n",
+			"es-ES": "Objetivo: Destruir el centro de investigación enemigo\n\nPlaneta: Veo, veo\n\nClan: Von Griffin\n\nNotas: Una asociación renegada relacionada con la Concordia está poniendo en funcionamiento una instalación de investigación avanzada en esta isla. Han contratado elementos del clan de los Siete Caballeros para defenderla. Destrúyela totalmente.\n\n",
+			"ru-RU": "Цель: Уничтожьте вражеские лаборатории\n\nПланета: Пик-a-Бу\nКлан: Вон Гриффин\n\nПримечания: Наша информация показывает, что ассоциация отщепенецев, связанная с Союзом очень хорошо развила здесь науку. Уничтожьте их .\n\n",
+			"hu-HU": "Cél: Semmisítsd meg az ellenség kutatóállomását\n\nBolygó: Kukucs-csúcs\nKlán: Griff Vérvonal\n\nMegjegyzés: Információink szerint a Konkorddal kapcsolatban álló szakadár szervezet egy fejlett kutatóbázist működtet ezen a szigetcsoporton. A védelmét a Hét Lovag klán erőire bízták. Pusztíts el mindent, hogy hírmondója se maradjon.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WS018"
+}

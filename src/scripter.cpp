@@ -1148,27 +1148,66 @@ static void RegisterGetSurveyedResource(lua_State* lua) {
     lua_register(lua, "max_get_surveyed_resource", LuaGetSurveyedResource);
 }
 
-bool TestScript(const std::string script, std::string* error) {
+/* Scripts are bytecode compiled at build time and only ever come from the game's own resources. */
+static bool LoadScriptResource(lua_State* const lua, const ResourceID script, std::string* const error) {
+    const std::string chunk = ResourceManager_ReadEncodedResource(script);
+
+    if (luaL_loadbufferx(lua, chunk.data(), chunk.size(), "script", "b") != LUA_OK) {
+        if (error) {
+            *error = std::string("Script load error: ") + lua_tostring(lua, -1);
+        }
+
+        lua_pop(lua, 1);
+
+        return false;
+    }
+
+    return true;
+}
+
+static bool CallLoadedFunction(Context* const context, const ScriptParameters& args, ScriptParameters& results,
+                               std::string* const error) {
+    bool result;
+
+    MaxRegistryUpdate();
+
+    ScriptArgsToLuaValues(context->m_lua, args);
+
+    context->m_timestamp = SDL_GetTicks();
+
+    if (lua_pcall(context->m_lua, args.size(), results.size(), 0) != LUA_OK) {
+        if (error) {
+            *error = std::string("Script runtime error: ") + lua_tostring(context->m_lua, -1);
+        }
+
+        lua_pop(context->m_lua, 1);
+
+        result = false;
+
+    } else {
+        if (lua_gettop(context->m_lua) == static_cast<int>(results.size())) {
+            ScriptLuaValuesToResults(context->m_lua, results);
+
+            result = true;
+
+        } else {
+            lua_pop(context->m_lua, lua_gettop(context->m_lua));
+
+            result = false;
+        }
+    }
+
+    return result;
+}
+
+bool TestScript(const ResourceID script, std::string* error) {
     auto lua = luaL_newstate();
     bool result;
 
     if (lua) {
-        if ((luaL_loadbuffer(lua, script.data(), script.size(), "script")) != LUA_OK) {
-            std::string local_error = lua_tostring(lua, -1);
-            lua_pop(lua, 1);
-            lua_close(lua);
+        result = LoadScriptResource(lua, script, error);
 
-            if (error) {
-                *error = std::string("Script syntax error: ") + local_error;
-            }
-
-            result = false;
-
-        } else {
-            lua_close(lua);
-
-            result = true;
-        }
+        lua_close(lua);
 
     } else {
         if (error) {
@@ -1181,62 +1220,58 @@ bool TestScript(const std::string script, std::string* error) {
     return result;
 }
 
-bool RunScript(void* const handle, const std::string script, const ScriptParameters& args, ScriptParameters& results,
-               std::string* error) {
-    auto context = static_cast<Context*>(handle);
-    bool local_result;
+ResourceID FindScript(const std::string& name, std::string* error) {
+    const ResourceID script = ResourceManager_GetResourceID(name);
 
-    if (context and context->m_lua) {
-        if ((luaL_loadbuffer(context->m_lua, script.data(), script.size(), "script")) != LUA_OK) {
-            std::string local_error = lua_tostring(context->m_lua, -1);
-            lua_pop(context->m_lua, 1);
-
-            if (error) {
-                *error = std::string("Script syntax error: ") + local_error;
-            }
-
-            local_result = false;
-
-        } else {
-            MaxRegistryUpdate();
-
-            ScriptArgsToLuaValues(context->m_lua, args);
-
-            context->m_timestamp = SDL_GetTicks();
-
-            if (lua_pcall(context->m_lua, args.size(), results.size(), 0) != LUA_OK) {
-                std::string local_error = lua_tostring(context->m_lua, -1);
-                lua_pop(context->m_lua, 1);
-
-                if (error) {
-                    *error = std::string("Script runtime error: ") + local_error;
-                }
-
-                local_result = false;
-
-            } else {
-                if (lua_gettop(context->m_lua) == static_cast<int>(results.size())) {
-                    ScriptLuaValuesToResults(context->m_lua, results);
-
-                    local_result = true;
-
-                } else {
-                    lua_pop(context->m_lua, lua_gettop(context->m_lua));
-
-                    local_result = false;
-                }
-            }
+    if (script == INVALID_ID) {
+        if (error) {
+            *error = "Unknown script resource " + name;
         }
 
-    } else {
+        return INVALID_ID;
+    }
+
+    return TestScript(script, error) ? script : INVALID_ID;
+}
+
+bool RunScript(void* const handle, const ResourceID script, const ScriptParameters& args, ScriptParameters& results,
+               std::string* error) {
+    auto context = static_cast<Context*>(handle);
+
+    if (!context or !context->m_lua) {
         if (error) {
             *error = "Invalid context";
         }
 
-        local_result = false;
+        return false;
     }
 
-    return local_result;
+    return LoadScriptResource(context->m_lua, script, error) && CallLoadedFunction(context, args, results, error);
+}
+
+bool CallFunction(void* const handle, const char* const name, const ScriptParameters& args, ScriptParameters& results,
+                  std::string* error) {
+    auto context = static_cast<Context*>(handle);
+
+    if (!context or !context->m_lua) {
+        if (error) {
+            *error = "Invalid context";
+        }
+
+        return false;
+    }
+
+    if (lua_getglobal(context->m_lua, name) != LUA_TFUNCTION) {
+        if (error) {
+            *error = std::string("Script function ") + name + " is not defined";
+        }
+
+        lua_pop(context->m_lua, 1);
+
+        return false;
+    }
+
+    return CallLoadedFunction(context, args, results, error);
 }
 
 static void TimoutHook(lua_State* lua, lua_Debug* ar) {
@@ -1539,40 +1574,6 @@ static inline void MaxRegistryToLuaValue(lua_State* lua, const MaxRegistryValueT
             lua_pushnil(lua);
         } break;
     }
-}
-
-std::string LoadDefaultGameRules() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_L0001);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_L0001);
-
-    SDL_assert(file_size && file_base);
-
-    for (int64_t i = 0; i < file_size; ++i) {
-        file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-    }
-
-    std::string script(reinterpret_cast<const char*>(file_base), file_size);
-
-    delete[] file_base;
-
-    return script;
-}
-
-std::string LoadDefaultWinLossConditions() {
-    uint32_t file_size = ResourceManager_GetResourceSize(SC_L0002);
-    uint8_t* file_base = ResourceManager_ReadResource(SC_L0002);
-
-    SDL_assert(file_size && file_base);
-
-    for (int64_t i = 0; i < file_size; ++i) {
-        file_base[i] = file_base[i] ^ ResourceManager_GenericTable[i % sizeof(ResourceManager_GenericTable)];
-    }
-
-    std::string script(reinterpret_cast<const char*>(file_base), file_size);
-
-    delete[] file_base;
-
-    return script;
 }
 
 void Init() {

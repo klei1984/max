@@ -1,0 +1,21 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Demo",
+	"mission": "SAVE3.DMO",
+	"hash": [
+		"70d6ee69d8054a54b4c6c884ed0bb3f0f23e4481fe31cbd2f9e49f97dde2e28e"
+	],
+	"title": {
+		"text": {
+			"en-US": ""
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": ""
+		}
+	}
+}

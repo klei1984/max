@@ -27,6 +27,8 @@
 #include <variant>
 #include <vector>
 
+#include "resourcetable.hpp"
+
 namespace Scripter {
 enum ScriptType : uint8_t {
     WINLOSS_CONDITIONS,
@@ -40,12 +42,13 @@ using ScriptParameters = std::vector<std::variant<bool, int64_t, double, std::st
 
 void Init();
 
-bool TestScript(const std::string script, std::string* error = nullptr);
-bool RunScript(void* const handle, const std::string script, const ScriptParameters& args, ScriptParameters& results,
+bool TestScript(const ResourceID script, std::string* error = nullptr);
+ResourceID FindScript(const std::string& name, std::string* error = nullptr);
+bool RunScript(void* const handle, const ResourceID script, const ScriptParameters& args, ScriptParameters& results,
                std::string* error = nullptr);
+bool CallFunction(void* const handle, const char* const name, const ScriptParameters& args, ScriptParameters& results,
+                  std::string* error = nullptr);
 bool SetTimeBudget(void* const handle, const uint64_t time_budget = 0uLL);
-std::string LoadDefaultGameRules();
-std::string LoadDefaultWinLossConditions();
 void* CreateContext(const ScriptType type);
 void DestroyContext(void* handle);
 

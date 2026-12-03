@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE15.TRA",
+	"hash": [
+		"9ac9193e3a41e2e37cf5314ccc429a4559e433155891727aacbb2860fa0adf4c"
+	],
+	"title": {
+		"text": {
+			"en-US": "Research",
+			"fr-FR": "Recherche",
+			"de-DE": "Forschen",
+			"it-IT": "Ricerche",
+			"es-ES": "Investigación",
+			"ru-RU": "Исслед.",
+			"hu-HU": "Kutatás"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Increase Armor rating by 10%.\n\nSelect a Research lab by clicking on it. Note that by increasing/decreasing the number of labs researching the same subject, you can cause the research times to vary accordingly.\n\n",
+			"fr-FR": "Objectif: Augmenter le taux de blindage de 10%.\n\nSélectionnez un Laboratoire de recherche en cliquant dessus. Notez qu'en augmentant/réduisant le nombrede centres qui font des recherches sur le même sujet vous pouvez faire varier le temps de recherche proportionnellement.\n\n",
+			"de-DE": "Ziel: Einheits-Kosten um 10% reduzieren.\n\nWählen Sie ein Forschungslabor, indem Sie darauf klicken. Beachten Sie, daß Sie durch \nVerringern/Erhöhen der Anzahl von Laboren, die zum selben Thema forschen, die Forschungszeit \nentsprechend verändern können.\n\n",
+			"it-IT": "Obiettivo: Ridurre i costi delle unità del 10%. \n \nSeleziona un Laboratorio di ricerca cliccandogli sopra. Nota che aumentando o riducendo il numero di \nlaboratori che effettuano ricerche sullo stesso argomento, puoi variare in proporzione i tempi di ricerca.\n",
+			"es-ES": "Objetivo: Incrementar el blindaje en un 10%\n\nSeleccione un laboratorio de investigación haciendo clic en él. Al aumentar o reducir el número de laboratorios dedicados a un mismo tema se puede modificar la duración de la investigación.\n\n",
+			"ru-RU": "Цель: Усильте броню на  10%.\n\nВыберите Научно-исследовательскую лабораторию нажав на нее. Имейте В Виду, что увеличивая/уменьшая количество лабораторий, исследующих одну и ту же тему вы соответственно изменяете время которое потребуется на изучение .\n\n",
+			"hu-HU": "Cél: Növeld a páncélzat értékét 10%-kal.\n\nVálassz ki egy Kutatóközpontot. Vedd figyelembe, hogy ha növeled vagy csökkented az ugyanazon kutatási területen dolgozó központok számát, azzal a kutatási időt is ennek megfelelően változtathatod.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT015",
+	"game_rules": "SC_RT015"
+}

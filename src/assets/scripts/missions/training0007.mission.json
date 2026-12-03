@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE7.TRA",
+	"hash": [
+		"575b555bff26baeafda70a3cf9226e8a5103ce4f8ff5928377d5b2e5cfa1b9c2"
+	],
+	"title": {
+		"text": {
+			"en-US": "Mining Allocation",
+			"fr-FR": "Répartition Minière",
+			"de-DE": "Abbauverteilung",
+			"it-IT": "Allocazione Miniere",
+			"es-ES": "Emplazamientos mineros",
+			"ru-RU": "Размещение шахт",
+			"hu-HU": "Bányászati Kapacitások Elosztása"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Increase fuel reserve without shutting down production.\n\nYour complex currently has 2 vehicle plants and a mining station in operation. this means your current power demand is 3 units per turn. Thus, you also have 3 power generators running. Each power generator needs 2 units of fuel to produce 1 power, so your total fuel need per turn is 6.\n\nNow click on your mining station twice, then click on \"Allocate\" button to bring up the allocation panel. Here you see that your current fuel mining matches your consumption so nothing goes to reserve. Reduce your Raw Material mining by 2 which allows you to increase fuel production by the same amount. You should win next turn.\n\n",
+			"fr-FR": "Objectif: Augmenter les réserves de carburant sans arrêter la production.\n\nVotre complexe possède actuellement 2 usines de véhicules et une exploitation minière en fonctionnement. Ceci signifie que votre demande d'énergie est de 3 unités par tour. Par conséquent vous avez trois générateurs d'énergie en marche. Chaque générateur a besoin de deux unités de carburant pour produire une énergie si bien que votre besoin total de carburant par tour est de 6.\n\nMaintenant, cliquez deux fois sur votre station minière puis sur le bouton \"Répartition\" pour faire apparaître le panneau de répartition. Vous pouvez alors remarquer que votre extraction de carburant actuelle égalise votre consommation, et donc que rien ne va en réserve. Réduisez de moitié votre Minerai ce qui vous permettra d'augmenter votre production de carburant de la même quantité. Vous devriez gagner au tour suivant.\n\n\n",
+			"de-DE": "Ziel: Erhöhen Sie die Treibstoffreserven, ohne die Produktion zu unterbrechen.\n\nIhr Komplex betreibt derzeit 2 Fahrzeugfabriken und ein Bergwerk. Dies bedeutet, daß Sie zur Zeit 3 \nEinheiten Energie pro Runde benötigen. Daher betreiben Sie auch 3 Energie-Generatoren. Jeder Generator \nbenötigt 2 Einheiten Treibstoff pro Runde, um 1 Energieeinheit zu produzieren, also verbrauchen Sie \ninsgesamt 6 Treibstoff pro Runde.\n\nKlicken Sie nun zweimal auf Ihr Bergwerk, dann klicken Sie auf \"Verteil\", um die Verteilungs-Leiste zu \nöffnen. Hier können Sie sehen, daß Ihr aktueller Treibstoffabbau gerade den Bedarf deckt, so daß Sie \nnichts lagern können. Reduzieren sie Ihren Rohstoffabbau um 2, wodurch Sie Ihre Treibstoffproduktion \num dieselbe Menge erhöhen können. Sie sollten in der nächsten Runde gewinnen.\n\n\n",
+			"it-IT": "Obiettivo: Aumentare le scorte di combustibile senza interrompere la produzione. \n \nIl tuo complesso dispone attualmente di 2 impianti di veicoli e di una stazione mineraria operante. Ciò \nsignifica che hai attualmente una richiesta di energia di 3 unità a turno. Così, hai anche in funzione 3 \ngeneratori d'energia. Ogni generatore ha bisogno di 2 unità di combustibile per produrre 1 unità di energia, \ncosì il tuo fabbisogno totale di combustibile è di 6 unità a turno. Ora clicca due volte sulla tua stazione \nmineraria, poi clicca sul bottone \"Alloca\"  per richiamare il pannello d'allocazione. Qui vedrai che la tua \nattuale estrazione di combustibile eguaglia il tuo consumo, per cui non va nulla a scorta. Riduci di 2 unità \nla tua estrazione di materie prime in modo da poter aumentare della stessa quantità la produzione di \ncombustibile. Dovresti vincere lo scontro nel prossimo turno. \n\n",
+			"es-ES": "Objetivo: Aumentar la reserva de combustible sin bajar la producción.\n\nEl complejo tiene actualmente en funcionamiento dos plantas de vehículos y una estación minera, por lo que necesitas tres unidades de energía por turno. Por tanto, tienes tres generadores, cada uno de los cuales necesita dos unidades de combustible para producir una de energía eléctrica. Tu necesidad de combustible total por turno es de seis unidades.\n\nAhora haz clic dos veces en la estación minera, y después haz clic en el botón \"Asignar\" para presentar el panel. En el verás que tus extracciones de combustible actuales coinciden con tu consumo, por lo que no puedes llenar la reserva. Reduce en dos unidades la extracción de materia prima, con lo que podrás aumentar en la misma medida la producción de combustible. Ganarás en el próximo turno.\n\n",
+			"ru-RU": "Цель: Увеличьте резерв топлива без уменьшения производства .\n\nВаш комплекс к настоящему времени имеет 2 завода машин и шахту. Это значит, что вам нужно  3  единицы энергии за ход . Таким образом, у вас также есть 3  генератора энергии . Каждому генератору энергии нужно 2 единицы топлива, чтобы произвести 1 единицу энергии .\n\nТеперь нажмите на вашу шахту станцию дважды, затем нажмите на кнопку  \"Распределение\" , чтобы вывести панель распределения. Здесь Вы видите, что количество добываемого топлива так мало потому что вы одбываете много сырья . Уменьшите добычу сырья на 2 ваше что позволит вам добыть на 2 единицы топлива больше .\n\n",
+			"hu-HU": "Cél: Növeld az üzemanyag-tartalékot anélkül, hogy leállítanád a gyártást.\n\nA komplexumban jelenleg 2 járműgyár és egy bányászállomás működik. Ez azt jelenti, hogy az aktuális energiaigényed 3 egység körönként. Ennek megfelelően 3 generátor van működésben. Minden generátor 2 egység üzemanyagot igényel 1 egység energia előállításához, tehát az összes üzemanyag-szükségleted 6 egység körönként.\n\nMost kattints kétszer a bányászállomásodra, majd kattints az „Elosztás” gombra, hogy megnyisd az elosztási panelt. Itt láthatod, hogy az üzemanyag-kitermelésed jelenleg megegyezik a fogyasztással, így semmi nem kerül tartalékba. Csökkentsd a nyersanyag-kitermelést 2 egységgel, így ugyanennyivel növelheted az üzemanyag-kitermelést. Így a következő körben megnyerheted a küldetést.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT007",
+	"game_rules": "SC_RT007"
+}

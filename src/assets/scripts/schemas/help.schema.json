@@ -1,0 +1,99 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Help File Schema",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"help"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"copyright": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"license": {
+			"type": "object",
+			"patternProperties": {
+				"^[a-z]{2}-[A-Z]{2}$": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"help": {
+			"type": "object",
+			"properties": {
+				"subfield": {
+					"type": "object",
+					"required": [
+						"coordinates",
+						"text"
+					],
+					"properties": {
+						"coordinates": {
+							"type": "object",
+							"required": [
+								"ux",
+								"uy",
+								"lx",
+								"ly"
+							],
+							"properties": {
+								"ux": {
+									"type": "integer",
+									"minimum": 0
+								},
+								"uy": {
+									"type": "integer",
+									"minimum": 0
+								},
+								"lx": {
+									"type": "integer",
+									"minimum": 0
+								},
+								"ly": {
+									"type": "integer",
+									"minimum": 0
+								}
+							},
+							"additionalProperties": false,
+							"description": "Coordinates must be non-negative integers. Additionally, ux < lx and uy < ly must be enforced by documentation or application logic."
+						},
+						"text": {
+							"type": "object",
+							"patternProperties": {
+								"^[a-z]{2}-[A-Z]{2}$": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": false
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": true
+		}
+	},
+	"additionalProperties": false
+}

@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Single Player Scenario",
+	"mission": "SAVE22.SCE",
+	"hash": [
+		"fbc1f269cadfe18655c0166a48fe27493bfb91fa0ee3b6036950598ad91b950d"
+	],
+	"title": {
+		"text": {
+			"en-US": "Stealth Required",
+			"fr-FR": "Camouflage nécessité",
+			"de-DE": "Heimlichkeit nötig",
+			"it-IT": "A Passo Furtivo",
+			"es-ES": "Furtividad necesaria",
+			"ru-RU": "Без Невидимости",
+			"hu-HU": "A Rejtőzködés Életbevágó"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have the highest eco-rating within 25 turns\n\nPlanet: Great Circle\nClan: Von Griffin\n\nNotes: Seven Knights have three eco-spheres in operation. They are defended by the typical, and legendary, fixed defenses that Seven Knights is best known for. Skilled use of stealth is a must to win this one.\n\n",
+			"fr-FR": "Objectif: Avoir le taux éco-sphère le plus élevé au bout de 25 tours\n\nPlanète: Grand Cercle\nClan: Von Griffin\n\nNotes: Les Sept Chevaliers ont trois éco-sphères en action. Elles sont défendues par les légendaires et caractéristiques défenses fixes qui font la réputation des Sept Chevaliers. L'utilisation habile du camouflage est un plus pour gagner cette partie.\n\n",
+			"de-DE": "Ziel: Das höchste Ökosphärenergebnis nach 25 Runden zu erzielen.\n\nPlanet: Großer Kreis\nClan: Von Griffin\n\nAnmerkungen: Sieben Ritter betreiben drei Ökosphären. Sie werden von der typischen, legendären, \nstationären Verteidigung verteidigt, für die Sieben Ritter wohl bekannt sind. Erfolgreiche Anwendung von \nTarnung ist ein Muß, um diesmal zu gewinnen.\n\n",
+			"it-IT": "Obiettivo: Registrare il più alto eco-punteggio entro 25 turni \n\nPianeta: Grande Cerchio \nClan: Von Griffith \n \nNote: I Sette Cavalieri hanno 3 ecosfere in attività. Queste sono protette dalle tipiche e leggendarie difese \nfisse per cui è famoso il Clan dei Sette Cavalieri. Per sconfiggerlo è necessario ricorrere all'abilità degli \ninfiltratori. \n\n",
+			"es-ES": "Objetivo: Alcanzar la máxima puntuación en ecosferas en 25 turnos\n\nPlaneta: El gran círculo\n\nClan: Von Griffin\n\nNotas: Los Siete Caballeros tienen en funcionamiento tres ecosferas, que están defendidas por las típicas y legendarias defensas estáticas que caracterizan a este clan. El uso hábil de la furtividad es aquí la clave para vencer.\n\n",
+			"ru-RU": "Цель: Получить после 20 ходов лучшую экосферу \n\nПланета: Болишой Круг\nКлан : Вон Гриффин\n\nПримечания: Семь Рыцарей имеют три eco-сферы . Они защищаются стандартной сицилианской защитой . Квалифицированное использование всякого шпионажа и прочих пакостей должно помочь.\n\n",
+			"hu-HU": "Cél: 25 körön belül legyen tiéd a legmagasabb ökoszféra-érték\n\nBolygó: Óriás Gyűrű\nKlán: Griff Vérvonal\n\nMegjegyzések: A Hét Lovag három ökoszférát működtet, amelyeket a tőlük megszokott, hírhedten erős védelmi rendszerek oltalmaznak. Csak kifinomult rejtőzködéssel lehet esélyed a győzelemre.\n\n"
+		}
+	}
+}

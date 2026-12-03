@@ -1,0 +1,35 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"category": "Training",
+	"mission": "SAVE9.TRA",
+	"hash": [
+		"7694150b1e309b863437607ee4b04299b719356f1b4d41cfda8e28b26b256d43"
+	],
+	"title": {
+		"text": {
+			"en-US": "Upgrade your Tanks",
+			"fr-FR": "Améliorez vos tanks",
+			"de-DE": "Verbessern Sie Ihre Panzer",
+			"it-IT": "Aggiorna i tuoi carri armati",
+			"es-ES": "Mejora de los tanques",
+			"ru-RU": "Модернизиров.Танки",
+			"hu-HU": "Fejleszd a tankjaidat"
+		}
+	},
+	"description": {
+		"text": {
+			"en-US": "Objective: Have at least one Mark II Tank.\n\nNote that Your complex now has a refinery. It is built by the constructor. It refines 5 units of gold per turn, effectively increasing your credit for upgrades by that much. Click on the refinery and you'll see buttons appear. Click on \"Buy Upg\" to bring up the upgrade purchase screen. Your credit should show 0 at this time. End turn and look again. You should now see 5 gold credit.  Select Tank in the units window. See what attributes are possible to upgrade for 5 or less credit, as the two small arrows placed next to each attribute indicates. Chose one and press done.\n\nNow, you can either wait for a new tank to be built (make sure that's what your heavy vehicle plant is doing), or build a depot in which you can apply upgrades to your existing tanks on the field.\n\n",
+			"fr-FR": "Objectif: Obtenir au moins un Tank de Mark II.\n\nNotez  que vous avez maintenant une raffinerie. La raffinerie est construite par le constructeur. Elle raffine 5 unités d'or par tour, augmentant d'autant votre crédit pour les nouvelles mises à jour. Cliquez sur la raffinerie et vous verrez apparaître des boutons. Cliquez sur \"Mise à Jour\" pour afficher l'écran d'achat de mises à jour. Votre crédit devrait être à ce moment là de zéro. Terminez le tour et regardez à nouveau.  Maintenant vous devriez voir 5 crédits or. Sélectionnez Tank dans la fenêtre unités.\n\nRegardez les attributs qu'il est possible de mettre à jour pour un crédit de 5 ou moins, comme indiqué par les deux petites flèches placées à côté de chaque attribut.  Choisissez-en un et appuyez sur \"Fini\".\n\nMaintenant vous pouvez soi attendre qu'un nouveau tank soit fabriqué (vérifiez que c'est ce qu'est en train de faire votre usine de véhicules lourds), ou construisez un dépôt auquel vous pouvez appliquer les mises à jour de vos tanks actuellement sur le terrain.\n\n",
+			"de-DE": "Ziel: Mindestens einen Mark II Panzer zu besitzen.\n\nAnmerkungen: Ihr Komplex hat nun eine Raffinerie. Die Raffinerie wurde vom Konstrukteur gebaut. Sie \nproduziert pro Runde 5 Einheiten Gold, was Ihre Punkte für neue Upgrades um genau diese Menge erhöht. \nWenn Sie zweimal auf die Raffinerie klicken, erscheinen zwei Buttons. Klicken Sie auf Upgrade, um den \nUpgrade Kaufen Bildschirm aufzurufen. Ihre Punkte sollten zu diesem Zeitpunkt 0 betragen. Beenden sie \ndie Runde und schauen Sie erneut, Nun sollten Sie 5 Goldpunkte sehen. Wählen Sie den Panzer im \nEinheiten-Fenster. Schauen Sie nach, welche Bereiche für 5 oder weniger Punkte aufgerüstet werden \nkönnen, wie die beiden kleinen Pfeile neben den Bereichen anzeigen. Wählen Sie einen und drücken Sie \n\"Fertig\".\n\nNun können Sie entweder warten, bis ein neuer Panzer fertig ist (überprüfen Sie, ob Ihre Schwerfahrzeug-\nFabrik daran arbeitet!), oder ein Depot bauen, in dem Sie Ihre existierenden Panzer mit Upgrades versehen \nkönnen.\n\n",
+			"it-IT": "Obiettivo: Disporre di almeno un carro armato modello II. \n \nNote: Il tuo complesso dispone ora di due nuove strutture che non avevi visto in precedenza. Il caveau \ndell'oro è costruito dagli ingegneri e serve per immagazzinare l'oro grezzo ricevuto dalle tue miniere \naurifere. La raffineria è costruita dal costruttore. Raffina 5 unità d'oro a turno, incrementando \neffettivamente di quella quantità il tuo credito per i nuovi aggiornamenti. Clicca due volte sulla raffineria e \nvedrai comparire due bottoni. Clicca su \"Aggiorna\" per richiamare lo schermo degli acquisti di \naggiornamenti. In questo momento il tuo credito dovrebbe essere 0. Termina il turno e controlla di nuovo. \nOra dovresti vedere un credito di 5 unità oro. Seleziona Carro armato nella finestra delle unità. Controlla \nquali attributi è possibile aggiornare per 5 crediti o meno, come indicano le due freccette poste accanto ad \nogni attributo. Scegline uno e premi \"Fatto\". Ora puoi aspettare che venga costruito un nuovo carro armato \n(assicurati che il tuo impianto di Veicoli Pesanti sia in attività), o costruisci un deposito in cui potrai \napplicare gli aggiornamenti ai carri armati di cui sono già disponibili.\n\n",
+			"es-ES": "Objetivo: Tener al menos un tanque Mark II.\n\nAhora tu complejo tiene una refinería, edificada por los constructores. Refina cinco unidades de oro por turno, incrementando así tu crédito para las mejoras. Haz clic en la refinería y aparecerán unos botones.  Pulsa \"Comp mej\" para mostrar la pantalla de adquisición de mejoras. Ahora tu crédito es de 0. Finaliza el turno y mira de nuevo. Ahora tendrás 5 créditos de oro. Selecciona Tanque en la ventana de unidades, y busca atributos que puedas mejorar con 5 créditos o menos, como indican las dos flechas colocadas junto a cada atributo. Elige uno y pulsa \"Hecho\".\n\nAhora puedes elegir entre esperar a que se construya un nuevo tanque en la fábrica de vehículos pesados o construir un taller donde aplícar mejor a los tanques ya existentes.\n\n",
+			"ru-RU": "Цель: Получите хотя бы один танк второго уровня .\n\nИмейте В Виду, что в Вашем  комплексе есть  теперь перерабатывающий завод. Он  строится конструктором. Это обогащает 5 устройств золота за ход и приносит вам больше денег . Нажмите на нефтеперегонный завод и Вы увидите как кнопки появлялись.\n\n",
+			"hu-HU": "Cél: Rendelkezz legalább egy Mark II Tankkal.\n\nMegjegyzés: A komplexumod most már rendelkezik egy Aranyfinomítóval amit az Építőjármű épít. A finomító körönként 5 egység aranyat finomít, ami ennyivel növeli a fejlesztésekre fordítható hitelkereted. Kattints az Aranyfinomítóra, és megjelennek a gombok. Kattints a „Fejlesztés vásárlása” gombra a fejlesztési képernyő megnyitásához. Ekkor a hitelkeret értéke még 0 lesz. Fejezd be a kört, majd nézd meg újra – most már 5 egység aranynak megfelelő hitelkeretet kell látnod.\n\nVálaszd ki a Tankot az egységlistából. Nézd meg, mely tulajdonságokat lehet 5 egységnyi hitelkeretből vagy kevesebből fejleszteni – ezt a két kis nyíl jelzi az adott tulajdonság mellett. Válassz ki egyet, majd kattints a Kész gombra.\n\nMost két lehetőséged van: vagy megvárod, hogy új tank épüljön (győződj meg róla, hogy a Nehézjármű-üzem ezzel foglalkozik), vagy építesz egy Depót, ahol a meglévő tankokon is alkalmazhatod a fejlesztést a csatatéren.\n\n"
+		}
+	},
+	"winloss_conditions": "SC_WT009",
+	"game_rules": "SC_RT009"
+}
