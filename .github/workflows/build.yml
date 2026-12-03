@@ -516,99 +516,6 @@ jobs:
             path: build/ucrt64-${{steps.build_configuration.outputs.preset}}/Artifacts
             retention-days: 3
 
-   Windows-x86:
-      name: Windows x86
-      runs-on: windows-2022
-
-      defaults:
-         run:
-            shell: msys2 {0}
-
-      steps:
-      -  name: Install MSYS2
-         id: msys2
-         uses: msys2/setup-msys2@v2
-         with:
-            msystem: MINGW32
-            update: false
-            release: true
-            cache: true
-
-      -  name: Set build configuration
-         id: build_configuration
-         run: |
-            BUILD_TYPE=${{github.event.inputs.build_type}}
-            BUILD_TYPE=${BUILD_TYPE:-"Debug"}
-            echo "build_type=${BUILD_TYPE}" >> $GITHUB_OUTPUT
-            echo "preset=$(echo "${BUILD_TYPE}" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
-
-      -  name: Setup Dependencies
-         run: |
-            pacman -S --noconfirm git mingw-w64-i686-toolchain p7zip mingw-w64-i686-cmake mingw-w64-i686-ninja mingw-w64-i686-gettext mingw-w64-i686-ccache mingw-w64-ucrt-x86_64-fontforge make
-
-      -  name: Checkout
-         uses: actions/checkout@v7
-         with:
-            fetch-depth: 0
-
-      -  name: Cache dependencies
-         uses: actions/cache@v6
-         with:
-            path: dependencies
-            key: ${{ runner.os }}-dependencies-${{ hashFiles('dependencies/dependencies.md5') }}
-            restore-keys: |
-               ${{ runner.os }}-dependencies-
-
-      -  name: Cache ccache
-         uses: actions/cache@v6
-         with:
-            path: ${{ runner.temp }}/.ccache
-            key: ${{ runner.os }}-ccache-${{ github.job }}-${{ github.sha }}
-            restore-keys: |
-               ${{ runner.os }}-ccache-${{ github.job }}-
-
-      -  name: Download dependencies
-         continue-on-error: true
-         run: |
-            mkdir -p dependencies
-            bash cmake/scripts/linux/get-dependencies cmake/versions.cmake
-
-      -  name: Build
-         env:
-            MSYS2_ROOT: ${{steps.msys2.outputs.msys2-location}}
-            CMAKE_C_COMPILER_LAUNCHER: ccache
-            CMAKE_CXX_COMPILER_LAUNCHER: ccache
-         run: |-
-            export CCACHE_DIR="$(cygpath -m '${{ runner.temp }}')/.ccache"
-            echo "ccache dir: $CCACHE_DIR"
-            ccache --show-config 2>/dev/null | grep -i cache_dir || true
-            ccache -z
-            cmake --preset msys2-mingw32-${{steps.build_configuration.outputs.preset}}
-            cmake --build --preset msys2-mingw32-${{steps.build_configuration.outputs.preset}}
-            ccache -s
-
-      -  name: Test
-         run: |
-            ctest --preset msys2-mingw32-${{steps.build_configuration.outputs.preset}}
-
-      -  name: Package
-         run: |
-            cd build/mingw32-${{steps.build_configuration.outputs.preset}}
-            cpack --config CPackConfig.cmake
-            cpack --config CPackSourceConfig.cmake
-            mkdir -p Artifacts/Windows-x86
-            cp *-win32.exe Artifacts/Windows-x86/
-            cp *-win32.7z Artifacts/Windows-x86/
-            cp *-Source.7z Artifacts/Windows-x86/
-            cp *-win32-symbols.7z Artifacts/Windows-x86/
-
-      -  name: Upload Artifacts
-         uses: actions/upload-artifact@v7
-         with:
-            name: ${{github.job}}
-            path: build/mingw32-${{steps.build_configuration.outputs.preset}}/Artifacts
-            retention-days: 3
-
    Linux-deb-x64:
       name: Linux Debian x64
       runs-on: ubuntu-latest
@@ -1107,7 +1014,6 @@ jobs:
       - WindowsXP-x64
       - WindowsXP-x86
       - Windows-x64
-      - Windows-x86
       - Linux-deb-x64
       - Linux-arch-x64
       - Linux-flatpak-x64
@@ -1158,10 +1064,6 @@ jobs:
             publish "${NIGHTLY_PREFIX}-Windows_x86_64.exe"            artifacts/Windows-x64/Windows-x64/*-win64.exe
             publish "${NIGHTLY_PREFIX}-Windows_x86_64.7z"             artifacts/Windows-x64/Windows-x64/*-win64.7z
             publish "${NIGHTLY_PREFIX}-Windows_x86_64-symbols.7z"     artifacts/Windows-x64/Windows-x64/*-win64-symbols.7z
-
-            publish "${NIGHTLY_PREFIX}-Windows_x86.exe"               artifacts/Windows-x86/Windows-x86/*-win32.exe
-            publish "${NIGHTLY_PREFIX}-Windows_x86.7z"                artifacts/Windows-x86/Windows-x86/*-win32.7z
-            publish "${NIGHTLY_PREFIX}-Windows_x86-symbols.7z"        artifacts/Windows-x86/Windows-x86/*-win32-symbols.7z
 
             publish "${NIGHTLY_PREFIX}-WindowsXP_x86_64.exe"          artifacts/WindowsXP-x64/WindowsXP-x64/*-win64.exe
             publish "${NIGHTLY_PREFIX}-WindowsXP_x86_64.7z"           artifacts/WindowsXP-x64/WindowsXP-x64/*-win64.7z
