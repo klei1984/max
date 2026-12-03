@@ -3320,7 +3320,8 @@ bool UnitInfo::AttemptSideStep(int32_t grid_x, int32_t grid_y, int32_t angle) {
                             unit_angle = 4 - unit_angle;
                         }
 
-                        if (best_cost == 0 || unit_angle > best_angle) {
+                        /* while the best cell is on land, a carrier's water cell at any angle can still beat it */
+                        if (best_cost == 0 || unit_angle > best_angle || (is_clntrans && !best_is_water)) {
                             step_cost = Access_IsAccessible(unit_type, team, position.x, position.y,
                                                             AccessModifier_SameClassBlocks);
 
@@ -3340,30 +3341,19 @@ bool UnitInfo::AttemptSideStep(int32_t grid_x, int32_t grid_y, int32_t angle) {
                                         candidate_is_water = (candidate_surface_type == SURFACE_TYPE_WATER);
                                     }
 
-                                    // Determine if this candidate is better than the current best
-                                    bool is_better{false};
+                                    bool is_better;
 
-                                    if (is_clntrans) {
-                                        // For CLNTRANS, prioritize staying underwater to remain hidden
-                                        if (candidate_is_water && !best_is_water) {
-                                            // Water tile beats non-water tile (stay hidden)
-                                            is_better = true;
+                                    /* any cell beats none, a carrier's water cell beats a land cell, then the
+                                     * wider turn away from the mover wins
+                                     */
+                                    if (best_cost == 0) {
+                                        is_better = true;
 
-                                        } else if (candidate_is_water == best_is_water) {
-                                            // Both water or both non-water: use original logic (turning angle, then
-                                            // cost)
-                                            if (unit_angle > best_angle) {
-                                                is_better = true;
-
-                                            } else if (unit_angle == best_angle && step_cost < best_cost) {
-                                                is_better = true;
-                                            }
-                                        }
-                                        // If candidate is non-water but best is water, don't replace
+                                    } else if (candidate_is_water != best_is_water) {
+                                        is_better = candidate_is_water;
 
                                     } else {
-                                        // For other stealth units (SUBMARNE, COMMANDO), use original logic
-                                        is_better = (unit_angle > best_angle);
+                                        is_better = unit_angle > best_angle;
                                     }
 
                                     if (is_better) {
