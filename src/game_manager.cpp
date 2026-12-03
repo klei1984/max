@@ -211,6 +211,9 @@ bool GameManager_RenderFlag1;
 bool GameManager_RenderMinimapDisplay;
 bool GameManager_RenderFlag2;
 
+/* the running game wrote the auto-save, the file a desync restart loads */
+static bool GameManager_AutoSaveWritten;
+
 Button* Gamemanager_FlicButton;
 
 uint8_t GameManager_CheaterTeam;
@@ -645,6 +648,8 @@ void GameManager_GameLoop(int32_t game_state) {
     }
 
     AILOG(log, "Main game loop start.");
+
+    GameManager_AutoSaveWritten = false;
 
     GameManager_GameSetup(game_state);
 
@@ -2385,7 +2390,13 @@ bool GameManager_CheckDesync() {
             result = true;
 
         } else {
-            if (DesyncMenu_Menu()) {
+            if (!GameManager_AutoSaveWritten) {
+                /* without an auto-save of its own the game has nothing to restart from */
+                GameManager_GameState = GAME_STATE_3_MAIN_MENU;
+
+                MessageManager_DrawMessage(_(df36), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
+
+            } else if (DesyncMenu_Menu()) {
                 const auto mission = ResourceManager_GetMissionManager()->GetMission();
                 const auto save_file_category = SaveLoad_GetSaveFileCategory(mission->GetCategory());
 
@@ -2514,6 +2525,8 @@ void GameManager_UpdateGui(uint16_t team, int32_t game_state, bool enable_autosa
             snprintf(log_message, sizeof(log_message), _(263f), GameManager_TurnCounter);
 
             SaveLoadMenu_Save(file_name.c_str(), log_message, false, true);
+
+            GameManager_AutoSaveWritten = true;
         }
 
         if (GameManager_ActiveTurnTeam == GameManager_PlayerTeam) {
