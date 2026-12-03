@@ -3659,7 +3659,8 @@ void UnitInfo::ClearMovementWait() noexcept { movement_wait_count = 0; }
 void UnitInfo::BlockedOnPathRequest(bool mode, bool skip_notification) {
     path = nullptr;
 
-    if (orders != ORDER_MOVE_TO_ATTACK || state == ORDER_STATE_NEW_ORDER) {
+    /* a chase whose search for its next path fails ends, as a new order does */
+    if (orders != ORDER_MOVE_TO_ATTACK || state == ORDER_STATE_NEW_ORDER || state == ORDER_STATE_MOVE_GETTING_PATH) {
         orders = ORDER_AWAIT;
     }
 
