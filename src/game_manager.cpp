@@ -360,6 +360,8 @@ static void GameManager_ManagePlayerAction();
 static bool GameManager_InitPopupButtons(UnitInfo* unit);
 static void GameManager_UpdateGridCenterOffset(bool minimap_zoom_state);
 static void GameManager_UpdatePanelButtons(uint16_t team);
+static int32_t GameManager_GetMapViewStartLimit(int32_t map_pixels, int32_t window_pixels, int32_t view_pixels);
+static int32_t GameManager_GetMapViewEnd(int32_t start, int32_t map_pixels, int32_t window_pixels, int32_t view_pixels);
 static bool GameManager_ScrollMainMapView(int32_t& offset_x, int32_t& offset_y);
 static bool GameManager_CenterMainMapView(int32_t ulx, int32_t uly);
 static void GameManager_UpdateZoomSlider();
@@ -1572,15 +1574,36 @@ void GameManager_SelectNextUnit(int32_t seek_direction) {
     }
 }
 
+/* the start pixel that puts the map's last pixel on the window's last screen pixel */
+int32_t GameManager_GetMapViewStartLimit(int32_t map_pixels, int32_t window_pixels, int32_t view_pixels) {
+    int32_t limit = std::max(0, map_pixels - view_pixels);
+
+    while (Gfx_ScaleInt32(map_pixels - 1) - Gfx_ScaleInt32(limit) >= window_pixels) {
+        ++limit;
+    }
+
+    return limit;
+}
+
+/* the last map pixel from start that is drawn inside the window */
+int32_t GameManager_GetMapViewEnd(int32_t start, int32_t map_pixels, int32_t window_pixels, int32_t view_pixels) {
+    int32_t end = std::min(start + view_pixels, map_pixels) - 1;
+
+    while (Gfx_ScaleInt32(end) - Gfx_ScaleInt32(start) >= window_pixels) {
+        --end;
+    }
+
+    return end;
+}
+
 bool GameManager_UpdateMapDrawBounds(int32_t ulx, int32_t uly) {
-    int32_t width;
-    int32_t height;
+    const int32_t map_width = ResourceManager_MapSize.x * GFX_MAP_TILE_SIZE;
+    const int32_t map_height = ResourceManager_MapSize.y * GFX_MAP_TILE_SIZE;
     int32_t width_pixels;
     int32_t height_pixels;
+    int32_t lrx;
+    int32_t lry;
     bool result;
-
-    width = GameManager_MapWindowDrawBounds.lrx - GameManager_MapWindowDrawBounds.ulx + 1;
-    height = GameManager_MapWindowDrawBounds.lry - GameManager_MapWindowDrawBounds.uly + 1;
 
     width_pixels = (WindowManager_MapWidth * Gfx_MapScalingFactor) / GFX_SCALE_DENOMINATOR;
     height_pixels = (WindowManager_MapHeight * Gfx_MapScalingFactor) / GFX_SCALE_DENOMINATOR;
@@ -1601,28 +1624,21 @@ bool GameManager_UpdateMapDrawBounds(int32_t ulx, int32_t uly) {
         ++height_pixels;
     }
 
-    if (ulx + width_pixels >= ResourceManager_MapSize.x * GFX_MAP_TILE_SIZE) {
-        ulx = ResourceManager_MapSize.x * GFX_MAP_TILE_SIZE - width_pixels;
-    }
+    ulx = std::min(ulx, GameManager_GetMapViewStartLimit(map_width, WindowManager_MapWidth, width_pixels));
+    uly = std::min(uly, GameManager_GetMapViewStartLimit(map_height, WindowManager_MapHeight, height_pixels));
 
-    if (uly + height_pixels >= ResourceManager_MapSize.y * GFX_MAP_TILE_SIZE) {
-        uly = ResourceManager_MapSize.y * GFX_MAP_TILE_SIZE - height_pixels;
-    }
+    lrx = GameManager_GetMapViewEnd(ulx, map_width, WindowManager_MapWidth, width_pixels);
+    lry = GameManager_GetMapViewEnd(uly, map_height, WindowManager_MapHeight, height_pixels);
 
     if (ulx == GameManager_MapWindowDrawBounds.ulx && uly == GameManager_MapWindowDrawBounds.uly &&
-        width_pixels == width && height_pixels == height) {
+        lrx == GameManager_MapWindowDrawBounds.lrx && lry == GameManager_MapWindowDrawBounds.lry) {
         result = false;
 
     } else {
         GameManager_MapWindowDrawBounds.ulx = ulx;
         GameManager_MapWindowDrawBounds.uly = uly;
-        GameManager_MapWindowDrawBounds.lrx = ulx + width_pixels - 1;
-        GameManager_MapWindowDrawBounds.lry = uly + height_pixels - 1;
-
-        GameManager_MapWindowDrawBounds.ulx = std::max(0, GameManager_MapWindowDrawBounds.ulx);
-        GameManager_MapWindowDrawBounds.uly = std::max(0, GameManager_MapWindowDrawBounds.uly);
-        GameManager_MapWindowDrawBounds.lrx = std::max(0, GameManager_MapWindowDrawBounds.lrx);
-        GameManager_MapWindowDrawBounds.lry = std::max(0, GameManager_MapWindowDrawBounds.lry);
+        GameManager_MapWindowDrawBounds.lrx = lrx;
+        GameManager_MapWindowDrawBounds.lry = lry;
 
         Gfx_MapWindowUlx = (GameManager_MapWindowDrawBounds.ulx * GFX_SCALE_DENOMINATOR) / Gfx_MapScalingFactor;
         Gfx_MapWindowUly = (GameManager_MapWindowDrawBounds.uly * GFX_SCALE_DENOMINATOR) / Gfx_MapScalingFactor;
