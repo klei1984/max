@@ -143,6 +143,10 @@ static inline void TransportUdpDefault_RemoveRemotePeer(struct TransportUdpDefau
 static inline void TransportUdpDefault_ProtocolErrorMessage(ENetPeer* const peer, uint8_t packet_type);
 static inline void TransportUdpDefault_ProcessTpPacket(struct TransportUdpDefault_Context* const context,
                                                        ENetPeer* const peer, ENetPacket* const enet_packet);
+static inline bool TransportUdpDefault_QueueRxPacket(struct TransportUdpDefault_Context* const context,
+                                                     NetPacket& packet);
+static inline void TransportUdpDefault_ReportLostPeer(struct TransportUdpDefault_Context* const context,
+                                                      ENetPeer* const peer);
 static inline void TransportUdpDefault_ProcessApplPacket(struct TransportUdpDefault_Context* const context,
                                                          ENetPeer* const peer, ENetPacket* const enet_packet);
 static inline void TransportUdpDefault_TransmitApplPackets(struct TransportUdpDefault_Context* const context);
@@ -733,6 +737,12 @@ void TransportUdpDefault_ProcessApplPacket(struct TransportUdpDefault_Context* c
     packet.AddAddress(address);
     packet.Write(enet_packet->data, enet_packet->dataLength);
 
+    if (!TransportUdpDefault_QueueRxPacket(context, packet)) {
+        NETLOG(log, "Receive queue is full, packet from {:8X}:{:4X} dropped.", peer->address.host, peer->address.port);
+    }
+}
+
+bool TransportUdpDefault_QueueRxPacket(struct TransportUdpDefault_Context* const context, NetPacket& packet) {
     bool accepted{false};
 
     SDL_LockSpinlock(&context->QueueLock);
@@ -746,8 +756,24 @@ void TransportUdpDefault_ProcessApplPacket(struct TransportUdpDefault_Context* c
         SDL_UnlockSpinlock(&context->QueueLock);
     }
 
-    if (!accepted) {
-        NETLOG(log, "Receive queue is full, packet from {:8X}:{:4X} dropped.", peer->address.host, peer->address.port);
+    return accepted;
+}
+
+/* the game hears of a lost peer only if it could receive from it and no other connection to its address remains */
+void TransportUdpDefault_ReportLostPeer(struct TransportUdpDefault_Context* const context, ENetPeer* const peer) {
+    NetAddress address;
+
+    address.host = peer->address.host;
+    address.port = peer->address.port;
+
+    if (TransportUdpDefault_IsPeerVerified(peer) && !TransportUdpDefault_FindPeer(context, address)) {
+        NetPacket packet;
+
+        packet.AddAddress(address);
+
+        if (!TransportUdpDefault_QueueRxPacket(context, packet)) {
+            NETLOG(log, "Receive queue is full, loss of peer {:8X}:{:4X} not reported.", address.host, address.port);
+        }
     }
 }
 
@@ -1006,6 +1032,7 @@ int TransportUdpDefault_ServerFunction(void* data) noexcept {
                     } break;
 
                     case ENET_EVENT_TYPE_DISCONNECT: {
+                        TransportUdpDefault_ReportLostPeer(context, event.peer);
                         TransportUdpDefault_RemovePeer(context, event.peer);
                     } break;
                 }
@@ -1090,6 +1117,7 @@ int TransportUdpDefault_ClientFunction(void* data) noexcept {
                         } break;
 
                         case ENET_EVENT_TYPE_DISCONNECT: {
+                            TransportUdpDefault_ReportLostPeer(context, event.peer);
                             TransportUdpDefault_SetPeerState(event.peer, TRANSPORT_PEER_UNVERIFIED);
                             TransportUdpDefault_RemoveRemotePeer(context, event.peer);
 

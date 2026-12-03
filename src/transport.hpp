@@ -91,6 +91,8 @@ public:
     virtual bool Disconnect() = 0;
 
     virtual bool TransmitPacket(NetPacket&& packet) = 0;
+
+    /* A packet without data reports that the last connection to its address is lost. */
     virtual bool ReceivePacket(NetPacket& packet) = 0;
 };
 
