@@ -13,7 +13,8 @@ endif()
 option(MAX_BUILD_TESTS "Build unit tests by default" ON)
 option(MAX_ENABLE_UPNP "Use miniupnpc library" ON)
 
-if(WIN32)
+# The macOS linker leaves the debug info in the object files, only the dSYM sidecar carries it to the crash reporter.
+if(WIN32 OR APPLE)
 	set(MAX_SPLIT_DEBUG_SYMBOLS_DEFAULT ON)
 else()
 	set(MAX_SPLIT_DEBUG_SYMBOLS_DEFAULT OFF)
@@ -74,6 +75,13 @@ if(MAX_ENABLE_UPNP)
 	target_compile_definitions(${PROJECT_NAME} PUBLIC MAX_ENABLE_UPNP=1)
 endif()
 
+# macOS has no static system libraries, there only the project's own libraries are linked statically.
+if(APPLE)
+	set(MAX_STATIC_LINK_OPTIONS "")
+else()
+	set(MAX_STATIC_LINK_OPTIONS -static -static-libgcc -static-libstdc++)
+endif()
+
 if(NOT BUILD_SHARED_LIBS)
 	set(${PROJECT_NAME}_deps SDL3::SDL3-static utf8proc::utf8proc Miniaudio::Miniaudio Sha2::Sha2 nlohmann_json::nlohmann_json nlohmann_json_schema_validator::validator lua::static Xoshiro::Xoshiro Enet::Enet Freetype::Freetype Libbacktrace::Libbacktrace)
 
@@ -81,7 +89,7 @@ if(NOT BUILD_SHARED_LIBS)
 		list(APPEND ${PROJECT_NAME}_deps miniupnpc::miniupnpc)
 	endif()
 
-	target_link_options(${PROJECT_NAME} PUBLIC -static -static-libgcc -static-libstdc++)
+	target_link_options(${PROJECT_NAME} PUBLIC ${MAX_STATIC_LINK_OPTIONS})
 	target_link_libraries(${PROJECT_NAME} PRIVATE ${${PROJECT_NAME}_deps})
 else()
 	set(${PROJECT_NAME}_deps SDL3::SDL3-shared utf8proc::utf8proc Miniaudio::Miniaudio Sha2::Sha2 nlohmann_json::nlohmann_json nlohmann_json_schema_validator::validator lua::shared Xoshiro::Xoshiro Enet::Enet Freetype::Freetype Libbacktrace::Libbacktrace)
@@ -124,11 +132,20 @@ if(MAX_ENABLE_UPNP)
 endif()
 
 if(MAX_SPLIT_DEBUG_SYMBOLS)
-	add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-		COMMAND ${CMAKE_OBJCOPY} ARGS --only-keep-debug	 $<TARGET_FILE:${PROJECT_NAME}> $<TARGET_FILE_BASE_NAME:${PROJECT_NAME}>.debug
-		COMMAND ${CMAKE_STRIP} ARGS --strip-debug --strip-unneeded $<TARGET_FILE:${PROJECT_NAME}>
-		COMMAND ${CMAKE_OBJCOPY} ARGS --add-gnu-debuglink $<TARGET_FILE_BASE_NAME:${PROJECT_NAME}>.debug $<TARGET_FILE:${PROJECT_NAME}>
-	)
+	if(APPLE)
+		# strip voids the ad hoc signature of the linker, and arm64 Macs run signed code only.
+		add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+			COMMAND dsymutil $<TARGET_FILE:${PROJECT_NAME}> -o $<TARGET_FILE:${PROJECT_NAME}>.dSYM
+			COMMAND ${CMAKE_STRIP} -S $<TARGET_FILE:${PROJECT_NAME}>
+			COMMAND codesign --force --sign - $<TARGET_FILE:${PROJECT_NAME}>
+		)
+	else()
+		add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+			COMMAND ${CMAKE_OBJCOPY} ARGS --only-keep-debug	 $<TARGET_FILE:${PROJECT_NAME}> $<TARGET_FILE_BASE_NAME:${PROJECT_NAME}>.debug
+			COMMAND ${CMAKE_STRIP} ARGS --strip-debug --strip-unneeded $<TARGET_FILE:${PROJECT_NAME}>
+			COMMAND ${CMAKE_OBJCOPY} ARGS --add-gnu-debuglink $<TARGET_FILE_BASE_NAME:${PROJECT_NAME}>.debug $<TARGET_FILE:${PROJECT_NAME}>
+		)
+	endif()
 endif()
 
 if(MAX_BUILD_TESTS)
@@ -151,7 +168,60 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "M.A.X. Port v${GAME_VERSION_STRING}")
 set(CPACK_PACKAGE_DESCRIPTION "M.A.X. Port is an SDL library based runtime executable for the 1996 MS-DOS\n" "game M.A.X.: Mechanized Assault & Exploration developed and published by\n" "Interplay Productions.")
 set(CPACK_SOURCE_IGNORE_FILES "/\.git/;/\.github/;/\.settings/;/\.vscode/;\.gitignore;.\.launch;\.project;\.cproject;\.clang-format;\.gdbinit;README.md;/doc/;/build/;${CMAKE_BINARY_DIR};Debug;Release;RelWithDebInfo;MinSizeRel;/dependencies/.*\.tar\.gz")
 
-if(UNIX)
+if(APPLE)
+	set(CPACK_SOURCE_GENERATOR "TGZ")
+
+	# An app bundle on a disk image. SDL_GetBasePath() reports the Resources folder of a bundled executable, so the
+	# game files go there.
+	set(MAXPORT_BUNDLE_PATH "M.A.X. Port.app")
+	set(GAME_INSTALL_PATH "${MAXPORT_BUNDLE_PATH}/Contents/Resources")
+
+	set(CPACK_GENERATOR "DragNDrop")
+	set(CPACK_SYSTEM_NAME "macOS-universal")
+	set(CPACK_DMG_VOLUME_NAME "M.A.X. Port")
+	set(CPACK_DMG_FORMAT "ULMO")
+
+	set(MAXPORT_ICON_SOURCE "${CMAKE_SOURCE_DIR}/assets/max.png")
+	set(MAXPORT_ICONSET "${CMAKE_BINARY_DIR}/max-port.iconset")
+	set(MAXPORT_ICON "${CMAKE_BINARY_DIR}/max-port.icns")
+	set(MAXPORT_ICON_COMMANDS)
+
+	foreach(MAXPORT_ICON_SIZE 16 32 128)
+		math(EXPR MAXPORT_ICON_SIZE_2X "${MAXPORT_ICON_SIZE} * 2")
+
+		list(APPEND MAXPORT_ICON_COMMANDS
+			COMMAND sips -z ${MAXPORT_ICON_SIZE} ${MAXPORT_ICON_SIZE} "${MAXPORT_ICON_SOURCE}"
+				--out "${MAXPORT_ICONSET}/icon_${MAXPORT_ICON_SIZE}x${MAXPORT_ICON_SIZE}.png"
+			COMMAND sips -z ${MAXPORT_ICON_SIZE_2X} ${MAXPORT_ICON_SIZE_2X} "${MAXPORT_ICON_SOURCE}"
+				--out "${MAXPORT_ICONSET}/icon_${MAXPORT_ICON_SIZE}x${MAXPORT_ICON_SIZE}@2x.png"
+		)
+	endforeach()
+
+	add_custom_command(
+		OUTPUT "${MAXPORT_ICON}"
+		COMMAND "${CMAKE_COMMAND}" -E rm -rf "${MAXPORT_ICONSET}"
+		COMMAND "${CMAKE_COMMAND}" -E make_directory "${MAXPORT_ICONSET}"
+		${MAXPORT_ICON_COMMANDS}
+		COMMAND "${CMAKE_COMMAND}" -E copy "${MAXPORT_ICON_SOURCE}" "${MAXPORT_ICONSET}/icon_256x256.png"
+		COMMAND iconutil --convert icns --output "${MAXPORT_ICON}" "${MAXPORT_ICONSET}"
+		DEPENDS "${MAXPORT_ICON_SOURCE}"
+		COMMENT "Generating max-port.icns"
+		VERBATIM
+	)
+
+	add_custom_target(game_icon ALL DEPENDS "${MAXPORT_ICON}")
+
+	configure_file("${CMAKE_SOURCE_DIR}/assets/Info.plist.in" "${CMAKE_BINARY_DIR}/Info.plist" @ONLY)
+
+	install(TARGETS ${PROJECT_NAME}
+		CONFIGURATIONS ${CMAKE_BUILD_TYPE}
+		RUNTIME DESTINATION "${MAXPORT_BUNDLE_PATH}/Contents/MacOS"
+	)
+
+	install(FILES "${CMAKE_BINARY_DIR}/Info.plist" DESTINATION "${MAXPORT_BUNDLE_PATH}/Contents")
+	install(FILES "${MAXPORT_ICON}" DESTINATION "${GAME_INSTALL_PATH}")
+
+elseif(UNIX)
 	set(CPACK_SOURCE_GENERATOR "TGZ")
 
 	include(GNUInstallDirs)
@@ -315,8 +385,24 @@ endif()
 
 add_subdirectory(assets)
 
+if(APPLE)
+	# The bundle is signed as a whole once every file is in it. The ad hoc signature needs no developer account.
+	install(CODE "
+		execute_process(
+			COMMAND codesign --force --sign - \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${MAXPORT_BUNDLE_PATH}\"
+			COMMAND_ERROR_IS_FATAL ANY
+		)
+		"
+	)
+endif()
+
 if(MAX_SPLIT_DEBUG_SYMBOLS)
-	set(CPACK_MAX_SYMBOLS_FILE "${CMAKE_BINARY_DIR}/max-port.debug")
+	if(APPLE)
+		set(CPACK_MAX_SYMBOLS_FILE "${CMAKE_BINARY_DIR}/max-port.dSYM")
+	else()
+		set(CPACK_MAX_SYMBOLS_FILE "${CMAKE_BINARY_DIR}/max-port.debug")
+	endif()
+
 	set(CPACK_MAX_SYMBOLS_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 
 	if(MINGW)
@@ -325,7 +411,12 @@ if(MAX_SPLIT_DEBUG_SYMBOLS)
 		set(CPACK_MAX_SYMBOLS_TAR_FLAGS "cf")
 		set(CPACK_MAX_SYMBOLS_SUFFIX "-symbols.7z")
 	else()
-		set(CPACK_MAX_SYMBOLS_GENERATOR "TGZ")
+		if(APPLE)
+			set(CPACK_MAX_SYMBOLS_GENERATOR "DragNDrop")
+		else()
+			set(CPACK_MAX_SYMBOLS_GENERATOR "TGZ")
+		endif()
+
 		set(CPACK_MAX_SYMBOLS_FORMAT "gnutar")
 		set(CPACK_MAX_SYMBOLS_TAR_FLAGS "czf")
 		set(CPACK_MAX_SYMBOLS_SUFFIX "-symbols.tar.gz")

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>M.A.X. Port</string>
+	<key>CFBundleExecutable</key>
+	<string>max-port</string>
+	<key>CFBundleIconFile</key>
+	<string>max-port.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.klei1984.max</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>M.A.X. Port</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@GAME_VERSION_MAJOR@.@GAME_VERSION_MINOR@.@GAME_VERSION_PATCH@</string>
+	<key>CFBundleVersion</key>
+	<string>@GAME_VERSION_MAJOR@.@GAME_VERSION_MINOR@.@GAME_VERSION_PATCH@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.strategy-games</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>@CMAKE_OSX_DEPLOYMENT_TARGET@</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright 2020-2026 M.A.X. Port Team</string>
+</dict>
+</plist>

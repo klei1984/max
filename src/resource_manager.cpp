@@ -305,6 +305,14 @@ bool ResourceManager_GetBasePath(std::filesystem::path& path) {
                 local_path = std::filesystem::current_path(ec).lexically_normal();
             }
         }
+
+    } else if (!std::strcmp(platform, "macOS")) {
+        /* the Resources folder of the app bundle, or the folder of an executable outside of a bundle */
+        const auto base_path = SDL_GetBasePath();
+
+        if (base_path) {
+            local_path = std::filesystem::path(base_path).lexically_normal();
+        }
     }
 
     if (!std::filesystem::exists(local_path / "PATCHES.RES", ec) || ec) {
@@ -372,6 +380,15 @@ bool ResourceManager_GetPrefPath(std::filesystem::path& path) {
             }
         }
 #endif /* SDL_VERSION_ATLEAST(2, 0, 1) */
+
+    } else if (!std::strcmp(platform, "macOS")) {
+        /* ~/Library/Application Support/M.A.X. Port */
+        auto pref_path = SDL_GetPrefPath("", "M.A.X. Port");
+
+        if (pref_path) {
+            local_path = std::filesystem::path(pref_path).lexically_normal();
+            SDL_free(pref_path);
+        }
     }
 
     if (std::filesystem::exists(local_path, ec) && !ec) {

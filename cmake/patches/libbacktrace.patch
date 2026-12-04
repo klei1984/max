@@ -2,7 +2,7 @@ diff --git CMakeLists.txt CMakeLists.txt
 new file mode 100644
 --- /dev/null
 +++ CMakeLists.txt
-@@ -0,0 +1,189 @@
+@@ -0,0 +1,195 @@
 +cmake_minimum_required(VERSION 3.16)
 +
 +project(libbacktrace LANGUAGES C)
@@ -31,6 +31,7 @@ new file mode 100644
 +check_include_file("dlfcn.h" HAVE_DLFCN_H)
 +check_include_file("inttypes.h" HAVE_INTTYPES_H)
 +check_include_file("link.h" HAVE_LINK_H)
++check_include_file("mach-o/dyld.h" HAVE_MACH_O_DYLD_H)
 +check_include_file("memory.h" HAVE_MEMORY_H)
 +check_include_file("stdint.h" HAVE_STDINT_H)
 +check_include_file("stdlib.h" HAVE_STDLIB_H)
@@ -62,7 +63,7 @@ new file mode 100644
 +
 +set(CMAKE_REQUIRED_DEFINITIONS ${LIBBACKTRACE_REQUIRED_DEFINITIONS_BACKUP})
 +
-+if(NOT WIN32 AND NOT HAVE_DL_ITERATE_PHDR)
++if(NOT WIN32 AND NOT APPLE AND NOT HAVE_DL_ITERATE_PHDR)
 +	message(WARNING
 +		"libbacktrace: dl_iterate_phdr was not found. Loaded modules cannot be "
 +		"located and backtraces will not resolve to symbols.")
@@ -112,8 +113,8 @@ new file mode 100644
 +# per-format source selection
 +#
 +# PE targets have no mmap, so they take the malloc allocator and the read based
-+# file view. ELF targets take the mmap pair, which additionally keeps malloc
-+# out of any signal handler that walks a stack.
++# file view. ELF and Mach-O targets take the mmap pair, which additionally keeps
++# malloc out of any signal handler that walks a stack.
 +# ---------------------------------------------------------------------------
 +
 +set(LIBBACKTRACE_SOURCES
@@ -133,6 +134,11 @@ new file mode 100644
 +
 +	set(LIBBACKTRACE_ELF_SIZE unused)
 +	set(LIBBACKTRACE_USES_MALLOC 1)
++elseif(APPLE)
++	list(APPEND LIBBACKTRACE_SOURCES macho.c mmapio.c mmap.c)
++
++	set(LIBBACKTRACE_ELF_SIZE unused)
++	set(LIBBACKTRACE_USES_MALLOC 0)
 +else()
 +	list(APPEND LIBBACKTRACE_SOURCES elf.c mmapio.c mmap.c)
 +
@@ -196,14 +202,14 @@ diff --git cmake/config.h.in cmake/config.h.in
 new file mode 100644
 --- /dev/null
 +++ cmake/config.h.in
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,61 @@
 +/* CMake counterpart of the autotools config.h.
 + *
 + * The probe results are computed by the top level CMakeLists.txt and
 + * substituted here. Only the subset of knobs the compiled sources actually
 + * read is listed: atomic.c dwarf.c fileline.c posix.c print.c sort.c state.c
-+ * backtrace.c simple.c, plus elf.c/mmap.c/mmapio.c (ELF) or
-+ * pecoff.c/read.c/alloc.c (PE).
++ * backtrace.c simple.c, plus elf.c/mmap.c/mmapio.c (ELF),
++ * macho.c/mmap.c/mmapio.c (Mach-O) or pecoff.c/read.c/alloc.c (PE).
 + */
 +
 +#ifndef LIBBACKTRACE_CONFIG_H
@@ -232,6 +238,7 @@ new file mode 100644
 +#cmakedefine HAVE_INTTYPES_H 1
 +#cmakedefine HAVE_LINK_H 1
 +#cmakedefine HAVE_LSTAT 1
++#cmakedefine HAVE_MACH_O_DYLD_H 1
 +#cmakedefine HAVE_MEMORY_H 1
 +#cmakedefine HAVE_READLINK 1
 +#cmakedefine HAVE_STDINT_H 1
@@ -271,7 +278,7 @@ new file mode 100644
 +
 +#define BACKTRACE_SUPPORTED 1
 +
-+/* 0 when the mmap allocator is compiled in (ELF targets), 1 for the malloc
++/* 0 when the mmap allocator is compiled in (ELF and Mach-O targets), 1 for the malloc
 + * one (PE targets, which have no mmap). CrashReporter reads this to decide
 + * whether symbolisation is safe enough to attempt before or after the raw
 + * frame dump — malloc from a corrupted heap can deadlock. */

@@ -415,6 +415,53 @@
             }
         },
         {
+            "name": "base-macos",
+            "hidden": true,
+            "inherits": "base",
+            "description": "Universal (arm64 and x86_64) app bundle for macOS 13.3 and later, built with the Xcode toolchain. The project's libraries are linked statically, so the bundle needs system libraries only. cpack makes a disk image and a dSYM archive.",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain-macos-clang.cmake",
+                "CMAKE_INSTALL_PREFIX": "/Applications"
+            }
+        },
+        {
+            "name": "macos-universal-debug",
+            "displayName": "macOS Universal Debug",
+            "inherits": "base-macos",
+            "binaryDir": "${sourceDir}/build/macos-universal-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "macos-universal-relwithdebinfo",
+            "displayName": "macOS Universal RelWithDebInfo",
+            "inherits": "base-macos",
+            "binaryDir": "${sourceDir}/build/macos-universal-relwithdebinfo",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "macos-universal-release",
+            "displayName": "macOS Universal Release",
+            "inherits": "base-macos",
+            "binaryDir": "${sourceDir}/build/macos-universal-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "macos-universal-minsizerel",
+            "displayName": "macOS Universal MinSizeRel",
+            "inherits": "base-macos",
+            "binaryDir": "${sourceDir}/build/macos-universal-minsizerel",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "MinSizeRel"
+            }
+        },
+        {
             "name": "cross-windowsxp-x64-debug",
             "displayName": "Cross Windows XP x64 Debug",
             "inherits": "base-cross-windows",
@@ -717,6 +764,30 @@
             "inherits": "base-build",
             "configurePreset": "steamos-x64-minsizerel",
             "description": "Build SteamOS x64 MinSizeRel"
+        },
+        {
+            "name": "macos-universal-debug",
+            "inherits": "base-build",
+            "configurePreset": "macos-universal-debug",
+            "description": "Build macOS Universal Debug"
+        },
+        {
+            "name": "macos-universal-relwithdebinfo",
+            "inherits": "base-build",
+            "configurePreset": "macos-universal-relwithdebinfo",
+            "description": "Build macOS Universal RelWithDebInfo"
+        },
+        {
+            "name": "macos-universal-release",
+            "inherits": "base-build",
+            "configurePreset": "macos-universal-release",
+            "description": "Build macOS Universal Release"
+        },
+        {
+            "name": "macos-universal-minsizerel",
+            "inherits": "base-build",
+            "configurePreset": "macos-universal-minsizerel",
+            "description": "Build macOS Universal MinSizeRel"
         },
         {
             "name": "cross-windowsxp-x64-debug",
@@ -1055,6 +1126,38 @@
             "output": {
                 "outputOnFailure": true
             }
+        },
+        {
+            "name": "macos-universal-debug",
+            "configurePreset": "macos-universal-debug",
+            "description": "Test macOS Universal Debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "macos-universal-relwithdebinfo",
+            "configurePreset": "macos-universal-relwithdebinfo",
+            "description": "Test macOS Universal RelWithDebInfo",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "macos-universal-release",
+            "configurePreset": "macos-universal-release",
+            "description": "Test macOS Universal Release",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "macos-universal-minsizerel",
+            "configurePreset": "macos-universal-minsizerel",
+            "description": "Test macOS Universal MinSizeRel",
+            "output": {
+                "outputOnFailure": true
+            }
         }
     ],
     "packagePresets": [
@@ -1253,6 +1356,26 @@
             "name": "steamos-x64-minsizerel",
             "configurePreset": "steamos-x64-minsizerel",
             "description": "Package SteamOS x64 MinSizeRel"
+        },
+        {
+            "name": "macos-universal-debug",
+            "configurePreset": "macos-universal-debug",
+            "description": "Package macOS Universal Debug"
+        },
+        {
+            "name": "macos-universal-relwithdebinfo",
+            "configurePreset": "macos-universal-relwithdebinfo",
+            "description": "Package macOS Universal RelWithDebInfo"
+        },
+        {
+            "name": "macos-universal-release",
+            "configurePreset": "macos-universal-release",
+            "description": "Package macOS Universal Release"
+        },
+        {
+            "name": "macos-universal-minsizerel",
+            "configurePreset": "macos-universal-minsizerel",
+            "description": "Package macOS Universal MinSizeRel"
         },
         {
             "name": "cross-windowsxp-x64-debug",

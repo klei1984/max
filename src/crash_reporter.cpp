@@ -50,6 +50,11 @@
 #if defined(__linux__)
 #include <link.h>
 #endif
+#if defined(__APPLE__)
+#include <dlfcn.h>
+#include <mach-o/dyld.h>
+#include <mach-o/loader.h>
+#endif
 #endif
 
 #include <cxxabi.h>
@@ -769,6 +774,53 @@ int CrashReporter_VisitMainObject(struct dl_phdr_info* info, size_t /* size */, 
 }
 #endif
 
+#if defined(__APPLE__)
+void CrashReporter_VisitMachHeader() {
+    Dl_info info;
+
+    if (!dladdr(reinterpret_cast<const void*>(&CrashReporter_VisitMachHeader), &info) || !info.dli_fbase) {
+        return;
+    }
+
+    const auto* header = static_cast<const struct mach_header_64*>(info.dli_fbase);
+
+    if (header->magic != MH_MAGIC_64) {
+        return;
+    }
+
+    /* the load address is the header, the segment addresses are unslid */
+    const uint8_t* command = reinterpret_cast<const uint8_t*>(header + 1);
+    uint64_t first_address = UINT64_MAX;
+    uint64_t end_address = 0u;
+
+    CrashReporter_ModuleBase = reinterpret_cast<uintptr_t>(header);
+
+    for (uint32_t index = 0u; index < header->ncmds; ++index) {
+        const auto* load = reinterpret_cast<const struct load_command*>(command);
+
+        if (load->cmd == LC_SEGMENT_64) {
+            const auto* segment = reinterpret_cast<const struct segment_command_64*>(command);
+
+            if (std::strncmp(segment->segname, SEG_PAGEZERO, sizeof(segment->segname)) != 0) {
+                first_address = std::min(first_address, segment->vmaddr);
+                end_address = std::max(end_address, segment->vmaddr + segment->vmsize);
+            }
+
+        } else if (load->cmd == LC_UUID && CrashReporter_BuildId[0] == '\0') {
+            const auto* uuid = reinterpret_cast<const struct uuid_command*>(command);
+
+            CrashReporter_StoreBuildId(uuid->uuid, sizeof(uuid->uuid));
+        }
+
+        command += load->cmdsize;
+    }
+
+    if (end_address > first_address) {
+        CrashReporter_ModuleSize = static_cast<uintptr_t>(end_address - first_address);
+    }
+}
+#endif
+
 #if defined(_WIN32)
 uint64_t CrashReporter_ReadFileImageBase(const char* path) {
     std::FILE* file = std::fopen(path, "rb");
@@ -881,6 +933,8 @@ void CrashReporter_ResolveModule() {
     }
 #elif defined(__linux__)
     dl_iterate_phdr(&CrashReporter_VisitMainObject, nullptr);
+#elif defined(__APPLE__)
+    CrashReporter_VisitMachHeader();
 #endif
 }
 
@@ -890,6 +944,13 @@ std::filesystem::path CrashReporter_ResolveExecutable() {
 
     if (GetModuleFileNameW(nullptr, buffer, MAX_PATH) > 0) {
         return std::filesystem::path(buffer);
+    }
+#elif defined(__APPLE__)
+    char buffer[kPathSize];
+    uint32_t size = sizeof(buffer);
+
+    if (_NSGetExecutablePath(buffer, &size) == 0) {
+        return std::filesystem::path(buffer).lexically_normal();
     }
 #else
     std::error_code error;

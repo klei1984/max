@@ -1004,6 +1004,267 @@ jobs:
                fi
             done
 
+   # Universal (arm64 and x86_64) app bundle for macOS 13.3 and later. The clang and the SDK of Xcode build it on an
+   # Apple silicon runner. CMake, Ninja and FontForge are the release builds of those projects, pinned by checksum.
+   macOS-universal:
+      name: macOS Universal
+      runs-on: macos-15
+      needs: Linux-x64
+      timeout-minutes: 45
+
+      env:
+         CMAKE_VERSION: 4.4.0
+         CMAKE_SHA256: 09d6382059aa1b986b25fd1809459f5eb3da6a1ab342d44d6084265f38541397
+         NINJA_VERSION: 1.13.2
+         NINJA_SHA256: c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b
+         FONTFORGE_TAG: '20251009'
+         FONTFORGE_DMG: FontForge-2025-10-09-MacOS.app.dmg
+         FONTFORGE_SHA256: ba9f883389188d822a36cd447e9a9940a2bf4c4254f49f9fa3aa622a69b73110
+
+      steps:
+      -  name: Set build configuration
+         id: build_configuration
+         run: |
+            BUILD_TYPE=${{github.event.inputs.build_type}}
+            BUILD_TYPE=${BUILD_TYPE:-"Debug"}
+            echo "build_type=${BUILD_TYPE}" >> $GITHUB_OUTPUT
+            echo "preset=$(echo "${BUILD_TYPE}" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+
+      -  name: Show the Xcode toolchain
+         run: |
+            xcode-select --print-path
+            xcodebuild -version
+            /usr/bin/clang++ --version
+            echo "SDK $(xcrun --show-sdk-version) at $(xcrun --show-sdk-path)"
+
+      # The FontForge app is built for x86_64 only.
+      -  name: Install Rosetta
+         run: |
+            if ! /usr/bin/arch -x86_64 /usr/bin/true 2> /dev/null; then
+               sudo /usr/sbin/softwareupdate --install-rosetta --agree-to-license
+            fi
+
+            /usr/bin/arch -x86_64 /usr/bin/uname -m
+
+      -  name: Cache build tools
+         id: cache_tools
+         uses: actions/cache@v6
+         with:
+            path: ~/max-tools
+            key: ${{ runner.os }}-tools-cmake-${{ env.CMAKE_VERSION }}-ninja-${{ env.NINJA_VERSION }}-fontforge-${{ env.FONTFORGE_TAG }}
+
+      -  name: Download build tools
+         if: steps.cache_tools.outputs.cache-hit != 'true'
+         run: |
+            set -euo pipefail
+            mkdir -p ~/max-downloads ~/max-tools/cmake ~/max-tools/bin
+            cd ~/max-downloads
+
+            curl --fail --location --silent --show-error --output cmake.tar.gz \
+               "https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}/cmake-${CMAKE_VERSION}-macos-universal.tar.gz"
+            curl --fail --location --silent --show-error --output ninja.zip \
+               "https://github.com/ninja-build/ninja/releases/download/v${NINJA_VERSION}/ninja-mac.zip"
+            curl --fail --location --silent --show-error --output fontforge.dmg \
+               "https://github.com/fontforge/fontforge/releases/download/${FONTFORGE_TAG}/${FONTFORGE_DMG}"
+
+            echo "${CMAKE_SHA256}  cmake.tar.gz" | shasum -a 256 --check
+            echo "${NINJA_SHA256}  ninja.zip" | shasum -a 256 --check
+            echo "${FONTFORGE_SHA256}  fontforge.dmg" | shasum -a 256 --check
+
+            tar xzf cmake.tar.gz --directory ~/max-tools/cmake --strip-components 1
+            unzip -q ninja.zip -d ~/max-tools/bin
+
+            hdiutil attach -nobrowse -readonly -mountpoint /tmp/fontforge-dmg fontforge.dmg
+            ditto /tmp/fontforge-dmg/FontForge.app ~/max-tools/FontForge.app
+            hdiutil detach /tmp/fontforge-dmg
+
+      -  name: Add build tools to the path
+         run: |
+            echo "${HOME}/max-tools/cmake/CMake.app/Contents/bin" >> $GITHUB_PATH
+            echo "${HOME}/max-tools/bin" >> $GITHUB_PATH
+            echo "${HOME}/max-tools/FontForge.app/Contents/Resources/opt/local/bin" >> $GITHUB_PATH
+
+      -  name: Show build tools
+         run: |
+            cmake --version
+            ninja --version
+            fontforge --version
+            echo "ctest: $(lipo -archs "$(command -v ctest)")"
+
+      -  name: Download source package
+         uses: actions/download-artifact@v8
+         with:
+            name: Linux-x64
+            path: Sources/
+
+      -  name: Build
+         run: |
+            mkdir -p max-port
+            tar zxf Sources/Linux-x64/max-port-*-Source.tar.gz --directory=max-port --strip-components=1
+            cd max-port
+            cmake --preset macos-universal-${{steps.build_configuration.outputs.preset}}
+            cmake --build --preset macos-universal-${{steps.build_configuration.outputs.preset}}
+
+      # A universal process that Rosetta runs starts the x86_64 slice of its universal children, so the second pass
+      # tests the x86_64 slices.
+      -  name: Test
+         run: |
+            cd max-port
+            ctest --preset macos-universal-${{steps.build_configuration.outputs.preset}}
+            /usr/bin/arch -x86_64 /bin/bash -c 'echo "translated shell $(uname -m), its child $(/bin/bash -c "uname -m")"'
+            /usr/bin/arch -x86_64 "$(command -v ctest)" --preset macos-universal-${{steps.build_configuration.outputs.preset}}
+
+      -  name: Package macOS
+         run: |
+            cd max-port/build/macos-universal-${{steps.build_configuration.outputs.preset}}
+            cpack
+            mkdir -p "${GITHUB_WORKSPACE}/Artifacts/macOS-universal"
+            cp max-port-*-macOS-universal.dmg max-port-*-macOS-universal-symbols.tar.gz "${GITHUB_WORKSPACE}/Artifacts/macOS-universal/"
+
+      -  name: Verify package layout
+         run: |
+            set -euo pipefail
+            PACKAGE=$(ls Artifacts/macOS-universal/max-port-*-macOS-universal.dmg | head -1)
+            SYMBOLS=$(ls Artifacts/macOS-universal/max-port-*-macOS-universal-symbols.tar.gz | head -1)
+            hdiutil attach -nobrowse -readonly -mountpoint /tmp/max-port-dmg "${PACKAGE}"
+            APP="/tmp/max-port-dmg/M.A.X. Port.app"
+            EXECUTABLE="${APP}/Contents/MacOS/max-port"
+            ls -l /tmp/max-port-dmg
+            ls -lR "${APP}"
+
+            for FILE in Info.plist MacOS/max-port Resources/max-port.icns Resources/PATCHES.RES Resources/LICENSE \
+               Resources/help.json Resources/language.json Resources/maxint.json; do
+               if [ ! -f "${APP}/Contents/${FILE}" ]; then
+                  echo "::error::The app bundle has no Contents/${FILE}."
+                  exit 1
+               fi
+            done
+
+            if [ ! -L /tmp/max-port-dmg/Applications ]; then
+               echo "::error::The disk image has no Applications link."
+               exit 1
+            fi
+
+            plutil -lint "${APP}/Contents/Info.plist"
+            codesign --verify --strict --verbose=2 "${APP}"
+
+            ARCHITECTURES=" $(lipo -archs "${EXECUTABLE}") "
+
+            for ARCHITECTURE in arm64 x86_64; do
+               if [[ "${ARCHITECTURES}" != *" ${ARCHITECTURE} "* ]]; then
+                  echo "::error::The executable has no ${ARCHITECTURE} slice."
+                  exit 1
+               fi
+
+               if ! vtool -arch "${ARCHITECTURE}" -show-build "${EXECUTABLE}" | grep -qE 'minos 13\.3$'; then
+                  vtool -arch "${ARCHITECTURE}" -show-build "${EXECUTABLE}"
+                  echo "::error::The ${ARCHITECTURE} slice does not target macOS 13.3."
+                  exit 1
+               fi
+            done
+
+            otool -L "${EXECUTABLE}"
+
+            if otool -L "${EXECUTABLE}" | grep -vE ':$' | grep -vE '^[[:space:]]+(/usr/lib/|/System/Library/)'; then
+               echo "::error::The executable links a library that macOS does not ship."
+               exit 1
+            fi
+
+            mkdir -p verify-symbols
+            tar xzf "${SYMBOLS}" --directory verify-symbols
+            dwarfdump --uuid "${EXECUTABLE}" | awk '{ print $2, $3 }' | sort > uuid-executable.txt
+            dwarfdump --uuid verify-symbols/max-port.dSYM | awk '{ print $2, $3 }' | sort > uuid-symbols.txt
+            cat uuid-executable.txt
+
+            if ! cmp -s uuid-executable.txt uuid-symbols.txt; then
+               cat uuid-symbols.txt
+               echo "::error::The dSYM does not belong to the executable."
+               exit 1
+            fi
+
+            hdiutil detach /tmp/max-port-dmg
+
+      -  name: Upload Artifacts
+         uses: actions/upload-artifact@v7
+         with:
+            name: macOS-universal
+            path: Artifacts
+            retention-days: 3
+
+   # Starts the game from the disk image on both architectures. Without the original game files it stops at its first
+   # run setup, by then it found PATCHES.RES in the bundle and wrote its log and settings to the preferences folder.
+   macOS-universal-check:
+      name: macOS Universal Runtime Check (${{ matrix.runner }})
+      runs-on: ${{ matrix.runner }}
+      needs: macOS-universal
+      timeout-minutes: 10
+
+      strategy:
+         fail-fast: false
+         matrix:
+            runner: [macos-15, macos-15-intel]
+
+      steps:
+      -  name: Download package
+         uses: actions/download-artifact@v8
+         with:
+            name: macOS-universal
+            path: Artifacts/
+
+      -  name: Start the game
+         run: |
+            set -euo pipefail
+            echo "$(sw_vers -productName) $(sw_vers -productVersion) on $(uname -m)"
+
+            PACKAGE=$(ls Artifacts/macOS-universal/max-port-*-macOS-universal.dmg | head -1)
+            APP="${HOME}/Applications/M.A.X. Port.app"
+            PREFERENCES="${HOME}/Library/Application Support/M.A.X. Port"
+
+            hdiutil attach -nobrowse -readonly -mountpoint /tmp/max-port-dmg "${PACKAGE}"
+            mkdir -p "${HOME}/Applications"
+            ditto "/tmp/max-port-dmg/M.A.X. Port.app" "${APP}"
+            hdiutil detach /tmp/max-port-dmg
+
+            codesign --verify --strict --verbose=2 "${APP}"
+
+            "${APP}/Contents/MacOS/max-port" > game-output.txt 2>&1 &
+            GAME=$!
+            sleep 20
+            screencapture -x screen.png || true
+
+            # SDL turns SIGTERM into a quit event, which the setup dialog ignores.
+            if kill -0 "${GAME}" 2> /dev/null; then
+               kill -KILL "${GAME}"
+               wait "${GAME}" || true
+            else
+               STATUS=0
+               wait "${GAME}" || STATUS=$?
+               cat game-output.txt
+               echo "::error::The game exited with status ${STATUS} before its first run setup."
+               exit 1
+            fi
+
+            cat game-output.txt
+            ls -l "${PREFERENCES}"
+
+            for FILE in stdout.txt settings.json; do
+               if [ ! -f "${PREFERENCES}/${FILE}" ]; then
+                  echo "::error::The game did not write ${FILE} to ${PREFERENCES}."
+                  exit 1
+               fi
+            done
+
+            cat "${PREFERENCES}/stdout.txt"
+
+      -  name: Upload screenshot
+         if: always()
+         uses: actions/upload-artifact@v7
+         with:
+            name: macOS-universal-check-${{ matrix.runner }}
+            path: screen.png
+            if-no-files-found: ignore
+            retention-days: 3
+
    Nightly-Release:
       name: Nightly Release
       runs-on: ubuntu-latest
@@ -1019,6 +1280,8 @@ jobs:
       - Linux-flatpak-x64
       - Linux-steamos-x64
       - Linux-steamos-x64-check
+      - macOS-universal
+      - macOS-universal-check
 
       permissions:
          contents: write
@@ -1083,6 +1346,9 @@ jobs:
 
             publish "${NIGHTLY_PREFIX}-SteamOS_x86_64.tar.gz"         artifacts/Linux-steamos-x64/SteamOS-x64/max-port-*-SteamOS-x86_64.tar.gz
             publish "${NIGHTLY_PREFIX}-SteamOS_x86_64-symbols.tar.gz" artifacts/Linux-steamos-x64/SteamOS-x64/max-port-*-SteamOS-x86_64-symbols.tar.gz
+
+            publish "${NIGHTLY_PREFIX}-macOS_universal.dmg"           artifacts/macOS-universal/macOS-universal/max-port-*-macOS-universal.dmg
+            publish "${NIGHTLY_PREFIX}-macOS_universal-symbols.tar.gz" artifacts/macOS-universal/macOS-universal/max-port-*-macOS-universal-symbols.tar.gz
 
             publish "${NIGHTLY_PREFIX}-Source.tar.gz"                 artifacts/Linux-x64/Linux-x64/*-Source.tar.gz
             publish "${NIGHTLY_PREFIX}-Source.7z"                     artifacts/Windows-x64/Windows-x64/*-Source.7z

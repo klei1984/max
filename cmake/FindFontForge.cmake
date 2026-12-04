@@ -38,6 +38,13 @@ if(CMAKE_HOST_WIN32)
 		"${_fontforge_msys2_root}/mingw64/bin"
 		"${_fontforge_msys2_root}/clang64/bin"
 	)
+elseif(CMAKE_HOST_APPLE)
+	# The FontForge app of the project's releases keeps the command line program in its bundle. The app is built for
+	# x86_64, so Apple silicon Macs run it through Rosetta.
+	set(_fontforge_hints
+		"/Applications/FontForge.app/Contents/Resources/opt/local/bin"
+		"$ENV{HOME}/Applications/FontForge.app/Contents/Resources/opt/local/bin"
+	)
 endif()
 
 find_program(FontForge_EXECUTABLE
