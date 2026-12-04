@@ -46,8 +46,6 @@ Nightly builds are rebuilt automatically from the tip of the `master` branch aft
 
 - <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/windows.svg" width="18px" height="18px"/> &ensp; **[Windows installer 64 bit]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-Windows_x86_64.exe)**
 - <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/windows.svg" width="18px" height="18px"/> &ensp; **[Windows 7-Zip file 64 bit]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-Windows_x86_64.7z)**
-- <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/windows.svg" width="18px" height="18px"/> &ensp; **[Windows installer 32 bit]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-Windows_x86.exe)**
-- <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/windows.svg" width="18px" height="18px"/> &ensp; **[Windows 7-Zip file 32 bit]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-Windows_x86.7z)**
 
 - <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/windows_xp.svg" width="22px" height="22px"/> &ensp; **[Windows XP installer 64 bit]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-WindowsXP_x86_64.exe)**
 - <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/windows_xp.svg" width="22px" height="22px"/> &ensp; **[Windows XP 7-Zip file 64 bit]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-WindowsXP_x86_64.7z)**
@@ -60,10 +58,16 @@ Nightly builds are rebuilt automatically from the tip of the `master` branch aft
 
 - <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/arch_linux.svg" width="22px" height="22px"/> &ensp; **[Arch Linux package 64 bit for x86-64 systems]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-Linux_x86_64.pkg.tar.zst)**
 
+- <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/steam.svg" width="22px" height="22px"/> &ensp; **[SteamOS archive 64 bit for x86-64 systems]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-SteamOS_x86_64.tar.gz)**
+
+- <img class="themed-svg" style="float: left" src="{{ site.baseurl }}/assets/images/macos.svg" width="22px" height="22px"/> &ensp; **[macOS disk image for Apple silicon and Intel Macs, macOS 13.3 or later]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-macOS_universal.dmg)**
+
 - **[Source .7z]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-Source.7z)**
 - **[Source .tar.gz]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-Source.tar.gz)**
 
-Debug symbols are only needed to turn a crash report into a readable stack trace, and they must come from the very same build as the package they belong to. The Windows symbol archives, the Debian `.ddeb` debug package, the Flatpak debug symbol bundle, the Arch Linux debug package and the [SHA-256 checksums]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-SHA256SUMS.txt) of all the above files are attached to the [nightly release](https://github.com/klei1984/max/releases/tag/{{ page.nightly_tag }}) page, which also states the exact commit the build was made from.
+The macOS build is not notarized by Apple, so macOS blocks its first start. Drag *M.A.X. Port* from the disk image to *Applications* and try to open it once, then choose *Open Anyway* in *System Settings* › *Privacy & Security*.
+
+Debug symbols are only needed to turn a crash report into a readable stack trace, and they must come from the very same build as the package they belong to. The Windows symbol archives, the Debian `.ddeb` debug package, the Flatpak debug symbol bundle, the Arch Linux debug package, the SteamOS symbol archive, the macOS dSYM archive and the [SHA-256 checksums]({{ page.dl_url }}/{{ page.nightly_tag }}/{{ page.nightly }}-SHA256SUMS.txt) of all the above files are attached to the [nightly release](https://github.com/klei1984/max/releases/tag/{{ page.nightly_tag }}) page, which also states the exact commit the build was made from.
 
 ### Previous Releases
 
