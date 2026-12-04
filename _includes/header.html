@@ -19,8 +19,8 @@
             {%- for link in header_pages -%}
               {%- if link[1].first -%}
                 <li class="nav-item page-link">
-                  <input type="checkbox" id="nav-item-trigger" class="nav-item-trigger" />
-                  <label class="nav-item nav-label" for="nav-item-trigger">{{ link[0] }}</label>
+                  <input type="checkbox" id="nav-item-trigger-{{ forloop.index }}" class="nav-item-trigger" />
+                  <label class="nav-item nav-label" for="nav-item-trigger-{{ forloop.index }}" tabindex="0" aria-haspopup="true">{{ link[0] }}</label>
                   <div class="dropdown-trigger">
                     {%- for childlink in link[1] -%}
                       {%- for linkparts in childlink -%}

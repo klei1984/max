@@ -1,0 +1,173 @@
+/* Additions for pages using the "lore" layout. Everything else comes from the site stylesheet. */
+
+/* Banner */
+
+.lore-banner {
+  position: relative;
+  overflow: hidden;
+  height: clamp(170px, 19vw, 280px);
+  border-radius: 4px;
+  background-color: #0b0616;
+  background-image:
+    radial-gradient(ellipse 60% 90% at 80% 20%, rgba(120, 12, 20, 0.6), transparent 70%),
+    radial-gradient(ellipse 70% 110% at 15% 85%, rgba(24, 14, 130, 0.6), transparent 70%);
+}
+
+.lore-banner-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.lore-banner-art[data-ready] {
+  opacity: 1;
+}
+
+.lore-banner-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem clamp(1rem, 2.5vw, 2rem);
+  background: linear-gradient(to top, rgba(4, 2, 10, 0.62), rgba(4, 2, 10, 0));
+}
+
+.lore-banner .post-title {
+  margin: 0;
+  color: #f4f0ea !important;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+}
+
+.lore-banner .lore-tagline {
+  margin: 0.45rem 0 0;
+  color: rgba(244, 240, 234, 0.8);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Contents: a panel above the text, or a list in the left margin when the window is wide enough */
+
+.lore-toc {
+  margin-bottom: 30px;
+}
+
+.lore-toc-title {
+  margin-bottom: 0.4rem;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--max-muted);
+}
+
+.lore-toc #markdown-toc {
+  display: block;
+  margin-bottom: 0;
+}
+
+@media (min-width: 700px) and (max-width: 1399.98px) {
+  .lore-toc #markdown-toc {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .lore-toc #markdown-toc li {
+    break-inside: avoid;
+  }
+}
+
+@media (min-width: 1400px) {
+  .lore-content {
+    position: relative;
+  }
+
+  .lore-rail {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    width: calc(10vw - 12px);
+    max-width: 16rem;
+    padding-right: 28px;
+  }
+
+  .lore-toc {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 5rem);
+    margin-bottom: 0;
+    overflow-y: auto;
+  }
+
+  .lore-toc #markdown-toc {
+    min-width: 0;
+    padding: 0 0 0 0.8rem;
+    border-width: 0 0 0 1px;
+    border-left-color: var(--max-rule);
+    border-radius: 0;
+    background: none;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .lore-toc #markdown-toc li {
+    margin: 0 0 0.6rem;
+  }
+}
+
+/* Sources named under a chapter title */
+
+.lore-content .source-line {
+  margin-top: -6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--max-muted);
+}
+
+/* Conjecture: set apart from the factual text */
+
+.lore-content .conjecture {
+  box-sizing: border-box;
+  width: 72%;
+  margin: 1.6rem 0 1.9rem auto;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 3px solid var(--max-rule);
+  font-size: 15px;
+  color: var(--max-muted);
+}
+
+.lore-content .conjecture > strong:first-child {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--max-accent);
+}
+
+/* Source list */
+
+.lore-content .lore-sources {
+  font-size: 15px;
+}
+
+.lore-content .lore-sources li {
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.lore-content .lore-sources li:target {
+  background-color: var(--max-panel);
+}
+
+@media (max-width: 800px) {
+  .lore-content .conjecture {
+    width: auto;
+    margin-left: 1rem;
+  }
+}

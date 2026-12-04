@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- comment -%}
+  Article with a banner and a contents list beside the text. The page content is split at the
+  <!--lore-body--> marker: whatever precedes it (normally the kramdown table of contents) becomes
+  the contents list, the rest becomes the article text.
+{%- endcomment -%}
+{%- assign lore_parts = content | split: "<!--lore-body-->" -%}
+<article class="post lore">
+
+  <header class="post-header lore-banner">
+    <canvas class="lore-banner-art" data-space-banner="{{ page.banner | default: 'redsun' }}" aria-hidden="true"></canvas>
+    <div class="lore-banner-text">
+      <h1 class="post-title">{{ page.title | escape }}</h1>
+      {%- if page.tagline %}
+      <p class="lore-tagline">{{ page.tagline | escape }}</p>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="post-content lore-content">
+    {%- if lore_parts.size > 1 %}
+    <div class="lore-rail">
+      <nav class="lore-toc" aria-label="Contents">
+        <p class="lore-toc-title">Contents</p>
+        {{ lore_parts[0] }}
+      </nav>
+    </div>
+    {{ lore_parts[1] }}
+    {%- else %}
+    {{ content }}
+    {%- endif %}
+  </div>
+
+</article>
+<script src="{{ '/assets/js/space-banner.js' | relative_url }}" defer></script>

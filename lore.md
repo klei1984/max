@@ -1,791 +1,798 @@
 ---
-layout: page
+layout: lore
 title: Lore of the M.A.X. Universe
 permalink: /lore/
+custom_css: lore
+description: >-
+  The history, the peoples and the worlds of the M.A.X. universe, gathered into one article.
+tagline: Inherit the Galaxy, For a Price
+banner: redsun
 ---
-
-<h1 style="color:black; font-size: 200%; text-align: center;">Inherit the Galaxy, <b>For a Price</b></h1>
-<h1 style="color:black; font-size: 150%; text-align: center;"><i>THE LORE OF M.A.X.</i></h1>
-
-<h3 class="no-toc">Table of Contents</h3>
 
 * TOC
 {:toc}
 
-# Preface
-
-M.A.X. is rarely remembered for its surprisingly dark science fiction setting which is sad as there
-is a complete grand space opera to be explored with a well established creation myth, treachery,
-slavery, conspiracy and the unmissable freedom fighting.
-
-The article collects all the bits and pieces of canon M.A.X. Universe lore and explores the
-alternative time & story lines that were eventually cancelled during game development by the original
-authors. In case the source materials contradict each other the contradiction is shown rather than
-smoothed over. Where the author of this article draws a conclusion of his own, it is marked as such.
-
-For the history of the game development itself — Mindcraft, Mechamander, the release chronology — see
-the separate [Evolution]({{ site.baseurl }}/evolution/) article.
-
-<br style="clear:both"><br>
-
-# Two Voices, One History
-
-The backstory under the title **_INHERIT THE GALAXY, FOR A PRICE_** [\[2\]](#ref2) tells the same story
-twice, in alternating blocks, in two completely different registers.
-
-One voice is scriptural. It speaks of the Starmaker, of Lightning and Flare, of largess and beneficence,
-and it is attributed to **the Concord Revelations**. The other voice is flat, direct and cynical; it is
-attributed to the **Secret Revelations**. The two run in strict alternation, each block of scripture
-immediately followed by its plain-language gloss.
-
-The grand, mythic passages are the Concord's official Revelations, and the blunt ones are the secret
-truth known to the initiated. The final Secret Revelations block, the one-line hand-off to the player,
-is the only one left without its label.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-The effect is that the reader is inducted twice: once as a believer and once as an insider. The last two
-blocks make the device explicit. The Concord Revelations close with a blessing —
-
-> And now, with all the secrets of the Star Lords revealed to you, we welcome the new M.A.X. Commander to
-> the ranks of his compatriots and await your acquisition of the glory that is no doubt rightfully yours.
->
-> — _From the Concord Revelations_ [\[2\]](#ref2)
-
-— and the Secret Revelations answer with a single, deflating sentence:
-
-> To this situation you come, one of the latest of the M.A.X. Commanders. [\[2\]](#ref2)
-
-# The Discordant Concord
-
-## The Starmaker and the Star Lords
-
-Space was vast and empty, and the Starmaker filled it with stars and planets, but could bless only some of
-them with life. On a few of those, intelligence arose, and those species that survived the crossing to the
-stars built empires and became known as the **Star Lords**. In the beginning there were planets enough
-for everyone, and the Star Lords met "with amiability and tolerance" [\[2\]](#ref2).
-
-The gloss is less romantic: half the stars in the galaxy have only lifeless planets or none at all, life
-itself is common, intelligence is rare, and early contact between star-faring species was friendly purely
-because nobody was short of resources yet [\[2\]](#ref2).
-
-## Running out of everything
-
-Over millennia the interstellar powers stripped their own worlds bare. Some had husbanded their planets and
-"many cared little for doing so", but the end state was the same: exhausted homeworlds, and a shrinking
-supply of exploitable planets, most of which somebody else also had a claim on [\[2\]](#ref2).
-
-So they fought. The scripture says the Star Lords "called upon the Lightning and the Flare and smote one
-another"; the gloss says space-borne weapons are simply too indiscriminate. Star Lords themselves died in
-these wars. **Three races were utterly destroyed** before the survivors drew back in horror and the most
-powerful of them formed the **Concord** [\[2\]](#ref2).
-
-## The two principles, and the two provisos
-
-The Concord exists to enforce two rules [\[2\]](#ref2):
-
-1. No race may attempt to take a planet that is fully occupied by another Concord member.
-2. Disputed worlds may only be fought over on the surface of that world, using appropriate forces.
-   Space-borne weaponry cannot be used on planets. Nuclear and biological weapons cannot be used on planets.
-
-Rule 2 is the entire design document of M.A.X. Everything the player is allowed to do — surface units only,
-no strategic weapons, an opponent who is bound by the same restriction — is a treaty obligation rather than
-a game balance decision.
-
-Holdout Star Lords were brought in by two provisos that the Revelations describe as "hidden" [\[2\]](#ref2):
-
-1. Members of the Concord could do anything they wanted to non-member worlds without anyone raising a complaint.
-2. The Concord had no power to interfere with any of the policies of a neighbour as long as it did not lead
-   to all-out war.
-
-The Concord, in other words, is not a peace. It is a cartel with an agreed rulebook for its wars and no
-protection whatsoever for anybody outside it.
-
-## Nobody left with will to fight
-
-Having outlawed the only weapons they were good at using, the Star Lords discovered that their own
-populations would not fight at all. The scripture blames an inability to raise a hand against fellow
-citizens; the gloss simply calls them decadent. Either way the Concord had to buy mercenaries
-[\[2\]](#ref2).
-
-Machines alone were not enough — "even these creations needed a guiding hand". The Concord already had the
-technology, because it was using it for its **Master Pilots**, who navigate faster-than-light ships, and its
-**Master Controllers**, who build orbital factories and run shipyards. The same procedure produced a third
-profession: the **M.A.X. Commander**, built to lead mechanised forces instead of live troops
-[\[2\]](#ref2).
-
-Colonists were an even scarcer commodity than soldiers. What the Concord needed, in the gloss's own words,
-was "a more primitive race that would be willing to fight for the privilege of living on a new world and
-then continue to pay for it" [\[2\]](#ref2).
-
-Then they started picking up radio transmissions from Earth.
-
-# The Alien Enigma
-
-## Earth, early 21st century
-
-The backstory's Earth is not destroyed and not post-apocalyptic. It is merely squalid. Nuclear arms have
-proliferated past any hope of control, the world is split into opposing camps, everyone expects a madman
-to push the button eventually, and nobody is spending money on making the planet worth inheriting.
-"Pollution and toxicity were the rules of the day." The scriptural version puts it more elegantly: the
-peoples of Earth "breathed poison and drank venom, all of their own making" [\[2\]](#ref2).
-
-## The Dealer in Worlds
-
-First contact is detected by the **Meteor Watch**. A gigantic ship, obviously carved out of an asteroid,
-appears near the orbit of Mars and proceeds slowly under power towards Earth. The warlords of Earth try to
-destroy it and fail; the ship stops well outside the range of anything Earth or its orbitals can throw
-[\[2\]](#ref2).
-
-Its occupant — the Concord's chosen negotiator, deliberately picked because he resembled the figures in the
-video broadcasts they had intercepted — introduces himself as the **Dealer in Worlds**. His offer is exactly
-one sentence long:
-
-> He offered humanity the stars, for a price. [\[2\]](#ref2)
-
-The price is warriors. Any political organisation that supplied warriors to the Concord could put colonists
-out among the stars. Given the Concord's edge in technology and numbers, the gloss notes drily, "it would
-probably be a very good deal" — for the Concord [\[2\]](#ref2).
-
-## Who signed up
-
-The industrial powers sat back and evaluated. None of them were interested in sending their soldiers to
-fight alien wars in exchange for farmland [\[2\]](#ref2).
-
-Everyone else queued up. A thousand smaller powers, fringe organisations and special interests took the
-offer, and were "delighted (and usually somewhat surprised)" to find that the alien was willing to treat
-each of them as a political organisation in its own right. Persecuted religious minorities, tribes with
-powerful traditional enemies, anybody for whom the promise of their own land was worth fighting for. The
-major powers then realised they could defuse a hundred domestic crises at once, supported the claimants,
-and in several cases **coerced factions that did not want to leave into leaving anyway** [\[2\]](#ref2).
-
-The fleet itself was built in orbit by Concord robots under Star Lord Master Controllers, out of raw
-material taken from the Asteroid Belt and the Moon: "scores of gigantic colony ships", one per faction,
-each sent out with its own band of dissidents and seekers [\[2\]](#ref2).
-
-# The Bargain
-
-The real contract was disclosed only after the ships had left Earth [\[2\]](#ref2).
-
-The factions had understood that they would receive planets to colonise in exchange for supplying mercenary
-warriors. The truth was that to gain a planet, **all** the colonists had to fight for it — not just the
-soldiers. When two Concord members dispute a world, each sponsor picks a human faction, and those two
-factions fight it out on the surface. The winner earns the right to populate the world **in the name of the
-alien race that sponsored them**; the sponsor takes title to the planet, and takes rent from the colonists
-in resources and manufactured goods, forever [\[2\]](#ref2).
-
-There was exactly one objection.
-
-> One colony ship's passengers refused to be "sharecroppers" for the Concord. That ship blew up quite
-> spectacularly in full view of the others and the Dealer asked if anyone else had objections to the
-> arrangement. [\[2\]](#ref2)
-
-The scriptural version of this passage is worth reading side by side with the gloss, because it is the
-clearest demonstration of what the Concord Revelations are for:
-
-> One dissenter asked, "Why should we fight and die for a planet for which use we must pay a burdensome
-> tax?" But when the full glory of the Star Lords was revealed to him, he acquiesced and was silent
-> forevermore. No others had objections.
->
-> — _From the Concord Revelations_ [\[2\]](#ref2)
-
-## The brain in the jar
-
-Only then did the Dealer reveal the last clause. Certain colonists would be selected as M.A.X. Commanders:
-they would pilot a colonisation ship at faster-than-light speed to the target world, raise a robotic force
-there, and establish a beachhead the colonists could grow on [\[2\]](#ref2).
-
-The catch is medical. A waking mind of any species cannot survive the rigours of faster-than-light travel,
-and the colonists' cold sleep is not an option for the pilot, because somebody has to be awake to fly.
-Centuries of experience across the galaxy produced one solution:
-
-> The prospective M.A.X. Commander must have his brain removed from his body and put into a life support
-> system. [...] only by isolating that mind in the life support system and putting a layer of interfaces
-> (conveniently human-shaped for human M.A.X. Commanders to allow for maximum ease of control) between the
-> brain and the universe can piloting a faster-than-light ship be accomplished without driving the pilots
-> mad. [\[2\]](#ref2)
-
-The scripture presents the same operation as a promotion: the Chosen from among the Chosen, "ensconced in
-receptacles that would protect them and make them virtually immortal, as onto the Star Lords themselves"
-[\[2\]](#ref2).
-
-Ali Atabek's welcome note for M.A.X. I describes the procedure in the second person:
-
-> To command your own M.A.X. force, you too must become a brain in a jar, just like the rest of us.
-> Fortunately, a good brain is all you need to succeed as a M.A.X. Commander — no other body parts are
-> required! [\[4\]](#ref4)
-
-# Come the Revolution
-
-## Centuries of it
-
-And so it went for centuries. Humans fought and died on worlds so that alien masters could enjoy the
-resources. The Great Ships kept sailing, supplying each new generation of colonists and the occasional
-Commander. But the Colony Ships travel far slower than light and are now many light years from any
-habitable star; **only the Dealer's supply ships keep them alive** [\[2\]](#ref2).
-
-That single logistical fact is the leash. It is also the reason the campaign happens.
-
-## Eight Clans
-
-Shared experience wore down the creeds that had originally separated the factions, but the old animosities
-and the memories of what had been done on the disputed worlds never quite went away. The thousand-odd
-factions consolidated into **eight Clans**, all mutually hostile, each with its own specialities in warfare,
-production and colonisation, and each with its own flight of Colony Ships. Smaller factions remain
-independent in name but are in practice dependent on one of the eight [\[2\]](#ref2)[\[3\]](#ref3).
-
-## The Circuit
-
-The Commanders drifted in the opposite direction. Because they were selected for competence in particular
-environments rather than for loyalty, a Commander would be assigned to whichever Clan suited the mission —
-and a Commander could easily find himself leading the forces of his own people's hereditary enemies against
-his own people. Being virtually immortal and increasingly detached from any memory of human life, they
-stopped objecting [\[2\]](#ref2).
-
-They then formalised it. The M.A.X. Commanders formed their own association and established **the Circuit**:
-new Commanders are deliberately rotated through several different Clans in their early missions so they can
-learn the strengths and weaknesses of each [\[2\]](#ref2).
-
-The Circuit is not just flavour text. It is the in-fiction justification for the campaign's structure, and,
-as shown further below, the campaign follows it to the letter.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-## The cinder
-
-The Circuit had an unintended effect. Commanders who had served every Clan started to notice that all of
-them were human, and that there was no obvious reason why humans should keep killing each other on behalf
-of alien landlords when they could simply share a planet.
-
-The Concord's answer is the coldest passage in the revelations:
-
-> The Concord met the first such attempt with massive overkill. When they were done the planet was a cinder.
-> All M.A.X. Commanders and Clans were informed that they should learn a lesson from this and continue to
-> maintain the status quo. [\[2\]](#ref2)
-
-The Revelations dispose of the same event in five words: "Their folly was demonstrated to them."
-[\[2\]](#ref2)
-
-Most took the lesson. Some drew the opposite conclusion — that no human would ever be safe until humanity
-controlled its own fate. But the obstacles are enormous, and the revelations list them with unusual precision
-[\[2\]](#ref2):
-
-* only M.A.X. Commanders have access to faster-than-light travel, and only when assigned to a mission;
-* the Colony Ships and the individual human worlds are extremely vulnerable;
-* the weapons available to M.A.X. Commanders "were little better than those their ancestors had known on
-  Earth", while the Concord space fleet has far more potent ones.
-
-> How could anyone break the endless cycle of brokered battles? [\[2\]](#ref2)
-
-# Clan Origins
-
-Every Clan is a twenty-first century grievance that survived four hundred years of interstellar serfdom,
-and the clan introductions are entirely unsentimental about most of them.
-
-| Clan | Origin story [\[3\]](#ref3) |
-|------|-----------------------------------------------|
-| **The Chosen** | Religious refugees, each certain his vision of the True Way was the correct one. They have since built a central credo everyone can live with — an outstanding achievement, since Christian, Muslim and Jewish fundamentalists all number among their ancestors. |
-| **Crimson Path** | The last of the Communist insurgencies. Part of the name is thought to derive from Peru's Shining Path. Dedicated to liberation of the people and collectivisation of all community effort, and among the first Clans to form — a triumph of ideology over ethnicity. Most members today would struggle to explain what their ancestors actually believed. |
-| **Von Griffin** | An assemblage of the world's street-level fascists and Nazis, who "lived in the shadows and specialized in atrocities". United by hatred of foreigners, despite most of them being foreign to one another — in several cases one group had persecuted another back on Earth. |
-| **Ayer's Hand** | The prosperous who felt dispossessed by the arrival of foreigners in their countries. The name appears to come from an organisation of Australian landholders who felt dispossessed by the government-sponsored resurgence of aborigines in the early 21st century. |
-| **Musashi** | The samurai — the "independent, arrogantly noble dispossessed" of a dozen countries whose governments had moved on to democratic or socialist solutions. Despite the Japanese name it drew from every nation with a chivalric tradition, real or aspirational. They are fixated on bigger and better armour. |
-| **Sacred Eights** | Also religious refugees, but persecuted for being _different_ from their neighbours — often neighbours who are now the Chosen — rather than for asserting superiority. Many ethnicities and countries, united by a wish for religious freedom rather than dominance. |
-| **Seven Knights** | Much in common with Musashi, but placed the maintenance of station and power above any code of honour. "These were the nobility of place, not attitude." Their philosophy is to establish and maintain rather than to seek out danger. |
-| **Axis Inc.** | Businesses and establishments that wanted to preserve a status quo the World Order had moved past. Mostly fascistic and autocratic, but pragmatic enough to know that dominance comes through assimilation rather than conquest. Founded as a counterweight to the rising Crimson Path and their bitter rivals ever since. Four centuries on, the only Clan still trading under a corporate name. |
-
-Two details in this table are very important. Musashi's armour obsession and Seven Knights' defensive doctrine
-are stated as _cultural_ facts [\[2\]](#ref2), and they show up unchanged in the
-mission briefings four hundred years later: the briefings repeatedly speak of "Vicious Musashi tanks",
-"The Musashi Tank Horde", and of Seven Knights defending "in their usual formidable fashion" behind "the
-typical, and legendary, fixed defenses that Seven Knights is best known for"
-[\[9\]](#ref9). The Clan bonuses in the Clan selection screen are the same statement expressed
-as numbers.
-
-## Where each Clan stands
-
-Four centuries of shared serfdom did not produce solidarity. The campaign foreword, shown once before the
-first landing, splits the eight Clans down the middle and names them [\[21\]](#ref21):
-
-> Unfortunately, only four Clans have thrown their support to our efforts: Crimson Path, Musashi, Sacred
-> Eight and Von Griffin. The other four Clans prefer to continue to submit themselves to the whims of our
-> Concord masters. [\[21\]](#ref21)
-
-| Aligned with the Secret Council of Freedom | Content with the Concord arrangement |
-|---|---|
-| Crimson Path, Musashi, Sacred Eights, Von Griffin | The Chosen, Ayer's Hand, Seven Knights, Axis |
-
-The division follows the origin stories almost mechanically. The loyalist four are exactly the Clans whose
-founding grievance was about keeping something: Seven Knights are "the nobility of place", Axis exist to
-preserve a status quo, Ayer's Hand formed around the fear of dispossession, and the Chosen are the one
-religious Clan defined by the certainty of being right rather than by having been persecuted. The rebel four
-are the insurgents, the revolutionaries, the outcasts and the persecuted — the Clans whose ancestors had
-already lost everything once.
-
-# The Machinery of War
-
-A handful of unit descriptions quietly extend the setting [\[6\]](#ref6).
-
-**The Xenti.** They are the only named alien group other than the Concord itself:
-
-> Players can gain upgrades either by doing research or by purchasing them from the Concord's master
-> technicians known as the **Xenti**, who supply software upgrades to your factories and thereby render
-> them capable of building the enhanced units. [\[5\]](#ref5)
-
-This reframes the whole economy. Refined gold is not an abstract research budget — it is hard currency
-paid to an alien technical caste for licensed firmware: "Each factory builds units based on the software
-specifications for each unit. Upgrades to individual units are accomplished by means of software upgrades
-purchased by refining gold reserves" [\[6\]](#ref6). A M.A.X. Commander does not invent a better tank.
-He or she buys a better tank as a software patch.
-
-**The Eco-sphere** is described as a "domed building containing an Earth-like environment", so roviding as
-many of them as possible for the colonists is "your ultimate goal" [\[6\]](#ref6). This is why the victory
-condition of nearly every mission in the game is an eco-sphere rating rather than a body count: the score
-_is_ the colony. Destroying an enemy eco-sphere retroactively deducts every point it ever
-earned [\[1\]](#ref1) — the colony is not merely set back, it is unmade.
-
-**Habitats** house the colonists and each one produces three work teams; eco-spheres, research centres and
-training halls each consume one [\[6\]](#ref6). The colonists the whole war is fought over are, mechanically,
-a labour pool.
-
-**Infiltrators and Infantry** are the only humans who ever set foot on the battlefield. The Infiltrator is a
-"commando trained in the arts of stealth and electronic warfare", invisible to every mechanical unit and
-detectable only by other humans; Infantry are "human soldiers equipped with light anti-tank shoulder
-weapons" who can spot them [\[6\]](#ref6). Both are trained in Training Halls, and the Barracks that houses
-them contains "a machine shop for repairing and improving **powered suits**" — the only reference in the
-game to what these people are actually wearing [\[6\]](#ref6).
-
-# The Physics of the M.A.X. Universe
-
-Steve Perrin, the game's head writer, also wrote the strategy sheet Interplay distributed as
-_Strategy to the M.A.X._ [\[13\]](#ref13). It is nominally a hint sheet, but Perrin cannot help writing it
-partly in-universe, and in doing so he documents the physics of the setting better than other sources do.
-
-The design premise comes first:
-
-> The first thing to keep firmly in mind with M.A.X. is that it was purposely designed to emulate a chess
-> game with a lot more variety of units and terrain. [\[13\]](#ref13)
-
-From that follows the most distinctive property of the M.A.X. universe: **there is no chance in combat.**
-If a unit is in range and fires, it hits, and it does exactly the same damage every time. Only an upgrade
-can change that number. Perrin then justifies it as a fact about the world rather than a rule of the game:
-
-> In the worlds of M.A.X., targeting is an exact science and munitions are manufactured to rigorous
-> tolerances. The sights will put the shell into the best possible spot and the shell will always do its
-> exact amount of damage. [\[13\]](#ref13)
-
-And, therefore:
-
-> Obviously, Electronic Counter Measures are useless in M.A.X.. Sighting devices cannot be fooled. It's a
-> hard fact that a M.A.X. Commander has to learn to live with. [\[13\]](#ref13)
-
-There is exactly one exception in the entire game, and it is a human being. An Infiltrator's attempt to
-disable or steal an enemy unit is, in Perrin's words, "the game's sole concession to probabilities. There
-is always the chance of failure, and the chance that failure will bring discovery and disaster"
-[\[13\]](#ref13).
-
-A universe in which machines never miss and only the humans are unreliable is a fairly pointed piece of
-setting design, whether or not it started life as a game balance decision.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-# The Campaign is a War of Emancipation
-
-The nine campaign missions [\[8\]](#ref8) are a continuous story, and that story is the human rebellion the
-backstory sets up and then walks away from.
-
-Read in order, the briefings describe a conspiracy that starts by stealing alien research, escalates to
-stealing alien industry, and ends by disarming the Concord's deadman switch.
+<!--lore-body-->
+
+In the M.A.X. universe our galaxy is ruled by the Concord, a league of old space-faring powers that have
+used up their own worlds and now compete for new ones. The rules of the Concord allow a disputed planet to
+be fought over only on its own surface, and the citizens of the Concord will neither fight such wars nor
+settle the worlds that are won. Both tasks have fallen to mankind. The discontented peoples of Earth were
+carried to the stars in great colony ships, and for centuries their descendants, now gathered in eight
+Clans, have fought one another for planets on behalf of alien sponsors. Their armies are machines. Each
+Mechanized Assault & eXploration force is led by a M.A.X. Commander, a sentient brain kept alive in a special
+life-support container.
+
+This article is meant to be the single reference material for the M.A.X. universe. It gathers what is
+established about the Concord, the exodus from Earth, the Clans, the Commanders, their forces and the
+disputed worlds into a single continuous account, so that a question about the setting can be settled
+from one place. It is intended as the canon lore. What is stated here belongs to the M.A.X. universe, and
+what is not stated here does not.
+
+Two kinds of statement appear in the article, and they are kept apart. A fact is a statement taken from the
+original source materials of the setting, which are listed in the last chapter, and retold without addition.
+Everything in the running text is fact in this sense. A conjecture is an inference offered where those
+materials are silent. Conjecture appears only in marked notes, like the one that closes this preface, and
+it carries no authority. It shows what the facts allow and not what they establish.
+
+Much of the history in the first four chapters is known from two accounts. The Concord Revelations are
+written in the manner of scripture and are addressed to the newly appointed Commander. The Secret
+Revelations cover the same events in plain language. The two agree on what happened and differ in tone, in
+vocabulary and in the motives they report. The Concord Revelations speak of Star Lords, Great Ships and
+tribute where the Secret Revelations speak of interstellar powers, Colony Ships and rent. The chapters
+draw on both accounts and name the one that is being followed wherever they part.
+
+**Conjecture.** Nothing records who wrote the Secret Revelations or how a Commander comes to read them.
+The Concord Revelations end by welcoming the new Commander to the ranks, and read as the official
+instruction given on appointment. The secret text knows what the Commanders learned on the Circuit, and it
+ends at the same point, with the arrival of a new Commander. It is most easily read as the Commanders' own
+account, passed along the Circuit to each newcomer alongside the official one.
+{: .conjecture}
+
+## The Concord
+
+Sources: [manual](#src-manual), *Inherit the Galaxy, For a Price*, section *The Discordant Concord*.
+{: .source-line}
+
+The Concord Revelations begin with a creation. Space was vast and without voice or thought, and the
+Starmaker saw that it must be filled and called forth many stars and more planets. Space proved vaster
+than the Starmaker knew. Great gaps still separated the stars, and even the Starmaker could bless only
+some of the planets with life. The Secret Revelations describe the same galaxy without a maker. Space is
+as close to infinite as any mind can comprehend, and the galaxy, though far smaller, is still very large.
+Half of its stars have only lifeless planets or none at all. Life is nevertheless common and is found on a
+variety of worlds.
+
+Intelligence is much rarer. On some of the living planets creatures arose that could think, and in time
+they traveled to other stars, which the scripture presents as the fulfillment of the Starmaker's hope.
+They found planets ready for the taking, built great empires and became known as the Star Lords. In this
+first age the Star Lords met between the worlds "with amiability and tolerance", and each kept to the
+worlds that were beholden to him. The secret account gives the reason for the good relations, which is
+that there were planets enough for all.
+
+That condition did not last. Over millennia the interstellar powers used up the resources of their
+planets. Some preserved their worlds well and many cared little for doing so, and eventually all of them
+ran out. In the words of the scripture the largess of the Starmaker was no longer enough, and the peoples
+of the Star Lords cried out for more from planets that were bereft of all the plenty once given them.
+Resources could be taken from other worlds, but exploitable planets were by now in much shorter supply,
+and frequently more than one race had a claim to the same planet.
+
+When two or more powers wanted the same world, they fought for it. The Concord Revelations relate that the
+councils of the Star Lords became tumultuous and that Star Lord fought against Star Lord. They "called
+upon the Lightning and the Flare and smote one another", on the worlds they desired and on their own
+worlds, and the slaughter among their peoples was great. The Secret Revelations say only that space-borne
+weapons are too indiscriminate and destructive. Star Lords themselves were killed in these wars, and three
+races were utterly destroyed. After that the population of the galaxy drew back in horror. The most
+powerful of the Lords banded together and founded the Concord to bring peace to the galaxy.
+
+The Concord was formed to uphold two principles. The first is that no race may attempt to take a planet
+that is fully occupied by another member of the Concord. The second is that disputed worlds may be fought
+over only on the surface of the world in question, using appropriate forces. Space-borne weaponry may not
+be used on planets, and neither may nuclear or biological weapons. Every contest described in the chapters
+below is fought under this second principle, on the land, on the sea and in the air of the disputed
+planet.
+
+According to the secret account the Concord attained peace, or at least safety, for the citizens of its
+member worlds. Those Star Lords who did not join at once soon saw that their position was secured by two
+important hidden provisos. Members of the Concord could do anything they wanted to worlds outside it
+without anyone raising a complaint, and the Concord had no power to interfere with any of the policies of
+a neighbor so long as these did not lead to all-out war.
+
+The Star Lords then found that they had made an error in accepting these rules. A world could now be
+gained only by fighting on its surface, and the citizens of the Concord would not do that. The scripture
+says that they were incapable of raising a hand against the citizens of other Concord worlds. The secret
+account says that the decadent citizens of the Concord worlds had no interest in fighting face to face on
+the surface of a planet. Warriors had to be found or no Star Lord would ever gain another world, and so
+the Concord powers went looking for mercenaries.
+
+Their first answer was mechanical. The Star Lords created "metal warriors" to fight for them, and found
+that even these creations needed a guiding hand, a warrior who could use them to the best advantage. The
+Concord already possessed the technology to provide one. It had produced the Master Pilots, who navigate
+its faster-than-light ships, and the Master Controllers, who build its orbital factories and run its
+shipyards. With the same technology the Concord created M.A.X. Commanders to lead mechanized forces in
+place of live troops.
+
+Colonists were the second need, people who would settle the new worlds and bring back their riches. The
+scripture explains that the peoples of the Star Lords were too vital to the tasks they already fulfilled,
+and that others had to be found who would colonize the planets and repay the generosity with appropriate
+tribute. The secret account says that Concord citizens willing to colonize new worlds were even rarer than
+those willing to fight for them. What the Concord needed was "a more primitive race that would be willing
+to fight for the privilege of living on a new world and then continue to pay for it". In the scripture the
+Star Lords searched a myriad of worlds for the one race that could provide both warriors and colonists,
+until their omniscient gaze fell upon Earth. In the secret account they started picking up radio
+transmissions from Earth.
+
+## Earth and the Dealer in Worlds
+
+Sources: [manual](#src-manual), *Inherit the Galaxy, For a Price*, section *The Alien Enigma*;
+[introductory film](#src-intro); [publisher's pages](#src-web).
+{: .source-line}
+
+Early in the twenty-first century the Earth was fractured into several opposing camps. Numerous attempts
+to control nuclear arms had failed and the weapons had proliferated, so that the entire world feared that
+some madman would push the button. The camps meanwhile spent too little money and effort on ensuring that
+their world would remain worth fighting over, and pollution and toxicity were the rule of the day. War,
+famine and pestilence combined with ecological collapse, genetic manipulation and tectonic disaster to
+bring about the demise of the world as it had been known. The Concord Revelations describe the same planet
+from the outside. The people of Earth were as children, fractious and intolerant. Each sought dominion
+over the others with little regard for the planet they quarreled over, and they "breathed poison and drank
+venom, all of their own making".
+
+The Concord chose one of its members to deal with this potential source of pioneers. It picked a member
+who resembled the images found in the video broadcasts it had received, and sent him to make the best
+possible deal for the Concord. The secret account remarks that, given the Concord's edge in technology and
+numbers, it would probably be a very good deal. In the scripture the Star Lords select one of their number
+to go among a worthy people and tell them of the honor and glory that is to be theirs.
+
+The Meteor Watch was the first to detect the Visitor. A gigantic ship, obviously made from an asteroid,
+appeared suddenly near the orbit of Mars and then advanced slowly under power toward Earth. The scripture
+calls this a stately procession through the Solar System, which the warring tribes of Earth left their
+quarrels to watch in awe. It adds that the warlords fumed and tried to destroy this threat to their
+sovereignty, and that their efforts were for naught. The ship remained far out of the range of any missile
+based on Earth or in orbit, and from there the Dealer in Worlds introduced himself.
+
+He offered humanity the stars, for a price. He said that he represented the Concord, the organization of
+the space-faring peoples of the galaxy, and that the Concord needed warriors. Any political organization
+that supplied warriors to the Concord could put colonists out among the stars.
+
+The industrial world sat back to evaluate the offer. None of its powers was eager to send its fighting men
+to fight wars for aliens in order to obtain farmland. The scripture describes them as peoples proud of
+their place among the great of one planet, who had no wish to be small among the stars. A thousand smaller
+powers, fringe organizations and special interests clamored to accept. Persecuted minorities in dozens of
+countries saw the opportunity for land of their own, and were delighted, and usually somewhat surprised,
+to find that the alien was willing to consider each of them a political organization. Religious
+minorities, tribes surrounded by more powerful traditional enemies, and others to whom the promise of
+their own land was worth fighting for all lined up to go.
+
+The major powers then saw the chance to defuse a hundred powder kegs. They supported the claimants and
+offered to help them on their way, and many also coerced factions that were disinclined to leave their
+Earthly roots into leaving anyway. The Concord Revelations record the same development as the mighty of
+the world coming to see that people who wished to flee the planet deserved their chance, and assisting the
+Star Lord in recruiting the disaffected among their own people. Those who went were the unwanted of the
+Earth, among them cults, religious factions and even entire governments.
+
+The ships were built in orbit above the Earth. Sophisticated robots under the control of Star Lord Master
+Controllers used the raw materials of the Asteroid Belt and the Moon to build scores of gigantic colony
+ships. Each migrating people was given a vessel of its own, and each ship was sent out with its band of
+dissidents and seekers. In the scripture all of Earth accepts the largess and an immense armada leaves to
+take its precious cargo to the stars. Each ship holds the entire population of a faction, most of it
+resting in stasis until it is called upon to colonize.
+
+## The Bargain
+
+Sources: [manual](#src-manual), *Welcome* and *Inherit the Galaxy, For a Price*, section *The Bargain*;
+[introductory film](#src-intro); [publisher's pages](#src-web).
+{: .source-line}
+
+The leaders of the factions were told the true requirements of their contract with the Dealer only after
+the ships had left Earth. They had been given the impression that a faction would receive planets to
+colonize if some of its members acted as mercenary warriors for the Concord. The actual terms were that
+the colonists themselves had to fight for the planets they craved, and that this applied to all the
+colonists and not only to the warriors. The Concord Revelations tell this part as a dispute raised by the
+emigrants. Once the ships were under way, some among them sought to "warp and pervert the Contract" by
+arguing that only those who had chosen the path of the warrior need fight, while those who lead and those
+who follow would secure the planets afterward. The Star Lord refused. To possess a world, he said, a
+people must be fully committed to its conquest.
+
+He then laid down the arrangement under which humans have fought ever since. When two members of the
+Concord dispute a world, each chooses one of the ships, and the people of the two ships fight each other
+for it. Some of them lead the armies, and others colonize the world even while the struggle to prove the
+claim continues. In the scripture the ship whose people fight best receives dominion over the world and
+increases the glory of its sponsor by a tribute of resources, artifacts and other signs of devotion. In
+the secret account the winning faction gains the right to populate the world in the name of the alien race
+that sponsored it, while the sponsor gains title to the planet and takes a rent from the colonists in
+resources and manufactured goods. The secret account calls the humans mercenary colonists.
+
+One objection is recorded. In the Concord Revelations a single dissenter asks why his people should fight
+and die for a planet for whose use they must pay a burdensome tax. When the full glory of the Star Lords
+was revealed to him he acquiesced and was "silent forevermore", and no others had objections. The Secret
+Revelations report that the passengers of one colony ship refused to be sharecroppers for the Concord.
+That ship blew up "quite spectacularly" in full view of the others, and the Dealer asked whether anyone
+else had objections to the arrangement. The rest agreed to the deal.
+
+The Dealer then revealed the final part of the arrangement. Certain colonists would be selected by the
+aliens as M.A.X. Commanders, the leaders of the colonization efforts. The duties of a Commander are to
+pilot a colonization ship at faster-than-light speed to the target planet, to create there the
+colonization force of robots, and to establish a beachhead on which the colonists can grow and thrive. In
+the scripture the Commanders pilot the colonists to their new lands and command the "electronic servitors"
+that defend the world and build a fit place for the colonists to live.
+
+The appointment has a price. The waking mind of a human, or of any other intelligent species, cannot take
+the rigors of faster-than-light travel. The colonists can travel to their new planet in cold sleep, but
+the piloting must be done by a waking mind. Over the centuries the other races of the galaxy found one way
+of doing this without driving their pilots mad. The brain of the prospective Commander is removed from the
+body and put into a life-support system, and a layer of interfaces is placed between the brain and the
+universe. For human Commanders the interfaces are human-shaped, which allows the maximum ease of control.
+A Commander is thus a mechanized commander, a brain in an android body. The Concord Revelations present
+the operation as a protection and an honor. The chosen were "removed from the cares of the world" and
+ensconced in receptacles that protect them and make them virtually immortal, like the Star Lords
+themselves, and in this way they were made equal with the most important servants of the Star Lords.
+
+The medium of the journey is hyperspace, and the operation is radical surgery. The essential nervous
+system of each candidate was removed and placed in a protective capsule of alien design, and only the
+hardiest and most selfless of the refugees could tolerate the procedure. The result is a human brain that
+is safely insulated from the terrors of hyperspace and linked to robot interfaces. Other refugees, acting
+under alien direction, made the seed ships that carry a Commander and a carefully selected beachhead force
+from the colony ship to its destination. In the field the life-support container is placed in a special
+compartment of the highly sophisticated electronic command center of the M.A.X. force. A good brain is all
+that is needed to succeed as a M.A.X. Commander, and no other body parts are required.
+
+Suitable planets are chosen, and the seed ships spring forth from the gigantic colony ships toward them.
+Once a planet has been deemed habitable, a Commander is sent down to survey, colonize and defend it for
+the arrival of the clan. The Commander assigned to a planet is its Mission Commander, and he and the
+M.A.X. Force he leads are the first ones in. They are seldom alone. On arriving in the new system each
+clan finds other seed ships already there, and to take the planet it must fight as the proxy of its alien
+sponsor. The Commanders order factories that were intended to build terraformers and eco-constructors to
+build the machinery of war. The clans of humanity, enlisted in the power games of the Concord, have only
+one chance of survival, which is to fight for these planets and win them.
+
+## The Great Ships and the Circuit
+
+Sources: [manual](#src-manual), *Inherit the Galaxy, For a Price*, section *Come the Revolution*.
+{: .source-line}
+
+So it went for centuries. Humans fought and died on disputed worlds so that their alien masters could
+enjoy the resources of those worlds. The Concord Revelations put it that the human M.A.X. Commanders soon
+proved their superiority to those of all the other races of the Concord, and that humans have paid the
+price of blood for their glory and their land on a hundred planets. The colony ships, which the scripture
+calls the Great Ships, sailed on through space, each one a source of new colonists and Commanders for its
+faction. They travel far slower than light and are now many light years from any habitable star. Only the
+supply ships of the Dealer keep them going.
+
+Shared experience wore away many of the old differences between the factions. The creeds that had kept
+them apart came to seem less important, although animosities bound up in their histories and in the
+conflicts on the disputed planets still kept them from any unity. The many factions became eight Clans.
+The Clans are mutually hostile, and each has its own specialties in warfare, production and colonization,
+which make it particularly potent on certain planets. The Great Ships shifted in their paths until every
+ship affiliated to a Clan was in that Clan's own flight of ships. The scripture spreads this development
+over centuries and the secret account over decades.
+
+The Commanders moved the other way. Virtually immortal in their life-support systems, they began to lose
+their affiliations to individual Clans. A Commander who proved adept in certain situations was chosen for
+similar situations again. The Dealer selected Commanders for their abilities in certain environments and
+assigned them to whichever Clan a sponsor had chosen, whether or not they had any connection with it. A
+Commander could find himself leading a colonization force drawn from his original people's hated enemies
+and opposing his own people. The further Commanders were removed from their memories of human life, the
+less likely they were to object. The Concord Revelations describe the same change as a response to the
+great trust bestowed upon the Commanders and to the challenge of working with different troops in each
+situation.
+
+The Commanders formed an association of their own and established the Circuit. New Commanders, who are
+chosen from the colonies or from the ships when more are needed, are given assignments with a different
+Clan for each of their early missions, so that they learn the strengths and weaknesses of each Clan's
+forces. The secret account says that they become familiar with "all the specialties and foibles of each
+group".
+
+Acquaintance with all the Clans had a further effect. Some of the newer Commanders came to realize that
+all of them were human and equally deserving to live on the planets they fought for and to enjoy them.
+They asked why they should fight for alien masters when they could simply cooperate and live on a world
+amicably. The Concord Revelations call this the folly of believing that there might be room on a new
+planet for the minions of more than one sponsor, and add only this: "Their folly was demonstrated to
+them." The Secret Revelations say that the Concord met the first such attempt with massive overkill, and
+that when it was done the planet was a cinder. All Commanders and Clans were informed that they should
+learn a lesson from this and continue to maintain the status quo.
+
+Most took the lesson to heart. Some realized that no human would be safe in the galaxy until humans could
+call their fates their own. The secret account lists what stood in their way. Only M.A.X. Commanders had
+access to faster-than-light travel, and they had it only when assigned a mission. The Colony Ships and the
+individual human worlds were extremely vulnerable. The weapons available to the Commanders were little
+better than those their ancestors had known on Earth, and the space fleet of the Concord had far more
+potent ones. The account closes with a question: "How could anyone break the endless cycle of brokered
+battles?"
+
+The Concord Revelations close differently. With all the secrets of the Star Lords revealed, they welcome
+the new M.A.X. Commander to the ranks of his compatriots and await his acquisition of the glory that is no
+doubt rightfully his. The history ends there, with words addressed to every newcomer: "To this situation
+you come, one of the latest of the M.A.X. Commanders."
+
+**Conjecture.** The Dealer in Worlds who came to Earth and the Dealer whose supply ships keep the Great
+Ships going centuries later may be one and the same. The Concord Revelations describe the Star Lords as
+virtually immortal, which would allow it. The name may equally be an office held by one member of the
+Concord after another. Nothing settles the point.
+{: .conjecture}
+
+## The Eight Clans
+
+Sources: [manual](#src-manual), *Clan Origins* and *Custom Game*; [clan attributes](#src-game);
+[briefings](#src-missions).
+{: .source-line}
+
+The refugees taken from Earth came from over a thousand factions. Each faction was given a ship, unless it
+was so small that it had to be put together with another faction of similar size, though not necessarily
+of similar attitudes. Many of these combined factions resorted to open warfare inside the great ships to
+establish who would lead them. Over the generations the factions found their similarities and resolved
+their differences, until eight Clans stood out as conglomerates of factions. Some smaller factions are
+still independent in name, though each is generally dependent on one of the Clans. The accounts do not
+agree on the numbers. The Secret Revelations speak of a thousand smaller powers and of scores of colony
+ships, the Concord Revelations of hundreds of factions, and the histories of the Clans of more than a
+thousand factions with a ship for nearly every one.
+
+Each Clan gives the force of a Commander particular advantages, which is why a Clan is chosen to suit the
+planet in dispute and the strategy intended. The emblem of a Clan appears on every mining station that its
+forces build. What follows is the origin of the principal members of each Clan and the specialty for which
+the Clan is known.
+
+**The Chosen** were mainly religious refugees, each certain that his own vision of the True Way was the
+right one. Slowly they have come together and established a central credo to which all can adhere. This
+is quite an achievement, since the ancestors of the present Chosen include fundamentalists of the
+Christian, Muslim and Jewish religions. The Chosen field better air units. A Chosen colony is known for
+"an awesome air force", and Chosen air units plants produce significantly improved aircraft.
+
+**Crimson Path** consists of the last of the various Communist insurgencies. Part of its name is thought
+to come from the Shining Path insurgency of Peru. Its founders were mutually dedicated to the liberation
+of the people and the collectivization of all community effort, and they were among the first of the Clans
+to form, a triumph of ideology over ethnicity. Most members today would be hard put to say what causes
+their ancestors believed in. Crimson Path fields better sea units. On one occasion a Crimson Path navy
+advanced on a Chosen complex built close to the shore, and on another two Crimson Path forces with
+powerful sea units fought each other for control of an inner sea.
+
+**Von Griffin** is an assemblage of most of the street-level fascists and Nazis of the world, who "lived
+in the shadows and specialized in atrocities". They came together in their hatred of foreigners, even
+though most of them were foreign to each other, and in several cases one group had persecuted, on its home
+ground, members of another group that had immigrated there. The specialty of Von Griffin is espionage. Its
+scanners, scouts, submarines, radar and infiltrators are improved, and its Commanders are advised to rely
+on stealth and sneak attacks.
+
+**Ayer's Hand** drew the prosperous who felt dispossessed by the entry of foreigners into their land. The
+name seems to come from an organization of Australian landholders who felt dispossessed by the
+government-sponsored resurgence of the aborigines in the early twenty-first century. Ayer's Hand fields
+better missile units, which are the rocket launcher, the missile crawler, the missile launcher and the
+missile cruiser.
+
+**Musashi** are the samurai, the independent, arrogantly noble dispossessed of a dozen countries whose
+governments ignored their nobility in order to pursue democratic or socialistic solutions. Despite the
+Japanese name the Clan attracted members from every nation that had possessed a chivalric tradition or
+wanted to possess one, and one can see a connection to its concentration on bigger and better armor. The
+advantage of Musashi is better armored vehicles. Its tanks, gun turrets, gunboats and personnel carriers
+have more armor and can take more hits, and opponents speak of "vicious Musashi tanks" and of "the Musashi
+Tank Horde".
+
+**Sacred Eight** was also founded by religious refugees. Unlike the Chosen, most of them were persecuted
+because they differed from their neighbors, who were often members of what is now the Chosen, and not
+because they assumed a religious superiority of their own. The meek among different religions frequently
+found more common ground with those similarly discriminated against than with their arrogant
+coreligionists. Like the Chosen they are of many ethnicities and countries, and what unites them is a
+common wish for religious freedom, not dominance. The name is also given as Sacred Eights. The Clan fields
+better fast units, among them the assault gun, the scout, the escort and the corvette.
+
+**Seven Knights** has much in common with Musashi, but its founders felt it more imperative to maintain
+station and power than to live up to a code of honor. They were "the nobility of place, not attitude".
+Their philosophy is to establish and maintain, and not to seek out danger and destroy it. The name is also
+written 7 Knights. The specialty of the Clan is defense. Its gun turrets, artillery, anti-aircraft guns,
+missile launchers and mines are improved, and it is best known for its "typical, and legendary, fixed
+defenses". Commanders are sent against an entrenched Seven Knights position more often than against any
+other opponent.
+
+**Axis** began as the businesses and establishments that sought to keep a status quo that was not in
+accord with the World Order. Mostly fascistic and autocratic, its members are also pragmatists who realize
+that the way to dominance is not conquest but assimilation. Axis was established as a counterpoint to the
+burgeoning Crimson Path, and the two have remained bitter rivals ever since. The Clan is also known as
+Axis Inc. Its advantage is industrial. An Axis force lands with extra constructors and engineers, and its
+vehicle plants take less time to build.
+
+The Bargain has each disputant choose a ship of its own, and a contest inside a single Clan is an
+irregularity. When two Commanders led Sacred Eight units against each other, their orders began with the
+words "It is not supposed to happen". A contest between two Crimson Path forces was described as "normally
+not allowed".
+
+**Conjecture.** The origin of two Clan names is recorded and the others are left unexplained. Musashi is
+presumably taken from Miyamoto Musashi, the Japanese swordsman of the seventeenth century, which suits a
+Clan of self-declared samurai. Axis recalls the alliance of Germany, Italy and Japan in the Second World
+War, which suits a Clan described as fascistic and autocratic. The landholders behind Ayer's Hand may have
+taken their name from Ayers Rock in central Australia. Nothing accounts for the numbers in Sacred Eight
+and Seven Knights.
+{: .conjecture}
+
+## The Worlds
+
+Sources: [planet descriptions](#src-game); [manual](#src-manual), *Planet Selection*;
+[campaign](#src-campaign) and other [briefings](#src-missions).
+{: .source-line}
+
+Twenty-four worlds are known to be in dispute. They fall into four classes of six, which are the lush
+tropical Green Worlds, the frozen Snow Worlds, the barren Desert Worlds and the rocky Crater Worlds. What
+is currently known about each world is a short account of its land and water, of the forces that a contest
+there is likely to require, and of the number of contenders that it can accommodate. These accounts are
+concerned with terrain and with the conduct of a contest, and say almost nothing else about the planets.
+
+The six Snow Worlds are Snowcrab, Frigia, Ice Berg, The Cooler, Ultima Thule and Long Floes. Snowcrab is
+named for the shape of its only landmass, on which opponents placed too close together leave no room for a
+strategy based on production. Frigia is likely to need a full deployment of land, sea and air forces, and
+a force that starts on the same land mass as another might abandon its base camp and strike out for a
+different one. Ice Berg consists of chunks of ice poking up out of a frozen sea, far enough apart to give
+every contender time to build naval and air forces. The Cooler is a single land mass with surrounding
+islands, so small that two forces landing on it are very likely to make immediate contact. Ultima Thule
+has smaller land masses that allow time to build up production, while two landings on the same one cause
+instant combat. On Long Floes the nature of the land mass makes the construction of water platforms
+mandatory for a successful colonization.
+
+The Crater Worlds are Iron Cross, Splatterscape, Peak-a-boo, Valentine's Planet, Three Rings and Great
+Divide. Iron Cross has a main continent and outlying islands, and a landing on one of the islands almost
+ensures a long buildup before contact. Splatterscape is an archipelago of closely placed islands that
+could be the scene of a campaign fought entirely by land and over bridges. On Peak-a-boo only a few
+islands "peak up from the omnipresent muddy seas", scattered widely enough that sea and air elements are
+necessary. Valentine's Planet is named for the heart-shaped great lake in the center of its land mass,
+where sea forces could be crucial although the world can be won by land and air forces alone. The lake is
+called Lake Corazon, *corazón* being the Spanish word for heart, and it was created by a meteor. Three
+Rings is named for three lakes enclosed by an otherwise solid land mass. Great Divide has a lot of space,
+with plenty of room for large armies on virtually every land mass.
+
+The Green Worlds are New Luzon, Middle Sea, High Impact, Sanctuary, Islandia and Hammerhead. New Luzon is
+an archipelago tightly grouped in the middle of the planetary sea. The useful parts of Middle Sea are
+split apart by a central sea, whose control is essential unless all contenders land on the same continent.
+High Impact is generally without resources except in the region around the impact crater of a major
+asteroid strike, and it has an inner sea. Sanctuary is an archipelago with a slice of mainland, on which a
+force may take sanctuary from the incessant naval action. Islandia is an archipelago best suited to
+sea-borne forces, where extensive engineering is necessary to create areas for the proper exploitation of
+the planetary resources. Hammerhead has extensive land and is ideal for land-based warfare, with sea-borne
+forces in a secondary role.
+
+The Desert Worlds are Freckles, Sandspit, Great Circle, Long Passage, Flash Point and Bottleneck. Freckles
+gets its name from its appearance when seen from space, where the mountains jutting out of the desert give
+it a decidedly freckled look. On Sandspit very few lumps of sand poke out of the ocean, which demands
+heavy use of water platforms and naval assets. Great Circle is a world on which all the land is connected.
+This makes a strategy of high production risky, although the size of the world gives some protection
+against a preemptive strike. Long Passage has two main land masses separated by a sea passage, and an
+island to the north-east. Flash Point has a central island that makes a natural battleground and corner
+lands that allow time for a strategic buildup. Bottleneck is named for a land bottleneck that sea forces
+can control and a sea bottleneck that land forces can control, both in the middle of the disputed
+territory.
+
+Several of these worlds have a place in the history that follows. The operations of the Secret Council of
+Freedom took place on Islandia, Valentine's Planet, Three Rings, The Cooler, Splatterscape, New Luzon and
+Frigia. The Council speaks of "the frozen planet we call Frigia", which presents the name as one given by
+humans.
+
+## The M.A.X. Force
+
+Sources: [manual](#src-manual), *Welcome*, *Initial Purchase*, *Game Elements* to *Upgrades*;
+[unit descriptions](#src-game); [Perrin's essay](#src-essay); [publisher's pages](#src-web);
+[briefings](#src-missions).
+{: .source-line}
+
+Military conflict and conquest are carried out by self-operating machines under the control and direction
+of M.A.X. Commanders. The usual purpose is the colonization of a planet by one side alone, for sharing and
+compromise are not popular concepts in the M.A.X. universe. A Commander who has just landed on a planet
+has two imperatives, to build a successful colony and to defend that colony. It is the classic problem of
+guns and butter. There are few resources and much to do with them in a limited time, the opposition is
+likely to discover the colony swiftly and test its defenses, and there must still be a thriving colony
+worth defending or all is in vain. Mining stations, power plants, factories for tactical combat vehicles
+and habitats are all for the Mission Commander to plan and construct. The entire new colony is his
+creation, and the resources found on the planet are his to control.
+
+A force arrives with little. Before the landing a Commander spends a starting credit of gold on vehicles
+for the landing craft and on upgrades, and a constructor, an engineer and a surveyor are always provided.
+The colony starts from a mining station, which extracts raw materials, fuel and gold from the ground. The
+surveyor carries sophisticated sensors for detecting underground minerals and enemy mines, and finds the
+sites for further mines. The constructor creates the large buildings and the engineer the small ones,
+among them the connectors that join buildings into a complex. Buildings must be connected to share power,
+fuel, raw materials and gold. Raw materials go into everything that is built, repaired or fired, and fuel
+feeds the power generators and power stations.
+
+Vehicles are produced in four kinds of factory, the light vehicle plant, the heavy vehicle plant, the air
+units plant and the shipyard. A factory builds each unit from the software specifications for that unit,
+and a unit is improved by upgrading the software. The upgrades are sold by the Concord's master
+technicians, known as the Xenti, who supply them to a Commander's factories and thereby render the
+factories capable of building the enhanced units. Payment is in gold. Gold ore from the mines is refined
+into credits, and credits buy improvements to almost every attribute of every unit, each step costing more
+than the one before. A unit carries a mark number that rises with each upgrade. Units already in the field
+are refitted with the newest technology in a depot, a hangar or a dock, which also repair damage and
+manufacture ammunition. Nothing more is recorded about the Xenti.
+
+The colonists appear on the surface as the inhabitants of habitats. Each habitat houses enough colonists
+to form three work teams, each new habitat causes additional colonists to arrive, and a team can operate
+one research center, training hall or eco-sphere. The eco-sphere is a domed building containing an
+Earth-like environment, and the ultimate goal of a Commander is to provide as many of them for the
+colonists as possible. For as long as an eco-sphere operates it adds to the standing of the colony, which
+is the measure by which most contests for a planet are decided. If an eco-sphere is destroyed, everything
+it had added is lost. Research centers staffed by colonists investigate improvements that apply to all the
+units of a force. Research takes time and its gains are small, but it needs no gold.
+
+Training halls turn colonists into the only human combatants of a M.A.X. force. Infantry are human
+soldiers equipped with light anti-tank shoulder weapons. Infiltrators are commandos trained in the arts of
+stealth and electronic warfare, who can disable an enemy unit or capture it. Infiltrators are invisible to
+all mechanical units and can be detected only by other human units, that is by infantry and by other
+infiltrators, until they fire or fail in an attempt. Both kinds of soldier wear powered suits, which are
+repaired and improved in the machine shop of a barracks, and both are carried in armored personnel
+carriers that can also move slowly under water. On one occasion a Commander had to defend eco-spheres
+against tanks and rocket launchers with an all-human force, and was asked whether human units could
+prevail against "these war machines".
+
+The rest of the force is mechanical. On land the tank is a heavily armored vehicle for the front line,
+where it keeps enemy units away from the lightly armored assault guns, rocket launchers and missile
+crawlers behind it. Scouts are fast and see far, and are much weaker than most combat units. Mobile
+scanners and fixed radar find targets for the long-range weapons, which cannot fire on what they cannot
+see. In the air, fighters carry air-to-air missiles, ground attack planes carry air-to-ground missiles,
+AWACs carry radar and transports lift ground units. At sea there are escorts with anti-aircraft cannon,
+corvettes with torpedoes and sonar, gunboats, missile cruisers, transports, cargo ships and submarines,
+which only a corvette can spot before they fire. A complex is defended by fixed gun turrets, artillery,
+anti-aircraft guns and missile launchers, and by land and sea mines that only a few kinds of unit can
+detect. Commanders are not beyond harm themselves. Many an inexperienced M.A.X. Commander has been killed
+by neglecting the protection that a turret or two can give to a fledgling complex.
+
+The weapons of a M.A.X. force behave with complete regularity. A unit that is in range of another unit and
+shoots at it will hit it, and will do the same amount of damage every time. Only an upgrade changes that
+amount. In the worlds of M.A.X., targeting is an exact science and munitions are manufactured to rigorous
+tolerances, so that the sights put the shell into the best possible spot and the shell always does its
+exact amount of damage. Electronic countermeasures are therefore useless, because sighting devices cannot
+be fooled, which is a hard fact that a M.A.X. Commander has to learn to live with. The one exception
+concerns the infiltrator. Its attempt to take over or disable an enemy unit can fail, and a failure can
+bring discovery and disaster.
+
+There is no such thing as an ultimate unit. Every unit has its uses and its liabilities, and every unit
+can be upgraded far beyond its base attributes. Aircraft never have to land except to rearm and to be
+repaired. Emplaced anti-aircraft units are virtually invincible against a reasonable number of ground
+attack planes and cannot do anything if they are caught moving. Personnel carriers are amphibious and
+virtually invisible unless they are on land.
+
+**Conjecture.** Primary sources like the manual and the introduction video do not say that the command room,
+the electronic command center of the M.A.X. force, stays in the colonization ship orbiting the disputed planet
+once the beachhead force is sent down onto the surface. They do not say where the Commander is during the
+fighting either. The manual's entry on the Gun Turret says that "many an inexperienced M.A.X. Commander has
+been killed by neglecting the protection a Gun Turret or two can provide to a fledgling complex." That
+sentence can be read in two ways. In the first reading, "killed" means that the Commander is defeated: a complex that is
+overrun early is destroyed and the contest is lost. In the second reading, the Commander is literally killed.
+That would require the command room, and with it the brain, to stand in the primary complex or somewhere else
+on the surface, where it is destroyed along with the complex. The publisher's pages say "a mechanized commander,
+a brain in an android body, must be sent down to the planet to survey, colonize and defend the planet" while
+Perrin's essay says "a M.A.X. Commander who has just landed on a planet has two imperatives". Both of these
+fit either reading and settle neither.
+{: .conjecture}
+
+## The Concord on the Ground
+
+Sources: [unit descriptions and help text](#src-game); [readme](#src-readme); [campaign](#src-campaign)
+and other [briefings](#src-missions).
+{: .source-line}
+
+The fighting machines of the Concord are known in four kinds, a gunboat, a tank, an assault gun and an
+attack plane. The alien gunboat is a heavily armored and armed warship which, like the human gunboat,
+excels at destroying other ships and land targets near the shore. The alien tank is heavily armored and is
+best used at the front of an attack to soak up enemy fire. The alien assault gun mounts a powerful plasma
+weapon on a fast, medium-armored chassis and is less fragile than the human assault gun. The alien attack
+plane is a fighter-bomber designed primarily to attack ground targets, which can also fire its missiles at
+other planes and is still vulnerable to anti-aircraft fire. All four repair themselves and improve their
+abilities with experience. Human units do neither. They are repaired with raw materials and improved by
+purchased upgrades and by research.
+
+Alien units are sometimes found on a planet without an owner, and are then known as alien derelicts. When
+first encountered they do not belong to any side, and they must be captured by an infiltrator before they
+can be used.
+
+The Concord acts on the surface in several other ways. Splatterscape is directly controlled by a member of
+the Concord, with many Concord facilities among its human population and Seven Knights clansmen in charge
+of its defenses. On Sanctuary a sponsor decided that he could exploit a properly colonized world better
+robotically than by collecting rents from its colonists, and hired "one of the few remaining M.A.X.
+Commanders of Concord origin" to take it away from them with Concord equipment. This was an outlaw attack,
+and if it was defeated the Concord would reprimand its member and ensure that this did not happen again.
+On Peak-a-Boo "a renegade association connected with the Concord" operated a
+highly advanced research facility and engaged elements of Seven Knights to defend it. In the war of the
+Secret Council of Freedom a force of the Chosen is thought to have been given "Concord level weapons", and
+the Council's last two battles were fought against forces that included alien units.
+
+**Conjecture.** Nothing explains why alien machines stand abandoned on disputed planets. The Revelations
+say that the Star Lords first fought their surface wars with metal warriors of their own, led by
+Commanders of their own races, and few such Commanders are said to remain. The derelicts may be what those
+earlier contests left behind.
+{: .conjecture}
 
 ## The Secret Council of Freedom
 
-The foreword is the only place where the rebellion introduces itself [\[21\]](#ref21):
-
-> We are the Secret Council of Freedom, an organization of M.A.X. Commanders who are devoted to making a
-> place for mankind as an equal member of the Concord. [\[21\]](#ref21)
-
-Note what is not being demanded. The Council's stated goal is **membership, not secession** — a seat at the
-table rather than escape from the room. This is a war of emancipation fought by people who intend to keep
-living in the same galaxy afterwards, and it reframes every briefing that follows: the artifact raids and
-the industrial thefts are not preparations for a breakout, they are preparations for a negotiation.
-
-The Council also explains why the moment has arrived at all:
-
-> As the members of the Concord have grown more decadent, they have left more analytical and decision-making
-> positions in human hands. At last we are in a position to act. [\[21\]](#ref21)
-
-The decadence that the Concord Revelations keep mentioning as a moral failing turns out to be an operational
-one. The Concord has spent centuries outsourcing its own competence to the mercenaries it bought, and the
-mercenaries have noticed.
-
-Then the hostage problem, stated more precisely here than anywhere else:
-
-> As long as the Concord has the ability to destroy the Great Ships that contain the majority of our
-> population and all of our main manufacturing facilities, they have hostages that we cannot endanger. For
-> centuries we have sought some way to safeguard the Great Ships. [\[21\]](#ref21)
-
-That single sentence resolves an oddity in mission 5, which complains that "our own industrial facilities are
-not adequate" while the rebellion is evidently well supplied. Human heavy industry is not scarce — it is
-aboard the hostages, and therefore unusable.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-And finally the plot engine of the first eight missions:
-
-> The Council has received secret survey reports that there is knowledge of ancient artifacts unknown to the
-> Concord on various planets that are up for dispute. Taking over this knowledge will give us an edge that
-> will allow us to protect the Great Ships and negotiate with the Concord from a position of strength.
-> [\[21\]](#ref21)
-
-**Ancient artifacts unknown to the Concord.** The setting quietly acquires a third party here — something
-older than the Concord, scattered across disputed worlds, and forgotten by the species that has been
-strip-mining the galaxy for millennia. It is never named, never described, and never mentioned again. It is
-also why so many campaign objectives are worded as _capture intact_ rather than _destroy_: the Council is not
-after the hardware, it is after the knowledge.
-
-| # | Planet | Player's Clan | Objective | Limit |
-|---|--------|---------------|-----------|-------|
-| 1 | Islandia | Von Griffin | Destroy the eco-spheres, capture the research station **intact** | 30 turns |
-| 2 | Valentine's Planet | Musashi | Hold a captured research lab | 30 turns |
-| 3 | Three Rings | Sacred Eights | Capture two loaded material trucks intact | 40 turns |
-| 4 | Cooler | Crimson Path | Take the planet | 50 turns |
-| 5 | Splatterscape | Crimson Path | Gain control of the entire planet | 150 turns |
-| 6 | New Luzon | Von Griffin | Destroy the invaders | 100 turns |
-| 7 | New Luzon | Crimson Path | Hold the planet, highest eco-sphere rating | 100 turns |
-| 8 | Valentine's | Musashi | Capture 4 alien units alive, keep every R&D lab standing | — |
-| 9 | Frigia | Von Griffin | Destroy the eco-spheres of the central base | 100 turns |
-
-**Mission 1 — Islandia.** The Seven Knights have found **alien artifacts** and are studying them at a
-facility on Islandia. The player is to take the planet "so that the information can be obtained by
-**the council**" [\[8\]](#ref8) — the Secret Council of Freedom named in the foreword [\[21\]](#ref21).
-This is the first of the "ancient artifacts unknown to the Concord" the Council's survey reports pointed it
-at, and the reason the research station has to survive the battle.
-
-**Mission 2 — Valentine's Planet.** An Axis research facility has "discovered some interesting aspects of
-the meteor that created the gigantic **Lake Corazon**". Advance elements have already seized the base; the
-player has to hold it against the two Clans actually fighting over the planet — Axis and Ayer's Hand —
-until the researchers have everything [\[8\]](#ref8).
-
-**Mission 3 — Three Rings.** An Ayer's Hand mining complex is extracting "rare mineral ores we need for our
-weapons Research". Five loaded trucks have been spotted; two must be captured [\[8\]](#ref8).
-
-**Mission 4 — Cooler.** The Chosen hold the central continent. Cooler turns out to be an excellent source
-of the minerals "we need to implement **the master plan**" — and here the conspiracy's reach becomes clear:
-
-> We have found an uncurious Concord sponsor to allow you to take over the planet as if it was a normal
-> takeover. [\[8\]](#ref8)
-
-The rebellion is already able to arrange fraudulent planetary disputes through a compliant alien patron.
-
-**Mission 5 — Splatterscape.** Raw materials are no longer the problem; capacity is. "While we have the raw
-materials for the new weapons, our own industrial facilities are not adequate to use them. We must capture
-some concord facilities." Splatterscape is directly controlled by a Concord member and holds Concord
-industry among its human population; the Seven Knights run its defences. The player lands on an
-out-of-the-way island and is told to build up **before being spotted** [\[8\]](#ref8).
-
-**Missions 6 and 7 — New Luzon.** Two consecutive missions on one world, from two different Clans. First,
-as Von Griffin, the player repels an Ayer's Hand landing — and the briefing gives away that New Luzon
-matters for reasons the enemy knows nothing about: "Our information is that this is just a regular
-colonization operation. They don't seem to realize that we are here for any other purpose."
-Then, as Crimson Path, the player takes over from the mauled Von Griffin garrison to face an incoming
-Chosen force, with a warning that changes the stakes: "Be very careful, we think they have been given
-**Concord level weapons** to use" [\[8\]](#ref8).
-
-**Mission 8 — Valentine's.** The cover is blown. "The Concord definitely knows there is something wrong on
-this planet, but we can not move the Labs without losing all of our work." An invasion force made up
-predominantly of **alien fighting units** closes in from all sides, badly outnumbering and outgunning the
-defenders, who have only a large refined gold credit and their training halls to fall back on. The
-objective is not merely to survive: four alien units must be **captured alive** for the scientists
-[\[8\]](#ref8).
-
-**Mission 9 — Frigia.** The last briefing is the payoff for the entire backstory:
-
-> We have discovered that the drives of our Great Ships have been booby-trapped to explode in response to a
-> subspace pulse that can be sent from a Concord facility on the frozen planet we call Frigia. Apparently
-> the Concord had this set up as a fail safe in case we ever rebelled. The current Concord is so decadent
-> that we are not sure they even realize this possibility exists. But we are so close to freedom that we
-> cannot take the chance. [\[8\]](#ref8)
-
-The Concord's grip on the Great Ships — which the lore established as humanity's fatal vulnerability —
-turns out to be literal explosive charges installed centuries ago and possibly forgotten. The defenders are
-Seven Knights fixed emplacements plus Concord vehicles. The player is given a handful of alien vehicles and
-told there will be no more of them unless he or she captures some. The briefing ends, uniquely among the nine,
-with "Good luck" [\[8\]](#ref8).
-
-## The epilogue
-
-Completing the ninth mission earns the campaign's conclusion, and it is the only text in M.A.X. that says
-what the war actually achieved [\[22\]](#ref22):
-
-> The last threat to the Great Ships has been defeated. The Concord members are faced with a hard choice;
-> they must either bring the humans into the Concord or use their still superior space-going capacities to
-> isolate the humans in the systems they now occupy. [\[22\]](#ref22)
-
-The obvious third option is raised and dismissed, and the grounds on which it is dismissed are entirely in
-character for the organisation the Revelations described:
-
-> The only possible third alternative, extermination of the human populations on the planets, is now
-> impossible because of the human weapons on the planets. Even bombardment with asteroids would probably fail
-> or render the planets uninhabitable and **unexploitable**. [\[22\]](#ref22)
-
-Genocide is ruled out partly because it would not work and partly because it would spoil the real estate.
-The Concord never stops being a cartel.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-And then the settlement:
-
-> But isolating the human populations will just delay the inevitable. Humans will build their own starships
-> and come out to meet and perhaps conquer their former masters. Induction of the humans into the Concord is
-> the only sane alternative. [\[22\]](#ref22)
-
-So the closing question of the backstory — "How could anyone break the endless cycle of brokered battles?"
-[\[2\]](#ref2) — does get an answer [\[22\]](#ref22), and almost nobody ever saw it. Humanity does not break
-the Concord and does not escape it. It makes itself too expensive to kill and too dangerous to ignore, and is
-let in. The Secret Council of Freedom gets precisely what it asked for in the foreword [\[21\]](#ref21), no
-more and no less — and the warning that humans will eventually build their own starships and "perhaps conquer
-their former masters" is left hanging as the Concord's reason for saying yes.
-
-## The Circuit, enacted
-
-The campaign hands the player to a different Clan almost every mission: Von Griffin, Musashi, Sacred Eights,
-Crimson Path, Crimson Path, Von Griffin, Crimson Path, Musashi, Von Griffin [\[8\]](#ref8). That is exactly
-the Circuit's established approach — new Commanders rotated through several Clans so they learn
-each one's strengths and weaknesses [\[2\]](#ref2).
-
-It is also, mission for mission, the roll call from the foreword [\[21\]](#ref21). The player never fights
-**for** the Chosen, Ayer's Hand, Seven Knights or Axis, and never fights **against** Von Griffin, Musashi,
-Sacred Eights or Crimson Path. Across all nine missions there is not one exception: the campaign only ever
-puts the player in the uniform of a Clan that has joined the Secret Council, and only ever points a gun at a
-Clan that has not.
-
-The Circuit therefore does double duty. In the fiction it is the alien association's training rotation. In
-the campaign it is how a conspiracy that spans four Clans moves the same trusted Commander between all four
-of them without anybody in the Concord noticing anything unusual.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-# The Aliens on the Ground
-
-The Concord is not just a lore element. Alien hardware appears in missions, and its behaviour is
-documented [\[12\]](#ref12):
-
-> Alien Units are sometimes found in the Campaign and Stand Alone Missions, and can optionally be added to
-> Custom Games if desired. When first found, Alien units do not belong to any team, and must be captured by
-> an Infiltrator before they can be used. [\[12\]](#ref12)
-
-Unowned, superior, and acquirable only by sending an infiltrator to steal one. That is the
-rebellion's entire technology strategy compressed into a game rule, and it is why campaign missions 8 and 9
-are built around capture rather than destruction [\[8\]](#ref8).
-
-## Alien Derelicts
-
-The in-game options panel gives these machines a proper name — **Alien Derelicts** [\[23\]](#ref23) — and
-that single word carries a lot of setting. They are not a garrison, not a patrol and not a deployment. They
-are wrecks, abandoned on disputed worlds and still running, waiting for somebody to walk up and claim them.
-
-The same panel records what the other side does about them:
-
-> Note that computer opponents will also attempt to use any Alien Units they find if the Computer Opponent
-> difficulty level is set to Expert or higher. If set below Expert, the computer will attempt to destroy any
-> alien vehicles it encounters. [\[23\]](#ref23)
-
-Below Expert, a rival M.A.X. Commander blows the derelicts up on sight. Only an expert tries to take one.
-Whether that was written as difficulty tuning or as characterisation, it reads as the latter: capturing
-alien hardware is the sort of thing only a Commander who has understood what the Secret Council is really
-doing would attempt [\[21\]](#ref21).
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-## Machines that learn
-
-The four alien vehicles the game ships — a gunboat, a tank, an assault gun and an attack plane — carry
-descriptions of their own [\[24\]](#ref24), and every one of them ends with the same sentence:
-
-> All alien units repair themselves, and improve their abilities with experience. [\[24\]](#ref24)
-
-This is the exact inverse of everything human forces do. A human unit is repaired by a repair vehicle or
-hauled back to a depot, and it improves only when its owner buys a software upgrade from the Xenti or grinds
-one out of a research centre [\[5\]](#ref5)[\[6\]](#ref6). Human machinery is inert; it gets better because
-somebody paid an alien for a patch. Alien machinery heals itself and gets better because it has been in a
-fight.
-
-The Alien Assault Gun mounts a "powerful plasma weapon" [\[24\]](#ref24) — only the Concord possess energy
-weapon, against an entirely ballistic and rocket-armed human arsenal.
-
-Put beside the closing line of the backstory — that the weapons available to M.A.X. Commanders "were little
-better than those their ancestors had known on Earth" [\[2\]](#ref2) — the gap stops being a game balance
-decision and becomes the whole reason there is a plot. Four hundred years of rent, and the tenants are still
-firing shells at landlords who field self-repairing plasma armour.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-Two of the stand-alone missions extend the picture further [\[9\]](#ref9).
-
-**Sanctuary** is the only briefing that shows the Concord's own internal politics. The player has colonised
-the world entirely by the book, and it is his sponsor who breaks the contract:
-
-> your sponsor has decided that he can exploit it better robotically rather than by collecting rents from
-> you. He has hired one of the few remaining M.A.X. Commanders of Concord origin to use Concord equipment to
-> take it away from you. If you can defeat this outlaw attack, the Concord will reprimand their member and
-> ensure that this will not happen again. [\[9\]](#ref9)
-
-Three separate pieces of lore fall out of one paragraph: the rent arrangement of the Bargain [\[2\]](#ref2)
-is still running exactly as described; M.A.X. Commanders of non-human origin still exist but are nearly extinct,
-which confirms the Revelations' claim that human Commanders "soon proved their superiority to those of all
-other races of the Concord" [\[2\]](#ref2); and the Concord will actually enforce its rules against its own
-members — but only after the fact, and only if you win.
-
-**Peak-a-Boo** points at yet another faction: "a renegade association connected with the Concord is operating
-a highly advanced reseach facility in this island complex. They have engaged elements of the Seven Knights
-Clan to defend it. Destroy it utterly." [\[9\]](#ref9)
-
-Two of the stand-alone briefings also quietly acknowledge the rule laid down in the Bargain [\[2\]](#ref2) —
-that each disputant picks a _different_ faction. The first opens with "It is not supposed to happen, but
-both you and the other MAX Commander are commanding Sacred Eights units", and another with "Though normally
-not allowed, this time both M.A.X. Commanders are commanding units of the same Clan"
-[\[9\]](#ref9). Somebody was keeping track.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-# The Worlds
-
-"M.A.X. features twenty-four different worlds" [\[15\]](#ref15). The twenty-four worlds are not a flat list.
-They are grouped into **four families of six**, each family sharing one planetary type: **snow**, **crater**,
-**green** and **desert** [\[20\]](#ref20). The selection screen shows one globe per family and the six survey
-maps belonging to it, which is what the in-game help means when it says the arrows "cycle through the available
-classes of planets" and that the picture is "a representative world in this class of planets" [\[23\]](#ref23).
-
-| Family | The six worlds |
-|--------|----------------|
-| **Snow** | Snowcrab, Frigia, Ice Berg, The Cooler, Ultima Thule, Long Floes |
-| **Crater** | Iron Cross, Splatterscape, Peak-a-boo, Valentine's Planet, Three Rings, Great divide |
-| **Green** | New Luzon, Middle Sea, High Impact, Sanctuary, Islandia, Hammerhead |
-| **Desert** | Freckles, Sandspit, Great Circle, Long Passage, Flash Point, Bottleneck |
-
-Six frozen worlds out of twenty-four, and not one that is described as pleasant. The Concord's disputed
-planets are the marginal ones — the leftovers nobody would fight over if there were anything better on
-offer, which is precisely the situation the backstory describes [\[2\]](#ref2).
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-## Lake Corazon
-
-Survey notes of Valentine's Planet says the world is "named for the heart-shaped great lake in the center of
-the land mass" [\[20\]](#ref20). The second campaign briefing calls that lake **Lake Corazon** and sends the
-player to hold a research facility that has "discovered some interesting aspects of the meteor that created"
-it [\[8\]](#ref8). And _corazón_ is Spanish for _heart_.
-
-So Valentine's Planet is a world named after a heart-shaped impact crater — a colony world with a romantic
-name and a violent one, depending on which language you read it in, and the only world in the game whose
-geography is also a plot point. It is the site of two campaign missions, the second of which ends with an
-alien invasion force closing in on the labs studying it [\[8\]](#ref8).
-
-Whatever the researchers found in that crater is never stated. Given that the campaign foreword sends the
-player after "ancient artifacts unknown to the Concord" [\[21\]](#ref21), a meteor worth a dedicated
-research facility and an alien counter-invasion is a fairly strong hint.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-High Impact — "generally resourceless except for the region around the impact crater from a major asteroid
-strike" [\[20\]](#ref20) — is the second impact world, and the only one whose resources are explicitly a
-consequence of what hit it.
-
-## Which worlds see action
-
-Twenty-three of the twenty-four are used by the shipped missions
-[\[8\]](#ref8)[\[9\]](#ref9)[\[11\]](#ref11). The campaign takes the player to Islandia, Valentine's Planet
-(twice), Three Rings, The Cooler, Splatterscape, New Luzon (twice) and Frigia. Hammerhead and Bottleneck are
-the most heavily used of all, with three stand-alone missions and a multiplayer scenario between them; Great
-Divide, Long Passage, Freckles, Three Rings and Sanctuary get exactly one mission each. **Snowcrab is used
-by nothing.**
-
-Only one further piece of world geography appears anywhere: Frigia, the site of the last campaign mission,
-is described as "the frozen planet **we call** Frigia" [\[8\]](#ref8) — the phrasing quietly concedes that
-the name is humanity's own, and that whatever the Concord calls the place, nobody has told the colonists.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-# Two Incompatible Backstories
-
-The archived M.A.X. pages from June 1997 carry a completely different origin story [\[15\]](#ref15):
-
-> War, famine and pestilence have combined with ecological collapse, genetic manipulation and tectonic
-> disaster to bring about the demise of the world we now know. The aftermath of this destruction has caused
-> mankind to splinter into eight opposing clans and necessitated the construction of huge spaceships to
-> search the galaxy for habitable planets. Once a planet has been deemed habitable, a mechanized commander,
-> a brain in an android body, must be sent down to the planet to survey, colonize and defend the planet for
-> the arrival of the clan. [\[15\]](#ref15)
-
-There are no aliens in this version. No Concord, no Star Lords, no Dealer, no Xenti, no bargain and no rent.
-Earth is destroyed rather than merely filthy; the Clans are a product of that destruction rather than of a
-recruitment drive; humanity builds its own ships rather than receiving them; and the Commanders work for
-their own Clan rather than being rotated between all of them by an alien association.
-
-The same text, almost word for word, opens Interplay's in-house interview with Ali Atabek in the December
-1996 _Interplay RAG_ [\[17\]](#ref17), where it is already picked apart in the
-[Evolution]({{ site.baseurl }}/evolution/) article. Seeing it turn up again as the official product
-description six months later suggests it was not a one-off blunder by a single interviewer but the marketing
-department's standing summary of a game whose manual nobody in that department had read. The leaked internal
-beta version of the game from 21st of August, 1996 has no missions at all, nor any of the alien storylines
-and units. The stolen internal build from 29th of October, 1996 already had the alien storyline in. The game
-was ready for mass production on 8th of December, 1996 with an official press release communicated the game's
-arrival in stores on 30th of December, 1996.
-
-The front page of the same site introduces the player as the **"Mission Commander"** rather than the M.A.X.
-Commander, and frames the game as straightforward colonial expansion: "YOUR MISSION: colonize new worlds on
-distant planets. As the Mission Commander, you and the Mechanized Assault & Exploration (M.A.X.) Force you
-lead are the first ones in. [...] The entire new colony? You create it. The resources you find there?
-Control them. Enemies? Crush 'em!" [\[14\]](#ref14) The three words at the top of the _About the Game_ page
-are "Create. Control. Crush." [\[15\]](#ref15)
-
-It is a fair summary of the gameplay loop and a complete inversion of the fiction, in which the player
-creates a colony he does not own, controls resources he must pay rent on, and crushes other human beings on
-behalf of the species that keeps his brain in a jar.
-{: style="color:gray; font-size: 100%; text-align: right;"}
-
-# Who Wrote It
-
-The manual credits **Steve Perrin** as Head Writer, with Paul Kellner, Amy Mitchell and Laura Mitchell as
-writers and Kelly Newcomb as editor. Tony Postma is credited for Visual Concepts and Storyboards, Cheryl
-Austin for Original World Design, and the acknowledgements thank "James Thomas for Story Elements and
-assorted inspirations" [\[7\]](#ref7).
-
-Steve Perrin (1946–2021) was the creator of _RuneQuest_, published by Chaosium in 1978, and a designer on
-_Stormbringer_, _Call of Cthulhu_, _Thieves' World_ and _Elfquest_ before moving into computer games at
-Interplay, Maxis and Spectrum Holobyte [\[18\]](#ref18)[\[19\]](#ref19). The double-voiced Revelations, the
-canon-lawyer's treaty at the centre of the setting, and eight factions each defined by a specific historical
-grievance are recognisably the work of a tabletop roleplaying designer rather than a marketing writer — which
-is very probably why the manual and the web site describe two different universes.
-
-Perrin also wrote the hint sheet quoted above, which is how the setting acquired its one page of in-universe
-physics [\[13\]](#ref13).
-
-# Loose Ends
-
-A handful of things the sources raise and never answer:
-
-* **The ancient artifacts.** The foreword describes them as "ancient artifacts unknown to the Concord",
-  scattered across disputed worlds [\[21\]](#ref21). Whoever left them there is never named, and the
-  knowledge recovered from them is never described — only its effect, which is that the Great Ships end up
-  safe [\[22\]](#ref22).
-* **The master plan.** Named once, in the fourth campaign briefing, and never spelled out [\[8\]](#ref8).
-  Read against the foreword it can only be the plan to safeguard the Great Ships and force a negotiation,
-  but the briefing never says so [\[21\]](#ref21).
-* **The Xenti.** Named exactly once, and given no description at all [\[5\]](#ref5).
-* **The Dealer in Worlds.** Still operating centuries later — the supply ships that keep the Great Ships
-  alive are "the Dealer's" [\[2\]](#ref2) — but whether that is the same individual or an office is never
-  clarified.
-
-# References
-<a name="ref1"></a>\[1\] M.A.X. user manual — North American release, product code MN-ICD-082-0, Interplay Productions, 1996<br>
-<a name="ref2"></a>\[2\] M.A.X. user manual, _Inherit the Galaxy, For a Price_<br>
-<a name="ref3"></a>\[3\] M.A.X. user manual, _Clan Origins_<br>
-<a name="ref4"></a>\[4\] M.A.X. user manual, _Welcome_ (Ali Atabek)<br>
-<a name="ref5"></a>\[5\] M.A.X. user manual, _Upgrades_<br>
-<a name="ref6"></a>\[6\] M.A.X. user manual, _Game Elements_ / _Support Structures_ / _Colonist Structures_ / _Human Units_<br>
-<a name="ref7"></a>\[7\] M.A.X. user manual, _Credits_<br>
-<a name="ref8"></a>\[8\] Campaign mission briefings `DESCR1.CAM` – `DESCR9.CAM`, from the M.A.X. CD-ROM<br>
-<a name="ref9"></a>\[9\] Stand-alone mission briefings `DESCR1.SCE` – `DESCR24.SCE`, from the M.A.X. CD-ROM<br>
-<a name="ref10"></a>\[10\] Training mission briefings `DESCR1.TRA` – `DESCR15.TRA`, from the M.A.X. CD-ROM<br>
-<a name="ref11"></a>\[11\] Multiplayer scenario briefings `DESCR1.MPS` – `DESCR12.MPS`, from the M.A.X. CD-ROM<br>
-<a name="ref12"></a>\[12\] `README.TXT` (M.A.X. v1.04), section _(3b) Additional Features_<br>
-<a name="ref13"></a>\[13\] Steve Perrin — _Strategy to the M.A.X._, Interplay Productions hint sheet<br>
-<a name="ref14"></a>\[14\] [Interplay M.A.X. home page](https://web.archive.org/web/19970609053527/http://www.interplay.com/max/) — archived 9 June 1997<br>
-<a name="ref15"></a>\[15\] [Interplay M.A.X. — About The Game](https://web.archive.org/web/19970609053527/http://www.interplay.com/max/about.html) — archived 9 June 1997<br>
-<a name="ref16"></a>\[16\] [Interplay M.A.X. — Hints & Tips](https://web.archive.org/web/19970609053527/http://www.interplay.com/max/hints.html) — archived 9 June 1997<br>
-<a name="ref17"></a>\[17\] [Interplay RAG 1st Edition](https://web.archive.org/web/19970605231746/http://www.interplay.com/rag/rag1/max.html) — December 1996<br>
-<a name="ref18"></a>\[18\] [Wikipedia — Steve Perrin](https://en.wikipedia.org/wiki/Steve_Perrin)<br>
-<a name="ref19"></a>\[19\] [Steve Perrin at MobyGames](https://www.mobygames.com/person/4232/steve-perrin/)<br>
-<a name="ref20"></a>\[20\] M.A.X. game text resources from the M.A.X. CD-ROM<br>
-<a name="ref21"></a>\[21\] Campaign foreword `INTRO1.CAM` from the M.A.X. CD-ROM<br>
-<a name="ref22"></a>\[22\] Campaign epilogue `WIN9.CAM` from the M.A.X. CD-ROM<br>
-<a name="ref23"></a>\[23\] M.A.X. in-game context help text from the M.A.X. CD-ROM<br>
-<a name="ref24"></a>\[24\] M.A.X. unit definitions and in-game unit descriptions from the M.A.X. CD-ROM<br>
+Sources: [campaign](#src-campaign) foreword, briefings and epilogue.
+{: .source-line}
+
+The question on which the Secret Revelations end is taken up by a body that calls itself the Secret
+Council of Freedom, "an organization of M.A.X. Commanders who are devoted to making a place for mankind as
+an equal member of the Concord". The Council explains that as the members of the Concord have grown more
+decadent, they have left more analytical and decision-making positions in human hands, and that the
+Council is at last in a position to act. Only four Clans have thrown their support to its efforts, Crimson
+Path, Musashi, Sacred Eight and Von Griffin. The other four, in the Council's words, prefer to continue to
+submit themselves to the whims of the Concord masters.
+
+The Council also states the obstacle. The Great Ships contain the majority of the human population and all
+of its main manufacturing facilities, and as long as the Concord has the ability to destroy them it holds
+hostages that the Council cannot endanger. For centuries the Council has sought some way to safeguard the
+ships, and it now thinks it has the way to at least give them a fighting chance. Secret survey reports
+have told it that there is knowledge of ancient artifacts, unknown to the Concord, on various planets that
+are up for dispute. Taking over this knowledge is expected to give the Council an edge that will allow it
+to protect the Great Ships and to negotiate with the Concord from a position of strength. What followed is
+known from the orders that the Council gave to one of its Commanders in the course of nine operations.
+
+The first operation took place on Islandia, where the Seven Knights had found some alien artifacts and
+were studying them at a research facility. The Commander, leading a Von Griffin force, was to take over
+the planet quickly by destroying the Seven Knights eco-spheres and capturing the research station intact,
+so that the Council could obtain the information. The second took place on Valentine's Planet. An Axis
+research facility there had discovered "some interesting aspects" of the meteor that created the gigantic
+Lake Corazon, and advance elements of the Commander's Musashi force had taken over the base. It had to be
+held against Axis and Ayer's Hand, the two Clans then fighting over the planet, until the researchers had
+all the information they needed. The third operation was a raid on Three Rings, where an Ayer's Hand
+mining complex was known to be extracting rare mineral ores that the Council needed for its weapons
+research. Five trucks loaded with the ore had been reported in the area, and a Sacred Eight force was to
+capture two of them intact.
+
+For the fourth operation the Council arranged a dispute of its own. The Chosen had established control of
+the central continent of The Cooler, and the Council's surreptitious surveys had found the planet to be an
+excellent source of minerals needed "to implement the master plan". The plan itself is not described. The
+Council found "an uncurious Concord sponsor" who allowed a Crimson Path force to take over the planet as
+if it were a normal takeover. The fifth operation turned from materials to industry. The Council now had
+the raw materials for the new weapons, but its own industrial facilities were not adequate to use them,
+and it decided to capture some Concord facilities. The target was Splatterscape, the planet directly
+controlled by a member of the Concord. The Commander landed a Crimson Path force on an out-of-the-way
+island, with instructions to build up before being spotted and then to gain control of the entire planet.
+Intelligence stated that the alien had no vehicle plants and that the Seven Knights had one constructor
+and one engineer.
+
+The sixth and seventh operations were a defense of New Luzon. Ayer's Hand troops had just landed on the
+mainland in what the Council's information described as a regular colonization operation. They did not
+seem to realize that the Council's forces were on the planet for any other purpose, and the Von Griffin
+force was ordered to drive them off. The other purpose is not recorded. The Von Griffin force was
+"savagely reduced" in the fighting. Crimson Path then took over from it and defended the planet against
+incoming clansmen of the Chosen, who were thought to have been given Concord level weapons. The defenders
+had to end the contest with the stronger colony.
+
+By the time of the eighth operation the Concord "definitely knows there is something wrong" on Valentine's
+Planet. The Council could not move its laboratories without losing all of its work, and an invasion force
+of predominantly alien fighting units had landed and was closing in on the facilities from all sides. The
+Musashi defenders were desperately outnumbered and outgunned. Their slight edge was a sizable credit of
+refined gold and their training halls. The Commander was to defend the research laboratories, keep all of
+them intact, and capture at least four alien units for the Council's scientists to examine.
+
+The ninth operation revealed the hold that the Concord had on the Great Ships. The drives of the ships had
+been booby-trapped to explode in response to a subspace pulse, which could be sent from a Concord facility
+on the frozen planet Frigia. The Council supposed that the Concord had set this up as a fail-safe in case
+the humans ever rebelled, and that the current Concord was so decadent that it might not even realize the
+possibility existed. The Council was nevertheless so close to freedom that it would not take the chance.
+The Commander, who was the closest to the scene, led a Von Griffin force. The central island of the
+facility was defended by Seven Knights fixed defenses and several Concord vehicles, and had no other
+emplacements. The orders were to pick another island, become established there, and destroy the
+eco-spheres of the central base. The Council supplied some alien vehicles and warned that once they were
+used there would be no more unless some were captured.
+
+The Council records the outcome. The last threat to the Great Ships has been defeated, and the members of
+the Concord are faced with a hard choice. They must either bring the humans into the Concord or use their
+still superior space-going capacities to isolate the humans in the systems they now occupy. The only
+possible third alternative, the extermination of the human populations on the planets, is now impossible
+because of the human weapons on the planets. Even bombardment with asteroids would probably fail, or else
+render the planets uninhabitable and unexploitable. Isolation would only delay the inevitable, because
+humans would build their own starships and come out to meet and perhaps conquer their former masters. The
+Council concludes that the induction of the humans into the Concord is the only sane alternative. Whether
+the induction took place is not recorded.
+
+In all nine operations the Commander led a force of one of the four Clans that support the Council, and
+every Clan fought against was one of the four that do not. Von Griffin forces were led three times,
+Crimson Path forces three times, Musashi forces twice and a Sacred Eight force once. The opponents were
+Seven Knights, Axis, Ayer's Hand, the Chosen and the forces of the Concord.
+
+**Conjecture.** The Council never says what the ancient artifacts were or what was learned from them. Its
+orders move from artifacts to weapons research, and then to ores, minerals and captured industry for "the
+new weapons", and its closing account credits human weapons on the planets with making extermination
+impossible. The recovered knowledge was presumably the basis of those weapons. The meteor that made Lake
+Corazon, which was thought worth a research facility and later an alien invasion, may have been one of the
+artifacts. The rotation of Commanders among the Clans, which the Circuit had made ordinary, would also
+have allowed the Council to move one Commander between its four Clans without attracting notice.
+{: .conjecture}
+
+## Other Engagements
+
+Sources: [briefings](#src-missions).
+{: .source-line}
+
+Some two dozen other engagements are on record. They are not connected with one another. Most are ordinary
+contests between two Clans under the terms of the Bargain, decided by the standing of the two colonies,
+and they show what such a contest involves for the Commander on the ground.
+
+Several concern arrivals. On Hammerhead a Musashi Commander landed with a single mining station that
+yielded very little fuel. Intelligence reports received before the landing had predicted the shortage, and
+fuel reserves were brought down in trucks. What was not expected was the level of Sacred Eight activity,
+which showed that the Commander had arrived late and that the enemy enjoyed a head start. The choice lay
+between finding fuel and building up the colony, and destroying the enemy colony in order to take over its
+fuel resources. On Flash Point a Seven Knights Commander had many constructors, engineers and refineries
+with which to wrest control of the world from the Sacred Eight, and very little gold in the ground. On
+Iron Cross an Axis Commander held a section of the planet with a large force, several scattered
+eco-spheres and a complete set of factories that had been cut off from power. Two opponents with seriously
+upgraded weaponry then landed on opposite sides of the territory, each apparently wanting that section.
+
+Others are assaults on an established colony. The usual defender is Seven Knights. On Great Divide the
+Clan was dug in behind a formidable defensive wall, which a Musashi force had to break by frontal assault.
+On Ice Berg it held an island against a Crimson Path beachhead and, on another occasion, against a Musashi
+naval invasion. On Great Circle and on Sandspit a Von Griffin force had to reach its eco-spheres by
+stealth. One contest on Bottleneck is known from both sides. The Seven Knights Commander, with an
+eco-sphere, a mining station, a power station, some fixed defensive works and a small mobile force,
+learned that the Musashi Clan had scouted the position and was sending an overwhelming assault force "to
+kill your eco-sphere and take over the planet". The Musashi Commander was told that the Seven Knights had
+been established longer on the planet, with many fixed defenses and a small mobile force, and that the
+eco-sphere of the foe had to be destroyed in order to establish dominance of the planet. Musashi is the
+attacker in most of the remaining cases, with tanks against Ayer's Hand on Hammerhead, against the Sacred
+Eight on Ultima Thule and against an all-human Von Griffin force on Long Passage.
+
+A few engagements touch the wider history. The contests inside a single Clan, the outlaw attack on
+Sanctuary and the renegade research facility on Peak-a-Boo have been described above. On Peak-a-Boo a
+Crimson Path force was also told, without further explanation, that "the final battle against both The
+Chosen and Ayer's Hand is at hand".
+
+## Authorship and Sources
+
+Sources: [manual](#src-manual), *Credits*; [publisher's pages](#src-web); the
+[Evolution]({{ site.baseurl }}/evolution/) article.
+{: .source-line}
+
+The M.A.X. universe was created at Interplay Productions between 1994 and 1997 for the strategy game
+*M.A.X.: Mechanized Assault & Exploration*. The manual of the game credits Steve Perrin as head writer,
+Paul Kellner, Amy Mitchell and Laura Mitchell as writers, and Kelly Newcomb as editor. Tony Postma is
+credited with visual concepts and storyboards, Cheryl Austin with the original world design and Arlene C.
+Somers with world creation, and the acknowledgments thank James Thomas "for Story Elements and assorted
+inspirations". The late Mr. Perrin (1946–2021) came to computer games from tabletop role-playing games,
+where he is known above all as the creator of *RuneQuest*, published by Chaosium in 1978, and he later
+worked at Interplay, Maxis and Spectrum HoloByte. Tony Postma, interviewed for the Evolution article,
+recalled helping to write the history and backgrounds of the factions. The development of the game is the
+subject of that article.
+
+Most of the setting is told in the manual, in a chapter titled *Inherit the Galaxy, For a Price* and a
+shorter one titled *Clan Origins*. The game itself adds the narration of its introductory film, a
+description of each of its twenty-four planets and of every unit, and the briefings of its missions. The
+nine missions of the campaign, with their foreword and epilogue, carry the story past the point where the
+manual stops. Perrin also wrote an essay on strategy, *Strategy to the M.A.X.*, in which several rules of
+the game are explained as properties of its world. As the essay is the work of the head writer, what it
+states is treated as fact.
+
+Surviving builds of the game show the order in which the setting entered it. The internal build of 21
+August 1996 already offers the eight Clans by name, but it has no missions and none of the alien units or
+storyline. The internal build that leaked at the end of October 1996 has both, and the game went to
+manufacture in December.
+
+The publisher's web pages of 1996 and 1997 describe the setting in a few sentences. They are not a primary
+source. Where they agree with the manual and the game or add to them, their statements have been taken
+into the text. These are the disasters that ended the old order on Earth, the description of the Commander
+as a brain in an android body, the title of Mission Commander, and the task of surveying, colonizing and
+defending a planet for the arrival of the clan. Where they conflict with the manual or the game, the
+manual and the game take precedence and the statement is left out. The pages have the disasters splinter
+mankind directly into eight opposing clans and send the great ships out to search the galaxy for habitable
+planets, with no mention of the Concord, and a company newsletter of December 1996 turns the disasters of
+Earth into problems for the player to solve.
+
+The sources used in this article are the following.
+
+* {: #src-manual} **Manual.** *M.A.X.: Mechanized Assault & Exploration*, user manual, North American
+  release, product code MN-ICD-082-0, Interplay Productions, 1996. Chapters *Welcome*, *Inherit the
+  Galaxy, For a Price*, *Clan Origins*, *Custom Game*, *Planet Selection*, *Initial Purchase*, *Game
+  Elements* to *Upgrades*, and *Credits*.
+* {: #src-essay} **Perrin's essay.** Steve Perrin, *Strategy to the M.A.X.*, Interplay Productions.
+* {: #src-intro} **Introductory film.** Narration of the introductory film `MAXINT.MVE` on the M.A.X.
+  CD-ROM.
+* {: #src-campaign} **Campaign.** Foreword `INTRO1.CAM`, briefings `DESCR1.CAM` to `DESCR9.CAM` and
+  epilogue `WIN9.CAM` on the M.A.X. CD-ROM.
+* {: #src-missions} **Other briefings.** Stand-alone missions `DESCR1.SCE` to `DESCR24.SCE`, multiplayer
+  scenarios `DESCR1.MPS` to `DESCR12.MPS` and training missions `DESCR1.TRA` to `DESCR15.TRA` on the
+  M.A.X. CD-ROM.
+* {: #src-game} **Game text.** Planet descriptions, unit descriptions, clan attributes and context help
+  in the resource file `MAX.RES` and the game executable `MAXRUN.EXE` of M.A.X. v1.04.
+* {: #src-readme} **Readme.** `README.TXT` of M.A.X. v1.04, section 3b, *Additional Features*.
+* {: #src-web} **Publisher's pages.**
+  [M.A.X. home page](https://web.archive.org/web/19970609053527/http://www.interplay.com/max/),
+  [About The Game](https://web.archive.org/web/19970609053527/http://www.interplay.com/max/about.html) and
+  [Hints & Tips](https://web.archive.org/web/19970609053527/http://www.interplay.com/max/hints.html),
+  archived 9 June 1997;
+  [Interplay RAG, 1st Edition](https://web.archive.org/web/19970605231746/http://www.interplay.com/rag/rag1/max.html),
+  December 1996.
+* {: #src-perrin} **On Steve Perrin.** [Wikipedia](https://en.wikipedia.org/wiki/Steve_Perrin) and
+  [MobyGames](https://www.mobygames.com/person/4232/steve-perrin/).
+{: .lore-sources}
