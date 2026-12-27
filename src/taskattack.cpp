@@ -2082,12 +2082,14 @@ bool TaskAttack::FindReconUnit(ResourceID unit_type, int32_t safe_distance) {
     return result;
 }
 
+bool TaskAttack::IsReconUnitType(ResourceID unit_type) {
+    return unit_type == AWAC || unit_type == SCOUT || unit_type == SCANNER || unit_type == FASTBOAT;
+}
+
 bool TaskAttack::IsReconUnitUsable(UnitInfo* unit) {
     bool result;
 
-    if ((unit->GetUnitType() == AWAC || unit->GetUnitType() == SCOUT || unit->GetUnitType() == SCANNER ||
-         unit->GetUnitType() == FASTBOAT) &&
-        !Task_IsRepairDue(unit, true)) {
+    if (IsReconUnitType(unit->GetUnitType()) && !Task_IsRepairDue(unit, true)) {
         int32_t safe_distance_ground;
         int32_t safe_distance_air;
 

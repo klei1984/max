@@ -36,7 +36,6 @@
 #include "taskreload.hpp"
 #include "taskrepair.hpp"
 #include "tasktransport.hpp"
-#include "taskupgrade.hpp"
 #include "transportermap.hpp"
 #include "unit.hpp"
 
@@ -248,13 +247,6 @@ void TaskEscort::ManageEscort(bool is_release_allowed) {
                         SmartPointer<Task> repair_task(new (std::nothrow) TaskRepair(&*escort));
 
                         TaskManager.AppendTask(*repair_task);
-
-                    } else if (!(escort->flags & REGENERATING_UNIT) &&
-                               ResourceManager_GetSettings()->GetNumericValue("opponent") >= OPPONENT_TYPE_EXPERT &&
-                               AiPlayer_Teams[escort->team].ShouldUpgradeUnit(&*escort)) {
-                        SmartPointer<Task> upgrade_task(new (std::nothrow) TaskUpgrade(&*escort));
-
-                        TaskManager.AppendTask(*upgrade_task);
 
                     } else if (escort->speed > 0) {
                         Task_RemindMoveFinished(&*escort, true);

@@ -114,7 +114,16 @@ void TaskReload::SelectOperator() {
 int32_t TaskReload::GetTurnsToComplete() { return 1; }
 
 bool TaskReload::IsInPerfectCondition() {
-    return target_unit->ammo == target_unit->GetBaseValues()->GetAttribute(ATTRIB_AMMO);
+    bool result;
+
+    if (target_unit->GetOrderState() == ORDER_STATE_STORE) {
+        result = TaskRepair::IsInPerfectCondition();
+
+    } else {
+        result = target_unit->ammo == target_unit->GetBaseValues()->GetAttribute(ATTRIB_AMMO);
+    }
+
+    return result;
 }
 
 void TaskReload::CreateUnit() {
@@ -139,7 +148,10 @@ void TaskReload::IssueOrder() {
     AILOG(log, "Reloading {} from {}.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data(),
           ResourceManager_GetUnit(operator_unit->GetUnitType()).GetSingularName().data());
 
-    if (UnitsManager_IsValidPartner(&*operator_unit, &*target_unit, ORDER_RELOAD)) {
+    if (target_unit->GetOrderState() == ORDER_STATE_STORE) {
+        TaskRepair::IssueOrder();
+
+    } else if (UnitsManager_IsValidPartner(&*operator_unit, &*target_unit, ORDER_RELOAD)) {
         UnitsManager_SetNewOrder(&*operator_unit, ORDER_REQUEST_COMMAND, ORDER_RELOAD, ORDER_STATE_INIT,
                                  {.parent = &*target_unit});
 

@@ -882,13 +882,8 @@ void TaskAttackReserve::EndTurn() {
 
                 TaskManager.AppendTask(*repair_task);
 
-            } else if (((*it).flags & (MOBILE_AIR_UNIT | MOBILE_SEA_UNIT | MOBILE_LAND_UNIT)) &&
-                       !((*it).flags & REGENERATING_UNIT) &&
-                       ResourceManager_GetSettings()->GetNumericValue("opponent") >= OPPONENT_TYPE_EXPERT &&
-                       AiPlayer_Teams[(*it).team].ShouldUpgradeUnit(it->Get())) {
-                SmartPointer<Task> upgrade_task(new (std::nothrow) TaskUpgrade(it->Get()));
-
-                TaskManager.AppendTask(*upgrade_task);
+            } else {
+                TaskUpgrade::Begin(it->Get());
             }
         }
     }

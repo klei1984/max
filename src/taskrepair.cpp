@@ -35,6 +35,7 @@
 #include "taskmove.hpp"
 #include "taskmovehome.hpp"
 #include "taskrendezvous.hpp"
+#include "taskupgrade.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 
@@ -134,7 +135,7 @@ UnitInfo* TaskRepair::SelectRepairShop() {
 
         for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
              ++it) {
-            if ((*it).team == m_team && (*it).GetUnitType() == repair_shop) {
+            if ((*it).team == m_team && (*it).GetUnitType() == repair_shop && IsShopUsable(*it)) {
                 distance = Access_GetApproximateDistance(it->Get(), &*target_unit);
 
                 if (result == nullptr || distance < minimum_distance) {
@@ -143,6 +144,26 @@ UnitInfo* TaskRepair::SelectRepairShop() {
                 }
             }
         }
+    }
+
+    return result;
+}
+
+bool TaskRepair::IsShopUsable([[maybe_unused]] UnitInfo& shop) { return true; }
+
+/* Whether the shop that the unit is in can upgrade it, now that it is there.
+ */
+bool TaskRepair::IsUpgradeAffordable() {
+    UnitInfo* const shop = target_unit->GetParent();
+    bool result = false;
+
+    if (shop && shop->GetComplex() && TaskUpgrade::IsDue(*target_unit)) {
+        Cargo materials;
+        Cargo capacity;
+
+        shop->GetComplex()->GetCargoInfo(materials, capacity);
+
+        result = materials.raw >= target_unit->GetUpgradeCost();
     }
 
     return result;
@@ -484,18 +505,19 @@ int32_t TaskRepair::GetTurnsToComplete() {
     return result;
 }
 
+/* A visit to a shop brings everything that is due.
+ */
 bool TaskRepair::IsInPerfectCondition() {
     bool result;
 
     if (target_unit->hits < target_unit->GetBaseValues()->GetAttribute(ATTRIB_HITS)) {
         result = false;
 
-    } else if (target_unit->GetOrderState() != ORDER_STATE_STORE ||
-               target_unit->ammo >= target_unit->GetBaseValues()->GetAttribute(ATTRIB_AMMO)) {
+    } else if (target_unit->GetOrderState() != ORDER_STATE_STORE) {
         result = true;
 
     } else {
-        result = false;
+        result = target_unit->ammo >= target_unit->GetBaseValues()->GetAttribute(ATTRIB_AMMO) && !IsUpgradeAffordable();
     }
 
     return result;
@@ -520,6 +542,11 @@ void TaskRepair::IssueOrder() {
 
     if (UnitsManager_IsValidPartner(&*operator_unit, &*target_unit, ORDER_REPAIR)) {
         UnitsManager_SetNewOrder(&*operator_unit, ORDER_REQUEST_COMMAND, ORDER_REPAIR, ORDER_STATE_INIT,
+                                 {.parent = &*target_unit});
+
+    } else if (target_unit->GetOrderState() == ORDER_STATE_STORE && IsUpgradeAffordable() &&
+               UnitsManager_IsValidPartner(&*operator_unit, &*target_unit, ORDER_UPGRADE)) {
+        UnitsManager_SetNewOrder(&*operator_unit, ORDER_REQUEST_COMMAND, ORDER_UPGRADE, ORDER_STATE_INIT,
                                  {.parent = &*target_unit});
 
     } else if (target_unit->GetOrderState() == ORDER_STATE_STORE &&

@@ -3744,6 +3744,12 @@ WeightTable AiPlayer::GetExtendedWeightTable(const SpottedUnit& spotted_unit, ui
     return table;
 }
 
+/* Whether the units of the type see for others, so that a wider scan alone is worth an upgrade.
+ */
+static bool AiPlayer_IsWatcherType(ResourceID unit_type) {
+    return unit_type == RADAR || TaskAttack::IsReconUnitType(unit_type) || UnitInfo_IsStealthUnitType(unit_type);
+}
+
 bool AiPlayer::ShouldUpgradeUnit(UnitInfo* unit) {
     bool result;
     UnitValues* base_values = unit->GetBaseValues();
@@ -3784,8 +3790,9 @@ bool AiPlayer::ShouldUpgradeUnit(UnitInfo* unit) {
                                             result = true;
 
                                         } else {
-                                            if (base_values->GetAttribute(ATTRIB_SCAN) * 12 <
-                                                current_values->GetAttribute(ATTRIB_SCAN) * 10) {
+                                            if (AiPlayer_IsWatcherType(unit->GetUnitType()) &&
+                                                base_values->GetAttribute(ATTRIB_SCAN) * 12 <
+                                                    current_values->GetAttribute(ATTRIB_SCAN) * 10) {
                                                 result = true;
 
                                             } else {

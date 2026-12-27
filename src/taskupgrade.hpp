@@ -29,14 +29,22 @@ public:
     TaskUpgrade(UnitInfo* unit);
     ~TaskUpgrade();
 
+    /* Whether the computers upgrade the unit when there is a chance to. That starts with the level Expert.
+     */
+    static bool IsDue(UnitInfo& unit);
+
+    /* Sends a unit without other duties to the shop for an upgrade that is due, when it gets to one that can pay.
+     */
+    static bool Begin(UnitInfo* unit);
+
     std::string WriteStatusLog() const;
     uint8_t GetType() const;
 
+    bool IsShopUsable(UnitInfo& shop);
     void SelectOperator();
     int32_t GetTurnsToComplete();
     bool IsInPerfectCondition();
     void CreateUnit();
-    void IssueOrder();
 };
 
 #endif /* TASKUPGRADE_HPP */

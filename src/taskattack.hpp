@@ -209,6 +209,10 @@ public:
     TaskAttack(SpottedUnit* spotted_unit, uint16_t task_priority);
     ~TaskAttack();
 
+    /* Whether an attack may take a unit of the type along as its spotter.
+     */
+    static bool IsReconUnitType(ResourceID unit_type);
+
     /* Keeps the units of a kill task whose target was destroyed for the targets they can strike this turn.
      */
     void PressOn(TaskKillUnit& task);

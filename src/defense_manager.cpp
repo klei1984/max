@@ -27,7 +27,6 @@
 #include "task_manager.hpp"
 #include "taskreload.hpp"
 #include "taskrepair.hpp"
-#include "taskupgrade.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 
@@ -205,10 +204,6 @@ void DefenseManager::MaintainDefences(Task* task) {
 
             } else if ((*it).ammo < (*it).GetBaseValues()->GetAttribute(ATTRIB_ROUNDS) * 2) {
                 maintenance_task = new (std::nothrow) TaskReload(it->Get());
-
-            } else if (((*it).flags & (MOBILE_AIR_UNIT | MOBILE_SEA_UNIT | MOBILE_LAND_UNIT)) &&
-                       !((*it).flags & REGENERATING_UNIT) && AiPlayer_Teams[(*it).team].ShouldUpgradeUnit(it->Get())) {
-                maintenance_task = new (std::nothrow) TaskUpgrade(it->Get());
             }
 
             if (maintenance_task) {

@@ -27,17 +27,17 @@
 class TaskRepair : public Task {
     void ChooseOperator();
     void DoRepairs();
-    UnitInfo* SelectRepairShop();
     void RemoveOperator();
+    bool IsUpgradeAffordable();
 
     static void RendezvousResultCallback(Task* task, UnitInfo* unit, char result);
 
-    int32_t rendezvous_blocked_turn{-1};
-
 protected:
     ResourceID GetRepairShopType();
+    UnitInfo* SelectRepairShop();
     void CreateUnitIfNeeded(ResourceID unit_type);
 
+    int32_t rendezvous_blocked_turn{-1};
     SmartPointer<UnitInfo> target_unit;
     SmartPointer<UnitInfo> operator_unit;
 
@@ -56,6 +56,7 @@ public:
     void RemoveSelf();
     void RemoveUnit(UnitInfo& unit);
 
+    virtual bool IsShopUsable(UnitInfo& shop);
     virtual void SelectOperator();
     virtual int32_t GetTurnsToComplete();
     virtual bool IsInPerfectCondition();

@@ -982,18 +982,8 @@ void TaskManager::FindTaskForUnit(UnitInfo* unit) {
                     }
                 }
 
-                if (ResourceManager_GetSettings()->GetNumericValue("opponent") >= OPPONENT_TYPE_EXPERT) {
-                    if (unit->flags & (MOBILE_AIR_UNIT | MOBILE_SEA_UNIT | MOBILE_LAND_UNIT)) {
-                        if (!(unit->flags & REGENERATING_UNIT)) {
-                            if (AiPlayer_Teams[unit->team].ShouldUpgradeUnit(unit)) {
-                                SmartPointer<Task> upgrade_task(new (std::nothrow) TaskUpgrade(unit));
-
-                                AppendTask(*upgrade_task);
-
-                                return;
-                            }
-                        }
-                    }
+                if (TaskUpgrade::Begin(unit)) {
+                    return;
                 }
 
                 if (unit->ammo < unit->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS)) {
