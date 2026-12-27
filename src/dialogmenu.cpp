@@ -23,6 +23,7 @@
 
 #include "cursor.hpp"
 #include "game_manager.hpp"
+#include "headless.hpp"
 #include "remote.hpp"
 #include "text.hpp"
 #include "units_manager.hpp"
@@ -157,6 +158,8 @@ DialogMenu::DialogMenu(const char* caption, bool mode)
       button_up(nullptr),
       button_down(nullptr),
       center_align_text(mode) {
+    Headless_ReportMessage(caption);
+
     Cursor_SetCursor(CURSOR_HAND);
     Text_SetFont(GNW_TEXT_FONT_5);
     SetFlags(WINDOW_MODAL);
@@ -203,7 +206,8 @@ DialogMenu::~DialogMenu() {
 }
 
 void DialogMenu::Run() {
-    event_click_ok = false;
+    // nobody clicks in a hidden game
+    event_click_ok = Headless_IsActive();
     event_release = false;
 
     while (!event_click_ok) {
@@ -224,7 +228,7 @@ void DialogMenu::Run() {
 }
 
 void DialogMenu::RunMenu() {
-    event_click_ok = false;
+    event_click_ok = Headless_IsActive();
 
     while (!event_click_ok) {
         int32_t key = get_input();

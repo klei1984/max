@@ -22,6 +22,7 @@
 #include <SDL3/SDL_main.h>
 
 #include "crash_reporter.hpp"
+#include "headless.hpp"
 #include "menu.hpp"
 #include "movie.hpp"
 #include "resource_manager.hpp"
@@ -29,11 +30,17 @@
 #include "transport.hpp"
 
 int main(int argc, char* argv[]) {
+    Headless_Start(argc, argv);
+
     try {
         ResourceManager_InitResources();
 
         if (!Transport_Init()) {
             SDL_Log("Transport_Init() failed, networked play is unavailable.");
+        }
+
+        if (Headless_IsActive()) {
+            Headless_Play();
         }
 
         if (Movie_PlayIntro()) {
@@ -47,6 +54,7 @@ int main(int argc, char* argv[]) {
 
     } catch (const std::exception& e) {
         SDL_Log("Unhandled exception: %s.", e.what());
+        Headless_ReportMessage(e.what());
 
         ResourceManager_Exit();
 
@@ -54,6 +62,7 @@ int main(int argc, char* argv[]) {
 
     } catch (...) {
         SDL_Log("Unhandled exception of unknown type.");
+        Headless_ReportMessage("Unhandled exception of unknown type.");
 
         ResourceManager_Exit();
 

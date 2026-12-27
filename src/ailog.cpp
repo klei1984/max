@@ -43,6 +43,8 @@ static uint32_t AiLog_Tick;
 static LogWriter AiLog_Writer;
 
 bool AiLog::ShouldFilter() const noexcept {
+    std::lock_guard<std::mutex> lock(AiLog_Mutex);
+
     if (!AiLog_Filter.has_value()) {
         return false;
     }

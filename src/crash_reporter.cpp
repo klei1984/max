@@ -32,6 +32,9 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <format>
+#include <mutex>
+#include <string_view>
 #include <system_error>
 #include <vector>
 
@@ -580,6 +583,27 @@ void CrashReporter_WriteBacktrace(int fd, const CrashReporter_Frames& frames) {
                         "\n"
                         "---- end of backtrace ------------------------------------------\n");
 }
+
+#if !defined(NDEBUG)
+void CrashReporter_IgnoreSymbolError(void* /* data */, const char* /* message */, int /* errnum */) {}
+
+int CrashReporter_DescribeFrame(void* data, uintptr_t /* pc */, const char* filename, int lineno,
+                                const char* function) {
+    if (filename && function) {
+        const std::string_view path(filename);
+        int status = -1;
+        char* const demangled = abi::__cxa_demangle(function, nullptr, nullptr, &status);
+
+        *static_cast<std::string*>(data) +=
+            std::format("    {} ({}:{})\n", (status == 0 && demangled) ? demangled : function,
+                        path.substr(path.find_last_of("/\\") + 1), lineno);
+
+        std::free(demangled);
+    }
+
+    return 0;
+}
+#endif /* !defined(NDEBUG) */
 
 void CrashReporter_WriteReport(const char* reason, int signal_number) {
     CrashReporter_Frames frames;
@@ -1223,6 +1247,40 @@ void CrashReporter_Shutdown() {
     CrashReporter_Provider = nullptr;
     CrashReporter_Installed = false;
 }
+
+#if !defined(NDEBUG)
+std::string CrashReporter_DescribeStack(const void* caller) {
+    static std::mutex mutex;
+    static backtrace_state* symbols;
+    const std::lock_guard<std::mutex> lock(mutex);
+    CrashReporter_Frames frames;
+    std::string result;
+
+    CrashReporter_CaptureFrames(frames);
+
+    if (!symbols && CrashReporter_Installed) {
+        symbols = backtrace_create_state(CrashReporter_SymbolPathUtf8, 1, &CrashReporter_IgnoreSymbolError, nullptr);
+    }
+
+    if (symbols) {
+        const uintptr_t* const first = frames.address;
+        const uintptr_t* const end = first + frames.count;
+        const uintptr_t* frame = std::find(first, end, reinterpret_cast<uintptr_t>(caller));
+
+        if (frame == end) {
+            frame = first;
+        }
+
+        /* a frame holds the address behind its call, the one before it belongs to the line of the call */
+        for (; frame != end; ++frame) {
+            backtrace_pcinfo(symbols, *frame - 1u, &CrashReporter_DescribeFrame, &CrashReporter_IgnoreSymbolError,
+                             &result);
+        }
+    }
+
+    return result;
+}
+#endif /* !defined(NDEBUG) */
 
 const char* CrashReporter_GetSystemInfo() { return CrashReporter_SystemInfo; }
 

@@ -40,6 +40,16 @@
             }
         },
         {
+            "name": "msys2-ucrt64-debug-o2",
+            "displayName": "MSYS2 UCRT64 Debug O2",
+            "description": "Debug build at -O2 for long series of hidden games (max-port --headless). Harder to follow in a debugger.",
+            "inherits": "msys2-ucrt64-debug",
+            "binaryDir": "${sourceDir}/build/ucrt64-debug-o2",
+            "cacheVariables": {
+                "MAX_DEBUG_OPTIMIZATION": "-O2"
+            }
+        },
+        {
             "name": "msys2-ucrt64-relwithdebinfo",
             "displayName": "MSYS2 UCRT64 RelWithDebInfo",
             "inherits": "base-windows",
@@ -201,6 +211,16 @@
             }
         },
         {
+            "name": "linux-x64-debug-o2",
+            "displayName": "Linux x64 Debug O2",
+            "description": "Debug build at -O2 for long series of hidden games (max-port --headless). Harder to follow in a debugger.",
+            "inherits": "linux-x64-debug",
+            "binaryDir": "${sourceDir}/build/linux-x64-debug-o2",
+            "cacheVariables": {
+                "MAX_DEBUG_OPTIMIZATION": "-O2"
+            }
+        },
+        {
             "name": "linux-x64-relwithdebinfo",
             "displayName": "Linux x64 RelWithDebInfo",
             "inherits": "base-linux",
@@ -339,6 +359,12 @@
             "description": "Build MSYS2 UCRT64 Debug"
         },
         {
+            "name": "msys2-ucrt64-debug-o2",
+            "inherits": "base-build",
+            "configurePreset": "msys2-ucrt64-debug-o2",
+            "description": "Build MSYS2 UCRT64 Debug O2"
+        },
+        {
             "name": "msys2-ucrt64-relwithdebinfo",
             "inherits": "base-build",
             "configurePreset": "msys2-ucrt64-relwithdebinfo",
@@ -435,6 +461,12 @@
             "description": "Build Linux x64 Debug"
         },
         {
+            "name": "linux-x64-debug-o2",
+            "inherits": "base-build",
+            "configurePreset": "linux-x64-debug-o2",
+            "description": "Build Linux x64 Debug O2"
+        },
+        {
             "name": "linux-x64-relwithdebinfo",
             "inherits": "base-build",
             "configurePreset": "linux-x64-relwithdebinfo",
@@ -506,6 +538,14 @@
             "name": "msys2-ucrt64-debug",
             "configurePreset": "msys2-ucrt64-debug",
             "description": "Test MSYS2 UCRT64 Debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "msys2-ucrt64-debug-o2",
+            "configurePreset": "msys2-ucrt64-debug-o2",
+            "description": "Test MSYS2 UCRT64 Debug O2",
             "output": {
                 "outputOnFailure": true
             }
@@ -634,6 +674,14 @@
             "name": "linux-x64-debug",
             "configurePreset": "linux-x64-debug",
             "description": "Test Linux x64 Debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "linux-x64-debug-o2",
+            "configurePreset": "linux-x64-debug-o2",
+            "description": "Test Linux x64 Debug O2",
             "output": {
                 "outputOnFailure": true
             }

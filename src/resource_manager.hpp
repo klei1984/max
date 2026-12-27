@@ -148,6 +148,9 @@ Units& ResourceManager_GetUnits();
 TeamClanType ResourceManager_GetClanID(const std::string clan_id);
 std::string ResourceManager_GetClanID(const TeamClanType clan_id);
 [[nodiscard]] World* ResourceManager_GetActiveWorld();
+/* The player's own folder of settings, logs and saves. The result is false if there is none.
+ */
+[[nodiscard]] bool ResourceManager_GetPrefPath(std::filesystem::path& path);
 std::vector<std::filesystem::path> ResourceManager_GetFileList(const std::filesystem::path& folder,
                                                                const std::string& extension);
 

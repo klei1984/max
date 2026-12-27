@@ -29,6 +29,7 @@
 #include "game_manager.hpp"
 #include "gfx.hpp"
 #include "gnw.h"
+#include "headless.hpp"
 #include "miniaudio.h"
 #include "mvelib32.h"
 #include "randomizer.hpp"
@@ -163,7 +164,7 @@ SoundManager::SoundManager() noexcept {
 
     m_engine = new (std::nothrow) ma_engine;
 
-    if (ma_engine_init(&engineConfig, m_engine) != MA_SUCCESS) {
+    if (Headless_IsActive() || ma_engine_init(&engineConfig, m_engine) != MA_SUCCESS) {
         delete m_engine;
         m_engine = nullptr;
 
@@ -494,23 +495,26 @@ void SoundManager::PlaySfx(UnitInfo* const unit, const Unit::SfxType sound, cons
 }
 
 void SoundManager::UpdateSfxPosition() noexcept {
-    const int32_t grid_center_x = (GameManager_MapView.ulx + GameManager_MapView.lrx) / 2;
-    const int32_t grid_center_y = (GameManager_MapView.uly + GameManager_MapView.lry) / 2;
+    if (m_is_audio_enabled) {
+        const int32_t grid_center_x = (GameManager_MapView.ulx + GameManager_MapView.lrx) / 2;
+        const int32_t grid_center_y = (GameManager_MapView.uly + GameManager_MapView.lry) / 2;
 
-    for (auto it = m_sfx_group->GetSamples()->Begin(), it_end = m_sfx_group->GetSamples()->End(); it != it_end; ++it) {
-        if (ma_sound_is_playing(&(*it).sound) && (*it).type <= JOB_TYPE_SFX1) {
-            const int32_t grid_offset_x = (*it).grid_x - grid_center_x;
-            const int32_t grid_offset_y = (*it).grid_y - grid_center_y;
+        for (auto it = m_sfx_group->GetSamples()->Begin(), it_end = m_sfx_group->GetSamples()->End(); it != it_end;
+             ++it) {
+            if (ma_sound_is_playing(&(*it).sound) && (*it).type <= JOB_TYPE_SFX1) {
+                const int32_t grid_offset_x = (*it).grid_x - grid_center_x;
+                const int32_t grid_offset_y = (*it).grid_y - grid_center_y;
 
-            const int32_t grid_distance_x = labs(grid_offset_x);
-            const int32_t grid_distance_y = labs(grid_offset_y);
+                const int32_t grid_distance_x = labs(grid_offset_x);
+                const int32_t grid_distance_y = labs(grid_offset_y);
 
-            ma_sound_set_pan(&(*it).sound, GetPanning(grid_distance_x, grid_offset_x < 0));
+                ma_sound_set_pan(&(*it).sound, GetPanning(grid_distance_x, grid_offset_x < 0));
 
-            float sound_level =
-                (*it).volume_2 * GetDistanceAttenuation(grid_distance_x, grid_distance_y) * GetZoomAttenuation();
+                float sound_level =
+                    (*it).volume_2 * GetDistanceAttenuation(grid_distance_x, grid_distance_y) * GetZoomAttenuation();
 
-            ma_sound_set_volume(&(*it).sound, sound_level);
+                ma_sound_set_volume(&(*it).sound, sound_level);
+            }
         }
     }
 }
@@ -540,9 +544,11 @@ void SoundManager::UpdateSfxPosition(UnitInfo* const unit) noexcept {
 
 void SoundManager::HaltSfxPlayback(const bool disable) noexcept {
     if (disable) {
-        for (auto it = m_sfx_group->GetSamples()->Begin(), it_end = m_sfx_group->GetSamples()->End(); it != it_end;
-             ++it) {
-            FreeSample(it->Get());
+        if (m_is_audio_enabled) {
+            for (auto it = m_sfx_group->GetSamples()->Begin(), it_end = m_sfx_group->GetSamples()->End(); it != it_end;
+                 ++it) {
+                FreeSample(it->Get());
+            }
         }
 
     } else if (GameManager_SelectedUnit != nullptr) {
@@ -632,14 +638,16 @@ void SoundManager::FreeAllSamples() noexcept {
 }
 
 void SoundManager::SetVolume(const int32_t type, const float volume) noexcept {
-    if (type == AUDIO_TYPE_MUSIC) {
-        ma_sound_group_set_volume(m_music_group->GetGroup(), volume);
+    if (m_is_audio_enabled) {
+        if (type == AUDIO_TYPE_MUSIC) {
+            ma_sound_group_set_volume(m_music_group->GetGroup(), volume);
 
-    } else if (type >= AUDIO_TYPE_SFX0 && type <= AUDIO_TYPE_SFX2) {
-        ma_sound_group_set_volume(m_sfx_group->GetGroup(), volume);
+        } else if (type >= AUDIO_TYPE_SFX0 && type <= AUDIO_TYPE_SFX2) {
+            ma_sound_group_set_volume(m_sfx_group->GetGroup(), volume);
 
-    } else if (type == AUDIO_TYPE_VOICE) {
-        ma_sound_group_set_volume(m_voice_group->GetGroup(), volume);
+        } else if (type == AUDIO_TYPE_VOICE) {
+            ma_sound_group_set_volume(m_voice_group->GetGroup(), volume);
+        }
     }
 }
 

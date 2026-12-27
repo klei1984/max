@@ -143,6 +143,7 @@ set(LOCAL_GAME_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/kill_log.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/base_circles.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/order_log.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/headless.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/reminders.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/unitevents.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/task_manager.cpp

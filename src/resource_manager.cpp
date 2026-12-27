@@ -46,6 +46,7 @@
 #include "gamesetup.hpp"
 #include "gfx.hpp"
 #include "hash.hpp"
+#include "headless.hpp"
 #include "help.hpp"
 #include "language.hpp"
 #include "menu.hpp"
@@ -208,10 +209,21 @@ static std::filesystem::path ResourceManager_GetFileResourcePath(const std::stri
                                                                  std::filesystem::path& path);
 static std::filesystem::path ResourceManager_GetFileResourcePath(const std::string& string, const ResourceType type);
 static bool ResourceManager_GetBasePath(std::filesystem::path& path);
-static bool ResourceManager_GetPrefPath(std::filesystem::path& path);
 static void ResourceManager_InitBasePath();
 static void ResourceManager_InitPrefPath();
 static void ResourceManager_InitGameDataPath();
+
+/* Shows a message box of the system. A hidden game writes the text down instead.
+ */
+static void ResourceManager_ShowMessage(const SDL_MessageBoxFlags flags, const char* const title,
+                                        const char* const message) {
+    if (Headless_IsActive()) {
+        Headless_ReportMessage(message);
+
+    } else {
+        SDL_ShowSimpleMessageBox(flags, title, message, nullptr);
+    }
+}
 
 static inline std::filesystem::path ResourceManager_GetFileResourcePathPrefix(ResourceType type) {
     auto path{ResourceManager_FilePathGameData};
@@ -423,17 +435,18 @@ bool ResourceManager_GetGameDataPath(std::filesystem::path& path) {
 
 void ResourceManager_InitBasePath() {
     if (!ResourceManager_GetBasePath(ResourceManager_FilePathGameBase)) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, _(cf05), _(2690), nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), _(2690));
         exit(EXIT_FAILURE);
     }
 }
 
 void ResourceManager_InitPrefPath() {
-    if (!ResourceManager_GetPrefPath(ResourceManager_FilePathGamePref)) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, _(cf05), _(416b), nullptr);
+    if (!ResourceManager_GetPrefPath(ResourceManager_FilePathGamePref) && !Headless_IsActive()) {
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), _(416b));
         exit(EXIT_FAILURE);
 
     } else {
+        Headless_PrepareFolder();
         ResourceManager_InitLogFile();
 
         SDL_SetLogOutputFunction(&ResourceManager_LogOutputHandler, nullptr);
@@ -450,6 +463,12 @@ void ResourceManager_InitGameDataPath() {
      * directory, so a failed test is not an error, it starts the interactive first run setup.
      */
     if (!ResourceManager_GetGameDataPath(path) || !GameSetup_IsGameDataFolder(path)) {
+        if (Headless_IsActive()) {
+            Headless_ReportMessage(std::format("There is no MAX.RES in \"{}\", the folder of the setting game_data.",
+                                               ResourceManager_GetSettings()->GetStringValue("game_data")));
+            exit(EXIT_FAILURE);
+        }
+
         if (!GameSetup_Run(path)) {
             exit(EXIT_SUCCESS);
         }
@@ -502,7 +521,7 @@ void ResourceManager_InitSDL() {
     SDL_SetHint(SDL_HINT_QUIT_ON_LAST_WINDOW_CLOSE, "0");
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, _(cf05), _(438a), nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), _(438a));
         SDL_Log("%s", _(438a));
         SDL_Log("%s.", SDL_GetError());
 
@@ -520,7 +539,7 @@ void ResourceManager_TestMemory() {
 
         message.Sprintf(200, _(d0a2), ResourceManager_MinimumMemory, memory);
 
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, _(cf05), message.GetCStr(), nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), message.GetCStr());
         SDL_Log("%s", message.GetCStr());
 
         SDL_Quit();
@@ -538,7 +557,7 @@ void ResourceManager_TestDiskSpace() {
 
         message.Sprintf(200, _(efb0), static_cast<float>(ResourceManager_MinimumDiskSpace) / (1024 * 1024));
 
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, _(b7f4), message.GetCStr(), nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_WARNING, _(b7f4), message.GetCStr());
         SDL_Log("%s", message.GetCStr());
     }
 }
@@ -561,7 +580,9 @@ void ResourceManager_InitInternals() {
 
     mouse_set_wheel_sensitivity(ResourceManager_GetSettings()->GetNumericValue("mouse_wheel_sensitivity"));
 
-    SDL_SetAssertionHandler(&ResourceManager_AssertionHandler, nullptr);
+    if (!Headless_IsActive()) {
+        SDL_SetAssertionHandler(&ResourceManager_AssertionHandler, nullptr);
+    }
 
     ResourceManager_InitAiLog();
 
@@ -587,7 +608,7 @@ void ResourceManager_ExitGame(int32_t error_code) {
                                                       _(5ced), _(3b69), _(c499), _(4afd), _(bc1c), _(908e),
                                                       _(b2b3), _(00a7), _(eb11), _(3004), _(07f8)};
 
-    if ((error_code == EXIT_CODE_NO_ERROR) || (error_code == EXIT_CODE_THANKS)) {
+    if (((error_code == EXIT_CODE_NO_ERROR) || (error_code == EXIT_CODE_THANKS)) && !Headless_IsActive()) {
         menu_draw_exit_logos();
     }
 
@@ -598,6 +619,7 @@ void ResourceManager_ExitGame(int32_t error_code) {
         exit_message = exit_message.substr(first, exit_message.find_last_not_of(" \r\n") - first + 1);
 
         SDL_Log("%.*s", static_cast<int>(exit_message.size()), exit_message.data());
+        Headless_ReportMessage(exit_message);
     }
 
     ResourceManager_Exit();
@@ -611,7 +633,7 @@ void ResourceManager_Exit() {
     ResourceManager_PathsManager.reset();
     SDL_Quit();
 
-    exit(0);
+    exit(Headless_GetExitCode());
 }
 
 void ResourceManager_InitResourceHandler() {
@@ -627,8 +649,7 @@ void ResourceManager_InitResourceHandler() {
         }
 
     } else {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Insufficient memory for resource tables.",
-                                 nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Insufficient memory for resource tables.");
         exit(EXIT_FAILURE);
     }
 }
@@ -637,14 +658,14 @@ void ResourceManager_PreloadPatches() {
     std::filesystem::path path{"./"};
 
     if (!ResourceManager_GetBasePath(path)) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to obtain application base directory.",
-                                 nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error",
+                                    "Failed to obtain application base directory.");
         exit(EXIT_FAILURE);
     }
 
     if (ResourceManager_BuildResourceTable(
             (ResourceManager_GetFileResourcePath("PATCHES.RES", path)).lexically_normal()) != EXIT_CODE_NO_ERROR) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load PATCHES.RES.", nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load PATCHES.RES.");
         exit(EXIT_FAILURE);
     }
 }
@@ -659,8 +680,8 @@ void ResourceManager_InitIcu() {
 
     if (U_FAILURE(status)) {
         SDL_aligned_free(data);
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load the ICU data from PATCHES.RES.",
-                                 nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error",
+                                    "Failed to load the ICU data from PATCHES.RES.");
         exit(EXIT_FAILURE);
     }
 }
@@ -670,7 +691,7 @@ void ResourceManager_LoadMaxResources() {
             (ResourceManager_GetFileResourcePath("MAX.RES", ResourceManager_FilePathGameData)).lexically_normal()) !=
         EXIT_CODE_NO_ERROR) {
         /// \todo Convert to translated string
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load MAX.RES.", nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load MAX.RES.");
         SDL_Log("%s", "Failed to load MAX.RES.");
 
         SDL_Quit();
@@ -1605,8 +1626,8 @@ void ResourceManager_InitLanguageManager() {
     std::filesystem::path path{"./"};
 
     if (!ResourceManager_GetBasePath(path)) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to obtain application base directory.",
-                                 nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error",
+                                    "Failed to obtain application base directory.");
         exit(EXIT_FAILURE);
     }
 
@@ -1616,8 +1637,7 @@ void ResourceManager_InitLanguageManager() {
         ResourceManager_LanguageManager->SetLanguage(ResourceManager_GetSystemLocale());
 
     } else {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load `language.json` asset.",
-                                 nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load `language.json` asset.");
         exit(EXIT_FAILURE);
     }
 }
@@ -1688,8 +1708,10 @@ void ResourceManager_InitSettings() {
             }
         }
 
+        Headless_ApplySettings();
+
     } else {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, _(cf05), "Failed to load settings definitions.", nullptr);
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), "Failed to load settings definitions.");
         exit(EXIT_FAILURE);
     }
 }

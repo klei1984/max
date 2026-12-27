@@ -29,8 +29,10 @@ set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 include(setup)
 
-# Debug builds run long unattended AI games, -Og keeps them debuggable at a fraction of the -O0 cost.
-add_compile_options($<$<CONFIG:Debug>:-Og> $<$<CONFIG:Debug>:-ggdb>)
+# Debug builds run long unattended AI games, -Og keeps them debuggable at a fraction of the -O0 cost. The debug-o2 presets
+# are for long series of such games.
+set(MAX_DEBUG_OPTIMIZATION "-Og" CACHE STRING "Optimization level of debug builds")
+add_compile_options($<$<CONFIG:Debug>:${MAX_DEBUG_OPTIMIZATION}> $<$<CONFIG:Debug>:-ggdb>)
 
 set(GAME_INCLUDES "")
 set(GAME_SOURCES "")

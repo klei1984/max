@@ -39,6 +39,7 @@
 #include "flicsmgr.hpp"
 #include "gfx.hpp"
 #include "hash.hpp"
+#include "headless.hpp"
 #include "helpmenu.hpp"
 #include "menu.hpp"
 #include "menulandingsequence.hpp"
@@ -174,7 +175,7 @@ int32_t GameManager_TurnTimerValue;
 static constexpr int32_t GameManager_TicksPerSecond = 24;
 
 // the longest turn of computers alone in seconds of the game, several times what the largest armies need
-static constexpr int32_t GameManager_DemoTurnTime = 3600;
+int32_t GameManager_DemoTurnTime = 3600;
 
 // the ticks played since they were last taken off the turn timer
 static int32_t GameManager_TurnTimerTicks;
@@ -619,7 +620,9 @@ bool GameManager_TeamTurnFinish(uint32_t turn_counter_session_start, uint16_t te
 
         AILOG_LOG(log, "Checking victory conditions.");
 
-        if (menu_check_end_game_conditions(GameManager_TurnCounter, turn_counter_session_start, GameManager_DemoMode)) {
+        if (Headless_IsActive() ? Headless_FinishTurn(GameManager_TurnCounter)
+                                : menu_check_end_game_conditions(GameManager_TurnCounter, turn_counter_session_start,
+                                                                 GameManager_DemoMode)) {
             result = true;
 
         } else {
@@ -3043,7 +3046,7 @@ void GameManager_InitUnitsAndGameState() {
     if (Remote_IsNetworkGame) {
         Randomizer_SetSeed(time(nullptr));
     } else {
-        Remote_RngSeed = time(nullptr);
+        Remote_RngSeed = Headless_GetSeed(time(nullptr));
         Randomizer_SetSeed(Remote_RngSeed);
     }
 

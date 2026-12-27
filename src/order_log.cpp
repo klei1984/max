@@ -1108,10 +1108,12 @@ OrderLogTick::OrderLogTick() noexcept { ++OrderLog_TickDepth; }
 
 OrderLogTick::~OrderLogTick() noexcept {
     /* a nested tick runs inside another unit's order processing, the state is only consistent at the outermost */
-    if (--OrderLog_TickDepth == 0 && OrderLog_Enabled) {
+    if (--OrderLog_TickDepth == 0) {
         ++OrderLog_Tick;
 
-        OrderLog_Scan(false);
+        if (OrderLog_Enabled) {
+            OrderLog_Scan(false);
+        }
 
         OrderLog_TickInProgress.store(OrderLog_Tick + 1, std::memory_order_relaxed);
     }

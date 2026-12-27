@@ -24,6 +24,7 @@
 
 #include <cstdint>
 #include <filesystem>
+#include <string>
 
 struct CrashContext {
     char phase[48];
@@ -90,5 +91,11 @@ const std::filesystem::path& CrashReporter_GetReportPath();
 
 /** \brief Path of the DWARF source used for symbolisation, for diagnostics. */
 const std::filesystem::path& CrashReporter_GetSymbolPath();
+
+#if !defined(NDEBUG)
+/* The call stack from the frame of the caller on, one line per function with its source file. Empty before Init().
+ */
+std::string CrashReporter_DescribeStack(const void* caller);
+#endif /* !defined(NDEBUG) */
 
 #endif /* CRASH_REPORTER_HPP */
