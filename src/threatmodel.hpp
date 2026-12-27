@@ -128,11 +128,18 @@ public:
     static uint16_t GetRiskLevel(ResourceID unit_type);
     static uint16_t GetRiskLevel(UnitInfo* unit);
 
+    /* The risk level of a unit type or a unit that fires. Its shot gives a submarine away wherever an enemy sees its
+     * cell.
+     */
+    static uint16_t GetFiringRiskLevel(ResourceID unit_type);
+    static uint16_t GetFiringRiskLevel(UnitInfo* unit);
+
 private:
     enum : uint8_t {
         GATE_NONE,
         GATE_STEALTH_LAND,
         GATE_STEALTH_SEA,
+        GATE_SIGHT,
     };
 
     enum : uint8_t {
@@ -361,6 +368,7 @@ private:
     std::vector<int16_t>& GetDetectionPlane(int32_t detection, int32_t horizon);
     bool IsSightChanged() const;
     bool IsSightChanged(const SourceKey& key) const;
+    bool IsSighted(int32_t horizon, int32_t index) const;
     bool IsDetected(int32_t gate, int32_t horizon, int32_t index) const;
     int32_t GetGate(int32_t risk_level, int32_t index) const;
     void Restamp(Source& source, const SourceKey& key);

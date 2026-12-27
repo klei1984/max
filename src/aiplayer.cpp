@@ -3125,7 +3125,7 @@ ThreatModel::StopResult AiPlayer::SimulateStop(UnitInfo* unit, Point site, int32
     ThreatModel::StopResult result{0, 0, false};
 
     if (UpdateThreatModel()) {
-        const std::vector<ThreatModel::Stop> stops{{site, ThreatModel::GetRiskLevel(unit),
+        const std::vector<ThreatModel::Stop> stops{{site, ThreatModel::GetFiringRiskLevel(unit),
                                                     unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), unit->hits,
                                                     shots}};
         std::vector<ThreatModel::StopResult> results;
@@ -3142,7 +3142,7 @@ int32_t AiPlayer::GetNextTurnFire(UnitInfo* unit, Point site, const std::vector<
     int32_t result;
 
     if (UpdateThreatModel()) {
-        result = threat_model.GetNextTurnFire(site, ThreatModel::GetRiskLevel(unit),
+        result = threat_model.GetNextTurnFire(site, ThreatModel::GetFiringRiskLevel(unit),
                                               unit->GetBaseValues()->GetAttribute(ATTRIB_ARMOR), excluded);
 
     } else {

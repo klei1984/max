@@ -49,8 +49,8 @@ enum : uint8_t {
 
 /* An operation of the stealth manager: an infiltrator or a submarine that watches a post unseen, an infiltrator that
  * is called in to capture an alien derelict, an infiltrator that disables or steals one target, submarines that strike
- * one target on water in a single volley and scatter, or a personnel carrier that waits unseen for its passengers and
- * takes those aboard to their destinations.
+ * a target on water and what else they reach there in a single volley and scatter, or a personnel carrier that waits
+ * unseen for its passengers and takes those aboard to their destinations.
  */
 class TaskStealthOperation : public Task {
 public:
@@ -64,10 +64,12 @@ public:
     };
 
 private:
-    /* A submarine of the volley, its ammunition when the volley began, the shots it fires and the cell it fires from.
+    /* A submarine of the volley, the enemy it fires at, its ammunition when the volley began, the shots it fires and
+     * the cell it fires from.
      */
     struct Striker {
         SmartPointer<UnitInfo> unit;
+        SmartPointer<SpottedUnit> target;
         int32_t ammo;
         int32_t shots;
         Point site;
@@ -96,6 +98,9 @@ private:
     bool is_stalled{false};
     bool is_target_destroyed{false};
     std::vector<Striker> strikers;
+    // the cell where the target was in sight when the strike last planned a volley, and whether a submarine came since
+    Point volley_site{-1, -1};
+    bool has_arrivals{false};
     // the units whose moves failed this turn
     SmartList<UnitInfo> blocked_units;
 
@@ -116,24 +121,16 @@ private:
      */
     static int32_t GetApproachSteps(UnitValues* values);
 
-    /* The most shots that a unit of the values with the speed and shots fires after it walks the steps and still keeps
-     * its escape speed; zero when it cannot fire one.
-     */
-    static int32_t GetVolleyShots(UnitValues* values, int32_t speed, int32_t shots, int32_t steps);
-
     /* The distance from the target within which a unit of the values starts a volley, and the distance within which
      * the submarines of a strike gather first, a turn of its speed farther out.
      */
     static int32_t GetVolleyRadius(UnitValues* values);
     static int32_t GetGatherRadius(UnitValues* values);
 
-    /* Whether the team still keeps the record of the target and the target is not the team's own.
+    /* Whether the team still keeps the record of an enemy alive, or that of the target.
      */
+    bool IsKept(const SpottedUnit& record) const;
     bool IsTargetKept() const;
-
-    /* Whether the operation has run its course: its unit is gone, or its target is lost or no longer worth it.
-     */
-    bool IsOver();
 
     /* The number of units that the operation recruits.
      */
@@ -143,8 +140,8 @@ private:
      */
     const Ways& GetWays();
 
-    /* Counts the turns in which the strike gets nowhere: the last of its whole party comes no closer to the target than
-     * before, or the strike lacks submarines and no shipyard of the team has a way to the target. A new submarine and a
+    /* Counts the turns in which the strike gets nowhere: the last of its submarines comes no closer to the target than
+     * before, or they are too few for the target and no shipyard of the team has a way to it. A new submarine and a
      * volley start the count again.
      */
     void CountIdleTurn();
@@ -198,18 +195,17 @@ private:
     bool ExecuteStrike(UnitInfo& unit);
     Striker* FindStriker(UnitInfo& unit);
 
-    /* Plans the volley when the submarines that fire this turn and still move away afterwards destroy the target; true
-     * when the volley is on.
+    /* Plans the volley: what the submarines that can fire this turn and still move away afterwards destroy of the
+     * target and the enemies around it, when that is worth more than what the reaction fire costs them.
      */
-    bool PlanVolley();
+    void PlanVolley();
 
-    /* The cell within range of the target that the unit reaches with the fewest steps, fires from and still keeps its
-     * escape speed, other than the claimed sites, and the shots that it fires there.
+    /* Whether another try may find a volley in this turn: the target moved or came in sight, or a submarine arrived.
      */
-    bool FindFiringSite(UnitInfo& unit, const std::vector<Point>& claimed_sites, Point* site, int32_t* shots);
+    bool IsVolleyDue() const;
 
-    /* Whether every submarine that the strike wants has joined and lies within its gathering radius of the target,
-     * while the target is one to strike.
+    /* Whether enough submarines for the target lie within their gathering radius of it, while the target is one to
+     * strike.
      */
     bool IsGathered();
 
@@ -236,6 +232,11 @@ public:
      */
     static bool HoldsFire(UnitInfo* unit);
 
+    /* The most shots that a unit of the values with the speed and shots fires after it walks the steps and still keeps
+     * its escape speed; zero when it cannot fire one.
+     */
+    static int32_t GetVolleyShots(UnitValues* values, int32_t speed, int32_t shots, int32_t steps);
+
     /* The shots that each submarine of the team fires in a volley: those that it fires after its whole approach and
      * still keeps its escape speed, at least one.
      */
@@ -246,16 +247,15 @@ public:
      */
     static int32_t GetVolleySize(uint16_t team, const SpottedUnit& target);
 
-    /* The submarines that a strike of the team against the target takes: those of its volley and a quarter more as
-     * spares, rounded up, so that one that cannot reach its cell or is found on its way leaves no target alive. Zero
-     * when submarines cannot fire at the target.
+    /* The submarines that a strike of the team against the target takes: those of the volleys at it and at the enemies
+     * beside it that detect submarines, and a quarter more as spares, rounded up, so that one that cannot reach its
+     * cell or is found on its way leaves no target alive. Zero when submarines cannot fire at the target.
      */
     static int32_t GetStrikeSize(uint16_t team, const SpottedUnit& target);
 
-    /* Whether submarines of the team strike the target: an enemy ship, or a building on water, that no other enemy able
-     * to detect submarines can reach after the volley. An enemy that only fires at submarines finds none before they
-     * fire, so it keeps them away only from a target that detects them itself. A connector counts only where its loss
-     * cuts buildings off from a supply. A unit that also moves on land leaves the water before the volley.
+    /* Whether submarines of the team strike the target: an enemy ship, or a building on water, that is worth more than
+     * the submarines that the reaction fire around it destroys. A connector counts only where its loss cuts buildings
+     * off from a supply, a mine never. A unit that also moves on land leaves the water before the volley.
      */
     static bool IsStrikeTarget(uint16_t team, const SpottedUnit& target);
 
@@ -289,6 +289,14 @@ public:
      * nowhere for a few turns.
      */
     bool IsBlocked() const;
+
+    /* Whether the operation has run its course: its unit is gone, or its target is lost or no longer worth it.
+     */
+    bool IsOver();
+
+    /* Whether the team sees that the target has left the place where it was seen last.
+     */
+    static bool IsGone(uint16_t team, const SpottedUnit& target);
 
     /* Whether the operation takes the unit: for a strike a submarine ready to strike with a way to the target, or a
      * shipyard with one, which is to build a submarine for it.

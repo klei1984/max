@@ -346,6 +346,14 @@ uint16_t ThreatModel::GetRiskLevel(UnitInfo* unit) {
     return result;
 }
 
+uint16_t ThreatModel::GetFiringRiskLevel(ResourceID unit_type) {
+    return (unit_type == SUBMARNE) ? 8 : GetRiskLevel(unit_type);
+}
+
+uint16_t ThreatModel::GetFiringRiskLevel(UnitInfo* unit) {
+    return (unit->GetUnitType() == SUBMARNE) ? GetFiringRiskLevel(SUBMARNE) : GetRiskLevel(unit);
+}
+
 /* Every record is checked when the records changed or a new turn began, otherwise those in sight once per tick. The
  * team's own armed units are checked once per tick.
  */
@@ -747,12 +755,28 @@ bool ThreatModel::IsSightChanged(const SourceKey& key) const {
            bounds.first_y <= key.position.y + radius && bounds.last_y >= key.position.y - radius;
 }
 
+// the sight of an enemy team is thought to reach the cell at the horizon
+bool ThreatModel::IsSighted(int32_t horizon, int32_t index) const {
+    bool result = false;
+
+    for (int32_t team = 0; team < PLAYER_TEAM_MAX && !result; ++team) {
+        const std::vector<int16_t>& plane = sight_planes[team * HORIZON_COUNT + horizon];
+
+        result = !plane.empty() && plane[index] > 0;
+    }
+
+    return result;
+}
+
 // a stealthy unit on the cell is thought detected by an enemy at the horizon
 bool ThreatModel::IsDetected(int32_t gate, int32_t horizon, int32_t index) const {
     bool result;
 
     if (gate == GATE_NONE) {
         result = true;
+
+    } else if (gate == GATE_SIGHT) {
+        result = IsSighted(horizon, index);
 
     } else {
         const int32_t detection = gate == GATE_STEALTH_LAND ? DETECTION_STEALTH_LAND : DETECTION_STEALTH_SEA;
@@ -1442,6 +1466,10 @@ int32_t ThreatModel::GetGate(int32_t risk_level, int32_t index) const {
             result = (water_cells[index] & OPEN_WATER) ? GATE_STEALTH_SEA : GATE_NONE;
         } break;
 
+        case 8: {
+            result = GATE_SIGHT;
+        } break;
+
         default: {
             result = GATE_NONE;
         } break;
@@ -1538,13 +1566,7 @@ bool ThreatModel::IsInSight(Point site) const {
     bool result = false;
 
     if (is_built && site.x >= 0 && site.x < width && site.y >= 0 && site.y < height) {
-        const int32_t index = site.x * height + site.y;
-
-        for (int32_t team = 0; team < PLAYER_TEAM_MAX && !result; ++team) {
-            const std::vector<int16_t>& plane = sight_planes[team * HORIZON_COUNT + HORIZON_NOW];
-
-            result = !plane.empty() && plane[index] > 0;
-        }
+        result = IsSighted(HORIZON_NOW, site.x * height + site.y);
     }
 
     return result;
@@ -1786,7 +1808,8 @@ int32_t ThreatModel::GetTargetClass(int32_t risk_level) {
             result = CLASS_AIR;
         } break;
 
-        case 6: {
+        case 6:
+        case 8: {
             result = CLASS_SUBMARINE;
         } break;
 

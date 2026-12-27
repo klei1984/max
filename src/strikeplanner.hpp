@@ -46,6 +46,8 @@ public:
         Task* task;
         SpottedUnit* target;
         Point site;
+        // the shots that it fires there
+        int32_t shots;
         // the price of the unit and the hits that the reaction fire leaves it
         int32_t cost;
         int32_t hits;
@@ -134,7 +136,7 @@ public:
     void AddUnit(UnitInfo* unit, Task* task);
 
     /* Finds the enemies in sight that one of the units may get within range of, ranked as the targets of attacks are,
-     * the given one first.
+     * the given one first. A connector counts only as the given one.
      */
     void FindTargets(const SpottedUnit* first_target);
 

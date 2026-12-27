@@ -279,13 +279,13 @@ public:
      */
     const ThreatModel* GetThreatModel();
 
-    /* The reaction fire on the unit when it stops on the site with the given shots left, from the threat model. The
-     * reactors carry the defenders' shots left from one stop to the next.
+    /* The reaction fire on the unit when it stops on the site and fires the given shots that it has left, from the
+     * threat model. The reactors carry the defenders' shots left from one stop to the next.
      */
     ThreatModel::StopResult SimulateStop(UnitInfo* unit, Point site, int32_t shots,
                                          std::vector<ThreatModel::Reactor>& reactors);
 
-    /* Next turn's fire at the unit on the site from the threat model, without the excluded records.
+    /* Next turn's fire at the unit that fired from the site, from the threat model, without the excluded records.
      */
     int32_t GetNextTurnFire(UnitInfo* unit, Point site, const std::vector<const SpottedUnit*>& excluded);
 

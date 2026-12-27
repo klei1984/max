@@ -26,11 +26,34 @@
 #include "access.hpp"
 #include "aiattack.hpp"
 #include "aiplayer.hpp"
+#include "game_manager.hpp"
 #include "spottedunit.hpp"
 #include "task.hpp"
+#include "taskstealthoperation.hpp"
 #include "unitinfo.hpp"
 #include "units_manager.hpp"
 #include "zonewalker.hpp"
+
+/* The shots that the unit fires from the site in this turn. One that hides afterwards keeps the speed to get away,
+ * unless the site is safe.
+ */
+static int32_t StrikePlanner_GetShots(UnitInfo* unit, const TurnReach& reach, Point site, bool is_safe) {
+    int32_t result = reach.GetShotsLeft(site);
+
+    if (!is_safe && TaskStealthOperation::HoldsFire(unit)) {
+        result = TaskStealthOperation::GetVolleyShots(unit->GetBaseValues(), reach.GetSpeedLeft(site), result, 0);
+    }
+
+    return result;
+}
+
+/* Whether the enemies' next turn may find the unit where it fired. One that hides afterwards is out of their sight by
+ * then, unless their turn comes before the team's next one.
+ */
+static bool StrikePlanner_IsInNextTurnsFire(const StrikePlanner::Part& part) {
+    return part.hits > 0 &&
+           (GameManager_PlayMode == PLAY_MODE_TURN_BASED || !TaskStealthOperation::HoldsFire(part.unit));
+}
 
 bool StrikePlanner::Target::operator<(const Target& other) const {
     return rank < other.rank || (rank == other.rank && record->GetUnitId() < other.record->GetUnitId());
@@ -99,7 +122,8 @@ void StrikePlanner::FindTargets(const SpottedUnit* first_target) {
         if ((*it).IsVisible() && (*it).GetHits() > 0 && !(*it).IsIdle() &&
             (*it).GetVisibleUnit()->GetOrder() != ORDER_EXPLODE &&
             (*it).GetVisibleUnit()->GetOrderState() != ORDER_STATE_DESTROY &&
-            !((*it).GetUnitFlags() & (CONNECTOR_UNIT | GROUND_COVER)) && player.IsEnemyTeam((*it).GetUnitTeam())) {
+            (it->Get() == first_target || !((*it).GetUnitFlags() & (CONNECTOR_UNIT | GROUND_COVER))) &&
+            player.IsEnemyTeam((*it).GetUnitTeam())) {
             bool is_within_reach = false;
 
             for (size_t i = 0; i < strikers.size() && !is_within_reach; ++i) {
@@ -124,7 +148,8 @@ void StrikePlanner::FindTargets(const SpottedUnit* first_target) {
 }
 
 /* Finds the site that the unit gets to in this turn with shots left for the target: the one with the least of next
- * turn's fire, then with the most shots, then the nearest.
+ * turn's fire, then with the most shots, then the nearest. The shot gives a unit that hides away, so all enemies that
+ * see its site count then.
  */
 bool StrikePlanner::FindStand(Striker& striker, const SpottedUnit& target, const std::vector<Point>& claimed_sites,
                               Stand& stand) {
@@ -139,21 +164,24 @@ bool StrikePlanner::FindStand(Striker& striker, const SpottedUnit& target, const
         uint8_t** const info_map = AiPlayer_Teams[team].GetInfoMap();
         int16_t** const fire_map =
             AiPlayer_Teams[team].GetDamagePotentialMap(unit, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE);
+        const bool is_hiding = TaskStealthOperation::HoldsFire(unit);
         ZoneWalker walker(center, range);
         int32_t best_fire = INT32_MAX;
         int32_t best_distance = 0;
 
         do {
             const Point site = *walker.GetCurrentLocation();
-            const int32_t shots = striker.reach->GetShotsLeft(site);
 
-            if (shots > 0) {
-                const int32_t fire = fire_map ? fire_map[site.x][site.y] : 0;
+            if (striker.reach->GetShotsLeft(site) > 0 &&
+                Access_IsWithinAttackRange(unit_type, site, center.x, center.y, range)) {
+                const int32_t fire = is_hiding ? AiPlayer_Teams[team].GetNextTurnFire(unit, site, {&target})
+                                               : (fire_map ? fire_map[site.x][site.y] : 0);
+                const int32_t shots = StrikePlanner_GetShots(unit, *striker.reach, site, fire == 0);
                 const int32_t distance = unit->speed - striker.reach->GetSpeedLeft(site);
 
-                if ((fire < best_fire || (fire == best_fire && (shots > stand.shots ||
+                if (shots > 0 &&
+                    (fire < best_fire || (fire == best_fire && (shots > stand.shots ||
                                                                 (shots == stand.shots && distance < best_distance)))) &&
-                    Access_IsWithinAttackRange(unit_type, site, center.x, center.y, range) &&
                     (!info_map || !(info_map[site.x][site.y] & INFO_MAP_CLEAR_OUT_ZONE)) &&
                     std::find(claimed_sites.begin(), claimed_sites.end(), site) == claimed_sites.end() &&
                     (site == position ||
@@ -236,7 +264,7 @@ void StrikePlanner::AddTarget(Draft& draft, SpottedUnit* target) {
             const int32_t hits = GetHitsLeft(striker.unit, stand, new_draft.reactors, &is_fired_at);
 
             new_draft.plan.parts.push_back(
-                {striker.unit, striker.task, target, stand.site, striker.cost, hits, is_fired_at});
+                {striker.unit, striker.task, target, stand.site, stand.shots, striker.cost, hits, is_fired_at});
             new_draft.claimed_sites.push_back(stand.site);
             new_draft.is_used[options[i].striker] = 1;
 
@@ -273,7 +301,7 @@ int64_t StrikePlanner::GetNextTurnLoss(const Draft& draft) const {
     int64_t result = 0;
 
     for (const Part& part : draft.plan.parts) {
-        if (part.hits > 0) {
+        if (StrikePlanner_IsInNextTurnsFire(part)) {
             const int32_t site_fire = AiPlayer_Teams[team].GetNextTurnFire(part.unit, part.site, draft.destroyed);
 
             if (site_fire > 0) {

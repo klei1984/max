@@ -49,6 +49,10 @@ class TaskStealthManager : public Task {
      */
     void StartOperation(uint8_t operation, SpottedUnit* target, const std::vector<UnitInfo*>& units);
 
+    /* Ends the operations that have run their course, so that their units are free for the next ones at once.
+     */
+    void EndFinishedOperations();
+
     /* Whether an operation of the planner goes after the target.
      */
     bool IsTargeted(const SpottedUnit& target) const;
@@ -74,11 +78,12 @@ class TaskStealthManager : public Task {
      */
     void PlanCaptures();
 
-    /* Starts submarine strikes against targets on water, the more dangerous first, then those of more worth, then those
-     * nearest to the team's bases, each with its whole party while the parties of all strikes stay within the cap: as
-     * many as the submarines that no strike holds fill, those with the shortest ways by water first, and beyond that
-     * one that waits for submarines still to be built, on a dangerous target the next one as soon as the shipyards
-     * build those of the last. A strike that still waits leaves its target for a far more dangerous one.
+    /* Starts submarine strikes against targets on water, first those with enough free submarines near them, and among
+     * them the more dangerous first, then those of more worth, then those nearest to the team's bases, each with its
+     * whole party while the parties of all strikes stay within the cap: as many as the submarines that no strike holds
+     * fill, those with the shortest ways by water first, and beyond that one that waits for submarines still to be
+     * built, on a dangerous target the next one as soon as the shipyards build those of the last. A strike that still
+     * waits leaves its target for a far more dangerous one.
      */
     void PlanStrikes(int32_t cap);
 
