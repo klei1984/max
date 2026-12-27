@@ -4702,7 +4702,7 @@ void TaskManageBuildings::RankPlannedConnectors() {
                     AILOG_LOG(log, "Connector at [{},{}]: priority {:#x} to {:#x}.", bounds.ulx + 1, bounds.uly + 1,
                               (*it).GetPriority(), task_priority);
 
-                    (*it).SetPriority(task_priority);
+                    (*it).Prioritize(task_priority);
                 }
             }
         }

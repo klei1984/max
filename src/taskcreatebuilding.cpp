@@ -1396,14 +1396,16 @@ void TaskCreateBuilding::ReleaseBuilder() {
     }
 }
 
-/* Gives the task and its pending requests for a builder the priority, as a request keeps the priority it was made with,
- * and its water platforms the priority half a tier ahead, as they were planned with.
+/* Gives the task and its pending requests for a builder and for materials the priority, as a request keeps the priority
+ * it was made with, and its water platforms the priority half a tier ahead, as they were planned with.
  */
 void TaskCreateBuilding::Prioritize(uint16_t priority) {
     SetPriority(priority);
 
     for (auto it = TaskManager.GetTaskList().Begin(), it_end = TaskManager.GetTaskList().End(); it != it_end; ++it) {
-        if ((*it).GetType() == TaskType_TaskObtainUnits && (*it).GetParent() == this) {
+        const uint8_t type = (*it).GetType();
+
+        if ((type == TaskType_TaskObtainUnits || type == TaskType_TaskGetMaterials) && (*it).GetParent() == this) {
             (*it).SetPriority(priority);
         }
     }
