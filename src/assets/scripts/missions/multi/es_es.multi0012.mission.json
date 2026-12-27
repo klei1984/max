@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "multi0012",
+	"title": "Escenario #12",
+	"description": "Objetivo: Tener la mayor puntuación en el turno 50\n\nPlaneta: Hoyo en la arena\n\nTodos los equipos juegan para el clan Siete Caballeros\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0010",
+	"title": "Spähtruppe",
+	"description": "Ziel: Das höchste Ökosphärenergebnis nach 30 Runden zu haben\n\nPlanet: Lange Eisschollen\nClan: Heilige Acht\n\nAnmerkungen: Ayers Hand müssen Sie allein mit Spähern besiegen.\n\n"
+}

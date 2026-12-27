@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "campaign0002",
+	"title": "Mittendrin",
+	"description": "Ziel: Das Forschungslabor für 30 Runden zu bewahren.\n\nPlanet: Valentins Planet\nClan: Musashi\n\nAnmerkungen: Axis hat eine Forschungseinrichtung auf diesem Planeten, die einige interessante Aspekte \nüber den Meteor, durch den der gigantische Corazon-See entstanden ist, herausgefunden hat.\nFührungselemente Ihrer Armeen haben die Basis erobert. Sie müssen sie gegen zwei Clans verteidigen, \ndie zur Zeit um den Planeten kämpfen, Axis und Ayer's Hand, bis die Forscher alle notwendigen \nInformationen bekommen können.\n\n"
+}

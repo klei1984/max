@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0004",
+	"title": "Rastreo",
+	"description": "Objetivo: Use el rastreador para buscar una zona rica en recursos y construye una estación minera.\n\nUse el rastreador para buscar recursos. La segunda estación minera debe producir al menos diez unidades de materia prima por turno.\n\nUna vez que hayas encontrado el lugar adecuado, desplaza hasta él el constructor y construye una estación minera. Debes edificar un generador para la nueva estación.\n\n"
+}

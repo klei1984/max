@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0008",
+	"title": "Szenario #8",
+	"description": "Ziel: Nach 150 Runden die meisten Punkte erzielen\n\nPlanet: Harter Aufprall\n\nRotes Team: Ayers Hand\nGrünes Team: Musashi\nBlaues Team: Heilige Acht\nGraues Team: Von Griffin\n\n"
+}

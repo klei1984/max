@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "CORVETTE",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "CORVETTE",
+	"shadow": "S_CORVET",
+	"data": "D_FIRING",
+	"flics_animation": "F_CORVET",
+	"portrait": "P_CORVET",
+	"icon": "I_CORVET",
+	"armory_portrait": "A_CORVET",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x0f0c",
+	"plural_name": "0xeb92",
+	"description": "0x916e",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "CORVT2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "CORVT6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "CORVT8",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "CORVT14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "CORVT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "CORVT16",
+			"volume": 80
+		}
+	}
+}

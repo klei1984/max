@@ -46,4 +46,7 @@ private:
 
 [[nodiscard]] std::string ToText(const std::vector<uint8_t>& data);
 
+/* A small asset tree below assets: messages, one unit, one mission and one movie, in English and partly Hungarian. */
+void WriteAssets(const TempDir& dir);
+
 #endif /* RPK_TEST_FILES_HPP */

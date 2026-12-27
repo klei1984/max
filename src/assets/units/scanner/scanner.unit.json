@@ -1,0 +1,51 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SCANNER",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT",
+		"SPINNING_TURRET"
+	],
+	"sprite": "SCANNER",
+	"shadow": "S_SCANNE",
+	"data": "D_SCANNR",
+	"flics_animation": "F_SCANNE",
+	"portrait": "P_SCANNR",
+	"icon": "I_SCANNR",
+	"armory_portrait": "A_SCANNR",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x71d4",
+	"plural_name": "0xe812",
+	"description": "0x2643",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "SCAN1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "SCAN5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "SCAN7",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "SCAN15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "SCAN16",
+			"volume": 80
+		}
+	}
+}

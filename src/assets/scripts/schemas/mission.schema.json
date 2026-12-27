@@ -1,5 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Mission",
+	"description": "One mission. A saved game holds the mission's data too.",
 	"type": "object",
 	"properties": {
 		"$schema": {
@@ -12,6 +14,9 @@
 			"type": "string"
 		},
 		"license": {
+			"type": "string"
+		},
+		"id": {
 			"type": "string"
 		},
 		"category": {
@@ -37,34 +42,6 @@
 				"pattern": "^[a-f0-9]{64}$"
 			}
 		},
-		"title": {
-			"type": "object",
-			"properties": {
-				"text": {
-					"type": "object",
-					"patternProperties": {
-						"^[a-z]{2,3}(-[A-Z]{2})?$": {
-							"type": "string"
-						}
-					},
-					"additionalProperties": false
-				}
-			}
-		},
-		"description": {
-			"type": "object",
-			"properties": {
-				"text": {
-					"type": "object",
-					"patternProperties": {
-						"^[a-z]{2,3}(-[A-Z]{2})?$": {
-							"type": "string"
-						}
-					},
-					"additionalProperties": false
-				}
-			}
-		},
 		"intro": {
 			"$ref": "#/definitions/narrative_block"
 		},
@@ -88,19 +65,10 @@
 					"message": {
 						"type": "object",
 						"properties": {
-							"text": {
-								"type": "object",
-								"patternProperties": {
-									"^[a-z]{2,3}(-[A-Z]{2})?$": {
-										"type": "string"
-									}
-								},
-								"additionalProperties": false
-							},
 							"voice": {
 								"type": "object",
 								"patternProperties": {
-									"^[a-z]{2,3}(-[A-Z]{2})?$": {
+									"^[a-z]{2,3}$": {
 										"$ref": "#/definitions/media"
 									}
 								},
@@ -117,9 +85,7 @@
 		"author",
 		"copyright",
 		"license",
-		"category",
-		"title",
-		"description"
+		"category"
 	],
 	"allOf": [
 		{
@@ -197,22 +163,13 @@
 		"narrative_block": {
 			"type": "object",
 			"properties": {
-				"text": {
-					"type": "object",
-					"patternProperties": {
-						"^[a-z]{2,3}(-[A-Z]{2})?$": {
-							"type": "string"
-						}
-					},
-					"additionalProperties": false
-				},
 				"background": {
 					"$ref": "#/definitions/media"
 				},
 				"video": {
 					"type": "object",
 					"patternProperties": {
-						"^[a-z]{2,3}(-[A-Z]{2})?$": {
+						"^[a-z]{2,3}$": {
 							"$ref": "#/definitions/media"
 						}
 					},

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "campaign0007",
+	"title": "A lázadás bástyája",
+	"description": "Cél: A bolygó védelme a nagyszabású invázió ellen. A 100. körre a tiéd legyen a legmagasabb ökoszféra-érték.\n\nBolygó: Új-Luzon\nKlán: Fényes Ösvény\n\nMegjegyzés: Társaink a Griff Vérvonal klánból súlyos veszteségeket szenvedtek, amikor a bolygót az Ayer Keze ellen védték. Át kell vennünk a helyüket, és meg kell védenünk Új-Luzont a Kiválasztottak közeledő harcosaitól. Légy nagyon óvatos: úgy véljük, a Konkord színvonalán álló fegyvereket kaptak.\n\n"
+}

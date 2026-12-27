@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "campaign0005",
+	"title": "A mészárlás partja",
+	"description": "Cél: Szerezd meg az uralmat az egész bolygó felett 150 körön belül\n\nBolygó: Véres Gázlók\nKlán: Fényes Ösvény\n\nMegjegyzés: Megvan ugyan a nyersanyagunk az új fegyverekhez, de saját ipari létesítményeink nem alkalmasak a felhasználására. Meg kell szereznünk a Konkord néhány létesítményét.\n\nA Véres Gázlók bolygót közvetlenül a Konkord egyik tagja irányítja. Az emberi népesség körében sok létesítménye van. A bolygó védelmét a Hét Lovag klán harcosaira bízták. Egy félreeső szigeten szállsz le. Meg kell erősödnöd, mielőtt észrevesznek.\n\nA jelenlegi hírszerzési adatok szerint az idegennek nincs járműgyára. A Hét Lovagnak egy építőjárműve és egy mérnökjárműve van.\n\n"
+}

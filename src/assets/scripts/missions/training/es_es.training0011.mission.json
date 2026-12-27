@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0011",
+	"title": "Infiltrado",
+	"description": "Objetivo: Neutralizar o capturar una unidad enemiga.\n\nLos infiltrados humanos, que se ejercitan en los centros de entrenamiento, son muy eficaces contra oponentes desprevenidos. Para entrenar a uno, haz clic en el Centro y elige \"Construir\". Tal vez deberás detener una de las tres ecosferas para liberar un equipo, ya que sólo tienes un hábitat Los infiltrados son invisibles a las unidades mecánicas. Sólo otros humanos pueden detectarlos.  No obstante, una vez detectados son un blanco fácil.\n\nVienen muy bien para explorar los complejos enemigos, localizar objetivos para ataques con misiles y detectar minas terrestres. Sus funciones incluyen el robo y la neutralización de las unidades enemigas. El robo no funciona con instalaciones. Los infiltrados se detectan durante todo el turno cuando fallan en el intento de neutralizar o capturar una unidad, o cuando disparan.  Aproxímate al complejo enemigo que hay al sur. Manténte junto a una unidad móvil enemiga. Selecciona \"Desactivar\" de la misma manera que los otros comandos de unidad.\n\n"
+}

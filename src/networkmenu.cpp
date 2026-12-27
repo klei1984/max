@@ -769,7 +769,6 @@ int32_t NetworkMenu::SetupScenario(int32_t mode) {
         auto file_exists = SaveLoad_GetSaveFileInfo(MISSION_CATEGORY_MULTI, multi_scenario_id, save_file_info, true);
 
         if (file_exists && rng_seed == save_file_info.random_seed) {
-            /// \todo language
             auto mission = std::make_shared<Mission>();
 
             if (mission && mission->LoadBinaryBuffer(save_file_info.script)) {

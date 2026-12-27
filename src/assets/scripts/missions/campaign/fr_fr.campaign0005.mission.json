@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "campaign0005",
+	"title": "Rivage du Massacre",
+	"description": "Objectif: Prendre le contrôle de toute la planète en 150 tours\n\nPlanète: Ecume des Siècles\nClan: Voie de Colère\n\nNotes: Alors que nous avons le minerai pour les nouvelles armes, nos propres équipements industriels ne sont pas adaptés à leur utilisation. Nous devons capturer des équipements de la Concorde. L'Ecume des siècles est directement contrôlée par un membre de la Concorde. Elle a beaucoup de bâtiments industriels parmi la population humaine. Les membres du clan des Sept Chevaliers ont été chargé de la défense de cette planète. Vous débarquez dans une île perdue. Vous devez vous renforcer avant d'être repéré.\n\nLes renseignements actuels indiquent que les aliens n'ont pas d'usines de véhicules. Les Sept Chevaliers ont un constructeur et un engin du génie.\n\n"
+}

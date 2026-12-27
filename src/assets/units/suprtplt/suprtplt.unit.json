@@ -1,0 +1,23 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SUPRTPLT",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "SUPRTPLT",
+	"shadow": "S_SUPRTP",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_SUPRTP",
+	"portrait": "P_LIFESP",
+	"icon": "I_LIFESP",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE"
+}

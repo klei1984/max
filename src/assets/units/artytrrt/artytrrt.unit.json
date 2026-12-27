@@ -1,0 +1,46 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ARTYTRRT",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "ARTYTRRT",
+	"shadow": "S_ARTYTR",
+	"data": "D_FIXED",
+	"flics_animation": "F_ARTYTR",
+	"portrait": "P_ARTYTR",
+	"icon": "I_ARTYTR",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x6689",
+	"plural_name": "0x64b7",
+	"description": "0x96b3",
+	"sound_effects": {
+		"fire": {
+			"resource_id": "FARTY14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "FARTY15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "FARTY16",
+			"volume": 80
+		}
+	}
+}

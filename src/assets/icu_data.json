@@ -1,79 +1,113 @@
 {
-	"items": [
-		"bg.res",
-		"bg_BG.res",
+	"shared": [
 		"brkitr/char.brk",
-		"brkitr/de.res",
-		"brkitr/en.res",
-		"brkitr/en_US_POSIX.res",
-		"brkitr/es.res",
-		"brkitr/fr.res",
-		"brkitr/it.res",
 		"brkitr/line.brk",
 		"brkitr/line_loose.brk",
 		"brkitr/line_normal.brk",
-		"brkitr/pt.res",
 		"brkitr/res_index.res",
 		"brkitr/root.res",
-		"brkitr/ru.res",
 		"brkitr/sent.brk",
 		"brkitr/title.brk",
 		"brkitr/word.brk",
-		"cs.res",
-		"cs_CZ.res",
 		"curr/pool.res",
 		"curr/root.res",
 		"dayPeriods.res",
-		"de.res",
-		"de_DE.res",
-		"en.res",
-		"en_001.res",
-		"en_AU.res",
-		"en_GB.res",
-		"en_US.res",
-		"en_US_POSIX.res",
-		"es.res",
-		"es_419.res",
-		"es_ES.res",
-		"fr.res",
-		"fr_FR.res",
 		"genderList.res",
 		"grammaticalFeatures.res",
-		"hu.res",
-		"hu_HU.res",
 		"icustd.res",
 		"icuver.res",
-		"it.res",
-		"it_IT.res",
 		"langInfo.res",
 		"metadata.res",
-		"nl.res",
-		"nl_NL.res",
 		"numberingSystems.res",
-		"pl.res",
-		"pl_PL.res",
 		"pluralRanges.res",
 		"plurals.res",
 		"pool.res",
-		"pt.res",
-		"pt_BR.res",
-		"pt_PT.res",
 		"res_index.res",
 		"root.res",
-		"ru.res",
-		"ru_RU.res",
-		"sk.res",
-		"sk_SK.res",
-		"sr.res",
-		"sr_Cyrl.res",
-		"sr_Cyrl_RS.res",
-		"sr_Latn.res",
-		"sr_Latn_RS.res",
-		"sr_RS.res",
-		"supplementalData.res",
-		"tr.res",
-		"tr_TR.res",
-		"uk.res",
-		"uk_UA.res"
-	]
+		"supplementalData.res"
+	],
+	"languages": {
+		"en": [
+			"brkitr/en.res",
+			"brkitr/en_US_POSIX.res",
+			"en.res",
+			"en_001.res",
+			"en_AU.res",
+			"en_GB.res",
+			"en_US.res",
+			"en_US_POSIX.res"
+		],
+		"de": [
+			"brkitr/de.res",
+			"de.res",
+			"de_DE.res"
+		],
+		"fr": [
+			"brkitr/fr.res",
+			"fr.res",
+			"fr_FR.res"
+		],
+		"it": [
+			"brkitr/it.res",
+			"it.res",
+			"it_IT.res"
+		],
+		"es": [
+			"brkitr/es.res",
+			"es.res",
+			"es_419.res",
+			"es_ES.res"
+		],
+		"pt": [
+			"brkitr/pt.res",
+			"pt.res",
+			"pt_BR.res",
+			"pt_PT.res"
+		],
+		"nl": [
+			"nl.res",
+			"nl_NL.res"
+		],
+		"ru": [
+			"brkitr/ru.res",
+			"ru.res",
+			"ru_RU.res"
+		],
+		"uk": [
+			"uk.res",
+			"uk_UA.res"
+		],
+		"pl": [
+			"pl.res",
+			"pl_PL.res"
+		],
+		"cs": [
+			"cs.res",
+			"cs_CZ.res"
+		],
+		"sk": [
+			"sk.res",
+			"sk_SK.res"
+		],
+		"hu": [
+			"hu.res",
+			"hu_HU.res"
+		],
+		"tr": [
+			"tr.res",
+			"tr_TR.res"
+		],
+		"sr": [
+			"sr.res",
+			"sr_Cyrl.res",
+			"sr_Cyrl_RS.res",
+			"sr_Latn.res",
+			"sr_Latn_RS.res",
+			"sr_RS.res"
+		],
+		"bg": [
+			"bg.res",
+			"bg_BG.res"
+		]
+	}
 }

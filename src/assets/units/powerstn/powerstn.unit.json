@@ -1,0 +1,51 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "POWERSTN",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "POWERSTN",
+	"shadow": "S_POWERS",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_POWERS",
+	"portrait": "P_POWSTN",
+	"icon": "I_POWSTN",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x1c9b",
+	"plural_name": "0x1522",
+	"description": "0x1a05",
+	"sound_effects": {
+		"building": {
+			"resource_id": "POWST10",
+			"volume": 80
+		},
+		"hit": {
+			"resource_id": "POWST15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "POWST16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "POWST17",
+			"volume": 80
+		},
+		"power_consumption_end": {
+			"resource_id": "POWST18",
+			"volume": 80
+		}
+	}
+}

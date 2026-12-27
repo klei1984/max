@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0009",
+	"title": "Eine Kugel",
+	"description": "Ziel: Bis spätestens zur 20. Runde nach Punkten zu führen\n\nPlanet: Harter Aufprall\nClan: Musashi\n\nAnmerkungen: Der Axis hat eine von Wasser umgebene Burg. Beide Seiten haben eine Ökosphäre, aber \nSieben Ritter haben ihre schon länger und daher ein besseres Ergebnis. Mit den begrenzten Ressourcen \nmüssen Sie einen Weg finden, die feindliche Ökosphäre zu zerstören und das Ziel zu erfüllen.\nHinweise: Beachten Sie, daß der mobile Missilenwerfer nur eine Missile hat und es keinen Weg gibt, ihre \nEinheiten aufzuladen. Allerdings ist Ihr Panzer ein sehr starkes Modell mit Superverbesserungen. Gehen \nSie sicher, daß jeder Schuß sitzt. Vergeuden Sie keine Munition.\n\n"
+}

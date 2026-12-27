@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0009",
+	"title": "Améliorez vos tanks",
+	"description": "Objectif: Obtenir au moins un Tank de Mark II.\n\nNotez  que vous avez maintenant une raffinerie. La raffinerie est construite par le constructeur. Elle raffine 5 unités d'or par tour, augmentant d'autant votre crédit pour les nouvelles mises à jour. Cliquez sur la raffinerie et vous verrez apparaître des boutons. Cliquez sur \"Mise à Jour\" pour afficher l'écran d'achat de mises à jour. Votre crédit devrait être à ce moment là de zéro. Terminez le tour et regardez à nouveau.  Maintenant vous devriez voir 5 crédits or. Sélectionnez Tank dans la fenêtre unités.\n\nRegardez les attributs qu'il est possible de mettre à jour pour un crédit de 5 ou moins, comme indiqué par les deux petites flèches placées à côté de chaque attribut.  Choisissez-en un et appuyez sur \"Fini\".\n\nMaintenant vous pouvez soi attendre qu'un nouveau tank soit fabriqué (vérifiez que c'est ce qu'est en train de faire votre usine de véhicules lourds), ou construisez un dépôt auquel vous pouvez appliquer les mises à jour de vos tanks actuellement sur le terrain.\n\n"
+}

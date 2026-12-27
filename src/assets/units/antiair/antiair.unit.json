@@ -1,0 +1,46 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ANTIAIR",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "ANTIAIR",
+	"shadow": "S_ANTIAI",
+	"data": "D_ANTIAI",
+	"flics_animation": "F_ANTIAI",
+	"portrait": "P_FXAA",
+	"icon": "I_FXAA",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x4cb4",
+	"plural_name": "0x3764",
+	"description": "0x5282",
+	"sound_effects": {
+		"fire": {
+			"resource_id": "FANTI14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "FANTI15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "FANTI16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0001",
+	"title": "Gyorsan és hevesen",
+	"description": "Cél: 30 kör után a tiéd legyen a legjobb ökoszféra-érték\n\nBolygó: A Legvégső Határ\nKlán: Szent Nyolcak\n\nMegjegyzés: Nem volna szabad megtörténnie, de te és a másik M.A.X. Parancsnok egyaránt a Szent Nyolcak egységeit irányítjátok. Mindkettőtöknek jelentősen továbbfejlesztett rohamlövegei vannak, bár a fejlesztések eltérnek. Olyan taktikát kell kidolgoznod, amely a lehető legjobban kihasználja rohamlövegeid fölényét, hogy a nehéz helyzet ellenére is győzhess.\n\n"
+}

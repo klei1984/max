@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0012",
+	"title": "Sous-Marin Sournois",
+	"description": "Objectif: Etre la première force à obtenir un taux d'éco-sphère de 100 victoires\n\nPlanète: Trou dans le Sable\nClan: Von Griffin\n\nNotes: Vos principales ressources sont constituées par une force puissante de scanners, de sous-marins et d'infiltrateurs. Dans un combat direct vous ne pouvez pas vous opposer aux Sept Chevaliers car tout ce dont ils ont besoin pour gagner est de conserver leurs éco-sphères intactes. Un plan reposant sur une action furtive et des attaques surprises peut réussir.\n\n\n"
+}

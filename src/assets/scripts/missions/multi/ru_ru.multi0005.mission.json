@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "ru_ru",
+	"id": "multi0005",
+	"title": "Сценарий 5",
+	"description": "Задача: к 60-му туру набрать больше всех очков.\n\nПланета: Большой Круг\n\nВсе команды играют за клан Рука Айера.\n\n"
+}

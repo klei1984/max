@@ -22,117 +22,207 @@
 #include "language.hpp"
 
 #include <SDL3/SDL.h>
+#include <unicode/localematcher.h>
+#include <unicode/locid.h>
 
 #include <format>
-#include <fstream>
-#include <nlohmann/json-schema.hpp>
 #include <nlohmann/json.hpp>
-#include <sstream>
 #include <stdexcept>
-#include <unordered_map>
 
-#include "resource_manager.hpp"
+#include "rpk/rpk_unpack.hpp"
 
 using json = nlohmann::json;
-using validator = nlohmann::json_schema::json_validator;
 
-struct LanguageObject {
-    std::unordered_map<uint32_t, std::unordered_map<std::string, std::string>> entries;
-};
+static void Language_AddTexts(const json& node, const std::string& place,
+                              std::unordered_map<std::string, std::string>& texts);
 
-void from_json(const json& j, LanguageObject& l) {
-    for (auto& [uuid_string, value] : j["language"].items()) {
-        std::unordered_map<std::string, std::string> translations;
+/* Adds every text below a node.
+ */
+void Language_AddTexts(const json& node, const std::string& place,
+                       std::unordered_map<std::string, std::string>& texts) {
+    for (const auto& [key, value] : node.items()) {
+        const std::string value_place = place + "/" + key;
 
-        for (auto& [lang_tag, text] : value.items()) {
-            translations[lang_tag] = text.get<std::string>();
+        if (value.is_string()) {
+            texts[value_place] = value.get<std::string>();
+
+        } else if (value.is_structured()) {
+            Language_AddTexts(value, value_place, texts);
         }
-
-        if (translations.find("en-US") == translations.end()) {
-            throw std::runtime_error("No default language in language entry: " + uuid_string);
-        }
-
-        uint32_t uuid = static_cast<uint32_t>(std::stoul(uuid_string, nullptr, 16));
-
-        if (l.entries.find(uuid) != l.entries.end()) {
-            throw std::runtime_error("Duplicate key in language entries: " + uuid_string);
-        }
-
-        l.entries[uuid] = std::move(translations);
     }
 }
 
-Language::Language()
-    : m_language(ResourceManager_GetSystemLocale()), m_languageobject(std::make_unique<LanguageObject>()) {}
+std::string Language_GetSubtag(const std::string& tag) { return tag.substr(0, tag.find('_')); }
 
-Language::Language(std::string& language)
-    : m_language(language), m_languageobject(std::make_unique<LanguageObject>()) {}
+Language::Language(const std::string& tag) : m_tag(tag) {}
 
-Language::~Language() {}
-
-void Language::SetLanguage(std::string& language) { m_language = language; }
-
-std::string Language::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEL); }
-
-bool Language::LoadFile(const std::string& path) {
-    std::ifstream fs(path.c_str());
+bool Language::Load(const std::vector<uint8_t>& resource) {
+    const std::vector<uint8_t> part = Rpk::UnpackPart(resource, m_tag);
     bool result{false};
 
-    if (fs) {
-        std::string contents((std::istreambuf_iterator<char>(fs)), std::istreambuf_iterator<char>());
+    try {
+        const json content = json::parse(part.begin(), part.end());
 
-        try {
-            validator validator;
-            json jschema = json::parse(LoadSchema());
-            json jscript = json::parse(contents);
+        for (const auto& [type, texts] : content.items()) {
+            if (type == "language") {
+                for (const auto& [key, message] : texts.at("messages").items()) {
+                    m_messages[static_cast<uint32_t>(std::stoul(key, nullptr, 16))] = message.get<std::string>();
+                }
 
-            validator.set_root_schema(jschema);
-            validator.validate(jscript);
+            } else {
+                Language_AddTexts(texts, type, m_texts);
+            }
+        }
 
-            *m_languageobject = jscript.get<LanguageObject>();
+        result = true;
 
-            result = true;
+    } catch (const std::exception& e) {
+        SDL_Log("Language: cannot load the texts of %s: %s.", m_tag.c_str(), e.what());
+    }
 
-        } catch (const json::parse_error& e) {
-            SDL_Log("JSON parse error: %s.", e.what());
+    return result;
+}
 
-        } catch (const std::exception& e) {
-            SDL_Log("JSON parse error: %s.", e.what());
+const std::string& Language::GetTag() const { return m_tag; }
+
+const std::string* Language::FindMessage(const uint32_t key) const {
+    const auto it = m_messages.find(key);
+
+    return (it != m_messages.end()) ? &it->second : nullptr;
+}
+
+const std::string* Language::FindText(const std::string& place) const {
+    const auto it = m_texts.find(place);
+
+    return (it != m_texts.end()) ? &it->second : nullptr;
+}
+
+const LanguageInfo* Languages::FindInfo(const std::string& tag) const {
+    const LanguageInfo* result{nullptr};
+
+    for (const LanguageInfo& language : m_index) {
+        if (language.tag == tag) {
+            result = &language;
         }
     }
 
     return result;
 }
 
-const std::string& Language::GetEntry(const uint32_t key) {
-    if (key == 0xffff) {
-        return m_empty;
+bool Languages::LoadIndex(const std::vector<uint8_t>& resource) {
+    const std::vector<uint8_t> part = Rpk::UnpackPart(resource, "index");
+
+    m_index.clear();
+
+    try {
+        for (const json& language : json::parse(part.begin(), part.end())) {
+            m_index.push_back({language.at("tag").get<std::string>(), language.at("name").get<std::string>(),
+                               language.value("fallback", std::string()), language.at("complete").get<bool>()});
+        }
+
+    } catch (const std::exception& e) {
+        SDL_Log("Languages: cannot load the index: %s.", e.what());
+
+        m_index.clear();
     }
 
-    if (m_languageobject) {
-        auto it = m_languageobject->entries.find(key);
+    return !m_index.empty();
+}
 
-        if (it != m_languageobject->entries.end()) {
-            const auto& translations = it->second;
-            auto lang_it = translations.find(m_language);
+const std::vector<LanguageInfo>& Languages::GetIndex() const { return m_index; }
 
-            if (lang_it != translations.end() && !lang_it->second.empty()) {
-                return lang_it->second;
+std::string Languages::Select(const std::string& tag, const std::vector<std::string>& preferred) const {
+    std::string result{tag};
 
-            } else {
-                auto default_it = translations.find("en-US");
+    if (!FindInfo(tag)) {
+        std::vector<std::string> tags;
+        std::vector<icu::Locale> supported;
+        std::vector<icu::Locale> desired;
+        UErrorCode status{U_ZERO_ERROR};
 
-                if (default_it != translations.end()) {
-                    return default_it->second;
-                }
+        for (const LanguageInfo& language : m_index) {
+            if (language.is_complete) {
+                tags.push_back(language.tag);
+                supported.emplace_back(language.tag.c_str());
+            }
+        }
+
+        for (const std::string& locale : preferred) {
+            desired.emplace_back(locale.c_str());
+        }
+
+        const icu::LocaleMatcher matcher =
+            icu::LocaleMatcher::Builder().setSupportedLocales(supported.begin(), supported.end()).build(status);
+        icu::Locale::RangeIterator<std::vector<icu::Locale>::const_iterator> locales(desired.cbegin(), desired.cend());
+        const int32_t index = matcher.getBestMatchResult(locales, status).getSupportedIndex();
+
+        result = (U_SUCCESS(status) && index >= 0) ? tags[index] : m_index.front().tag;
+    }
+
+    return result;
+}
+
+std::vector<std::string> Languages::GetChain(const std::string& tag) const {
+    std::vector<std::string> result;
+
+    for (const LanguageInfo* language = FindInfo(tag); language; language = FindInfo(language->fallback)) {
+        result.push_back(language->tag);
+    }
+
+    return result;
+}
+
+bool Languages::SetLanguage(const std::string& tag, const std::vector<uint8_t>& resource) {
+    const std::vector<std::string> chain = GetChain(tag);
+    std::vector<const Language*> languages;
+
+    for (const std::string& variant : chain) {
+        auto it = m_languages.find(variant);
+
+        if (it == m_languages.end()) {
+            auto language = std::make_unique<Language>(variant);
+
+            if (language->Load(resource)) {
+                it = m_languages.emplace(variant, std::move(language)).first;
+            }
+        }
+
+        if (it != m_languages.end()) {
+            languages.push_back(it->second.get());
+        }
+    }
+
+    const bool result = !chain.empty() && languages.size() == chain.size();
+
+    if (result) {
+        m_active = std::move(languages);
+    }
+
+    return result;
+}
+
+const std::string& Languages::GetLanguage() const { return m_active.empty() ? m_empty : m_active.front()->GetTag(); }
+
+const std::string& Languages::GetMessage(const uint32_t key) {
+    const std::string* result{nullptr};
+
+    if (key == 0xffff) {
+        result = &m_empty;
+
+    } else {
+        for (size_t i = 0; i < m_active.size() && (!result || result->empty()); ++i) {
+            const std::string* const message = m_active[i]->FindMessage(key);
+
+            if (message) {
+                result = message;
             }
         }
     }
 
-    return GetMissingEntry(key);
+    return result ? *result : GetMissingMessage(key);
 }
 
-const std::string& Language::GetMissingEntry(const uint32_t key) {
+const std::string& Languages::GetMissingMessage(const uint32_t key) {
     auto [it, inserted] = m_missing.try_emplace(key);
 
     if (inserted) {
@@ -140,8 +230,28 @@ const std::string& Language::GetMissingEntry(const uint32_t key) {
          * any conversion specifier. It carries the key in the same notation the _() macro uses in the sources. */
         it->second = std::format("<missing string {:04x}>", key);
 
-        SDL_Log("Language: key %04x is not in the loaded string catalog.", key);
+        SDL_Log("Languages: no language has message %04x.", key);
     }
 
     return it->second;
+}
+
+const std::string& Languages::GetText(const std::string& place) const {
+    const Language* const language = FindLanguage(place);
+
+    return language ? *language->FindText(place) : m_empty;
+}
+
+const Language* Languages::FindLanguage(const std::string& place) const {
+    const Language* result{nullptr};
+
+    for (size_t i = 0; i < m_active.size() && !result; ++i) {
+        const std::string* const text = m_active[i]->FindText(place);
+
+        if (text && !text->empty()) {
+            result = m_active[i];
+        }
+    }
+
+    return result;
 }

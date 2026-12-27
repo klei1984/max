@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0005",
+	"title": "Die Wand",
+	"description": "Ziel: Nach 40 Runden das höchste Ökosphärenergebnis zu erzielen.\n\nPlanet: Großer Graben\nClan: Musashi\n\nAnmerkungen: Der Clan Sieben Ritter ist hinter einer Verteidigungsmauer versteckt. Sie haben Luft- und \nLandeinheiten sowie eine große Infanterie. Sie haben keine See-Einheiten. Tatsächlich haben Sie keine \nProduktionsmöglichkeit für neue Mech Einheiten, aber Sie haben 2 Trainingshallen, die zusätzliche \nInfanterie und Infiltratoren liefern können. Mangel an See-Einheiten sorgt Flankenangriffen vor, so daß der \neinzige vertretbare Plan ist, mit einem Frontalgeschütz direkt durch die Mauer zu brechen.\n\n"
+}

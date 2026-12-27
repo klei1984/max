@@ -1,0 +1,66 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Messages",
+	"description": "The messages of the game in one language",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"tag",
+		"name",
+		"complete",
+		"messages"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"tag": {
+			"type": "string",
+			"description": "ICU locale ID of the language in lower case",
+			"pattern": "^[a-z]{2,3}(_[a-z]{4})?(_([a-z]{2}|[0-9]{3}))?$"
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Name of the language in the language itself"
+		},
+		"fallback": {
+			"type": "string",
+			"description": "The language whose text stands in for text that this one lacks",
+			"pattern": "^[a-z]{2,3}(_[a-z]{4})?(_([a-z]{2}|[0-9]{3}))?$"
+		},
+		"complete": {
+			"type": "boolean",
+			"description": "The game offers only complete languages"
+		},
+		"messages": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[0-9a-f]{4}$",
+				"not": {
+					"enum": [
+						"0000",
+						"ffff"
+					]
+				}
+			},
+			"additionalProperties": {
+				"type": "string"
+			}
+		}
+	},
+	"additionalProperties": false
+}

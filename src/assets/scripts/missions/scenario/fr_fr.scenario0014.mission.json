@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0014",
+	"title": "Leur Meilleur Moment",
+	"description": "Objectif: Avoir le taux d'éco-sphère le plus élevé après le 30ème tour.\n\nPlanète: Mer Centrale\nClan: Les Elus\n\nNotes: Vous possédez une aviation considérable. Mais c'est également le cas pour la Voie de Colère. De plus, l'ennemi possède également une flotte et celle-ci se dirige vers vous. L'essentiel de votre complexe se trouve près de la côte ce qui le rend vulnérable à l'artillerie navale. Vous devez d'une manière ou d'une autre arrêter la Voie avant que vos forces se trouvent à portée de ses canons.\n\n\n"
+}

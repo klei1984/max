@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0006",
+	"title": "Material Transfer",
+	"description": "Ziel: Pionierfahrzeug muß zum Rundenende beim Bau eines Gefechtsturms sein.\n\nIhr einziges Pionierfahrzeug hat nur noch 4 Rohmaterialien. Die Materiallager-Einheit ist zu weit entfernt, \num innerhalb einer Runde Nachschub zu bekommen und mit dem Bau zu beginnen. Zum Glück können \nSie in M.A.X. Materialien durch jeden Teil des Komplexes transferieren, solange Verbindungen bestehen. \nDies bedeutet, daß Sie ihren Konstrukteur aufladen können, indem Sie ihn einfach neben die \nnächstgelegene Struktur bewegen, die an Materialreserven angeschlossen ist.\n\nBewegen Sie Ihr Pionierfahrzeug neben die nächste Koppelung. Nun wählen Sie diese Lagereinheit oder \ndas Bergwerk. Klicken Sie erneut, um die Kommandos zu sehen und wählen Sie \"Transfer\". Klicken sie \nnun auf Ihre Pionierfahrzeug, um den anderen Teilnehmer anzuzeigen. Passen Sie die Werte an, bis beide \nTeilnehmer des Transfers das gewünschte Niveau haben. Beachten Sie, daß dieser Mechanismus es erlaubt, \nsowohl zu als auch von Ihnen zu transferieren.\n\n"
+}

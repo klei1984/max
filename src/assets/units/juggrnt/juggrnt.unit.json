@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "JUGGRNT",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT",
+		"REGENERATING_UNIT"
+	],
+	"sprite": "JUGGRNT",
+	"shadow": "S_JUGGRN",
+	"data": "D_FIRING",
+	"flics_animation": "F_JUGGRN",
+	"portrait": "P_JUGGER",
+	"icon": "I_JUGGER",
+	"armory_portrait": "A_JUGGER",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x1801",
+	"plural_name": "0x48c0",
+	"description": "0x9f7c",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "JUGGR1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "JUGGR5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "JUGGR7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "JUGGR14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "JUGGR15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "JUGGR16",
+			"volume": 80
+		}
+	}
+}

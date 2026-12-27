@@ -1,0 +1,47 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "COMMANDO",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "COMMANDO",
+	"shadow": "S_COMMAN",
+	"data": "D_COMMAN",
+	"flics_animation": "F_COMMAN",
+	"portrait": "P_COMMAN",
+	"icon": "I_COMMAN",
+	"armory_portrait": "A_COMMAN",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x38df",
+	"plural_name": "0x6b15",
+	"description": "0xcc81",
+	"sound_effects": {
+		"drive": {
+			"resource_id": "INFIL5",
+			"volume": 20
+		},
+		"fire": {
+			"resource_id": "INFIL14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "INFIL15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "INFIL16",
+			"volume": 80
+		}
+	}
+}

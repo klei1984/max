@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0007",
+	"title": "Abbauverteilung",
+	"description": "Ziel: Erhöhen Sie die Treibstoffreserven, ohne die Produktion zu unterbrechen.\n\nIhr Komplex betreibt derzeit 2 Fahrzeugfabriken und ein Bergwerk. Dies bedeutet, daß Sie zur Zeit 3 \nEinheiten Energie pro Runde benötigen. Daher betreiben Sie auch 3 Energie-Generatoren. Jeder Generator \nbenötigt 2 Einheiten Treibstoff pro Runde, um 1 Energieeinheit zu produzieren, also verbrauchen Sie \ninsgesamt 6 Treibstoff pro Runde.\n\nKlicken Sie nun zweimal auf Ihr Bergwerk, dann klicken Sie auf \"Verteil\", um die Verteilungs-Leiste zu \nöffnen. Hier können Sie sehen, daß Ihr aktueller Treibstoffabbau gerade den Bedarf deckt, so daß Sie \nnichts lagern können. Reduzieren sie Ihren Rohstoffabbau um 2, wodurch Sie Ihre Treibstoffproduktion \num dieselbe Menge erhöhen können. Sie sollten in der nächsten Runde gewinnen.\n\n\n"
+}

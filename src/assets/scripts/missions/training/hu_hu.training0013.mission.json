@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0013",
+	"title": "Javítás",
+	"description": "Cél: Állítsd helyre minden sérült harckocsi teljes épségét.\n\nFigyeld meg a komplexumod déli végén álló három harckocsit. Mindhárom megsérült, amit alacsonyabb életerejük jelez. Ha minden egységed életerejét látni szeretnéd, nyomd meg a bal oldali panelen az „Életerő” gombot. A sárga életerősáv 50%-os vagy nagyobb sérülést jelez, a vörös 75%-osat vagy nagyobbat.\n\nA javítóegységek a terepen is tudnak javítani. Vidd két javítóegységed egyikét a harckocsik mellé, kattints rá kétszer, és válaszd a „Javítás” parancsot. Ezután kattints a szomszédos, javításra szoruló egységekre. A javítás nyersanyagba kerül, amelynek mennyisége a sérülés súlyosságától függ.\n\nA harckocsik javításra depóba is bevihetők.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0020",
+	"title": "Attaque alien",
+	"description": "Objectif: Défendre la colonie contre l'attaque alien et obtenir un taux éco-sphère de 100.\n\nPlanète: Sanctuaire\nClan: La Main d'Ayer\n\nNotes: Vous avez colonisé Sanctuaire en suivant toutes les règles mais votre sponsor a décidé qu'il pouvait mieux l'exploiter en employant des robots qu'en encaissant vos loyers. Il a recruté l'un des seuls rescapés des Commandants M.A.X. mercenaires de la Concorde, pour utiliser de l'équipement Concorde et vous l'arracher. Si vous pouvez toutes les défendre contre l'attaque de l'unité alien, la Concorde réprimandera ses membres et vous garantira que ceci ne se produira pas deux fois.\n\nVous disposez de 3 Eco-Sphères, de 3 halls d'Entraînement, et de 3 laboratoires R & D, mais seulement d'une habitation. Si vous réussissez à défendre et à faire fonctionner les 3 éco-sphères, cela signifie que vous rattraperez et surpasserez votre adversaire par le taux éco-sphère. Mais vous aurez certainement besoin d'infiltrateurs pour traiter avec les aliens qui combattent les unités avoisinantes dans votre complexe. Pouvez-vous vous permettre de fermer les éco-sphères et d'entraîner les infiltrateurs?\n\n"
+}

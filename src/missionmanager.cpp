@@ -26,7 +26,7 @@
 
 std::unique_ptr<MissionRegistry> MissionManager::m_missionregistry;
 
-MissionManager::MissionManager() : m_language(ResourceManager_GetSystemLocale()) {
+MissionManager::MissionManager() {
     if (!m_missionregistry) {
         m_missionregistry = std::make_unique<MissionRegistry>(ResourceManager_FilePathGamePref);
     }
@@ -39,7 +39,6 @@ void MissionManager::SetupMission() {
 
     if (m_mission) {
         MaxRegistryHandler::Init();
-        m_mission->SetLanguage(m_language);
         m_gameruleshandler = std::make_unique<GameRulesHandler>();
         m_winlosshandler = std::make_unique<WinLossHandler>();
 
@@ -69,9 +68,23 @@ bool MissionManager::LoadMission(const MissionCategory category, const uint32_t 
     return result;
 }
 
-/* The current mission is a copy, so a game never writes into the registry's entries. */
+/* The current mission is a copy, so a game never writes into the registry's entries. A save holds no texts, a mission
+ * that came from a file gets them from its registry entry.
+ */
 bool MissionManager::LoadMission(std::shared_ptr<Mission> mission) {
     m_mission = mission ? std::make_shared<Mission>(*mission) : nullptr;
+
+    if (m_mission) {
+        const auto& missions = GetMissions(m_mission->GetCategory());
+        bool is_done{m_mission->HasTexts()};
+
+        for (size_t i = 0; i < missions.size() && !is_done; ++i) {
+            if (missions[i]->GetId() == m_mission->GetId()) {
+                m_mission->CopyTexts(*missions[i]);
+                is_done = true;
+            }
+        }
+    }
 
     SetupMission();
 
@@ -135,19 +148,3 @@ int32_t MissionManager::GetMissionIndex(const std::shared_ptr<Mission> mission) 
 }
 
 void MissionManager::HandleMissionStateChanges() { MaxRegistryHandler::Update(); }
-
-void MissionManager::SetLanguage(const std::string& language) {
-    m_language = language;
-
-    if (m_mission) {
-        m_mission->SetLanguage(m_language);
-    }
-
-    for (uint32_t i = MISSION_CATEGORY_CUSTOM; i < MISSION_CATEGORY_COUNT; ++i) {
-        const auto& missions = GetMissions(static_cast<MissionCategory>(i));
-
-        for (auto it = missions.begin(); it != missions.end(); ++it) {
-            it->get()->SetLanguage(m_language);
-        }
-    }
-}

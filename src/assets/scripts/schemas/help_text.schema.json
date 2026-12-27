@@ -1,0 +1,43 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Help Texts",
+	"description": "The text of every help area in one language",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"tag",
+		"help"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"tag": {
+			"type": "string",
+			"description": "ICU locale ID of the language in lower case",
+			"pattern": "^[a-z]{2,3}(_[a-z]{4})?(_([a-z]{2}|[0-9]{3}))?$"
+		},
+		"help": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": {
+					"type": "string"
+				}
+			}
+		}
+	},
+	"additionalProperties": false
+}

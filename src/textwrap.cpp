@@ -51,7 +51,6 @@ struct TextWrapLayout {
     bool space;
 };
 
-static icu::Locale TextWrap_GetLocale(const std::string& language);
 static TextWrapSegment TextWrap_MakeSegment(const std::string& text, int32_t start, int32_t end, bool is_hard);
 static std::vector<TextWrapSegment> TextWrap_GetSegments(const std::string& text, const std::string& language);
 static std::vector<int32_t> TextWrap_GetGraphemes(const std::string& text, int32_t start, int32_t end);
@@ -59,19 +58,6 @@ static int32_t TextWrap_GetWidth(const std::string& text, int32_t start, int32_t
 static int32_t TextWrap_FindCut(const std::string& text, int32_t start, int32_t end, const TextWrapLayout& layout);
 static void TextWrap_Place(TextWrapLayout& layout, const std::string& text, int32_t start, int32_t end, bool hyphen);
 static void TextWrap_PlaceWord(TextWrapLayout& layout, const std::string& text, int32_t start, int32_t end);
-
-/* The ICU locale of a language tag, the root locale if the tag is not valid.
- */
-icu::Locale TextWrap_GetLocale(const std::string& language) {
-    UErrorCode status{U_ZERO_ERROR};
-    icu::Locale result = icu::Locale::forLanguageTag(language, status);
-
-    if (U_FAILURE(status)) {
-        result = icu::Locale::getRoot();
-    }
-
-    return result;
-}
 
 /* The piece of text from start to a break opportunity at end. Its content stops before the spaces and the line end
  * that come before the break.
@@ -116,7 +102,7 @@ std::vector<TextWrapSegment> TextWrap_GetSegments(const std::string& text, const
     UErrorCode status{U_ZERO_ERROR};
     icu::LocalUTextPointer utext(utext_openUTF8(nullptr, text.data(), length, &status));
     std::unique_ptr<icu::BreakIterator> iterator(
-        icu::BreakIterator::createLineInstance(TextWrap_GetLocale(language), status));
+        icu::BreakIterator::createLineInstance(icu::Locale(language.c_str()), status));
     std::vector<TextWrapSegment> result;
     int32_t start{0};
 

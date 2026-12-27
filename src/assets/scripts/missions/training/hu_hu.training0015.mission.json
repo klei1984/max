@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0015",
+	"title": "Kutatás",
+	"description": "Cél: Növeld a páncél értékét 10%-kal.\n\nKattintással válassz ki egy kutatóközpontot. Figyeld meg, hogy az ugyanazt a témát kutató központok számának növelésével vagy csökkentésével a kutatási idő is ennek megfelelően változik.\n\n"
+}

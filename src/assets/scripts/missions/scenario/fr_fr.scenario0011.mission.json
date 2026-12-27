@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0011",
+	"title": "Le Dernier Fossé",
+	"description": "Objectif: Avoir un taux d'éco-sphère de 60\n\nPlanète: Tête de Marteau\nClan: La Main d'Ayer\n\nNotes: Vous avez un taux d'éco-sphère plus élevé mais vous êtes confronté à des nombres très supérieurs. Les tanks Musashi sont vicieux et ils déboulent pour vous assassiner. Si vous pouvez les arrêter dans la destruction de vos éco-sphères, vous remporterez la victoire. Une utilisation créative du transport aérien pourrait vous y aider.\n\n"
+}

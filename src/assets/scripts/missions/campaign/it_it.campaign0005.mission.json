@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "campaign0005",
+	"title": "La Spiaggia del Massacro",
+	"description": "Obiettivo: Ottenere il controllo dell'intero pianeta.\n\nPianeta: Splatter\nClan: Sentiero Scarlatto\n \nNote: Pur disponendo delle materie prime per le nuove armi, non abbiamo impianti industriali in grado di utilizzarli. Dobbiamo catturare quindi alcuni impianti della Concordia.\n\nSplatter è controllato direttamente da un membro della Concordia. Ci sono molti impianti disseminati tra la popolazione umana. I membri del Clan dei Sette Cavalieri sono stati messi a capo delle difese di questo pianeta. Tu sbarchi su un'isoletta fuori mano e devi costituire la tua forza d'attacco prima di venire individuato.\n \nIl controspionaggio dice che gli alieni non hanno impianti di veicoli. I Sette Cavalieri dispongono di un costruttore e di un ingegnere.\n\n"
+}

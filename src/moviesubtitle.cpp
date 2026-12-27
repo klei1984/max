@@ -24,18 +24,17 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
-#include <fstream>
-#include <nlohmann/json-schema.hpp>
 #include <nlohmann/json.hpp>
+#include <stdexcept>
 
 #include "gnw.h"
 #include "grbuf.h"
+#include "language.hpp"
 #include "settings.hpp"
 #include "text.h"
 #include "textwrap.hpp"
 
 using json = nlohmann::json;
-using validator = nlohmann::json_schema::json_validator;
 
 static constexpr float SUBTITLE_VERTICAL_POSITION = 0.90f;
 static constexpr int32_t SUBTITLE_BOTTOM_PADDING = 16;
@@ -51,115 +50,58 @@ static constexpr uint32_t SUBTITLE_RGBA_TEXT = 0xFFFFFFFF;         // White text
 static constexpr uint32_t SUBTITLE_RGBA_OUTLINE = 0xFF000000;      // Black outline, fully opaque
 static constexpr uint32_t SUBTITLE_RGBA_TRANSPARENT = 0x00000000;  // Transparent
 
-MovieSubtitle::MovieSubtitle(const std::string& language) : m_language(language) {}
+MovieSubtitle::MovieSubtitle() {}
 
 MovieSubtitle::~MovieSubtitle() { ClearCache(); }
 
-std::string MovieSubtitle::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEE); }
-
 bool MovieSubtitle::LoadFromResource(ResourceID resource_id) {
-    if (resource_id == INVALID_ID) {
-        return false;
-    }
+    m_captions.clear();
 
-    char* filename = reinterpret_cast<char*>(ResourceManager_ReadResource(resource_id));
-
-    if (!filename) {
-        SDL_Log("MovieSubtitle: Failed to read filename from resource %d.", resource_id);
-        return false;
-    }
-
-    auto filepath = (ResourceManager_FilePathGameBase / filename).lexically_normal();
-
-    delete[] filename;
-
-    std::ifstream fs(filepath);
-
-    if (!fs) {
-        SDL_Log("MovieSubtitle: Failed to open file: %s.", filepath.string().c_str());
-        return false;
-    }
-
-    std::string json_content((std::istreambuf_iterator<char>(fs)), std::istreambuf_iterator<char>());
-
-    return ParseJson(json_content, LoadSchema());
-}
-
-bool MovieSubtitle::ParseJson(const std::string& json_content, const std::string& schema_content) {
     try {
-        json j = json::parse(json_content);
+        const json movie = json::parse(ResourceManager_ReadEncodedResource(resource_id));
+        const json& tracks = movie.at("tracks");
+        const std::string place = "subtitle/" + movie.at("id").get<std::string>() + "/captions/";
+        const Language* const language = ResourceManager_GetLanguages().FindLanguage(place + "0");
 
-        if (!schema_content.empty()) {
-            try {
-                json jschema = json::parse(schema_content);
-                validator schema_validator;
-
-                schema_validator.set_root_schema(jschema);
-                schema_validator.validate(j);
-
-            } catch (const std::exception& e) {
-                SDL_Log("MovieSubtitle: Schema validation failed: %s.", e.what());
-
-                return false;
-            }
+        if (!language) {
+            throw std::runtime_error("no language has captions");
         }
 
-        if (!j.contains("subtitle") || !j["subtitle"].is_object()) {
-            SDL_Log("MovieSubtitle: JSON missing 'subtitle' object.");
+        const std::string track = Language_GetSubtag(language->GetTag());
+        size_t index{0};
 
-            return false;
-        }
+        m_language = language->GetTag();
 
-        const auto& subtitle_obj = j["subtitle"];
-
-        std::string selected_language;
-
-        if (subtitle_obj.contains(m_language)) {
-            selected_language = m_language;
-
-        } else if (subtitle_obj.contains("en-US")) {
-            selected_language = "en-US";
-
-        } else {
-            SDL_Log("MovieSubtitle: No subtitle languages available.");
-
-            return false;
-        }
-
-        m_captions.clear();
-
-        for (const auto& entry : subtitle_obj[selected_language]) {
+        for (const json& cue : tracks.at(tracks.contains(track) ? track : "en")) {
+            const std::string* const text = language->FindText(place + std::to_string(index));
             CaptionEntry caption;
 
-            caption.start_frame = entry["start"].get<int32_t>();
-            caption.end_frame = entry["end"].get<int32_t>();
-            caption.caption = entry["caption"].get<std::string>();
+            caption.start_frame = cue.at("start").get<int32_t>();
+            caption.end_frame = cue.at("end").get<int32_t>();
+            caption.caption = text ? *text : std::string();
 
             if (caption.start_frame >= caption.end_frame) {
-                SDL_Log("MovieSubtitle: Skipping entry with start >= end: '%s' (start=%d, end=%d).",
-                        caption.caption.substr(0, 40).c_str(), caption.start_frame, caption.end_frame);
-                continue;
+                SDL_Log("MovieSubtitle: Skipping cue %d with start >= end (start=%d, end=%d).",
+                        static_cast<int32_t>(index), caption.start_frame, caption.end_frame);
+
+            } else {
+                m_captions.push_back(std::move(caption));
             }
 
-            m_captions.push_back(std::move(caption));
+            ++index;
         }
 
         std::sort(m_captions.begin(), m_captions.end(),
                   [](const CaptionEntry& a, const CaptionEntry& b) { return a.start_frame < b.start_frame; });
 
-        m_loaded = !m_captions.empty();
-        m_current_index = -1;
-
-        return m_loaded;
-
-    } catch (const json::parse_error& e) {
-        SDL_Log("MovieSubtitle: JSON parse error: %s.", e.what());
-        return false;
-
     } catch (const std::exception& e) {
-        SDL_Log("MovieSubtitle: Error parsing subtitles: %s.", e.what());
-        return false;
+        SDL_Log("MovieSubtitle: Error loading subtitles: %s.", e.what());
     }
+
+    m_loaded = !m_captions.empty();
+    m_current_index = -1;
+
+    return m_loaded;
 }
 
 const std::string* MovieSubtitle::GetSubtitleForFrame(int32_t frame) const {

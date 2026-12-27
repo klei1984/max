@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "ru_ru",
+	"id": "multi0012",
+	"title": "Сценарий 12",
+	"description": "Задача: к 50-му туру набрать больше всех очков.\n\nПланета: Песчаная Коса\n\nВсе команды играют за клан Семь Рыцарей.\n\n"
+}

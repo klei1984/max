@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0007",
+	"title": "Répartition Minière",
+	"description": "Objectif: Augmenter les réserves de carburant sans arrêter la production.\n\nVotre complexe possède actuellement 2 usines de véhicules et une exploitation minière en fonctionnement. Ceci signifie que votre demande d'énergie est de 3 unités par tour. Par conséquent vous avez trois générateurs d'énergie en marche. Chaque générateur a besoin de deux unités de carburant pour produire une énergie si bien que votre besoin total de carburant par tour est de 6.\n\nMaintenant, cliquez deux fois sur votre station minière puis sur le bouton \"Répartition\" pour faire apparaître le panneau de répartition. Vous pouvez alors remarquer que votre extraction de carburant actuelle égalise votre consommation, et donc que rien ne va en réserve. Réduisez de moitié votre Minerai ce qui vous permettra d'augmenter votre production de carburant de la même quantité. Vous devriez gagner au tour suivant.\n\n\n"
+}

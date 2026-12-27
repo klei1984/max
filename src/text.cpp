@@ -27,6 +27,7 @@
 #include <map>
 #include <set>
 
+#include "language.hpp"
 #include "point.hpp"
 #include "resource_manager.hpp"
 #include "sound_manager.hpp"
@@ -491,8 +492,8 @@ SmartString* Text_SplitText(const char* text, int32_t max_row_count, int32_t wid
     *row_count = 0;
 
     if (max_row_count > 0 && text) {
-        const std::vector<std::string> rows =
-            TextWrap_SplitText(text, ResourceManager_GetSystemLocale(), max_row_count, width, Text_GetGlyphWidth);
+        const std::vector<std::string> rows = TextWrap_SplitText(text, ResourceManager_GetLanguages().GetLanguage(),
+                                                                 max_row_count, width, Text_GetGlyphWidth);
 
         string_array = new (std::nothrow) SmartString[rows.size()];
 

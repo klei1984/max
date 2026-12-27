@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0004",
+	"title": "Flugzeuge der Hölle",
+	"description": "Ziel: Nach 35 Runden das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Sandbank\nClan: Crimson Weg\n\nAnmerkungen: Sie haben keine Produktion, aber Goldpunkte für Upgrades. Der Gegner, die Auserwählten, \nist dafür berüchtigt, eine gewaltige Luftarmee zu besitzen.\n\n"
+}

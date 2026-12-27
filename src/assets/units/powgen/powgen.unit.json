@@ -1,0 +1,52 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "POWGEN",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "POWGEN",
+	"shadow": "S_POWGEN",
+	"data": "D_SMLBLD",
+	"flics_animation": "F_POWGEN",
+	"portrait": "P_POWGEN",
+	"icon": "I_POWGEN",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xbbf4",
+	"plural_name": "0x7084",
+	"description": "0x7ed6",
+	"tutorial_description": "0xfbcd",
+	"sound_effects": {
+		"building": {
+			"resource_id": "POWGN10",
+			"volume": 40
+		},
+		"hit": {
+			"resource_id": "POWGN15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "POWGN16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "POWGN17",
+			"volume": 40
+		},
+		"power_consumption_end": {
+			"resource_id": "POWGN18",
+			"volume": 40
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0006",
+	"title": "Bloqué au Milieu",
+	"description": "Objectif: Le premier combattant qui obtient un taux d'éco-sphère de 50 gagne.\n\nPlanète: Croix de fer\nClan: Les Axes\n\nNotes: Vous disposez d'une force importante dépourvue d'éléments éclaireurs et d'ouvrages défensifs. Vous avez un ensemble complet d'usines mais elles ont été débranchées de l'énergie. Vous n'avez pas d'engin du génie et un seul constructeur. Vous avez par ailleurs plusieurs éco-sphères réparties sur un vaste continent. Deux adversaires avec des armements très modernes ont été largués en des points opposés de la carte du monde. Chacun semble vouloir conquérir votre section de la planète. Vous êtes au milieu. Vous devez retenir les envahisseurs jusqu'à ce que votre constructeur réussisse à faire fonctionner une centrale d'énergie et que vous puissiez fabriquer des renforts.\n\n\n"
+}

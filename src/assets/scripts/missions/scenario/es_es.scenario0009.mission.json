@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0009",
+	"title": "Una bala",
+	"description": "Objetivo: Llevar la ventaja en puntos sin pasar del turno 20\n\nPlaneta: Impacto total\n\nClan: Musashi\n\nNotas: Axis Inc. tiene una fortaleza rodeada de agua. Los dos contendientes tienen una ecosfera, pero los Siete Caballeros la construyeron hace más tiempo, por lo que tiene mayor calificación. Con los escasos recursos disponibles deberás encontrar la manera de destruir la ecosfera enemiga y así conseguir el objetivo.\n\nPistas: Observa que el lanzamisiles móvil tiene un solo misil y no hay manera de recargar las unidades.  Observa también que tu único tanque es un modelo extremadamente potente con estupendas mejoras.  Cerciórate de que tu plan aprovecha cada disparo disponible de una manera inteligente. No malgastes munición en objetivos secundarios.\n\n"
+}

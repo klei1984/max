@@ -34,7 +34,7 @@ static int32_t TextWrapTest_GlyphWidth(const uint32_t glyph) {
 
 static TextWrapTestRows TextWrapTest_Split(const char* const text, const int32_t width,
                                            const int32_t max_row_count = 10) {
-    return TextWrap_SplitText(text, "en-US", max_row_count, width, &TextWrapTest_GlyphWidth);
+    return TextWrap_SplitText(text, "en_us", max_row_count, width, &TextWrapTest_GlyphWidth);
 }
 
 /* True if the row is valid UTF-8 and does not start with a combining mark. */
@@ -123,19 +123,19 @@ TEST(TextWrapTest, SplitsInTwoNearTheMiddle) {
     std::string first_row;
     std::string second_row;
 
-    EXPECT_TRUE(TextWrap_SplitInTwo("one two three four", "en-US", &TextWrapTest_GlyphWidth, first_row, second_row));
+    EXPECT_TRUE(TextWrap_SplitInTwo("one two three four", "en_us", &TextWrapTest_GlyphWidth, first_row, second_row));
     EXPECT_EQ(first_row, "one two");
     EXPECT_EQ(second_row, "three four");
 
-    EXPECT_TRUE(TextWrap_SplitInTwo("anti-aircraft ", "en-US", &TextWrapTest_GlyphWidth, first_row, second_row));
+    EXPECT_TRUE(TextWrap_SplitInTwo("anti-aircraft ", "en_us", &TextWrapTest_GlyphWidth, first_row, second_row));
     EXPECT_EQ(first_row, "anti-");
     EXPECT_EQ(second_row, "aircraft");
 
     EXPECT_TRUE(
-        TextWrap_SplitInTwo("Подводная лодка уничтожена", "ru-RU", &TextWrapTest_GlyphWidth, first_row, second_row));
+        TextWrap_SplitInTwo("Подводная лодка уничтожена", "ru_ru", &TextWrapTest_GlyphWidth, first_row, second_row));
     EXPECT_EQ(first_row, "Подводная лодка");
     EXPECT_EQ(second_row, "уничтожена");
 
-    EXPECT_FALSE(TextWrap_SplitInTwo("nothing", "en-US", &TextWrapTest_GlyphWidth, first_row, second_row));
-    EXPECT_FALSE(TextWrap_SplitInTwo("nothing \n", "en-US", &TextWrapTest_GlyphWidth, first_row, second_row));
+    EXPECT_FALSE(TextWrap_SplitInTwo("nothing", "en_us", &TextWrapTest_GlyphWidth, first_row, second_row));
+    EXPECT_FALSE(TextWrap_SplitInTwo("nothing \n", "en_us", &TextWrapTest_GlyphWidth, first_row, second_row));
 }

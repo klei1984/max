@@ -1,0 +1,36 @@
+{
+	"$schema": "../../schemas/clan.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "Clan A",
+	"logo": {
+		"copyright": "(c) 1996 Interplay Productions",
+		"license": "All rights reserved",
+		"resource": {
+			"id": "CLN1LOGO"
+		}
+	},
+	"advantages": {
+		"credits": 0,
+		"attributes": {
+			"AWAC": {
+				"Scan range": 2
+			},
+			"FIGHTER": {
+				"Attack range": 1,
+				"Turns to build": -1
+			},
+			"AIRTRANS": {
+				"Movement points": 4
+			},
+			"BOMBER": {
+				"Attack rating": 4,
+				"Turns to build": -1
+			},
+			"AIRPLT": {
+				"Turns to build": -5
+			}
+		}
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "WTRPLTFM",
+	"flags": [
+		"GROUND_COVER",
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE"
+	],
+	"sprite": "WTRPLTFM",
+	"shadow": "S_WTRPLT",
+	"data": "D_DEFALT",
+	"flics_animation": "F_WTRPLT",
+	"portrait": "P_WATER",
+	"icon": "I_WATER",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x9a30",
+	"plural_name": "0xcbf4",
+	"description": "0x75fb",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "WPLAT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "WPLAT16",
+			"volume": 80
+		}
+	}
+}

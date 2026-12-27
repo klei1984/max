@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "ru_ru",
+	"id": "multi0009",
+	"title": "Сценарий 9",
+	"description": "Задача: к 150-му туру набрать больше всех очков.\n\nПланета: Горячая Точка\n\nКрасная команда: Рука Айера\nЗеленая команда: Фон Гриффин\nСиняя команда: Избранные\nСерая команда: Рука Айера\n\n"
+}

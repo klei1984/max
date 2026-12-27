@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0014",
+	"title": "Lőszerfeltöltés",
+	"description": "Cél: Töltsd fel lőszerrel minden olyan harckocsidat, amelynek nincs meg a teljes lőszerkészlete.\n\nFigyeld meg, hogy a 3-as, a 6-os és a 7-es harckocsid lőszerkészlete nem teljes. Megkeresésükhöz kattints a bal oldali panelen a „Nevek” kijelzésre: ez minden egység nevével együtt az azonosítószámát is megjeleníti.\n\nA harckocsikat a depóban vagy az ellátó teherautóval töltheted fel. Rakd be a harckocsikat a depóba. Válaszd ki a depót, és kattints az „Aktiválás” gombra. Ekkor megjelenik a depó belseje. Ebben a menüben a harckocsikat egyenként is feltöltheted, vagy rákattinthatsz az „Összes tölt.” gombra. Ezután az „Összes aktiv.” gombbal ismét a terepre kerülnek.\n\nAz ellátó teherautó minden szomszédos egységet feltölt, amíg nyersanyagrakománya tart. Jegyezd meg, hogy egy egység lőszerrel való feltöltése a depóban és az ellátó teherautóval is egy egység nyersanyagba kerül.\n\n"
+}

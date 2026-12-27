@@ -23,12 +23,12 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
-#include "rpk_encoding.hpp"
-#include "rpk_frame.hpp"
 #include "rpk_test_files.hpp"
+#include "rpk_unpack.hpp"
 
 static constexpr char PackMeta[] = R"({
     "original": [{ "id": 0, "names": ["COMMTWR", "ILOGO"] }],
@@ -36,9 +36,10 @@ static constexpr char PackMeta[] = R"({
         { "name": "ILOGO", "file": "ILOGO" },
         { "name": "FONT_1", "file": "FONT1.ttf", "generated": true },
         { "name": "SC_L0001", "lua": "scripts/rules.lua" },
-        { "name": "SC_CUST1", "json": "scripts/custom.json" },
-        { "name": "INTROSUB", "text": "maxint.json" },
-        { "name": "PACKED", "packed": "PACKED.BIN", "generated": true }
+        { "name": "SC_CUST1", "json": "missions/custom.mission.json" },
+        { "name": "INTROSUB", "json": "subtitles/intro/intro.subtitle.json" },
+        { "name": "SC_UNITS", "objects": "units" },
+        { "name": "SC_TEXT", "texts": ["language", "units", "missions", "subtitles"] }
     ],
     "script_fields": ["winloss_conditions"]
 })";
@@ -53,28 +54,8 @@ static const Rpk::ResEntry* FindEntry(const Rpk::PackResult& result, const std::
     return nullptr;
 }
 
-static std::string Decoded(const Rpk::ResEntry& entry) {
-    std::vector<uint8_t> data = entry.data;
-
-    Rpk::Decode(data.data(), data.size());
-
-    return ToText(data);
-}
-
-/* Decodes and unpacks a packed entry, empty on failure. */
 static std::string Unpacked(const Rpk::ResEntry& entry) {
-    std::vector<uint8_t> frame = entry.data;
-    std::string result;
-
-    Rpk::Decode(frame.data(), frame.size());
-
-    std::vector<uint8_t> content(Rpk::GetFrameContentSize(frame.data(), frame.size()));
-
-    if (!content.empty() && Rpk::UnpackFrame(frame.data(), frame.size(), content.data(), content.size())) {
-        result = ToText(content);
-    }
-
-    return result;
+    return ToText(Rpk::UnpackEncoded(entry.data.data(), entry.data.size()));
 }
 
 /* Text that compresses well and spans several frame blocks. */
@@ -93,51 +74,75 @@ protected:
     void SetUp() override {
         std::string error;
 
+        WriteAssets(dir);
         dir.Write("assets/ILOGO", std::string("\x00\x01\x02", 3));
         dir.Write("assets/scripts/rules.lua", "return 1\n");
-        dir.Write("assets/scripts/custom.json",
-                  "{\n  \"b\": 1,\n  \"a\": [1, 2],\n  \"winloss_conditions\": \"SC_L0001\"\n}\n");
         dir.Write("generated/FONT1.ttf", "font");
-        dir.Write("generated/PACKED.BIN", PackedContent());
         dir.Write("assets/resources.json", PackMeta);
 
         ASSERT_TRUE(Rpk::LoadMeta(dir.Path() / "assets" / "resources.json", meta, error)) << error;
     }
 
+    /* The error of building the patches, empty on success. */
+    std::string Build() {
+        std::string error;
+
+        return Rpk::BuildPatches(meta, dir.Path() / "generated", result, error) ? "" : error;
+    }
+
+    bool DependsOn(const std::string& name) const {
+        const auto& paths = result.dependencies;
+
+        return std::count(paths.begin(), paths.end(), (dir.Path() / name).lexically_normal()) == 1;
+    }
+
     TempDir dir;
     Rpk::Meta meta;
+    Rpk::PackResult result;
 };
 
 TEST_F(RpkPackFiles, PacksEveryKind) {
-    Rpk::PackResult result;
-    std::string error;
-
-    ASSERT_TRUE(Rpk::BuildPatches(meta, dir.Path() / "generated", result, error)) << error;
-    ASSERT_EQ(result.entries.size(), 6u);
+    ASSERT_EQ(Build(), "");
+    ASSERT_EQ(result.entries.size(), 7u);
     EXPECT_EQ(FindEntry(result, "COMMTWR"), nullptr);
 
     EXPECT_EQ(ToText(FindEntry(result, "ILOGO")->data), std::string("\x00\x01\x02", 3));
     EXPECT_EQ(ToText(FindEntry(result, "FONT_1")->data), "font");
-    EXPECT_EQ(ToText(FindEntry(result, "INTROSUB")->data), std::string("maxint.json\0", 12));
-    EXPECT_EQ(Decoded(*FindEntry(result, "SC_CUST1")), R"({"b":1,"a":[1,2],"winloss_conditions":"SC_L0001"})");
-    EXPECT_EQ(Decoded(*FindEntry(result, "SC_L0001")).rfind("\x1bLua", 0), 0u);
-    EXPECT_LT(FindEntry(result, "PACKED")->data.size(), PackedContent().size());
-    EXPECT_EQ(Unpacked(*FindEntry(result, "PACKED")), PackedContent());
+    EXPECT_EQ(Unpacked(*FindEntry(result, "SC_L0001")).rfind("\x1bLua", 0), 0u);
+    EXPECT_EQ(
+        Unpacked(*FindEntry(result, "SC_CUST1")),
+        R"({"$schema":"../schemas/mission.schema.json","id":"custom","intro":{},"winloss_conditions":"SC_L0001"})");
+    EXPECT_EQ(Unpacked(*FindEntry(result, "SC_UNITS")), R"({"TANK":{"speed":4}})");
 }
 
-TEST_F(RpkPackFiles, ListsEveryInputFile) {
-    Rpk::PackResult result;
-    std::string error;
+TEST_F(RpkPackFiles, PacksTheTextsByLanguage) {
+    ASSERT_EQ(Build(), "");
 
-    ASSERT_TRUE(Rpk::BuildPatches(meta, dir.Path() / "generated", result, error)) << error;
-    ASSERT_EQ(result.dependencies.size(), 5u);
-    EXPECT_EQ(result.dependencies[0], (dir.Path() / "assets" / "ILOGO").lexically_normal());
-    EXPECT_EQ(result.dependencies[1], (dir.Path() / "generated" / "FONT1.ttf").lexically_normal());
-    EXPECT_EQ(result.dependencies[4], (dir.Path() / "generated" / "PACKED.BIN").lexically_normal());
+    const std::vector<uint8_t>& texts = FindEntry(result, "SC_TEXT")->data;
+
+    EXPECT_EQ(Rpk::ReadPartTable(texts).size(), 3u);
+    EXPECT_EQ(ToText(Rpk::UnpackPart(texts, "index")),
+              R"([{"tag":"en_us","name":"English","complete":true},)"
+              R"({"tag":"hu_hu","name":"Magyar","fallback":"en_us","complete":false}])");
+    EXPECT_EQ(ToText(Rpk::UnpackPart(texts, "en_us")),
+              R"({"language":{"messages":{"1a2b":"One","3c4d":"Two"}},)"
+              R"("mission":{"custom":{"title":"Custom","intro":"Welcome"}},)"
+              R"("subtitle":{"intro":{"captions":["One","Two"]}},"unit":{"TANK":{"gender":"neuter"}}})");
+    EXPECT_EQ(result.missing_texts.size(), 3u);
+}
+
+TEST_F(RpkPackFiles, ListsEveryInput) {
+    ASSERT_EQ(Build(), "");
+
+    for (const char* const name :
+         {"assets/ILOGO", "generated/FONT1.ttf", "assets/scripts/rules.lua", "assets/missions/custom.mission.json",
+          "assets/missions/en_us.custom.mission.json", "assets/schemas/mission_text.schema.json", "assets/units",
+          "assets/units/tank", "assets/missions"}) {
+        EXPECT_TRUE(DependsOn(name)) << name;
+    }
 }
 
 TEST_F(RpkPackFiles, ReportsMissingFiles) {
-    Rpk::PackResult result;
     std::string error;
 
     EXPECT_FALSE(Rpk::BuildPatches(meta, dir.Path() / "elsewhere", result, error));
@@ -145,29 +150,37 @@ TEST_F(RpkPackFiles, ReportsMissingFiles) {
 }
 
 TEST_F(RpkPackFiles, ReportsLuaErrors) {
-    Rpk::PackResult result;
-    std::string error;
-
     dir.Write("assets/scripts/rules.lua", "return = 1\n");
 
-    EXPECT_FALSE(Rpk::BuildPatches(meta, dir.Path() / "generated", result, error));
-    EXPECT_NE(error.find("rules.lua:1:"), std::string::npos) << error;
+    EXPECT_NE(Build().find("rules.lua:1:"), std::string::npos);
 }
 
-TEST_F(RpkPackFiles, MinifyChecksScriptFields) {
-    std::string output;
+TEST_F(RpkPackFiles, ReportsObjectsThatNoPatchPacks) {
+    dir.Write("assets/missions/demo.mission.json",
+              R"({"$schema": "../schemas/mission.schema.json", "id": "demo", "winloss_conditions": "SC_L0001"})");
+    dir.Write("assets/missions/en_us.demo.mission.json",
+              R"({"$schema": "../schemas/mission_text.schema.json", "tag": "en_us", "id": "demo", "title": "Demo"})");
+
+    EXPECT_NE(Build().find("demo.mission.json: no patch packs the file"), std::string::npos);
+}
+
+TEST_F(RpkPackFiles, ScriptFieldsNameLuaPatches) {
     std::string error;
 
-    EXPECT_TRUE(Rpk::MinifyJson(R"({"list": [{"winloss_conditions": "SC_L0001"}]})", meta, output, error)) << error;
-    EXPECT_EQ(output, R"({"list":[{"winloss_conditions":"SC_L0001"}]})");
+    EXPECT_TRUE(
+        Rpk::CheckScriptFields(Rpk::Json::parse(R"({"list": [{"winloss_conditions": "SC_L0001"}]})"), meta, error))
+        << error;
+    EXPECT_TRUE(Rpk::CheckScriptFields(Rpk::Json::parse(R"({"winloss_conditions": {"nested": 1}})"), meta, error))
+        << error;
 
-    EXPECT_FALSE(Rpk::MinifyJson(R"({"list": [{"winloss_conditions": "SC_CUST1"}]})", meta, output, error));
+    EXPECT_FALSE(
+        Rpk::CheckScriptFields(Rpk::Json::parse(R"({"list": [{"winloss_conditions": "SC_CUST1"}]})"), meta, error));
     EXPECT_NE(error.find("SC_CUST1"), std::string::npos);
 
-    EXPECT_FALSE(Rpk::MinifyJson(R"({"winloss_conditions": "return true"})", meta, output, error));
-    EXPECT_FALSE(Rpk::MinifyJson("{", meta, output, error));
-
-    EXPECT_TRUE(Rpk::MinifyJson(R"({"winloss_conditions": {"nested": 1}})", meta, output, error)) << error;
+    dir.Write("assets/missions/custom.mission.json",
+              R"({"$schema": "../schemas/mission.schema.json", "id": "custom", "intro": {},
+                  "winloss_conditions": "return true"})");
+    EXPECT_NE(Build().find("custom.mission.json: 'winloss_conditions'"), std::string::npos);
 }
 
 TEST(RpkPack, DamagedFramesFail) {
@@ -209,17 +222,6 @@ TEST(RpkPack, EmptyFilesHaveNoPackedForm) {
 
     EXPECT_FALSE(Rpk::PackFrame({}, frame, error));
     EXPECT_FALSE(error.empty());
-}
-
-TEST(RpkPack, MinifyKeepsUnicodeAndNumbers) {
-    Rpk::Meta meta;
-    std::string output;
-    std::string error;
-
-    ASSERT_TRUE(
-        Rpk::MinifyJson("{ \"text\": \"\xc3\xa9\\u00e9\", \"real\": 0.5, \"big\": 12345678901 }", meta, output, error))
-        << error;
-    EXPECT_EQ(output, "{\"text\":\"\xc3\xa9\xc3\xa9\",\"real\":0.5,\"big\":12345678901}");
 }
 
 TEST(RpkPack, DepfileEscapesSpecialCharacters) {

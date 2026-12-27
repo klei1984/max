@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0010",
+	"title": "Győzelmi pontok",
+	"description": "Cél: Szerezz egy pontot\n\nAz ökoszféra minden körben 1 pontot termel, amíg üzemel. Körönként 1 egység energia és egy munkacsapat kell hozzá. Az energiát mostanra már ismered. Munkacsapatokhoz lakóegységek építésével jutsz. Minden új lakóegység további telepesek érkezésével jár, így 3 újabb munkacsapat áll rendelkezésre ökoszférák, kiképzőcsarnokok vagy kutatóközpontok működtetésére.\n\nMivel kezdetben sem lakóegységed, sem ökoszférád nincs, mindkét építőjárművedet azonnal munkába kell állítanod: építs egy lakóegységet és egy ökoszférát. A mérnökjárműveiddel építs még egy generátort és szükség szerint összekötőket. Amint az ökoszféra elkészült, add ki neki az „Indítás” parancsot. Az építkezés alatt védd meg komplexumodat az ellenséges támadásoktól.\n\n"
+}

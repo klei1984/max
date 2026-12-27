@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0003",
+	"title": "La lunga scorciatoia",
+	"description": "La lunga scorciatoia \n \nIl gioco termina in 20 turni. Verrà dichiarata vincitrice la parte col maggior punteggio al termine di 20 turni. La squadra rossa controllata dal computer ha 2 ecosfere oltre a numerosi impianti di veicoli in funzione. Il giocatore umano dispone di una sola ecosfera funzionante e non ha capacità di produzione.\n\nIl gioco deve essere vinto con le forze disponibili. La squadra verde dispone di quattro raffinerie e di un significativo credito in oro per aggiornamenti istantanei. L'unico modo per vincere ai punti al termine del 20  turno sembra essere quello di distruggere le 2 ecosfere nemiche. Ma alla luce delle formidabili difese della squadra verde ci si chiede \"come fare?\"\n\n"
+}

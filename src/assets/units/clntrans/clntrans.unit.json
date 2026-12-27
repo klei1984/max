@@ -1,0 +1,65 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "CLNTRANS",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "CLNTRANS",
+	"shadow": "S_CLNTRA",
+	"data": "D_MOBILE",
+	"flics_animation": "F_CLNTRA",
+	"portrait": "P_COLNST",
+	"icon": "I_COLNST",
+	"armory_portrait": "A_COLNST",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_LAND",
+	"singular_name": "0x66e9",
+	"plural_name": "0x93e1",
+	"description": "0xa28a",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "APC1",
+			"volume": 20
+		},
+		"water_idle": {
+			"resource_id": "APC2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "APC5",
+			"volume": 60
+		},
+		"water_drive": {
+			"resource_id": "APC6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "APC7",
+			"volume": 60
+		},
+		"water_stop": {
+			"resource_id": "APC8",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "APC15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "APC16",
+			"volume": 80
+		}
+	}
+}

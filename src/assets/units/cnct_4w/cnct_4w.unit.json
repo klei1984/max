@@ -1,0 +1,30 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "CNCT_4W",
+	"flags": [
+		"CONNECTOR_UNIT",
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE"
+	],
+	"sprite": "CNCT_4W",
+	"shadow": "S_CNCT4W",
+	"data": "D_SMLBLD",
+	"flics_animation": "F_CNCT4W",
+	"portrait": "P_CONNEC",
+	"icon": "I_CONNEC",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x8f0d",
+	"plural_name": "0xc3d2",
+	"description": "0xc971",
+	"tutorial_description": "0x9736"
+}

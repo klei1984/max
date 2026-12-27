@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0003",
+	"title": "Die lange Abkürzung",
+	"description": "Ziel: In 20 Runden gewinnen\n\nPlanet: Hammerkopf\nClan: Ayers Hand\n\nAnmerkungen: Spiel endet nach 20 Runden. Die Seite mit dem höchsten Ökosphärenergebnis nach 20 \nRunden gewinnt. Das grüne, vom Computer kontrollierte Team betreibt zwei Ökosphären sowie eine \nAnzahl von Fahrzeugfabriken. Die menschliche Seite betreibt nur eine Ökosphäre und keine \nProduktionseinrichtung.\nSie müssen mit der bereits vorhandenen Armee gewinnen. Das rote Team besitzt vier Raffinerien und hat \neine beachtliche Menge Goldpunkte für sofortige Upgrades zur Verfügung. Der einzige Weg, um nach 20 \nRunden zu führen, ist, die feindlichen Ökosphären zu zerstören. Die Frage in Anbetracht der perfekten \nVerteidigung des grünen Teams ist allerdings, wie?\n\n"
+}

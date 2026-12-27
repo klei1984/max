@@ -1,0 +1,13 @@
+{
+	"$schema": "../../schemas/mission.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "campaign0003",
+	"category": "Campaign",
+	"mission": "SAVE3.CAM",
+	"hash": [
+		"c5fb0253b5116b0b5dc7ab5edc197ff798b6cfc355b961c4ea98864fabc569ad"
+	],
+	"winloss_conditions": "SC_WC003"
+}

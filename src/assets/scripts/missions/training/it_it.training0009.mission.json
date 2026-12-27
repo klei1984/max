@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0009",
+	"title": "Aggiorna i tuoi carri armati",
+	"description": "Obiettivo: Disporre di almeno un carro armato modello II. \n \nNote: Il tuo complesso dispone ora di due nuove strutture che non avevi visto in precedenza. Il caveau \ndell'oro è costruito dagli ingegneri e serve per immagazzinare l'oro grezzo ricevuto dalle tue miniere \naurifere. La raffineria è costruita dal costruttore. Raffina 5 unità d'oro a turno, incrementando \neffettivamente di quella quantità il tuo credito per i nuovi aggiornamenti. Clicca due volte sulla raffineria e \nvedrai comparire due bottoni. Clicca su \"Aggiorna\" per richiamare lo schermo degli acquisti di \naggiornamenti. In questo momento il tuo credito dovrebbe essere 0. Termina il turno e controlla di nuovo. \nOra dovresti vedere un credito di 5 unità oro. Seleziona Carro armato nella finestra delle unità. Controlla \nquali attributi è possibile aggiornare per 5 crediti o meno, come indicano le due freccette poste accanto ad \nogni attributo. Scegline uno e premi \"Fatto\". Ora puoi aspettare che venga costruito un nuovo carro armato \n(assicurati che il tuo impianto di Veicoli Pesanti sia in attività), o costruisci un deposito in cui potrai \napplicare gli aggiornamenti ai carri armati di cui sono già disponibili.\n\n"
+}

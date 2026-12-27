@@ -1,0 +1,217 @@
+{
+	"$schema": "../../scripts/schemas/subtitle.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "maxint",
+	"tracks": {
+		"en": [
+			{
+				"start": 144,
+				"end": 245
+			},
+			{
+				"start": 249,
+				"end": 322
+			},
+			{
+				"start": 328,
+				"end": 406
+			},
+			{
+				"start": 410,
+				"end": 475
+			},
+			{
+				"start": 488,
+				"end": 558
+			},
+			{
+				"start": 559,
+				"end": 599
+			},
+			{
+				"start": 710,
+				"end": 791
+			},
+			{
+				"start": 793,
+				"end": 868
+			},
+			{
+				"start": 869,
+				"end": 913
+			},
+			{
+				"start": 1003,
+				"end": 1078
+			},
+			{
+				"start": 1079,
+				"end": 1168
+			},
+			{
+				"start": 1170,
+				"end": 1249
+			},
+			{
+				"start": 1255,
+				"end": 1294
+			},
+			{
+				"start": 1552,
+				"end": 1627
+			},
+			{
+				"start": 1628,
+				"end": 1702
+			},
+			{
+				"start": 2313,
+				"end": 2397
+			},
+			{
+				"start": 2398,
+				"end": 2473
+			},
+			{
+				"start": 2474,
+				"end": 2524
+			},
+			{
+				"start": 3076,
+				"end": 3108
+			},
+			{
+				"start": 3109,
+				"end": 3205
+			},
+			{
+				"start": 3677,
+				"end": 3753
+			},
+			{
+				"start": 3754,
+				"end": 3855
+			},
+			{
+				"start": 3856,
+				"end": 3957
+			},
+			{
+				"start": 4203,
+				"end": 4280
+			},
+			{
+				"start": 4281,
+				"end": 4340
+			}
+		],
+		"de": [
+			{
+				"start": 144,
+				"end": 245
+			},
+			{
+				"start": 249,
+				"end": 322
+			},
+			{
+				"start": 328,
+				"end": 406
+			},
+			{
+				"start": 410,
+				"end": 475
+			},
+			{
+				"start": 488,
+				"end": 558
+			},
+			{
+				"start": 559,
+				"end": 599
+			},
+			{
+				"start": 710,
+				"end": 791
+			},
+			{
+				"start": 793,
+				"end": 868
+			},
+			{
+				"start": 869,
+				"end": 913
+			},
+			{
+				"start": 1003,
+				"end": 1078
+			},
+			{
+				"start": 1079,
+				"end": 1168
+			},
+			{
+				"start": 1170,
+				"end": 1249
+			},
+			{
+				"start": 1255,
+				"end": 1294
+			},
+			{
+				"start": 1552,
+				"end": 1627
+			},
+			{
+				"start": 1628,
+				"end": 1702
+			},
+			{
+				"start": 2313,
+				"end": 2397
+			},
+			{
+				"start": 2398,
+				"end": 2473
+			},
+			{
+				"start": 2474,
+				"end": 2524
+			},
+			{
+				"start": 3076,
+				"end": 3108
+			},
+			{
+				"start": 3109,
+				"end": 3205
+			},
+			{
+				"start": 3677,
+				"end": 3753
+			},
+			{
+				"start": 3754,
+				"end": 3855
+			},
+			{
+				"start": 3856,
+				"end": 3918
+			},
+			{
+				"start": 3919,
+				"end": 3957
+			},
+			{
+				"start": 4203,
+				"end": 4280
+			},
+			{
+				"start": 4281,
+				"end": 4340
+			}
+		]
+	}
+}

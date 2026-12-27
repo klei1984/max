@@ -1,0 +1,37 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "BLOCK",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE",
+		"STANDALONE"
+	],
+	"sprite": "BLOCK",
+	"shadow": "S_BLOCK",
+	"data": "D_SMLBLD",
+	"flics_animation": "F_BLOCK",
+	"portrait": "P_BLOCK",
+	"icon": "I_BLOCK",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x65a8",
+	"plural_name": "0x703f",
+	"description": "0xc75e",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "BLOCK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "BLOCK16",
+			"volume": 80
+		}
+	}
+}

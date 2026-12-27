@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0004",
+	"title": "Szenario #4",
+	"description": "Ziel: Nach 50 Runden die meisten Punkte erzielen\n\nPlanet:  Islandia\n\nAlle Teams spielen als Crimson Path Clan\n\n"
+}

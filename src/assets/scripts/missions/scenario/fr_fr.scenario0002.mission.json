@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0002",
+	"title": "Bel Abandon",
+	"description": "Objectif: Soyez le premier à posséder un taux d'éco-sphère égal à 20\n\nPlanète: Plaques de Glaces\nClan: Les Elus\n\nNotes: Le Joueur combat pour le Clan des Elus. Ses usines d'unités aéronautiques produiront des appareils considérablement améliorés. Mais le challenge de cette mission est de survivre assez longtemps pour les fabriquer. Il démarre avec seulement quatre éclaireurs, les seules unités de combat disponibles au départ. Le monde est un continent unique qui lui laisse sans défense devant les attaques des unités au sol puissantes telles que les tanks.\n\nConseils: La solution peut être cachée dans le nom de la mission!\n\n"
+}

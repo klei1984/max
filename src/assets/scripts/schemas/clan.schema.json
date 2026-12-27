@@ -1,0 +1,117 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Clan",
+	"description": "One clan and its advantages",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"id",
+		"logo",
+		"advantages"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"id": {
+			"type": "string"
+		},
+		"logo": {
+			"type": "object",
+			"required": [
+				"resource"
+			],
+			"properties": {
+				"copyright": {
+					"type": "string"
+				},
+				"license": {
+					"type": "string"
+				},
+				"resource": {
+					"type": "object",
+					"properties": {
+						"id": {
+							"type": "string"
+						},
+						"file": {
+							"type": "string"
+						}
+					},
+					"anyOf": [
+						{
+							"required": [
+								"id"
+							]
+						},
+						{
+							"required": [
+								"file"
+							]
+						}
+					]
+				}
+			}
+		},
+		"advantages": {
+			"type": "object",
+			"required": [
+				"credits",
+				"attributes"
+			],
+			"properties": {
+				"credits": {
+					"type": "integer"
+				},
+				"attributes": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string",
+						"pattern": "^[A-Z0-9_]+$"
+					},
+					"additionalProperties": {
+						"type": "object",
+						"propertyNames": {
+							"enum": [
+								"Turns to build",
+								"Hit points",
+								"Armor rating",
+								"Attack rating",
+								"Move and fire",
+								"Movement points",
+								"Attack range",
+								"Shots per turn",
+								"Scan range",
+								"Storage capacity",
+								"Ammunition",
+								"Blast radius",
+								"Experience"
+							]
+						},
+						"additionalProperties": {
+							"type": "integer"
+						}
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"loadout_rules": {
+			"type": "string",
+			"pattern": "^[A-Z0-9_]{1,8}$"
+		}
+	},
+	"additionalProperties": false
+}

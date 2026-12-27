@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0010",
+	"title": "Punti Vittoria",
+	"description": "Obiettivo: Guadagna uno o più punti \n \nUn'Ecosfera genererà 1 punto per ogni turno in cui opera. Essa necessita di 1 unità di energia, e di una squadra di lavoro. Ormai dovresti sapere tutto sull'energia. Le Squadre si creano costruendo Habitat. Ogni nuovo habitat provoca l'arrivo di nuovi coloni, e si rendono disponibili 3 nuove squadre per il funzionamento di Ecosfere, Sale d'addestramento e/o Laboratori di ricerca. Poiché cominci senza un solo habitat né un'ecosfera, dovrai mettere immediatamente al lavoro i tuoi costruttori per costruire un habitat e un'ecosfera. Utilizza i tuoi ingegneri per costruire un altro generatore d'energia e i connettori che servono. \"Avvia\" l'Ecosfera non appena costruita. Durante la costruzione difendi il tuo complesso dagli attacchi del nemico.\n\n"
+}

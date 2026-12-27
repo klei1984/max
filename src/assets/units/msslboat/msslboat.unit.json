@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "MSSLBOAT",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "MSSLBOAT",
+	"shadow": "S_MSSLBO",
+	"data": "D_FIRING",
+	"flics_animation": "F_MSSLBO",
+	"portrait": "P_MSLCR",
+	"icon": "I_MSLCR",
+	"armory_portrait": "A_MSLCR",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xee2f",
+	"plural_name": "0x76ab",
+	"description": "0xac8d",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "MSLCR2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "MSLCR6",
+			"volume": 40
+		},
+		"stop": {
+			"resource_id": "MSLCR8",
+			"volume": 40
+		},
+		"fire": {
+			"resource_id": "MSLCR14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "MSLCR15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "MSLCR16",
+			"volume": 80
+		}
+	}
+}

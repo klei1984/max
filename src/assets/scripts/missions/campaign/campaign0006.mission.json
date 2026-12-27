@@ -1,0 +1,12 @@
+{
+	"$schema": "../../schemas/mission.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "campaign0006",
+	"category": "Campaign",
+	"mission": "SAVE6.CAM",
+	"hash": [
+		"3c5d41a8ced0b0a9561560a235038ed6d5534e13e90ad510299b04f37b78ca1c"
+	]
+}

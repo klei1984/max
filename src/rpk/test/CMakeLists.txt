@@ -25,13 +25,17 @@ add_subdirectory("${RPK_GTEST_SOURCE_DIR}" googletest EXCLUDE_FROM_ALL)
 
 add_executable(rpk_tests
 	rpk_encoding_test.cpp
+	rpk_extract_test.cpp
 	rpk_icudata_test.cpp
+	rpk_json_test.cpp
 	rpk_lua_test.cpp
 	rpk_meta_test.cpp
 	rpk_pack_test.cpp
 	rpk_res_test.cpp
 	rpk_table_test.cpp
 	rpk_test_files.cpp
+	rpk_texts_test.cpp
+	rpk_unpack_test.cpp
 )
 
 target_compile_options(rpk_tests PRIVATE -Wall -Wextra)

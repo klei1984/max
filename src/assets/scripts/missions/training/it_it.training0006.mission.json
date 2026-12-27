@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0006",
+	"title": "Trasferimento Materiali",
+	"description": "Obiettivo: L'ingegnere deve costruire una torretta con cannone alla fine del turno. \n \nNote: Il tuo unico ingegnere dispone di soli 4 unità di materie prime. Il magazzino materiali è troppo \nlontano per poterlo raggiungere in un solo turno e riapprovvigionarsi direttamente da esso per avviare la \ncostruzione al primo turno. Fortunatamente M.A.X. permette il trasferimento di materiale attraverso ogni \nparte del complesso, fintanto che esistono le connessioni. In altre parole, il tuo ingegnere può rifornirsi \nsemplicemente accostandosi alla struttura più vicina collegata con le scorte di materiali. Porta il tuo \ningegnere nei pressi del più vicino connettore. Quindi scegli l'unità magazzino o la stazione mineraria. \nClicca di nuovo per visualizzare i comandi e seleziona \"Trasferisci\" (\"Trasfer.\"). Poi clicca sull'ingegnere\nper designare l'altro partecipante. Regola i valori finché entrambi i partecipanti all'operazione di \ntrasferimento non avranno raggiunto i livelli desiderati. Nota che questo meccanismo ti permette di operare \nil trasferimento nei due sensi. \n\n"
+}

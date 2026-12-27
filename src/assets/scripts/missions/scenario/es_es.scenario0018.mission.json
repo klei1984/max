@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0018",
+	"title": "Clandestino",
+	"description": "Objetivo: Destruir el centro de investigación enemigo\n\nPlaneta: Veo, veo\n\nClan: Von Griffin\n\nNotas: Una asociación renegada relacionada con la Concordia está poniendo en funcionamiento una instalación de investigación avanzada en esta isla. Han contratado elementos del clan de los Siete Caballeros para defenderla. Destrúyela totalmente.\n\n"
+}

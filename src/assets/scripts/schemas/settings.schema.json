@@ -376,12 +376,10 @@
 							"minimum": 1
 						},
 						"language": {
-							"type": "string",
-							"pattern": "^[a-z]{2}-[A-Z]{2}$"
+							"type": "string"
 						},
 						"voiceover": {
-							"type": "string",
-							"pattern": "^[a-z]{2}-[A-Z]{2}$"
+							"type": "string"
 						},
 						"game_data": {
 							"type": "string"

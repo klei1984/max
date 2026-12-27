@@ -1,0 +1,69 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "AIRTRANS",
+	"flags": [
+		"MOBILE_AIR_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "AIRTRANS",
+	"shadow": "S_AIRTRA",
+	"data": "D_MOBILE",
+	"flics_animation": "F_AIRTRA",
+	"portrait": "P_AIRTRN",
+	"icon": "I_AIRTRN",
+	"armory_portrait": "A_AIRTRN",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST",
+		"SURFACE_TYPE_AIR"
+	],
+	"cargo_type": "CARGO_TYPE_LAND",
+	"singular_name": "0x4195",
+	"plural_name": "0x883c",
+	"description": "0x60d7",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "ATRANS1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "ATRANS5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "ATRANS7",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "ATRANS15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "ATRANS16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "ATRANS17",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "ATRANS18",
+			"volume": 60
+		},
+		"land": {
+			"resource_id": "ATRANS19",
+			"volume": 30
+		},
+		"take": {
+			"resource_id": "ATRANS20",
+			"volume": 30
+		}
+	}
+}

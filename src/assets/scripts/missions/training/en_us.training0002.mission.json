@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "training0002",
+	"title": "Factory & Structures",
+	"description": "Objective: Construct a Light Vehicle Plant and a Gun Turret.\n\nUse the constructor to build the Light Vehicle Plant and the engineer to build the Gun Turret.\n\n"
+}

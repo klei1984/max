@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0004",
+	"title": "Planes from Hell",
+	"description": "Objective: to have the highest eco-sphere rating in 35 turns\n\nPlanet: Sandspit\nClan: Crimson Path\n\nNotes: You have no production but you do have gold credit for upgrades. Your opponent, The Chosen colony is known to have an awesome air force.\n\n"
+}

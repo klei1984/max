@@ -1,0 +1,12 @@
+{
+	"$schema": "../../schemas/mission.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "multi0004",
+	"category": "Multiplayer Scenario",
+	"mission": "SAVE4.MPS",
+	"hash": [
+		"d4c0610ceb8370f2d16d8d1c412a6b5efa98f3b8f7f7527b60c97fd74d0ed09f"
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0005",
+	"title": "Suchen & Zerstören",
+	"description": "Ziel: Vernichten Sie den Feind.\n\nBenutzen Sie Ihre Späher, um den feindlichen Komplex zu finden, dann zerstören Sie das feindliche \nBergwerk.\n\n\n"
+}

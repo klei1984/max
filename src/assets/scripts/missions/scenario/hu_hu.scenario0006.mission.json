@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0006",
+	"title": "Két tűz között",
+	"description": "Cél: Az a harcoló fél győz, amelyik elsőként ér el 50-es ökoszféra-értéket.\n\nBolygó: Vaskereszt\nKlán: Tengelyhatalmak\n\nMegjegyzés: Nagy haderőd van, de nincsenek felderítő egységeid és védműveid. Megvan minden fajta gyárad, de el vannak vágva az energiától. Mérnökjárműved nincs, építőjárműved egy van. Van több ökoszférád is, szétszórva egy nagy kontinensen. Két, alaposan továbbfejlesztett fegyverzetű ellenfél szállt le a térkép két átellenes oldalán. Nyilván mindkettő a bolygó rád eső részét akarja. Te középen vagy. Fel kell tartanod a betolakodókat, amíg az építőjárműved üzembe nem helyez egy erőművet, és erősítést nem tudsz gyártani.\n\n"
+}

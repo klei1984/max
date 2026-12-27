@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "campaign0005",
+	"title": "Todesküste",
+	"description": "Ziel: Kontrolle über den gesamten Planeten innerhalb 150 Runden zu gewinnen.\n\nPlanet: Splittersünde\nClan: Crimson Weg\n\nAnmerkungen: Obwohl wir die Rohstoffe für die neuen Waffen haben, sind unsere eigenen Fabriken nicht \nin der Lage, sie zu nutzen. Wir müssen einige Einrichtungen der Concord einnehmen.\nSplittersünde wird direkt von einem Concord-Mitglied kontrolliert. Es hat viele Einrichtungen unter der \nmenschlichen Bevölkerung. Die Clan-Mitglieder der Sieben Ritter wurden mit der Verteidigung des \nPlaneten beauftragt. Sie landen auf einer abseits gelegenen Insel. Sie müssen sich selbst aufbauen, bevor \nSie entdeckt werden.\n\nDer Geheimdienst berichtet, daß die Aliens keine Fahrzeugfabriken haben. Die Sieben Ritter haben einen \nKonstrukteur und ein Pionierfahrzeug.\n\n"
+}

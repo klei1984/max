@@ -37,7 +37,7 @@ static constexpr char TableMeta[] = R"({
     "patches": [
         { "name": "SC_CUST1", "json": "custom.json" },
         { "name": "SC_D0001", "json": "demo.json" },
-        { "name": "INTROSUB", "text": "maxint.json" }
+        { "name": "INTROSUB", "json": "maxint.subtitle.json" }
     ],
     "ranges": { "SC_MIS": ["SC_CUST1", "SC_D0001"] }
 })";

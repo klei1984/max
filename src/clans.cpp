@@ -23,23 +23,14 @@
 
 #include <SDL3/SDL.h>
 
-#include <algorithm>
-#include <fstream>
-#include <nlohmann/json-schema.hpp>
 #include <nlohmann/json.hpp>
-#include <sstream>
 #include <stdexcept>
 
+#include "language.hpp"
 #include "resource_manager.hpp"
 #include "scripter.hpp"
 
 using json = nlohmann::json;
-using validator = nlohmann::json_schema::json_validator;
-
-static inline std::string Clans_GetText(const ClanTextBlock& text, const std::string& language) {
-    auto it = text.find(language);
-    return (it != text.end()) ? it->second : text.at("en-US");
-}
 
 void from_json(const json& j, ClanScriptBlock& m) {
     std::string error;
@@ -141,18 +132,6 @@ void from_json(const json& j, UnitTradedoffs& m) {
 }
 
 void from_json(const json& j, ClanObject& m) {
-    j.at("name").get_to(m.name);
-
-    if (m.name.find("en-US") == m.name.end()) {
-        throw std::runtime_error("No default language in text block");
-    }
-
-    j.at("description").get_to(m.description);
-
-    if (m.description.find("en-US") == m.description.end()) {
-        throw std::runtime_error("No default language in text block");
-    }
-
     j.at("logo").get_to(m.logo);
 
     if (m.logo.resource.file.empty()) {
@@ -162,10 +141,6 @@ void from_json(const json& j, ClanObject& m) {
 
     } else {
         throw std::runtime_error("Not supported yet.");
-    }
-
-    if (m.name.find("en-US") == m.name.end() || m.description.find("en-US") == m.description.end()) {
-        throw std::runtime_error("No default language in text block");
     }
 
     if (j.contains("loadout_rules")) {
@@ -190,9 +165,7 @@ void from_json(const json& j, ClanObject& m) {
     }
 }
 
-Clans::Clans()
-    : m_language(ResourceManager_GetSystemLocale()),
-      m_clans(std::make_unique<std::unordered_map<std::string, ClanObject>>()) {}
+Clans::Clans() : m_clans(std::make_unique<std::unordered_map<std::string, ClanObject>>()) {}
 
 Clans::~Clans() {}
 
@@ -223,23 +196,15 @@ Clans::KeyIterator Clans::KeyRange::begin() const { return KeyIterator(m_map->be
 
 Clans::KeyIterator Clans::KeyRange::end() const { return KeyIterator(m_map->end()); }
 
-[[nodiscard]] std::string Clans::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEC); }
-
 [[nodiscard]] bool Clans::LoadScript(const std::string& script) {
     bool result{false};
 
     m_clans->clear();
 
     try {
-        validator validator;
-        json jschema = json::parse(LoadSchema());
-        json jscript = json::parse(script);
+        const json jscript = json::parse(script);
 
-        validator.set_root_schema(jschema);
-        validator.validate(jscript);
-
-        const auto& clans_object = jscript["clans"];
-        for (const auto& [clan_id, clan_data] : clans_object.items()) {
+        for (const auto& [clan_id, clan_data] : jscript.items()) {
             (*m_clans)[clan_id] = clan_data.get<ClanObject>();
         }
 
@@ -255,26 +220,11 @@ Clans::KeyIterator Clans::KeyRange::end() const { return KeyIterator(m_map->end(
     return result;
 }
 
-[[nodiscard]] bool Clans::LoadFile(const std::string& path) {
-    std::ifstream fs(path.c_str());
-    bool result{false};
-
-    if (fs) {
-        std::string contents((std::istreambuf_iterator<char>(fs)), std::istreambuf_iterator<char>());
-
-        result = LoadScript(contents);
-    }
-
-    return result;
-}
-
 [[nodiscard]] bool Clans::LoadResource() {
     const std::string contents = ResourceManager_ReadEncodedResource(SC_CLANS);
 
     return !contents.empty() && LoadScript(contents);
 }
-
-void Clans::SetLanguage(const std::string& language) { m_language = language; }
 
 [[nodiscard]] bool Clans::HasLoadoutRules(const std::string& clan_id) const {
     if (m_clans) {
@@ -310,25 +260,11 @@ void Clans::SetLanguage(const std::string& language) { m_language = language; }
 }
 
 [[nodiscard]] std::string Clans::GetName(const std::string& clan_id) const {
-    if (m_clans) {
-        auto it = m_clans->find(clan_id);
-        if (it != m_clans->end()) {
-            return Clans_GetText(it->second.name, m_language);
-        }
-    }
-
-    return std::string();
+    return ResourceManager_GetLanguages().GetText("clan/" + clan_id + "/name");
 }
 
 [[nodiscard]] std::string Clans::GetDescription(const std::string& clan_id) const {
-    if (m_clans) {
-        auto it = m_clans->find(clan_id);
-        if (it != m_clans->end()) {
-            return Clans_GetText(it->second.description, m_language);
-        }
-    }
-
-    return std::string();
+    return ResourceManager_GetLanguages().GetText("clan/" + clan_id + "/description");
 }
 
 [[nodiscard]] int32_t Clans::GetUnitTradeoff(const std::string& clan_id, const ResourceID resource_id,

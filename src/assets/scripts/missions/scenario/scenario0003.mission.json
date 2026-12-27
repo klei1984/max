@@ -1,0 +1,12 @@
+{
+	"$schema": "../../schemas/mission.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "scenario0003",
+	"category": "Single Player Scenario",
+	"mission": "SAVE3.SCE",
+	"hash": [
+		"89d813b5fbe05dbb0c2c4e625de70a962460047389b322f7d64e85a85d606506"
+	]
+}

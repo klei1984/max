@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0003",
+	"title": "Energía y construcción",
+	"description": "Objetivo: Construir un generador para la fábrica de vehículos ligeros y hacer tres exploradores. Construir una fábrica de vehículos pesados.\n\nConstruya un generador con el ingeniero y conéctalo. Usa la fábrica de vehículos ligeros para construir tres exploradores, y el constructor para hacer una fábrica de vehículos pesados.\n\n"
+}

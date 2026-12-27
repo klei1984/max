@@ -1,0 +1,26 @@
+{
+	"$schema": "../../schemas/clan.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "Clan H",
+	"logo": {
+		"copyright": "(c) 1996 Interplay Productions",
+		"license": "All rights reserved",
+		"resource": {
+			"id": "CLN8LOGO"
+		}
+	},
+	"advantages": {
+		"credits": 0,
+		"attributes": {
+			"LANDPLT": {
+				"Turns to build": -4
+			},
+			"LIGHTPLT": {
+				"Turns to build": -2
+			}
+		}
+	},
+	"loadout_rules": "SC_LOADH"
+}

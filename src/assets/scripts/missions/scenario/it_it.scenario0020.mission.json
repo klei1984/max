@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0020",
+	"title": "Attacco Alieno",
+	"description": "Obiettivo: Difendere la colonia contro l'attacco alieno e ottenere un eco-punteggio di 100. \n\nPianeta: Santuario \nClan: Mano di Ayer \n \nNote: Hai colonizzato Santuario seguendo tutte le regole, ma il tuo sostenitore ha deciso che lui potrà \nsfruttarlo meglio coi robot invece di affittarlo a te. Così ha ingaggiato un Comandante M.A.X. mercenario \ndella Concordia perché si serva dei mezzi della Concordia per strappartelo. Se riuscirai a difenderle tutte \ncontro l'attacco delle unità aliene, la Concordia rimprovererà il suo uomo e ti garantirà che la situazione \nnon si ripeta in futuro.Tu disponi di 3 Ecosfere, 3 Sale d'Addestramento e di 3 Laboratori di ricerca e \nsviluppo, ma solo di un Habitat. Se riuscirai a difendere e a gestire le 3 ecosfere dovresti riuscire a \nraggiungere e superare l'eco-punteggio del tuo avversario. Ma è quasi certo che ti serviranno degli \ninfiltratori per affrontare le unità da combattimenti aliene che si stanno concentrando sul tuo complesso. \nPuoi permetterti di chiudere le ecosfere per addestrare gli infiltratori?\n\n"
+}

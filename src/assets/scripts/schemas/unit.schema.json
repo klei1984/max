@@ -1,0 +1,180 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Unit",
+	"description": "One unit type",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"id",
+		"flags",
+		"sprite",
+		"shadow",
+		"data",
+		"flics_animation",
+		"portrait",
+		"icon",
+		"armory_portrait",
+		"land_type",
+		"cargo_type"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"id": {
+			"type": "string",
+			"pattern": "^[A-Z0-9_]+$"
+		},
+		"flags": {
+			"type": "array",
+			"items": {
+				"enum": [
+					"GROUND_COVER",
+					"EXPLODING",
+					"ANIMATED",
+					"CONNECTOR_UNIT",
+					"BUILDING",
+					"MISSILE_UNIT",
+					"MOBILE_AIR_UNIT",
+					"MOBILE_SEA_UNIT",
+					"MOBILE_LAND_UNIT",
+					"STATIONARY",
+					"UPGRADABLE",
+					"HOVERING",
+					"HAS_FIRING_SPRITE",
+					"FIRES_MISSILES",
+					"CONSTRUCTOR_UNIT",
+					"ELECTRONIC_UNIT",
+					"SELECTABLE",
+					"STANDALONE",
+					"REQUIRES_SLAB",
+					"TURRET_SPRITE",
+					"SENTRY_UNIT",
+					"SPINNING_TURRET",
+					"REGENERATING_UNIT"
+				]
+			},
+			"uniqueItems": true
+		},
+		"sprite": {
+			"type": "string"
+		},
+		"shadow": {
+			"type": "string"
+		},
+		"data": {
+			"type": "string"
+		},
+		"flics_animation": {
+			"type": "string"
+		},
+		"portrait": {
+			"type": "string"
+		},
+		"icon": {
+			"type": "string"
+		},
+		"armory_portrait": {
+			"type": "string"
+		},
+		"land_type": {
+			"type": "array",
+			"items": {
+				"enum": [
+					"SURFACE_TYPE_NONE",
+					"SURFACE_TYPE_LAND",
+					"SURFACE_TYPE_WATER",
+					"SURFACE_TYPE_COAST",
+					"SURFACE_TYPE_AIR",
+					"SURFACE_TYPE_ALL"
+				]
+			},
+			"uniqueItems": true
+		},
+		"cargo_type": {
+			"enum": [
+				"CARGO_TYPE_NONE",
+				"CARGO_TYPE_RAW",
+				"CARGO_TYPE_FUEL",
+				"CARGO_TYPE_GOLD",
+				"CARGO_TYPE_LAND",
+				"CARGO_TYPE_SEA",
+				"CARGO_TYPE_AIR"
+			]
+		},
+		"singular_name": {
+			"type": "string",
+			"pattern": "^0x[0-9a-f]{4}$",
+			"description": "Key of the message with the name"
+		},
+		"plural_name": {
+			"type": "string",
+			"pattern": "^0x[0-9a-f]{4}$"
+		},
+		"description": {
+			"type": "string",
+			"pattern": "^0x[0-9a-f]{4}$"
+		},
+		"tutorial_description": {
+			"type": "string",
+			"pattern": "^0x[0-9a-f]{4}$"
+		},
+		"sound_effects": {
+			"type": "object",
+			"description": "The sounds that differ from the default ones",
+			"propertyNames": {
+				"enum": [
+					"idle",
+					"water_idle",
+					"drive",
+					"water_drive",
+					"stop",
+					"water_stop",
+					"transform",
+					"building",
+					"shrink",
+					"expand",
+					"turret",
+					"fire",
+					"hit",
+					"expload",
+					"power_consumption_start",
+					"power_consumption_end",
+					"land",
+					"take"
+				]
+			},
+			"additionalProperties": {
+				"type": "object",
+				"required": [
+					"resource_id",
+					"volume"
+				],
+				"properties": {
+					"resource_id": {
+						"type": "string"
+					},
+					"volume": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 100
+					}
+				},
+				"additionalProperties": false
+			}
+		}
+	},
+	"additionalProperties": false
+}

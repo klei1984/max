@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "campaign0003",
+	"title": "Elemento Fondamentale",
+	"description": "Obiettivo: Catturare intatti tutti e cinque degli autocarri carichi di materiali.\n\nPianeta: Tre Anelli\nClan: I sacri Otto\n\nNote: I risultati delle ricerche indicano che sono stati trovati certi minerali; da quanto ne sappiamo questi possono essere estratti solo sui Tre Anelli. L'estrazione di minerali dalla miniera della Mano di Ayer presente nella zona è solo un'attività collaterale del clan.\n\nTu devi catturare tutti e cinque degli autocarri che trasportano i  materiali. Non è tollerabile neanche la distruzione di un autocarro. Abbiamo bisogno di tutti e cinque carichi intatti.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0014",
+	"title": "Their Finest Hour",
+	"description": "Objective: Have the highest Eco-sphere rating after 30 turns\n\nPlanet: Middle Sea\nClan: The Chosen\n\nNotes: You have an impressive air force. But so does the Crimson Path. Furthermore, the enemy also has a navy and it is coming your way. Most of your complex is placed close to the shore and this makes it vulnerable to naval bombardment. You must somehow stop the Path before they get your assets within their range.\n\n"
+}

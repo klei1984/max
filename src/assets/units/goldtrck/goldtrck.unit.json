@@ -1,0 +1,54 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "GOLDTRCK",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "GOLDTRCK",
+	"shadow": "S_GOLDTR",
+	"data": "D_MOBILE",
+	"flics_animation": "F_GOLDTR",
+	"portrait": "P_GOLDTR",
+	"icon": "I_GOLDTR",
+	"armory_portrait": "A_GOLDTR",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_GOLD",
+	"singular_name": "0xe4c1",
+	"plural_name": "0x23bb",
+	"description": "0x65cf",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "GTRUK1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "GTRUK5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "GTRUK7",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "GTRUK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "GTRUK16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "GTRUK17",
+			"volume": 60
+		}
+	}
+}

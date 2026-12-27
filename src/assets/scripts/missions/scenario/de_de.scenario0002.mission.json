@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0002",
+	"title": "Im Stich gelassen",
+	"description": "Ziel: Der Erste sein, der 20 Ökosphäre-Punkte erhält\n\nPlanet: Lange Eisschollen\nClan: Die Auserwählten\n\nSpieler kämpft für den Clan Auserwählten. \nSeine Lufteinheitenfabriken werden signifikant verbesserte Einheiten produzieren, aber die \nHerausforderung dieser Mission ist es, lange genug zu überleben, um sie zu produzieren. Er hat nur 4 \nSpäher, die einzigen Kampfeinheiten zu Beginn. Die Welt ist ein einzelner Kontinent, der Sie sehr \nverletzbar gegenüber frühen Angriffen von starken Bodeneinheiten, wie Panzer macht.\n\nHinweis: Die Lösung könnte mit dem Missionsnamen zusammen hängen!\n\n"
+}

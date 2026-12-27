@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0010",
+	"title": "Siegpunkte",
+	"description": "Ziel: Einen Punkt.\n\nEine Ökosphäre produziert 1 Punkt pro Runde, die sie läuft. Sie benötigt 1 Energieeinheit pro Runde und \nein Arbeitsteam. Sie sollten nun über Energie Bescheid wissen. Teams entstehen durch das Bauen von \nBehausungen. Jede neue Behausung zieht neue Kolonisten an, so daß 3 neue Teams verfügbar sind, um \nÖkosphären, Trainingshallen und/oder Forschungszentren zu betreiben.\n\nDa Sie ohne Behausung und Ökosphäre beginnen, müssen Sie Ihre beiden Konstrukteure gleichzeitig \neinsetzen, um beides zu bauen. Benutzen Sie Ihre Pionierfahrzeuge, um einen neuen Energie-Generator \nund benötigte Koppelungen zu bauen. \"Starten\" Sie die Ökosphäre, sobald sie gebaut ist. Verteidigen Sie \nIhren Komplex während des Baus gegen feindliche Angriffe.\n\n\n\n"
+}

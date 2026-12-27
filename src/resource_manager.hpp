@@ -35,6 +35,7 @@
 #include "resourcetable.hpp"
 #include "units.hpp"
 
+class Languages;
 class MissionManager;
 class PathsManager;
 class Settings;
@@ -110,7 +111,6 @@ void ResourceManager_ExitGame(int32_t error_code);
 void ResourceManager_Exit();
 uint8_t* ResourceManager_ReadResource(ResourceID id);
 [[nodiscard]] std::string ResourceManager_ReadEncodedResource(const ResourceID id);
-[[nodiscard]] uint8_t* ResourceManager_ReadPackedResource(const ResourceID id, size_t* const size);
 uint8_t* ResourceManager_LoadResource(ResourceID id);
 uint32_t ResourceManager_GetResourceSize(ResourceID id);
 int32_t ResourceManager_ReadImageHeader(ResourceID id, struct ImageBigHeader* buffer);
@@ -133,8 +133,11 @@ void ResourceManager_InitTeamInfo();
 uint8_t* ResourceManager_GetBuffer(ResourceID id);
 std::string ResourceManager_Sha256(const ResourceID world);
 const std::string& ResourceManager_GetLanguageEntry(const uint32_t key);
-std::string& ResourceManager_GetSystemLocale();
-void ResourceManager_SetSystemLocale(const std::string locale);
+Languages& ResourceManager_GetLanguages();
+/* Shows the texts in a language, given by its tag. Any other value follows the system. The result is false if the
+ * language could not be loaded.
+ */
+bool ResourceManager_SetLanguage(const std::string& language);
 std::string ResourceManager_GetHelpEntry(const std::string& section, const int32_t position_x,
                                          const int32_t position_y);
 [[nodiscard]] bool ResourceManager_GetUnitAttributes(const uint32_t index, UnitAttributes* const attributes);

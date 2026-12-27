@@ -25,12 +25,13 @@
 #include <string>
 #include <vector>
 
-#include "rpk_encoding.hpp"
+#include "rpk_extract.hpp"
 #include "rpk_icudata.hpp"
 #include "rpk_meta.hpp"
 #include "rpk_pack.hpp"
 #include "rpk_res.hpp"
 #include "rpk_table.hpp"
+#include "rpk_texts.hpp"
 
 extern "C" {
 #include "lua.h"
@@ -50,6 +51,7 @@ struct Arguments {
     std::vector<std::string> positionals;
     std::filesystem::path generated_dir;
     std::filesystem::path depfile;
+    std::string part;
     bool decode{false};
 };
 
@@ -60,20 +62,27 @@ static void PrintHelp() {
               << "\n"
               << "Commands:\n"
               << "  pack <resources.json> <output.res> [--generated-dir <dir>] [--depfile <file>]\n"
-              << "      Pack every patch of the meta file into a RES file. JSON is compacted, Lua is\n"
-              << "      compiled to bytecode, packed files become LZ4 frames with their size and a\n"
-              << "      checksum; the three are encoded. Generated files are read from\n"
-              << "      --generated-dir. --depfile writes the inputs as a Makefile rule.\n"
+              << "      Pack every patch of the meta file into a RES file. Every JSON file has to\n"
+              << "      match its schema, and every text the data that it belongs to. JSON is\n"
+              << "      compacted, Lua compiled to bytecode, and both become encoded LZ4 frames. The\n"
+              << "      number of texts that a language lacks is printed. Generated files are read\n"
+              << "      from --generated-dir. --depfile writes the inputs as a Makefile rule.\n"
+              << "  texts <resources.json>\n"
+              << "      Check the texts as pack does and print each one that a language lacks.\n"
               << "  table <resources.json> <header.hpp> <source.cpp>\n"
               << "      Write the ResourceID enum and the resource name table. A file is only\n"
               << "      written when its content changes.\n"
               << "  list <file.res>\n"
-              << "      Print the name and size of every resource.\n"
-              << "  extract <file.res> <name> <output> [--decode]\n"
-              << "      Write one resource to a file; --decode reverses the encoding.\n"
+              << "      Print the name and size of every resource, and of the parts of those made of\n"
+              << "      parts.\n"
+              << "  extract <file.res> <name> <output> [--decode | --part <name>]\n"
+              << "      Write one resource to a file. --decode unpacks an encoded resource. If it is\n"
+              << "      made of parts, the output is a folder that gets a file for each part. --part\n"
+              << "      unpacks one part to the output.\n"
               << "  icudata <package.dat> <keep-list.json> <output.dat>\n"
-              << "      Copy the listed items of an ICU common data package into a new package with\n"
-              << "      16-byte aligned items. The output is only written when its content changes.\n"
+              << "      Copy the listed items of an ICU common data package into new packages with\n"
+              << "      16-byte aligned items, one that every language shares and one for each language,\n"
+              << "      as the parts of one resource. The output is only written when it changes.\n"
               << "\n"
               << "Options:\n"
               << "  -h, --help     Show this help message\n"
@@ -96,13 +105,20 @@ static bool ParseArguments(const int argc, char* argv[], Arguments& arguments) {
     for (int i = 2; i < argc; ++i) {
         const std::string argument = argv[i];
 
-        if (argument == "--generated-dir" || argument == "--depfile") {
+        if (argument == "--generated-dir" || argument == "--depfile" || argument == "--part") {
             if (i + 1 >= argc) {
                 std::cerr << "Error: " << argument << " requires an argument\n";
                 return false;
             }
 
-            (argument == "--depfile" ? arguments.depfile : arguments.generated_dir) = argv[++i];
+            const char* const value = argv[++i];
+
+            if (argument == "--part") {
+                arguments.part = value;
+
+            } else {
+                (argument == "--depfile" ? arguments.depfile : arguments.generated_dir) = value;
+            }
 
         } else if (argument == "--decode") {
             arguments.decode = true;
@@ -143,6 +159,39 @@ static int RunPack(const Arguments& arguments) {
 
         if (!Rpk::WriteFile(arguments.depfile, std::vector<uint8_t>(text.begin(), text.end()), error)) {
             return Fail(error);
+        }
+    }
+
+    for (const std::string& line : Rpk::SummarizeMissingTexts(result.missing_texts)) {
+        std::cout << line << "\n";
+    }
+
+    return ExitSuccess;
+}
+
+static int RunTexts(const Arguments& arguments) {
+    Rpk::Meta meta;
+    std::string error;
+
+    if (!Rpk::LoadMeta(arguments.positionals[0], meta, error)) {
+        return Fail(error);
+    }
+
+    for (const auto& resource : meta.resources) {
+        if (resource.kind == Rpk::ContentKind::Texts) {
+            Rpk::JsonReader reader;
+            Rpk::TextObjects objects;
+            std::vector<std::filesystem::path> scanned;
+            std::vector<Rpk::MissingText> missing;
+
+            if (!Rpk::LoadTextObjects(meta.base_dir, resource.sources, reader, objects, scanned, error) ||
+                !Rpk::CheckTexts(objects, missing, error)) {
+                return Fail(error);
+            }
+
+            for (const auto& text : missing) {
+                std::cout << text.tag << " " << text.type << " " << text.item << "\n";
+            }
         }
     }
 
@@ -192,8 +241,7 @@ static int RunList(const Arguments& arguments) {
     }
 
     for (const auto& entry : entries) {
-        std::cout << entry.name << std::string(Rpk::ResTagSize + 2 - entry.name.size(), ' ') << entry.data.size()
-                  << "\n";
+        std::cout << Rpk::DescribeResource(entry);
     }
 
     return ExitSuccess;
@@ -201,6 +249,7 @@ static int RunList(const Arguments& arguments) {
 
 static int RunExtract(const Arguments& arguments) {
     const std::string& name = arguments.positionals[1];
+    const std::filesystem::path output = arguments.positionals[2];
     std::vector<Rpk::ResEntry> entries;
     std::string error;
 
@@ -208,13 +257,13 @@ static int RunExtract(const Arguments& arguments) {
         return Fail(error);
     }
 
-    for (auto& entry : entries) {
+    for (const auto& entry : entries) {
         if (entry.name == name) {
-            if (arguments.decode) {
-                Rpk::Decode(entry.data.data(), entry.data.size());
-            }
+            const bool result = !arguments.part.empty() ? Rpk::ExtractPart(entry, arguments.part, output, error)
+                                : arguments.decode      ? Rpk::ExtractContent(entry, output, error)
+                                                        : Rpk::WriteFile(output, entry.data, error);
 
-            return Rpk::WriteFile(arguments.positionals[2], entry.data, error) ? ExitSuccess : Fail(error);
+            return result ? ExitSuccess : Fail(error);
         }
     }
 
@@ -224,20 +273,20 @@ static int RunExtract(const Arguments& arguments) {
 static int RunIcuData(const Arguments& arguments) {
     const std::filesystem::path package_path = arguments.positionals[0];
     std::vector<uint8_t> package;
-    std::vector<std::string> items;
-    std::vector<uint8_t> trimmed;
+    std::vector<Rpk::IcuDataList> lists;
+    std::vector<uint8_t> resource;
     std::string error;
 
     if (!Rpk::ReadFile(package_path, package, error) ||
-        !Rpk::LoadIcuDataItems(arguments.positionals[1], items, error)) {
+        !Rpk::LoadIcuDataLists(arguments.positionals[1], lists, error)) {
         return Fail(error);
     }
 
-    if (!Rpk::TrimIcuData(package, items, trimmed, error)) {
+    if (!Rpk::SplitIcuData(package, lists, resource, error)) {
         return Fail(package_path.generic_string() + ": " + error);
     }
 
-    return Rpk::WriteIfChanged(arguments.positionals[2], trimmed, error) ? ExitSuccess : Fail(error);
+    return Rpk::WriteIfChanged(arguments.positionals[2], resource, error) ? ExitSuccess : Fail(error);
 }
 
 struct Command {
@@ -247,8 +296,8 @@ struct Command {
 };
 
 static constexpr Command Commands[] = {
-    {"pack", 2, RunPack},       {"table", 3, RunTable},     {"list", 1, RunList},
-    {"extract", 3, RunExtract}, {"icudata", 3, RunIcuData},
+    {"pack", 2, RunPack}, {"texts", 1, RunTexts},     {"table", 3, RunTable},
+    {"list", 1, RunList}, {"extract", 3, RunExtract}, {"icudata", 3, RunIcuData},
 };
 
 int main(int argc, char* argv[]) {

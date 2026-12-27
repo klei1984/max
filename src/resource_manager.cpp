@@ -22,7 +22,6 @@
 #include "resource_manager.hpp"
 
 #include <SDL3/SDL.h>
-#include <unicode/udata.h>
 
 #include <algorithm>
 #include <format>
@@ -48,6 +47,7 @@
 #include "hash.hpp"
 #include "headless.hpp"
 #include "help.hpp"
+#include "icu_data.hpp"
 #include "language.hpp"
 #include "menu.hpp"
 #include "message_manager.hpp"
@@ -55,8 +55,7 @@
 #include "order_log.hpp"
 #include "paths_manager.hpp"
 #include "randomizer.hpp"
-#include "rpk/rpk_encoding.hpp"
-#include "rpk/rpk_frame.hpp"
+#include "rpk/rpk_unpack.hpp"
 #include "screendump.h"
 #include "settings.hpp"
 #include "sha2.h"
@@ -111,12 +110,11 @@ static std::shared_ptr<Attributes> ResourceManager_UnitAttributes;
 static std::shared_ptr<Clans> ResourceManager_Clans;
 static std::unique_ptr<Units> ResourceManager_Units;
 static std::shared_ptr<Settings> ResourceManager_Settings;
-static std::shared_ptr<Language> ResourceManager_LanguageManager;
+static Languages ResourceManager_Languages;
 static std::shared_ptr<Help> ResourceManager_HelpManager;
 static std::unique_ptr<PathsManager> ResourceManager_PathsManager;
 static std::unique_ptr<SoundManager> ResourceManager_SoundManager;
 static std::unique_ptr<std::unordered_map<std::string, ResourceID>> ResourceManager_ResourceIDLUT;
-static std::string ResourceManager_SystemLocale{"en-US"};
 
 FILE* res_file_handle_array[2];
 struct res_index* ResourceManager_ResItemTable;
@@ -176,7 +174,6 @@ static void ResourceManager_TestDiskSpace();
 static void ResourceManager_InitInternals();
 static void ResourceManager_InitResourceHandler();
 static void ResourceManager_PreloadPatches();
-static void ResourceManager_InitIcu();
 static void ResourceManager_LoadMaxResources();
 static int32_t ResourceManager_InitResManager();
 static void ResourceManager_TestMouse();
@@ -193,8 +190,9 @@ static void ResourceManager_InitLogFile();
 static void ResourceManager_InitCrashReporter();
 static void ResourceManager_InitAiLog();
 static constexpr std::uintmax_t ResourceManager_LogFileSizeLimit = 1u * 1024u * 1024u;
-static void Resourcemanager_InitLocale();
-static void ResourceManager_InitLanguageManager();
+static std::vector<uint8_t> ResourceManager_ReadResourceData(const ResourceID id);
+static std::vector<std::string> ResourceManager_GetSystemLocales();
+static void ResourceManager_InitLanguages();
 static void ResourceManager_InitHelpManager();
 static void ResourceManager_InitMissionManager();
 static void ResourceManager_InitUnitAttributes();
@@ -479,14 +477,11 @@ void ResourceManager_InitGameDataPath() {
 
 void ResourceManager_InitResources() {
     // nothing is available
-    Resourcemanager_InitLocale();
     ResourceManager_InitResourceHandler();
     ResourceManager_PreloadPatches();
     // resources from patches are available
-    ResourceManager_InitIcu();
-    // ICU data is available
-    ResourceManager_InitLanguageManager();
-    // localized strings are available
+    ResourceManager_InitLanguages();
+    // ICU data and localized strings are available, in the language of the system until the settings are
     ResourceManager_InitBasePath();
     ResourceManager_InitPrefPath();
     // SDL file logging, resource file system base and pref paths are available
@@ -563,10 +558,9 @@ void ResourceManager_TestDiskSpace() {
 }
 
 void ResourceManager_InitInternals() {
-    auto language = ResourceManager_GetSettings()->GetStringValue("language");
     int32_t error_code;
 
-    ResourceManager_SetSystemLocale(language);
+    ResourceManager_SetLanguage(ResourceManager_GetSettings()->GetStringValue("language"));
 
     error_code = ResourceManager_InitResManager();
 
@@ -670,22 +664,6 @@ void ResourceManager_PreloadPatches() {
     }
 }
 
-/* ICU reads its data from the buffer until the process ends. */
-void ResourceManager_InitIcu() {
-    size_t size{0};
-    uint8_t* const data = ResourceManager_ReadPackedResource(ICU_DATA, &size);
-    UErrorCode status = data ? U_ZERO_ERROR : U_MISSING_RESOURCE_ERROR;
-
-    udata_setCommonData(data, &status);
-
-    if (U_FAILURE(status)) {
-        SDL_aligned_free(data);
-        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error",
-                                    "Failed to load the ICU data from PATCHES.RES.");
-        exit(EXIT_FAILURE);
-    }
-}
-
 void ResourceManager_LoadMaxResources() {
     if (ResourceManager_BuildResourceTable(
             (ResourceManager_GetFileResourcePath("MAX.RES", ResourceManager_FilePathGameData)).lexically_normal()) !=
@@ -751,52 +729,29 @@ uint8_t* ResourceManager_ReadResource(ResourceID id) {
     return resource_buffer;
 }
 
-std::string ResourceManager_ReadEncodedResource(const ResourceID id) {
+/* The bytes of a resource, none if it is missing.
+ */
+std::vector<uint8_t> ResourceManager_ReadResourceData(const ResourceID id) {
     const uint32_t size = ResourceManager_GetResourceSize(id);
     uint8_t* const data = ResourceManager_ReadResource(id);
-    std::string text;
+    std::vector<uint8_t> result;
 
     if (data) {
-        Rpk::Decode(data, size);
-        text.assign(reinterpret_cast<const char*>(data), size);
+        result.assign(data, data + size);
 
         delete[] data;
     }
 
-    return text;
+    return result;
 }
 
-/* Decodes and unpacks a packed resource into a 16-byte aligned buffer that the caller releases with
- * SDL_aligned_free. Returns nullptr if the resource is missing or damaged.
+/* The unpacked content of a resource, empty if the resource is missing or damaged.
  */
-uint8_t* ResourceManager_ReadPackedResource(const ResourceID id, size_t* const size) {
-    const uint32_t frame_size = ResourceManager_GetResourceSize(id);
-    uint8_t* const frame = ResourceManager_ReadResource(id);
-    uint8_t* content = nullptr;
+std::string ResourceManager_ReadEncodedResource(const ResourceID id) {
+    const std::vector<uint8_t> resource = ResourceManager_ReadResourceData(id);
+    const std::vector<uint8_t> content = Rpk::UnpackEncoded(resource.data(), resource.size());
 
-    *size = 0;
-
-    if (frame) {
-        Rpk::Decode(frame, frame_size);
-
-        const size_t content_size = Rpk::GetFrameContentSize(frame, frame_size);
-
-        if (content_size > 0) {
-            content = static_cast<uint8_t*>(SDL_aligned_alloc(16, content_size));
-        }
-
-        if (content && Rpk::UnpackFrame(frame, frame_size, content, content_size)) {
-            *size = content_size;
-
-        } else {
-            SDL_aligned_free(content);
-            content = nullptr;
-        }
-
-        delete[] frame;
-    }
-
-    return content;
+    return std::string(content.begin(), content.end());
 }
 
 uint8_t* ResourceManager_LoadResource(ResourceID id) {
@@ -1606,58 +1561,56 @@ std::string ResourceManager_Sha256(const ResourceID world) {
     return hex_digest;
 }
 
-void Resourcemanager_InitLocale() {
-    auto locales = SDL_GetPreferredLocales(NULL);
+/* The player's languages by preference, as ICU locale IDs.
+ */
+std::vector<std::string> ResourceManager_GetSystemLocales() {
+    int count{0};
+    SDL_Locale** const locales = SDL_GetPreferredLocales(&count);
+    std::vector<std::string> result;
 
-    if (locales) {
-        for (int i = 0; locales[i]; ++i) {
-            if (locales[i]->language && locales[i]->country) {
-                ResourceManager_SystemLocale = std::format("{}-{}", locales[i]->language, locales[i]->country);
-
-                break;
-            }
-        }
-
-        SDL_free(locales);
+    for (int i = 0; i < count; ++i) {
+        result.push_back(locales[i]->country ? std::format("{}_{}", locales[i]->language, locales[i]->country)
+                                             : std::string(locales[i]->language));
     }
+
+    SDL_free(locales);
+
+    return result;
 }
 
-void ResourceManager_InitLanguageManager() {
-    std::filesystem::path path{"./"};
-
-    if (!ResourceManager_GetBasePath(path)) {
+void ResourceManager_InitLanguages() {
+    if (!ResourceManager_Languages.LoadIndex(ResourceManager_ReadResourceData(SC_TEXT)) ||
+        !IcuData_SetLanguages(ResourceManager_ReadResourceData(ICU_DATA), {}) || !ResourceManager_SetLanguage("")) {
         ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error",
-                                    "Failed to obtain application base directory.");
-        exit(EXIT_FAILURE);
-    }
-
-    ResourceManager_LanguageManager = std::make_shared<Language>();
-    if (ResourceManager_LanguageManager &&
-        ResourceManager_LanguageManager->LoadFile((path / "language.json").lexically_normal().string())) {
-        ResourceManager_LanguageManager->SetLanguage(ResourceManager_GetSystemLocale());
-
-    } else {
-        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load `language.json` asset.");
+                                    "Failed to load the languages from PATCHES.RES.");
         exit(EXIT_FAILURE);
     }
 }
 
-std::string& ResourceManager_GetSystemLocale() { return ResourceManager_SystemLocale; }
+bool ResourceManager_SetLanguage(const std::string& language) {
+    const std::string tag = ResourceManager_Languages.Select(language, ResourceManager_GetSystemLocales());
+    std::vector<std::string> subtags;
 
-void ResourceManager_SetSystemLocale(const std::string locale) { ResourceManager_SystemLocale = locale; }
+    for (const std::string& variant : ResourceManager_Languages.GetChain(tag)) {
+        subtags.push_back(Language_GetSubtag(variant));
+    }
+
+    return IcuData_SetLanguages(ResourceManager_ReadResourceData(ICU_DATA), subtags) &&
+           ResourceManager_Languages.SetLanguage(tag, ResourceManager_ReadResourceData(SC_TEXT));
+}
+
+Languages& ResourceManager_GetLanguages() { return ResourceManager_Languages; }
 
 const std::string& ResourceManager_GetLanguageEntry(const uint32_t key) {
-    SDL_assert(ResourceManager_LanguageManager);
-
-    return ResourceManager_LanguageManager->GetEntry(key);
+    return ResourceManager_Languages.GetMessage(key);
 }
 
 void ResourceManager_InitHelpManager() {
-    const auto path = ResourceManager_FilePathGameBase / "help.json";
-
     ResourceManager_HelpManager = std::make_shared<Help>();
-    (void)ResourceManager_HelpManager->LoadFile(path.lexically_normal().string());
-    ResourceManager_HelpManager->SetLanguage(ResourceManager_GetSystemLocale());
+
+    if (!ResourceManager_HelpManager->LoadResource()) {
+        SDL_Log("Warning: Failed to load help definitions.");
+    }
 }
 
 std::string ResourceManager_GetHelpEntry(const std::string& section, const int32_t position_x,
@@ -1673,8 +1626,6 @@ std::string ResourceManager_GetHelpEntry(const std::string& section, const int32
 
 void ResourceManager_InitMissionManager() {
     ResourceManager_MissionManager = std::make_shared<MissionManager>();
-
-    ResourceManager_MissionManager->SetLanguage(ResourceManager_SystemLocale);
 }
 
 void ResourceManager_InitUnitAttributes() {

@@ -1,0 +1,171 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Unit Sounds",
+	"description": "The kinds of unit sounds and the sounds of units that have none of their own",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"sfx_types",
+		"default_sound_effects"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"sfx_types": {
+			"type": "object",
+			"required": [
+				"idle",
+				"water_idle",
+				"drive",
+				"water_drive",
+				"stop",
+				"water_stop",
+				"transform",
+				"building",
+				"shrink",
+				"expand",
+				"turret",
+				"fire",
+				"hit",
+				"expload",
+				"power_consumption_start",
+				"power_consumption_end",
+				"land",
+				"take"
+			],
+			"properties": {
+				"idle": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"water_idle": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"drive": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"water_drive": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"stop": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"water_stop": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"transform": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"building": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"shrink": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"expand": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"turret": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"fire": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"hit": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"expload": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"power_consumption_start": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"power_consumption_end": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"land": {
+					"$ref": "#/definitions/sfx_type"
+				},
+				"take": {
+					"$ref": "#/definitions/sfx_type"
+				}
+			},
+			"additionalProperties": false
+		},
+		"default_sound_effects": {
+			"type": "object",
+			"propertyNames": {
+				"enum": [
+					"idle",
+					"water_idle",
+					"drive",
+					"water_drive",
+					"stop",
+					"water_stop",
+					"transform",
+					"building",
+					"shrink",
+					"expand",
+					"turret",
+					"fire",
+					"hit",
+					"expload",
+					"power_consumption_start",
+					"power_consumption_end",
+					"land",
+					"take"
+				]
+			},
+			"additionalProperties": {
+				"type": "object",
+				"required": [
+					"resource_id",
+					"volume"
+				],
+				"properties": {
+					"resource_id": {
+						"type": "string"
+					},
+					"volume": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 100
+					}
+				},
+				"additionalProperties": false
+			}
+		}
+	},
+	"additionalProperties": false,
+	"definitions": {
+		"sfx_type": {
+			"type": "object",
+			"required": [
+				"persistent",
+				"infinite_looping"
+			],
+			"properties": {
+				"persistent": {
+					"type": "boolean",
+					"description": "The sound goes on when the state of the unit changes"
+				},
+				"infinite_looping": {
+					"type": "boolean"
+				}
+			},
+			"additionalProperties": false
+		}
+	}
+}

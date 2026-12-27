@@ -22,17 +22,14 @@
 
 #include "help.hpp"
 
-#include <fstream>
-#include <nlohmann/json-schema.hpp>
 #include <nlohmann/json.hpp>
-#include <sstream>
 #include <stdexcept>
 #include <unordered_map>
 
+#include "language.hpp"
 #include "resource_manager.hpp"
 
 using json = nlohmann::json;
-using validator = nlohmann::json_schema::json_validator;
 
 struct Coordinates {
     uint32_t ux;
@@ -41,13 +38,13 @@ struct Coordinates {
     uint32_t ly;
 };
 
-struct HelpEntry {
+struct HelpArea {
+    std::string entry;
     Coordinates coordinates;
-    std::unordered_map<std::string, std::string> text;
 };
 
 struct HelpObject {
-    std::unordered_map<std::string, std::vector<HelpEntry>> sections;
+    std::unordered_map<std::string, std::vector<HelpArea>> sections;
 };
 
 static inline bool Help_IsInside(const Coordinates& coordinates, const uint32_t x, const uint32_t y) {
@@ -61,62 +58,32 @@ void from_json(const json& j, Coordinates& c) {
     j.at("ly").get_to(c.ly);
 }
 
-void from_json(const json& j, HelpEntry& e) {
-    j.at("coordinates").get_to(e.coordinates);
-    j.at("text").get_to(e.text);
-
-    if (e.text.find("en-US") == e.text.end()) {
-        throw std::runtime_error("No default language in help entry");
-    }
-}
-
 void from_json(const json& j, HelpObject& h) {
-    for (auto& [section, value] : j["help"].items()) {
-        std::vector<HelpEntry> entries;
+    for (const auto& [section, value] : j.at("help").items()) {
+        std::vector<HelpArea> areas;
 
-        for (auto& [entry_name, entry_val] : value.items()) {
-            entries.push_back(entry_val.get<HelpEntry>());
+        for (const auto& [entry, area] : value.items()) {
+            areas.push_back({entry, area.at("coordinates").get<Coordinates>()});
         }
 
-        h.sections[section] = std::move(entries);
+        h.sections[section] = std::move(areas);
     }
 }
 
-Help::Help() : m_language(ResourceManager_GetSystemLocale()), m_help(std::make_unique<HelpObject>()) {}
-
-Help::Help(std::string& language) : m_language(language), m_help(std::make_unique<HelpObject>()) {}
+Help::Help() : m_help(std::make_unique<HelpObject>()) {}
 
 Help::~Help() {}
 
-void Help::SetLanguage(const std::string& language) { m_language = language; }
-
-std::string Help::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEH); }
-
-bool Help::LoadFile(const std::string& path) {
-    std::ifstream fs(path.c_str());
+bool Help::LoadResource() {
     bool result{false};
 
-    if (fs) {
-        std::string contents((std::istreambuf_iterator<char>(fs)), std::istreambuf_iterator<char>());
+    try {
+        *m_help = json::parse(ResourceManager_ReadEncodedResource(SC_HELP)).get<HelpObject>();
 
-        try {
-            validator validator;
-            json jschema = json::parse(LoadSchema());
-            json jscript = json::parse(contents);
+        result = true;
 
-            validator.set_root_schema(jschema);
-            validator.validate(jscript);
-
-            *m_help = jscript.get<HelpObject>();
-
-            result = true;
-
-        } catch (const json::parse_error& e) {
-            SDL_Log("JSON parse error: %s.", e.what());
-
-        } catch (const std::exception& e) {
-            SDL_Log("JSON parse error: %s.", e.what());
-        }
+    } catch (const std::exception& e) {
+        SDL_Log("JSON parse error: %s.", e.what());
     }
 
     return result;
@@ -129,17 +96,9 @@ bool Help::GetEntry(const std::string& section, const int32_t position_x, const 
         auto it = m_help->sections.find(section);
 
         if (it != m_help->sections.end()) {
-            for (auto& entry : it->second) {
-                if (Help_IsInside(entry.coordinates, position_x, position_y)) {
-                    auto lang_it = entry.text.find(m_language);
-
-                    if (lang_it != entry.text.end()) {
-                        text = lang_it->second;
-
-                    } else {
-                        text = entry.text["en-US"];
-                    }
-
+            for (const auto& area : it->second) {
+                if (Help_IsInside(area.coordinates, position_x, position_y)) {
+                    text = ResourceManager_GetLanguages().GetText("help/help/" + section + "/" + area.entry);
                     result = true;
 
                     break;

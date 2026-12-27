@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "multi0009",
+	"title": "9. hadművelet",
+	"description": "Cél: A 150. körre a tiéd legyen a legtöbb pont\n\nBolygó: Gyújtópont\n\nVörös csapat: Ayer Keze\nZöld csapat: Griff Vérvonal\nKék csapat: A Kiválasztottak\nSzürke csapat: Ayer Keze\n\n"
+}

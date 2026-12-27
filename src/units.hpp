@@ -31,14 +31,10 @@
 class Units {
     std::unique_ptr<std::unordered_map<std::string, Unit*>> m_units;
 
-    [[nodiscard]] bool LoadScript(const std::string& script);
-    [[nodiscard]] std::string LoadSchema();
-
 public:
     Units();
     ~Units();
 
-    [[nodiscard]] bool LoadFile(const std::string& path);
     [[nodiscard]] bool LoadResource();
     [[nodiscard]] Unit* GetUnit(const std::string& unit_id) const;
 

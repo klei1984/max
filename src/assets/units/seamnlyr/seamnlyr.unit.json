@@ -1,0 +1,58 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SEAMNLYR",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "SEAMNLYR",
+	"shadow": "S_SEAMNL",
+	"data": "D_MOBILE",
+	"flics_animation": "F_SEAMNL",
+	"portrait": "P_SEAMNL",
+	"icon": "I_SEAMNL",
+	"armory_portrait": "A_SEAMNL",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0xefbe",
+	"plural_name": "0xf511",
+	"description": "0x24e7",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "SMINE2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "SMINE6",
+			"volume": 40
+		},
+		"stop": {
+			"resource_id": "SMINE8",
+			"volume": 40
+		},
+		"hit": {
+			"resource_id": "SMINE15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "SMINE16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "SMINE17",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "SMINE18",
+			"volume": 60
+		}
+	}
+}

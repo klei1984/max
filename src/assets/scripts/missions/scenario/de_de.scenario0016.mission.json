@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0016",
+	"title": "Verteidigung des Landes",
+	"description": "Ziel: Nach 30 Runden das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Engpaß\nClan: Sieben Ritter\n\nAnmerkungen: Sie haben eine Ökosphäre, ein Bergwerk und eine Energie-Station, die von einigen \nstationären Verteidigungseinheiten bewacht werden. Sie haben auch eine kleine mobile Armee, die sowohl \nLand- als auch Lufteinheiten umfaßt.\nDer Musashi Clan hat Ihre Position herausgefunden. Eine große Angriffsarmee mit vielen Panzern und \nmobiler Artillerie, einigen Jägern. Er kommt, um die Ökosphäre zu zerstören und den Planet zu \nübernehmen.\n\n"
+}

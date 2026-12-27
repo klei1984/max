@@ -1,0 +1,37 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "DOCK",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE"
+	],
+	"sprite": "DOCK",
+	"shadow": "S_DOCK",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_DOCK",
+	"portrait": "P_DOCK",
+	"icon": "I_DOCK",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_SEA",
+	"singular_name": "0x49c1",
+	"plural_name": "0x5d61",
+	"description": "0x1c3b",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "DOCK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "DOCK16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0010",
+	"title": "Horda de exploradores",
+	"description": "Objetivo: Tener la mayor puntuación en ecosferas al cabo de 30 turnos\n\nPlaneta: Témpanos interminables\n\nClan: Los Ocho Sagrados\n\nNotas: El clan La Mano de Aye debe ser vencido sólo con exploradores.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0011",
+	"title": "Infiltratore",
+	"description": "Obiettivo: Catturare un'unità nemica. \n \nGli infiltratori umani possono essere utilizzati con effetti devastanti contro un avversario impreparato. Gli \ninfiltratori possono essere addestrati nelle Sale d'Addestramento. Per addestrare un infiltratore clicca due \nvolte sulla sala e seleziona \"Addestra\". Nota che ti potrebbe capitare di fermare una delle tue tre Ecosfere \nper liberare una Squadra, dal momento che disponi di un solo Habitat. Il tuo infiltratore si attiverà in 9 turni \ncome qualsiasi altra unità. Gli infiltratori sono invisibili per tutte le unità non umane. Possono essere \nindividuati solo da altri infiltratori e da unità di fanteria. Ma quando vengono individuati, tutti quanti \npossono sparare loro addosso. Gli infiltratori sono utilissimi per esplorare i complessi nemici, individuare \nobiettivi per gli attacchi missilistici e localizzare le mine terrestri. Tra le loro funzioni figurano \n\"Disattivare\" e \"Catturare\" unità nemiche. La cattura non funziona nei confronti degli edifici. Se \nl'infiltratore fallisce un tentativo di disattivazione o cattura, o se spara con la pistola, viene individuato \nper il resto del turno. Avvicinati al complesso nemico a sud del tuo. Rimani accanto a un'unità mobile \nnemica per eseguire le azioni richieste. Seleziona \"Disattiva\" e \"Cattura\" come faresti con qualsiasi altra unità di commandos.\n\n"
+}

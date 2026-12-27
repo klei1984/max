@@ -1,0 +1,54 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "REPAIR",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "REPAIR",
+	"shadow": "S_REPAIR",
+	"data": "D_MOBILE",
+	"flics_animation": "F_REPAIR",
+	"portrait": "P_REPAIR",
+	"icon": "I_REPAIR",
+	"armory_portrait": "A_REPAIR",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0xf152",
+	"plural_name": "0x156b",
+	"description": "0x8fdf",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "REPAIR1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "REPAIR5",
+			"volume": 40
+		},
+		"stop": {
+			"resource_id": "REPAIR7",
+			"volume": 40
+		},
+		"hit": {
+			"resource_id": "REPAIR15",
+			"volume": 40
+		},
+		"expload": {
+			"resource_id": "REPAIR16",
+			"volume": 60
+		},
+		"power_consumption_start": {
+			"resource_id": "REPAIR17",
+			"volume": 40
+		}
+	}
+}

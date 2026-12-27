@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0008",
+	"title": "Aranybányászat",
+	"description": "Cél: Raktározz el aranyat\n\nJárasd körbe a felmérődet a komplexumod körül, amíg aranylelőhelyet nem találsz. Építs az építőjárműveddel bányászállomást az arany fölé. A mérnökjárműveiddel építtess egy aranytárolót, egy új generátort, valamint összekötőket, amelyek az új épületeket a többihez kapcsolják.\n\nAz építkezés helyét a harckocsijaiddal és a felderítőiddel védd. A küldetés akkor ér véget, amikor új bányászállomásod legalább 1 egység finomítatlan aranyat juttat az aranytárolóba.\n\n"
+}

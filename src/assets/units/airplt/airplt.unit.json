@@ -1,0 +1,52 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "AIRPLT",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"CONSTRUCTOR_UNIT",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "AIRPLT",
+	"shadow": "S_AIRPLT",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_AIRPLT",
+	"portrait": "P_AIRPLT",
+	"icon": "I_AIRPLT",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x751e",
+	"plural_name": "0x331b",
+	"description": "0x784f",
+	"sound_effects": {
+		"building": {
+			"resource_id": "AUNIT10",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "AUNIT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "AUNIT16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "AUNIT17",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "AUNIT18",
+			"volume": 60
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0005",
+	"title": "Felkutatni és megsemmisíteni",
+	"description": "Cél: Zúzd szét az ellenséget.\n\nKeresd meg a felderítőiddel az ellenség komplexumát, majd semmisítsd meg a bányászállomását.\n\n"
+}

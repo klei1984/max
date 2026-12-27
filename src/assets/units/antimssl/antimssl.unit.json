@@ -1,0 +1,47 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ANTIMSSL",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "ANTIMSSL",
+	"shadow": "S_ANTIMS",
+	"data": "D_FIXED",
+	"flics_animation": "F_ANTIMS",
+	"portrait": "P_FXROCK",
+	"icon": "I_FXROCK",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xf5c8",
+	"plural_name": "0x24cb",
+	"description": "0xd8d2",
+	"sound_effects": {
+		"fire": {
+			"resource_id": "FROCK14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "FROCK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "FROCK16",
+			"volume": 80
+		}
+	}
+}

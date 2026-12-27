@@ -126,9 +126,8 @@ public:
         GENDER_FEMININE,
     };
 
-    using LocalizedGender = std::unordered_map<std::string, Gender>;
-
 private:
+    const std::string m_id;
     const ResourceID m_sprite;
     const ResourceID m_shadow;
     const ResourceID m_data;
@@ -138,7 +137,6 @@ private:
     const ResourceID m_armory_portrait;
     const uint8_t m_land_type;
     const CargoType m_cargo_type;
-    const LocalizedGender m_gender;
     const uint32_t m_singular_name;
     const uint32_t m_plural_name;
     const uint32_t m_description;
@@ -151,9 +149,9 @@ private:
     uint8_t* m_shadow_data;
 
 public:
-    Unit(uint32_t flags, ResourceID sprite, ResourceID shadow, ResourceID data, ResourceID flics_animation,
-         ResourceID portrait, ResourceID icon, ResourceID armory_portrait, uint8_t land_type, CargoType cargo_type,
-         LocalizedGender&& gender, uint32_t singular_name, uint32_t plural_name, uint32_t description,
+    Unit(const std::string& id, uint32_t flags, ResourceID sprite, ResourceID shadow, ResourceID data,
+         ResourceID flics_animation, ResourceID portrait, ResourceID icon, ResourceID armory_portrait,
+         uint8_t land_type, CargoType cargo_type, uint32_t singular_name, uint32_t plural_name, uint32_t description,
          uint32_t tutorial_description, std::unordered_map<SfxType, SoundEffectInfo>&& sound_effects);
 
     ~Unit();

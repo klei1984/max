@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0019",
+	"title": "A mort",
+	"description": "Objectif: Soyez le premier combattant du monde à posséder un taux éco-sphère égal à 120\n\nPlanète: Coucou\nClan: Voie de Colère\n\nNotes: La bataille finale contre Les Elus et La Main d'Ayer est proche. Dans ce monde, le contrôle de la marine et de l'aviation est essentiel.\n\n"
+}

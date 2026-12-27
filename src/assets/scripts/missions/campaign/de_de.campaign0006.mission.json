@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "campaign0006",
+	"title": "Die Grenzen halten",
+	"description": "Ziel: Die Eindringlinge innerhalb 100 Runden eliminieren\n\nPlanet: Neu Luzon\nClan: Von Griffen\n\nAnmerkungen: Truppen des Clans Ayers Hand sind gerade auf dem Festland gelandet. \nUnserer Berichten nach ist dies nur eine übliche Kolonisierungsoperation. Sie scheinen es \nnicht zu wissen, daß wir zu irgendeinem anderen Zweck hier sind. Sie müssem vom \nPlanet vertrieben werden.\n\n"
+}

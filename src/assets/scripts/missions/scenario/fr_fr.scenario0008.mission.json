@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0008",
+	"title": "Homme contre Machine",
+	"description": "Objectif: Avoir le taux d'éco-sphère le plus élevé après le 50ème tour.\n\nPlanète: Le Grand Passage\nClan: Von Griffin\n\nNotes: L'ennemi est passé à l'attaque avec des tanks et des lance-missiles. Vous disposez d'une poignée d'infiltrateurs, de troupes d'infanterie et de quelques éclaireurs.\n\nAu départ, vous disposez davantage d'éco-sphères qui fonctionnent. Si vous êtes capable de défendre les éco-sphères avec la force entièrement humaine que vous commandez contre l'assaut des tanks et des lance-missiles de Musashi, vous devriez gagner. Est-ce possible? Les unités humaines peuvent-elles vaincre ces machines de guerre?\n\n"
+}

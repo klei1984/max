@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0014",
+	"title": "Recargas",
+	"description": "Objetivo: Recargar todos los tanques que no tengan plena capacidad de tiro.\n\nObserva que los tanques 3, 6 y 7 no tienen la munición al completo. Para encontrarlos haz clic en \"Nombres\", en el panel de la izquierda, y verás los números y nombres de todas las unidades.\n\nPodrás escoger entre reabastecer las unidades en el taller o con el camión de suministro. Lleva los tanques al taller. Selecciona el taller y haz clic en el botón \"Activar\". Esto mostrará el interior del taller. Desde este menú podrás recargar los tanques individualmente, o a todos a la vez con \"Recarg. todo\".\n\nEl camión de suministro reabastecerá las unidades contiguas mientras tenga material. La recarga de cada unidad consume una unidad de material del taller o del camión.\n\n"
+}

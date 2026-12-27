@@ -1,0 +1,47 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "INFANTRY",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "INFANTRY",
+	"shadow": "S_INFANT",
+	"data": "D_INFANT",
+	"flics_animation": "F_INFANT",
+	"portrait": "P_INFANT",
+	"icon": "I_INFANT",
+	"armory_portrait": "A_INFANT",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xad96",
+	"plural_name": "0x461c",
+	"description": "0x8061",
+	"sound_effects": {
+		"drive": {
+			"resource_id": "INFAN5",
+			"volume": 20
+		},
+		"fire": {
+			"resource_id": "INFAN14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "INFAN15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "INFAN16",
+			"volume": 80
+		}
+	}
+}

@@ -384,7 +384,6 @@ bool SaveLoad_LoadSlotMission(const MissionCategory save_file_category, const in
             } break;
 
             case static_cast<uint32_t>(SmartFileFormat::V71): {
-                /// \todo language
                 auto mission = std::make_shared<Mission>();
 
                 if (mission->LoadBinaryBuffer(save_file_info.script) && mission->SetMission(save_file_info.file_path)) {

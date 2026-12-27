@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "campaign0006",
+	"title": "Repeler abordajes",
+	"description": "Objetivo: Destruir a los invasores en 100 turnos\n\nPlaneta: Nueva Luzon\n\nClan: Von Griffin\n\nNotas: Las tropas de la Mano de Aye acaban de aterrizar en tierra firme. Nos comunican que es sólo una colonización normal. No parecen darse cuenta de que estamos aquí con otro propósito. Deben ser expulsados del planeta.\n\n"
+}

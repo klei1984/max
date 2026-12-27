@@ -1,0 +1,34 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SEAMINE",
+	"flags": [
+		"GROUND_COVER",
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "SEAMINE",
+	"shadow": "INVALID_ID",
+	"data": "D_DEFALT",
+	"flics_animation": "F_SEAMIN",
+	"portrait": "P_SEAMIN",
+	"icon": "I_SEAMIN",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xa309",
+	"plural_name": "0xe7f8",
+	"description": "0x470d",
+	"sound_effects": {
+		"expload": {
+			"resource_id": "CMINE16",
+			"volume": 80
+		}
+	}
+}

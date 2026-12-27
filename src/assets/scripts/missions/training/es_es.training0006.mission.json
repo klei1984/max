@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0006",
+	"title": "Transferencia de materiales",
+	"description": "Objetivo: El ingeniero deberá estar construyendo una torreta de cañones cuando termine el turno.\n\nTu único ingeniero tiene sólo cuatro unidades de materia prima. El almacén está muy lejos, y no puedes alcanzarlo en un turno para reabastecerte directamente y dar comienzo a la construcción, pero M.A.X. permite transferir material en el complejo, mientras haya una conexión, así que el ingeniero puede reabastecerse poniéndose junto a la estructura más cercana que esté conectada a las reservas de material.  Desplaza el ingeniero al lado del conector más próximo. Ahora, selecciona el almacén o la mina.  Haz \n\n"
+}

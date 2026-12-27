@@ -1,0 +1,54 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SPLYTRCK",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "SPLYTRCK",
+	"shadow": "S_SPLYTR",
+	"data": "D_MOBILE",
+	"flics_animation": "F_SPLYTR",
+	"portrait": "P_SPLYTR",
+	"icon": "I_SPLYTR",
+	"armory_portrait": "A_SPLYTR",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0x9dff",
+	"plural_name": "0xc597",
+	"description": "0xd932",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "MTRUK1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "MTRUK5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "MTRUK7",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "MTRUK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "MTRUK16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "MTRUK17",
+			"volume": 60
+		}
+	}
+}

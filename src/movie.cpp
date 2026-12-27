@@ -27,6 +27,7 @@
 
 #include "cursor.hpp"
 #include "gnw.h"
+#include "language.hpp"
 #include "moviesubtitle.hpp"
 #include "mvelib32.h"
 #include "resource_manager.hpp"
@@ -147,23 +148,18 @@ static void movie_init_palette(void) {
     Svga_SetPaletteColor(PALETTE_SIZE - 1, &color);
 }
 
+/* The movies have English, French, German and Spanish audio tracks. */
 static int32_t movie_get_track_for_language(void) {
-    const std::string language_tag = ResourceManager_GetSystemLocale();
+    const std::string language = Language_GetSubtag(ResourceManager_GetLanguages().GetLanguage());
     int32_t track;
 
-    if (language_tag == "en-US") {
-        track = Track_English;
-
-    } else if (language_tag == "fr-FR") {
+    if (language == "fr") {
         track = Track_French;
 
-    } else if (language_tag == "de-DE") {
+    } else if (language == "de") {
         track = Track_German;
 
-    } else if (language_tag == "it-IT") {
-        track = Track_English; // not available
-
-    } else if (language_tag == "es-ES") {
+    } else if (language == "es") {
         track = Track_Spanish;
 
     } else {
@@ -189,7 +185,7 @@ int32_t movie_run(ResourceID resource_id, int32_t track, ResourceID subtitle_id)
         mouse_show();
 
         if (subtitle_id != INVALID_ID) {
-            movie_subtitle = std::make_unique<MovieSubtitle>(ResourceManager_GetSystemLocale());
+            movie_subtitle = std::make_unique<MovieSubtitle>();
 
             if (!movie_subtitle->LoadFromResource(subtitle_id)) {
                 movie_subtitle.reset();

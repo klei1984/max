@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0006",
+	"title": "In der Mitte festgefahren",
+	"description": "Ziel: Als erster Kämpfer ein Ökosphärenergebnis von 50 zu erreichen.\n\nPlanet: Eisenkreuz\nClan: Axis\n\nAnmerkungen: Sie haben eine große Armee ohne Späher oder Verteidigung. Sie haben einen kompletten \nSatz Fabriken, aber sie sind nicht an Energie angeschlossen. Sie haben keine Pionierfahrzeuge und nur \neinen Konstrukteur. Sie haben auch mehrere Ökosphären über dem Kontinent verteilt. Zwei Gegner mit \nernsthaft aufgerüsteten Waffen sind an entgegengesetzten Enden der Weltkarte gelandet. Jeder will \noffensichtlich Ihren Teil des Planeten. Sie sind in der Mitte. \n\nSie müssen die Eindringlinge aufhalten, bis Ihr Konstrukteur eine Energie-Station betriebsfähig macht und\nSie Verstärkungen durchführen können.\n\n\n"
+}

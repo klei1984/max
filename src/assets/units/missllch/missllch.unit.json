@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "MISSLLCH",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "MISSLLCH",
+	"shadow": "S_MISSLL",
+	"data": "D_FIRING",
+	"flics_animation": "F_MISSLL",
+	"portrait": "P_MISSIL",
+	"icon": "I_MISSIL",
+	"armory_portrait": "A_MISSIL",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x3fa5",
+	"plural_name": "0xc263",
+	"description": "0x0aa6",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "MSLNC1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "MSLNC5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "MSLNC7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "MSLNC14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "MSLNC15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "MSLNC16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0006",
+	"title": "Di nuovo nella Morsa",
+	"description": "Obiettivo: Vince chi raggiungerà per primo un punteggio ecosfera di 50. \n\nPianeta: Croce di Ferro \nClan: Asse \n\nNote: Disponi di vaste forze, ma prive di mezzi d'esplorazione e di opere difensive. Possiedi un gruppo \ncompleto di fabbriche, ma l'energia elettrica è stata interrotta. Non hai ingegneri e disponi di un solo \nCostruttore. Hai anche diverse ecosfere sparpagliate su un grande continente. Due avversari con \narmamento potentemente aggiornato sono atterrati alle estremità opposte della mappa del mondo. Ognuno \nvuole la tua parte del pianeta. E tu ti trovi stretto in una morsa. \n\nOra dovrai contenere gli invasori fin quando il tuo costruttore non riuscirà a mettere in funzione una \nCentrale elettrica e potrai produrre rinforzi.\n"
+}

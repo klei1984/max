@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0006",
+	"title": "Pillado en medio",
+	"description": "Objetivo: Ser el primer combatiente que gane una calificación en ecosferas de 50.\n\nPlaneta: Cruz de hierro\n\nClan: Axis Inc.\n\nNotas: Posees una gran fuerza, desprovista de exploradores y defensas. Tienes asimismo una amplia gama de fábricas, pero les han cortado el suministro eléctrico. No tienes ingenieros; sólo un constructor. También tienes varias ecosferas diseminadas por un gran continente. Dos oponentes dotados de armamento muy mejorado han aterrizado en lugares opuestos del mapa. Al parecer, los dos quieren la sección del planeta que controlas tú, y estás en el medio. Deberás mantener a raya a los invasores hasta que el constructor pueda poner en funcionamiento una central eléctrica y así conseguir refuerzos.\n\n\n"
+}

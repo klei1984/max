@@ -39,7 +39,8 @@ static constexpr char SampleMeta[] = R"({
         { "name": "SC_L0001", "lua": "scripts/default.lua" },
         { "name": "SC_CUST1", "json": "missions/custom.json" },
         { "name": "SC_D0001", "json": "missions/demo.json" },
-        { "name": "INTROSUB", "text": "maxint.json" }
+        { "name": "SC_UNITS", "objects": "units" },
+        { "name": "SC_TEXT", "texts": ["units", "missions"] }
     ],
     "ranges": { "SC_MIS": ["SC_CUST1", "SC_D0001"] },
     "script_fields": ["winloss_conditions"]
@@ -64,14 +65,14 @@ TEST(RpkMeta, NumbersOriginalsAndPatches) {
 
     ASSERT_TRUE(Parse(SampleMeta, meta, error)) << error;
 
-    ASSERT_EQ(meta.resources.size(), 10u);
+    ASSERT_EQ(meta.resources.size(), 11u);
     EXPECT_EQ(meta.Find("COMMTWR")->id, 0u);
     EXPECT_EQ(meta.Find("UNIT_END")->id, 2u);
     EXPECT_EQ(meta.Find("ILOGO")->id, 5u);
     EXPECT_EQ(meta.Find("WORLD_S")->id, 6u);
     EXPECT_EQ(meta.Find("FONT_1")->id, 7u);
-    EXPECT_EQ(meta.Find("INTROSUB")->id, 11u);
-    EXPECT_EQ(meta.resource_end, 12u);
+    EXPECT_EQ(meta.Find("SC_TEXT")->id, 12u);
+    EXPECT_EQ(meta.resource_end, 13u);
     EXPECT_EQ(meta.base_dir, std::filesystem::path("base"));
 
     for (size_t i = 1; i < meta.resources.size(); ++i) {
@@ -90,31 +91,17 @@ TEST(RpkMeta, PatchesKeepTheirKind) {
     const Rpk::Resource* const ilogo = meta.Find("ILOGO");
 
     EXPECT_EQ(ilogo->kind, Rpk::ContentKind::File);
-    EXPECT_EQ(ilogo->source, "ILOGO");
+    EXPECT_EQ(ilogo->sources, std::vector<std::string>{"ILOGO"});
     EXPECT_FALSE(ilogo->generated);
 
     EXPECT_TRUE(meta.Find("FONT_1")->generated);
     EXPECT_EQ(meta.Find("SC_L0001")->kind, Rpk::ContentKind::Lua);
     EXPECT_EQ(meta.Find("SC_CUST1")->kind, Rpk::ContentKind::Json);
-    EXPECT_EQ(meta.Find("INTROSUB")->kind, Rpk::ContentKind::Text);
-    EXPECT_EQ(meta.Find("INTROSUB")->source, "maxint.json");
+    EXPECT_EQ(meta.Find("SC_UNITS")->kind, Rpk::ContentKind::Objects);
+    EXPECT_EQ(meta.Find("SC_UNITS")->sources, std::vector<std::string>{"units"});
+    EXPECT_EQ(meta.Find("SC_TEXT")->kind, Rpk::ContentKind::Texts);
+    EXPECT_EQ(meta.Find("SC_TEXT")->sources, (std::vector<std::string>{"units", "missions"}));
     EXPECT_EQ(meta.Find("MISSING"), nullptr);
-}
-
-TEST(RpkMeta, ReadsPackedPatches) {
-    Rpk::Meta meta;
-    std::string error;
-
-    ASSERT_TRUE(Parse(R"({"patches": [{"name": "A", "packed": "a.dat"},
-                                      {"name": "B", "packed": "b.dat", "generated": true}]})",
-                      meta, error))
-        << error;
-
-    EXPECT_EQ(meta.Find("A")->kind, Rpk::ContentKind::Packed);
-    EXPECT_EQ(meta.Find("A")->source, "a.dat");
-    EXPECT_FALSE(meta.Find("A")->generated);
-    EXPECT_EQ(meta.Find("B")->kind, Rpk::ContentKind::Packed);
-    EXPECT_TRUE(meta.Find("B")->generated);
 }
 
 TEST(RpkMeta, ReadsAliasesRangesAndScriptFields) {
@@ -175,8 +162,11 @@ TEST(RpkMeta, RejectsMalformedPatches) {
     EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A"}]})").empty());
     EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "file": "a", "lua": "a.lua"}]})").empty());
     EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "lua": "a.lua", "generated": true}]})").empty());
-    EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "packed": "a", "file": "a"}]})").empty());
-    EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "packed": 5}]})").empty());
+    EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "objects": "a", "generated": true}]})").empty());
+    EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "objects": ["a"]}]})").empty());
+    EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "texts": "a"}]})").empty());
+    EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "texts": []}]})").empty());
+    EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "texts": ["a", 5]}]})").empty());
     EXPECT_FALSE(ParseError(R"({"patches": [{"file": "a"}]})").empty());
     EXPECT_FALSE(ParseError(R"({"patches": [{"name": "A", "json": 5}]})").empty());
     EXPECT_FALSE(ParseError(R"({"patches": {}})").empty());

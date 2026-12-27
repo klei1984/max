@@ -1,0 +1,54 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "FUELTRCK",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "FUELTRCK",
+	"shadow": "S_FUELTR",
+	"data": "D_MOBILE",
+	"flics_animation": "F_FUELTR",
+	"portrait": "P_FUELTR",
+	"icon": "I_FUELTR",
+	"armory_portrait": "A_FUELTR",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_FUEL",
+	"singular_name": "0x3753",
+	"plural_name": "0x7dd4",
+	"description": "0xf5be",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "FTRUK1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "FTRUK5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "FTRUK7",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "FTRUK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "FTRUK16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "FTRUK17",
+			"volume": 60
+		}
+	}
+}

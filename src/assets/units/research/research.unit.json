@@ -1,0 +1,51 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "RESEARCH",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "RESEARCH",
+	"shadow": "S_RESEAR",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_RESEAR",
+	"portrait": "P_RESEAR",
+	"icon": "I_RESEAR",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xe531",
+	"plural_name": "0xe103",
+	"description": "0xfa10",
+	"sound_effects": {
+		"building": {
+			"resource_id": "RESEAR10",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "RESEAR15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "RESEAR16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "RESEAR17",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "RESEAR18",
+			"volume": 60
+		}
+	}
+}

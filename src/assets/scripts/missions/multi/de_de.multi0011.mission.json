@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0011",
+	"title": "Szenario #11",
+	"description": "Ziel: Nach 200 Runden die meisten Punkte erzielen\n\nPlanet:  Versteckspiel\n\nRotes Team:   die Auserwählte\nGrünes Team: Crimson Weg\nBlaues Team:  die Auserwählte\nGraues Team:  Crimson Weg\n\n"
+}

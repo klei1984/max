@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0009",
+	"title": "Fejleszd a harckocsijaidat",
+	"description": "Cél: Legyen legalább egy Mark II harckocsid.\n\nFigyeld meg, hogy a komplexumodnak most már aranyfinomítója is van. Ezt az építőjármű építi. Körönként 5 egység aranyat finomít, vagyis ennyivel növeli a fejlesztésekre fordítható hiteledet. Kattints az aranyfinomítóra, és gombok jelennek meg. Kattints a „Vásárlás” gombra a fejlesztések vásárlási képernyőjének megnyitásához. A hiteled ekkor még 0. Fejezd be a kört, és nézd meg újra. Most 5 hitelt kell látnod. Válaszd ki a harckocsit az egységek ablakában. Nézd meg, mely tulajdonságok fejleszthetők 5 vagy kevesebb hitelért; ezt az egyes tulajdonságok mellett álló két kis nyíl jelzi. Válassz egyet, és nyomd meg a „Kész” gombot.\n\nMost vagy megvárod, amíg új harckocsi épül (ellenőrizd, hogy a nehézjármű-üzemed valóban ezt gyártja), vagy építesz egy depót, amelyben a terepen lévő meglévő harckocsijaidat is fejlesztheted.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0002",
+	"title": "Usines & Structures",
+	"description": "Objectif: Construire une Usine de Véhicules Légers et une Tourelle de Tir. \n\nUtilisez le Constructeur pour construire une Usine de Véhicules Légers et l'Engin du Génie pour construire la Tourelle de Tir.\n\n\n"
+}

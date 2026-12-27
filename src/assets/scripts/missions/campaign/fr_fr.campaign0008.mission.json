@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "campaign0008",
+	"title": "Fol Espoir",
+	"description": "Objectif: Capturer et garder au moins 4 unités aliens. Eliminez tous les unités ennemis envahisseurs. Tous les laboratoires de recherches et de développements doivent être intacts.\n\nPlanète: Planète Valentine\nClan: Musashi\n\nNotes: Le Concorde sait définitivement qu'il y a quelque chose qui ne va pas sur cette planète, mais nous ne pouvons pas déplacer les laboratoires, perdant tous nos travaux. Une force invasion d'unités de combat aliens a débarqué. Ils nous entourent de tous les côtés. Notre force est désespérément faible ainsi que notre armement. Nous pouvons peut-être avoir une chance du côté de l'or et dans les Halls d'entraînement que nous possédons. Notre succès repose sur vous si vous réussissez à défendre nos laboratoires et capturer quelques unités aliens pour une examination scientifique.\n\n"
+}

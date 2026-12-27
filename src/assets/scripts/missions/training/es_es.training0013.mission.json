@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0013",
+	"title": "Reparaciones",
+	"description": "Objetivo: Restablecer el buen estado de todos los tanques dañados.\n\nObserva los tres tanques que hay en el sur de tu complejo. Los tres han recibido daños, indicados por puntos de impacto, que se pueden ver pulsando el botón \"Impactos\" del panel de la izquierda. La barra amarilla de impactos indica un 50% o más de daños; la roja, un 75% o más de daños.  Las unidades de reparación pueden llevar a cabo reparaciones en campaña, a un precio que depende de la seriedad de los daños. Desplaza una unidade de reparación y selecciona \"Reparar\" con un doble clic. Ahora haz clic en las unidades contiguas que necesiten reparaciones. Los tanques también se pueden reparar en los talleres.\n\n"
+}

@@ -1,0 +1,55 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ARTILLRY",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "ARTILLRY",
+	"shadow": "S_ARTILL",
+	"data": "D_FIRING",
+	"flics_animation": "F_ARTILL",
+	"portrait": "P_ARTY",
+	"icon": "I_ARTY",
+	"armory_portrait": "A_ARTY",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xbaf1",
+	"plural_name": "0x301e",
+	"description": "0x3a41",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "ASGUN1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "ASGUN5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "ASGUN7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "ASGUN14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "ASGUN15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "ASGUN16",
+			"volume": 80
+		}
+	}
+}

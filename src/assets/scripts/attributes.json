@@ -1,5 +1,5 @@
 {
-	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$schema": "schemas/attributes.schema.json",
 	"author": "Interplay Productions",
 	"copyright": "(c) 1996 Interplay Productions",
 	"license": "All rights reserved",

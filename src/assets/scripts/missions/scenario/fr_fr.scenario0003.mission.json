@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0003",
+	"title": "Le Long Raccourci",
+	"description": "Objectif: Gagner en 20 tours\n\nPlanète: Tête de Marteau\nClan: La Main d'Ayer\n\nNotes: Le clan qui aura le plus de points au bout du 20ème tour sera déclaré vainqueur. L'équipe verte contrôlée par ordinateur a deux éco-sphères, et un certain nombre d'usines de véhicules en fonctionnement. Le côté humain n'a qu'une seule éco-sphère en fonctionnement et pas de capacité de production. Le jeu doit être gagné avec les forces actuellement en place. L'Equipe Rouge dispose de quatre raffineries et d'un crédit substantiel en or raffiné pour des mises à jour immédiates. La seule manière d'arriver premier aux points pour le 20ème tour semble être de détruire les 2 éco-sphères ennemies. La seule question, compte tenu des défenses formidables de votre adversaire, est de savoir comment?\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0004",
+	"title": "Avions de l'Enfer",
+	"description": "Objectif: Posséder le taux d'éco-sphère le plus élevé en 35 tours.\n\nPlanète: Le Trou de Sable\nClan: Voie de Colère\n\nNotes: Le Joueur n'a pas de production mais possède des crédits d'or pour les mises à jour. Votre opposant, la colonie des Elus sont réputés pour sa puissante force aérienne.\n\n"
+}

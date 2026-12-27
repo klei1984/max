@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0006",
+	"title": "Transfert de Matériel",
+	"description": "Objectif: L'Engin du Génie doit construire une tourelle à tir avant la fin du tour.\n\nVotre seul Engin du Génie possède seulement 4 matières premières. L'usine de stockage de matériaux est trop loin pour être localiser en un tour, pour le transfert et pour la construction pendant le premier tour. Heureusement que M.A.X. vous permet de transférer des matériaux à travers n'importe quelle unité, tant qu'il y a des connecteurs entre eux. En un mot, votre Engin du Génie peut se placer près de n'importe quelle unité qui est connectée à l'usine de stockage de matériaux.\n\nDéplacez votre Engin du génie auprès d'un connecteur le plus près. Sélectionnez l'unité de stockage ou l'exploitation minière. Cliquez sur celle-ci pour voir les options, et sélectionnez \"Tranfert\"; puis cliquez sur votre Engin du Génie pour désigner où le transfert doit être opérer. Ajuster les valeurs désirées pour le transfert. Notez que ce système peut s'effectuer pour ou de l'unité.\n\n"
+}

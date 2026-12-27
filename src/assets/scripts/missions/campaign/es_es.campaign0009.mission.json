@@ -1,0 +1,11 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "campaign0009",
+	"title": "El precio de la libertad",
+	"description": "Objetivo: Ventaja en puntos antes del turno 20\n\nPlaneta: Impacto total\n\nClan: Musashi\n\nNotas: Axis Inc. tiene una fortaleza rodeada de agua. Las dos partes tienen una ecosfera, pero la de los Siete Caballeros tiene mayor calificación. Con los escasos recursos disponibles deberás encontrar la manera de destruir la ecosfera enemiga y así conseguir el objetivo.\n\nPistas: Observa que el lanzamisiles móvil tiene un solo misil y no se pueden recargar las unidades. Tu único tanque es un modelo extremadamente potente con estupendas mejoras. Cerciórate de que tu plan aprovecha cada disparo disponible de una manera inteligente. No malgastes munición en objetivos secundarios.\n\n",
+	"victory": "La última amenaza para las Grandes Naves ha sido derrotada. La Concordia se enfrenta a una difícil elección: aceptar a los humanos en la Concordia, o usar sus momentánea supremacía espacial para aislar a los humanos en los sistemas que ahora ocupa. La tercera alternativa posible, el exterminio de la población humana de los planetas, es ahora inviable a causa de las armas humanas que en ellos existen. Incluso el bombardeo de asteroides fallaría o haría que los planetas fueran inhabitables o inexplotables. Pero el aislamiento solo retrasará lo inevitable. Los humanos construirán sus propias naves espaciales y saldrán a enfrentarse o tal vez a conquistar a sus antiguos amos. La única alternativa razonable es la admisión de los humanos en la Concordia.\n\n"
+}

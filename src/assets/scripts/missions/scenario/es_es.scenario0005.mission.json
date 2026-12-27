@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0005",
+	"title": "El muro",
+	"description": "Objetivo: Obtener la mayor puntuación en ecosferas al cabo de 40 turnos\n\nPlaneta: Gran frontera\n\nClan: Musashi\n\nNotas: Los Siete Caballeros está protegido por una impresionante barrera defensiva. La falta de unidades navales y aéreas imposibilita un ataque por los flancos, así que el único plan viable es el asalto frontal.\n\n"
+}

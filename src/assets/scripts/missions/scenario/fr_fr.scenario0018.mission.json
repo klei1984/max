@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0018",
+	"title": "Opération secrète",
+	"description": "Objectif: Détruire les installations de recherche de l'ennemi\n\nPlanète: Coucou\nClan: Von Griffin\n\nNotes: Nos informations indiquent qu'une association de déserteurs en contact avec la Concorde exploite une installation de recherche très sophistiquée dans le complexe de cette île. Ils ont recruté des éléments du clan des Sept Chevaliers pour la défendre. Détruisez-la entièrement.\n\n"
+}

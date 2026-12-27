@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0002",
+	"title": "Fabriken & Strukturen",
+	"description": "Ziel: Konstruieren Sie eine Leicht-Fahrzeug-Fabrik und einen Gefechtsturm.\n\nBenutzen Sie den Konstrukteur, um die Leicht-Fahrzeug-Fabrik zu bauen und das Pionier-Fahrzeug, um \nden Gefechtsturm zu bauen.\n\n\n\n"
+}

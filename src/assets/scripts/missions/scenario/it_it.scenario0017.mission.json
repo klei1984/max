@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0017",
+	"title": "Il Re deve Morire",
+	"description": "Obiettivo: Raggiungere il più alto punteggio ecosfera entro la fine del 20  turno \n\nPianeta: Grave Ostacolo \nClan: I Sette Cavalieri\n\nNote: Il Clan dei Sette Cavalieri si è stabilito da più tempo di te sul pianeta. Il clan dispone di molte difese\nfisse e di una piccola forza mobile. La tua forza mobile è molto più ampia. Ora devi distruggere l'ecosfera \ndel nemico per stabilire la tua supremazia sul pianeta.\n\n"
+}

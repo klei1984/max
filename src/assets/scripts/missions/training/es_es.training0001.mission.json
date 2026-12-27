@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0001",
+	"title": "Minería y almacenamiento",
+	"description": "Objetivo: Adquirir una unidad de material y otra de combustible\n\nUse el ingeniero para construir una instalación de almacenamiento de material y un tanque de combustible.\n\nNo olvides conectar los almacenes a la estación minera.\n\n"
+}

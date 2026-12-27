@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0002",
+	"title": "Gyár és építmények",
+	"description": "Cél: Építs egy könnyűjármű-üzemet és egy ágyútornyot.\n\nA könnyűjármű-üzemet az építőjárművel, az ágyútornyot a mérnökjárművel építsd meg.\n\n"
+}

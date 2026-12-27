@@ -1,0 +1,38 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "BRIDGE",
+	"flags": [
+		"GROUND_COVER",
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE"
+	],
+	"sprite": "BRIDGE",
+	"shadow": "S_BRIDGE",
+	"data": "D_BRIDGE",
+	"flics_animation": "F_BRIDGE",
+	"portrait": "P_BRIDGE",
+	"icon": "I_BRIDGE",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x3892",
+	"plural_name": "0xd982",
+	"description": "0x0886",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "BRIDG15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "BRIDG16",
+			"volume": 80
+		}
+	}
+}

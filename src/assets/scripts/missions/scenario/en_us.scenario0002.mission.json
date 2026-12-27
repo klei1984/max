@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0002",
+	"title": "Great Abandon",
+	"description": "Objective: Be the first to obtain 20 eco-sphere rating\n\nPlanet: Long Floes\nClan: The Chosen\n\nNotes: Player fights for the Chosen Clan. His air units plants can produce significantly improved units but the challenge of this mission is to survive long enough to produce them. He has only 4 scouts, the only combat units available at the start. The world is a single continent which leaves him very exposed to possible early strikes by powerful ground units, such as tanks.\n\nHint: The solution may be hidden in the mission name!\n\n"
+}

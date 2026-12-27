@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "training0008",
+	"title": "Mining for Gold",
+	"description": "Objective: Store gold in storage\n\nMove your surveyor around your complex until you locate gold deposits.  Use your constructor to build a mine positioned above the spot with gold.  Have your engineers build a gold vault, a new power generator, and connectors that connect all the new structures to the rest.\n\nUse your tanks and scouts to defend your construction site. Mission ends when your new mining station transfers at least 1 unit of unrefined gold into storage vault.\n\n"
+}

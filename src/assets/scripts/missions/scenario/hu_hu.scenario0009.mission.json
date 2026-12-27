@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0009",
+	"title": "Egyetlen golyó",
+	"description": "Cél: Legkésőbb a 20. körre te vezess pontszámban\n\nBolygó: Pusztító Becsapódás\nKlán: Muszasi\n\nMegjegyzés: A Tengelyhatalmaknak vízzel körülvett erődjük van. Mindkét félnek van ökoszférája, de a Hét Lovagé régebben működik, ezért magasabb az értéke. A rendelkezésre álló igen szűkös eszközökkel kell megtalálnod a módját, hogy megsemmisítsd az ellenség ökoszféráját, és elérd a célt.\n\nTanácsok: Vedd figyelembe, hogy a lánctalpas rakétavetőnek csak egy rakétája van, és az egységeidet semmilyen módon nem töltheted fel lőszerrel. Azt is tartsd szem előtt, hogy egyetlen harckocsid rendkívül erős, különlegesen feljavított típus. Ügyelj rá, hogy a terved minden lövést okosan használjon fel. Ne pazarold a lőszert másodlagos célpontokra.\n\n"
+}

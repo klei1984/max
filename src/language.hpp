@@ -23,31 +23,81 @@
 #define LANGUAGE_HPP
 
 #include <cstdint>
+#include <map>
 #include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
-struct LanguageObject;
+/* What the index of the text resource says about a language. A tag is the ICU locale ID in lower case. The fallbacks of
+ * every language end in the first one of the index, which lacks no text.
+ */
+struct LanguageInfo {
+    std::string tag;
+    std::string name;
+    std::string fallback;
+    bool is_complete;
+};
 
+/* The texts of one language. Messages have keys, any other text is found by its place in the text resource, as in
+ * "mission/campaign0001/title".
+ */
 class Language {
-    std::string& m_language;
-    std::string m_empty{""};
-    std::unordered_map<uint32_t, std::string> m_missing;
-    std::unique_ptr<LanguageObject> m_languageobject;
-
-    [[nodiscard]] std::string LoadSchema();
-    [[nodiscard]] const std::string& GetMissingEntry(const uint32_t key);
+    const std::string m_tag;
+    std::unordered_map<uint32_t, std::string> m_messages;
+    std::unordered_map<std::string, std::string> m_texts;
 
 public:
-    Language();
-    Language(std::string& language);
-    ~Language();
+    explicit Language(const std::string& tag);
 
-    [[nodiscard]] bool LoadFile(const std::string& path);
-    void SetLanguage(std::string& language);
+    [[nodiscard]] bool Load(const std::vector<uint8_t>& resource);
 
-    [[nodiscard]] const std::string& GetEntry(const uint32_t key);
+    [[nodiscard]] const std::string& GetTag() const;
+    [[nodiscard]] const std::string* FindMessage(const uint32_t key) const;
+    [[nodiscard]] const std::string* FindText(const std::string& place) const;
 };
+
+/* The languages of the text resource. A text comes from the active language, or else from the first of its fallbacks
+ * that has it. Languages stay loaded, so a text that was handed out stays valid when the language changes.
+ */
+class Languages {
+    std::vector<LanguageInfo> m_index;
+    std::map<std::string, std::unique_ptr<Language>> m_languages;
+    std::vector<const Language*> m_active;
+    std::unordered_map<uint32_t, std::string> m_missing;
+    const std::string m_empty;
+
+    [[nodiscard]] const LanguageInfo* FindInfo(const std::string& tag) const;
+    [[nodiscard]] const std::string& GetMissingMessage(const uint32_t key);
+
+public:
+    [[nodiscard]] bool LoadIndex(const std::vector<uint8_t>& resource);
+    [[nodiscard]] const std::vector<LanguageInfo>& GetIndex() const;
+
+    /* The tag if the game has the language, else the complete language that suits the preferred locales best.
+     */
+    [[nodiscard]] std::string Select(const std::string& tag, const std::vector<std::string>& preferred) const;
+
+    /* The language and its fallbacks in turn.
+     */
+    [[nodiscard]] std::vector<std::string> GetChain(const std::string& tag) const;
+
+    [[nodiscard]] bool SetLanguage(const std::string& tag, const std::vector<uint8_t>& resource);
+    [[nodiscard]] const std::string& GetLanguage() const;
+
+    [[nodiscard]] const std::string& GetMessage(const uint32_t key);
+
+    /* Empty if no language has the text.
+     */
+    [[nodiscard]] const std::string& GetText(const std::string& place) const;
+
+    /* The language that the text comes from.
+     */
+    [[nodiscard]] const Language* FindLanguage(const std::string& place) const;
+};
+
+/* The part of a tag that names the language alone, as "es" of "es_419".
+ */
+[[nodiscard]] std::string Language_GetSubtag(const std::string& tag);
 
 #endif /* LANGUAGE_HPP */

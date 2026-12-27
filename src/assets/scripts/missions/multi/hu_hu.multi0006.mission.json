@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "multi0006",
+	"title": "6. hadművelet",
+	"description": "Cél: A 200. körre a tiéd legyen a legtöbb pont\n\nBolygó: Véres Gázlók\n\nMinden csapat a Kiválasztottak klánnal játszik\n\n"
+}

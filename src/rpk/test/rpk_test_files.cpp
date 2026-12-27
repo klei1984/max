@@ -60,3 +60,50 @@ std::vector<uint8_t> TempDir::Read(const std::string& name) const {
 }
 
 std::string ToText(const std::vector<uint8_t>& data) { return std::string(data.begin(), data.end()); }
+
+struct TestFile {
+    const char* name;
+    const char* text;
+};
+
+static constexpr TestFile Assets[] = {
+    {"language/language.json",
+     R"({"$schema": "../schemas/language.schema.json", "arguments": {"1a2b": {}, "3c4d": {}}, "retired": ["5e6f"]})"},
+    {"language/en_us.language.json",
+     R"({"$schema": "../schemas/language_text.schema.json", "author": "A", "tag": "en_us", "name": "English",
+         "complete": true, "messages": {"1a2b": "One", "3c4d": "Two"}})"},
+    {"language/hu_hu.language.json",
+     R"({"$schema": "../schemas/language_text.schema.json", "tag": "hu_hu", "name": "Magyar", "fallback": "en_us",
+         "complete": false, "messages": {"1a2b": "Egy"}})"},
+    {"units/tank/tank.unit.json",
+     R"({"$schema": "../../schemas/unit.schema.json", "author": "A", "id": "TANK", "speed": 4})"},
+    {"units/tank/en_us.tank.unit.json",
+     R"({"$schema": "../../schemas/unit_text.schema.json", "author": "A", "tag": "en_us", "id": "TANK",
+         "gender": "neuter"})"},
+    {"missions/custom.mission.json",
+     R"({"$schema": "../schemas/mission.schema.json", "id": "custom", "intro": {}, "winloss_conditions": "SC_L0001"})"},
+    {"missions/en_us.custom.mission.json",
+     R"({"$schema": "../schemas/mission_text.schema.json", "tag": "en_us", "id": "custom", "title": "Custom",
+         "intro": "Welcome"})"},
+    {"subtitles/intro/intro.subtitle.json",
+     R"({"$schema": "../../schemas/subtitle.schema.json", "id": "intro", "tracks": {"en": [{}, {}]}})"},
+    {"subtitles/intro/en_us.intro.subtitle.json",
+     R"({"$schema": "../../schemas/subtitle_text.schema.json", "tag": "en_us", "id": "intro",
+         "captions": ["One", "Two"]})"},
+    {"subtitles/intro/hu_hu.intro.subtitle.json",
+     "{\"$schema\": \"../../schemas/subtitle_text.schema.json\", \"tag\": \"hu_hu\", \"id\": \"intro\", "
+     "\"captions\": [\"Egy\", \"Kett\xc5\x91\"]}"},
+};
+
+void WriteAssets(const TempDir& dir) {
+    for (const char* const type : {"language", "unit", "mission", "subtitle"}) {
+        for (const char* const suffix : {"", "_text"}) {
+            dir.Write(std::string("assets/schemas/") + type + suffix + ".schema.json",
+                      R"({"$schema": "http://json-schema.org/draft-07/schema#", "type": "object"})");
+        }
+    }
+
+    for (const TestFile& file : Assets) {
+        dir.Write(std::string("assets/") + file.name, file.text);
+    }
+}

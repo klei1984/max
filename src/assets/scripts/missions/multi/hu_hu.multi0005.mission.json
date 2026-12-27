@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "multi0005",
+	"title": "5. hadművelet",
+	"description": "Cél: A 60. körre a tiéd legyen a legtöbb pont\n\nBolygó: Óriás Gyűrű\n\nMinden csapat az Ayer Keze klánnal játszik\n\n"
+}

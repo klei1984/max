@@ -1,0 +1,46 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Unit Texts",
+	"description": "The name of a unit type in one language",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"tag",
+		"id"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"tag": {
+			"type": "string",
+			"description": "ICU locale ID of the language in lower case",
+			"pattern": "^[a-z]{2,3}(_[a-z]{4})?(_([a-z]{2}|[0-9]{3}))?$"
+		},
+		"id": {
+			"type": "string",
+			"pattern": "^[A-Z0-9_]+$"
+		},
+		"gender": {
+			"enum": [
+				"masculine",
+				"feminine",
+				"neuter"
+			],
+			"description": "Grammatical gender of the unit's name"
+		}
+	},
+	"additionalProperties": false
+}

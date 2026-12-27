@@ -23,16 +23,12 @@
 
 #include <SDL3/SDL.h>
 
-#include <fstream>
-#include <nlohmann/json-schema.hpp>
 #include <nlohmann/json.hpp>
-#include <sstream>
 #include <stdexcept>
 
 #include "resource_manager.hpp"
 
 using json = nlohmann::json;
-using validator = nlohmann::json_schema::json_validator;
 
 void from_json(const json& j, UnitAttributes& a) {
     j.at("Turns to build").get_to(a.turns_to_build);
@@ -53,23 +49,15 @@ Attributes::Attributes() : m_attributes(std::make_unique<std::unordered_map<std:
 
 Attributes::~Attributes() {}
 
-[[nodiscard]] std::string Attributes::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEA); }
-
 [[nodiscard]] bool Attributes::LoadScript(const std::string& script) {
     bool result{false};
 
     m_attributes->clear();
 
     try {
-        validator validator;
-        json jschema = json::parse(LoadSchema());
-        json jscript = json::parse(script);
+        const json jscript = json::parse(script);
 
-        validator.set_root_schema(jschema);
-        validator.validate(jscript);
-
-        const auto& attributes_object = jscript["attributes"];
-        for (const auto& [unit_name, unit_data] : attributes_object.items()) {
+        for (const auto& [unit_name, unit_data] : jscript.at("attributes").items()) {
             (*m_attributes)[unit_name] = unit_data.get<UnitAttributes>();
         }
 
@@ -80,19 +68,6 @@ Attributes::~Attributes() {}
 
     } catch (const std::exception& e) {
         SDL_Log("JSON parse error: %s.", e.what());
-    }
-
-    return result;
-}
-
-[[nodiscard]] bool Attributes::LoadFile(const std::string& path) {
-    std::ifstream fs(path.c_str());
-    bool result{false};
-
-    if (fs) {
-        std::string contents((std::istreambuf_iterator<char>(fs)), std::istreambuf_iterator<char>());
-
-        result = LoadScript(contents);
     }
 
     return result;

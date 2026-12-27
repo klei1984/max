@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0012",
+	"title": "Schleichfahrt",
+	"description": "Ziel: Die erste Armee mit einem Ökosphärenergebnis von 100 gewinnt. \n\nWelt: Sandbank\nClan: Von Griffin\n\nAnmerkungen: Ihre Hauptressourcen sind eine starke Armee von Scannern, U-Booten und Infiltratoren. Sie \nkönnen Sieben Rittern nicht in einem direkten Kampf standhalten. Alles, was sie tun müssen, um zu \ngewinnen, ist, ihre Okosphäre intakt zu halten. Ein auf heimlichen Angriffen basierender Plan könnte \nfunktionieren. \n\n"
+}

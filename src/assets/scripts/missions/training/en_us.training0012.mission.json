@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "training0012",
+	"title": "Mines",
+	"description": "Objective: Place a mine anywhere on the map, and detect and destroy one enemy mine.\n\nBuild a mine layer in your Light Vehicle plant. Load it with Materials as you learned in Training mission 9. Double click to select \"Place\" command and move the unit.\n\nUse your infiltrator to detect enemy mines. Alternately, your surveyor or your mine layer can also perform the same function. When an enemy mine is detected, it will remain visible under regular scan. Move a scout or a tank in range to shoot at the mine.\n\n"
+}

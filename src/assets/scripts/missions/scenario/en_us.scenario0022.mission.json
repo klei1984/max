@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0022",
+	"title": "Stealth Required",
+	"description": "Objective: Have the highest eco-rating within 25 turns\n\nPlanet: Great Circle\nClan: Von Griffin\n\nNotes: Seven Knights have three eco-spheres in operation. They are defended by the typical, and legendary, fixed defenses that Seven Knights is best known for. Skilled use of stealth is a must to win this one.\n\n"
+}

@@ -1,0 +1,51 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SHIPYARD",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"CONSTRUCTOR_UNIT",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE"
+	],
+	"sprite": "SHIPYARD",
+	"shadow": "S_SHIPYA",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_SHIPYA",
+	"portrait": "P_SHIPYD",
+	"icon": "I_SHIPYD",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xbc7b",
+	"plural_name": "0xc323",
+	"description": "0x29b9",
+	"sound_effects": {
+		"building": {
+			"resource_id": "SUNIT10",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "SUNIT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "SUNIT16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "SUNIT17",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "SUNIT18",
+			"volume": 60
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0009",
+	"title": "Une Balle",
+	"description": "Objectif: Etre premier en points avant le 20ème tour.\n\nPlanète: Super Impact\nClan: Musashi\n\nNotes: Les Axes ont une forteresse entourée de douves. Les deux côtés ont une eco-sphère, mais les Sept Chevaliers en ont eu depuis plus longtemps, et leurs éco-sphères ont un taux plus élevé. Avec des ressources limitées, vous devez trouver le moyen de réaliser votre objectif et de détruire les éco-sphères ennemies. Conseils: N'oubliez pas que le Lance-Missile ne peut tirer qu'une fois et qu'il n'y a pas moyen de le recharger. Notez aussi que votre tank est très puissant et très perfectionné. Assurez-vous que votre plan prévoit de tirer le meilleur parti de chacun de vos coups et qu'il ne gaspille pas vos ressources sur des cibles secondaires.\n\n"
+}

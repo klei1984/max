@@ -36,16 +36,17 @@ enum class ContentKind : uint8_t {
     Original,
     Json,
     Lua,
-    Text,
     File,
-    Packed,
+    Objects,
+    Texts,
 };
 
+/* The sources are one file, one folder of objects, or the folders of all texts. */
 struct Resource {
     std::string name;
     uint32_t id{0};
     ContentKind kind{ContentKind::Original};
-    std::string source;
+    std::vector<std::string> sources;
     bool generated{false};
 };
 

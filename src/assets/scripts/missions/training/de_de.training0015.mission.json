@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0015",
+	"title": "Forschen",
+	"description": "Ziel: Einheits-Kosten um 10% reduzieren.\n\nWählen Sie ein Forschungslabor, indem Sie darauf klicken. Beachten Sie, daß Sie durch \nVerringern/Erhöhen der Anzahl von Laboren, die zum selben Thema forschen, die Forschungszeit \nentsprechend verändern können.\n\n"
+}

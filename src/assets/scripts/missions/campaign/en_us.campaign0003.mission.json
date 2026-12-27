@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "campaign0003",
+	"title": "Element of Import",
+	"description": "Objective: Capture two material trucks intact in 40 turns\n\nPlanet: Three Rings\nClan: Sacred Eights\n\nNotes: The Ayer's Hand mining complex on Three Rings is known to be extracting rare mineral ores we need for our weapons Research.  Preliminary surveillance has reported 5 trucks in the area, each loaded with the ore.  Capture two of the five trucks.\n\n"
+}

@@ -1,0 +1,71 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ENGINEER",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"CONSTRUCTOR_UNIT",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "ENGINEER",
+	"shadow": "S_ENGINE",
+	"data": "D_AMPHIB",
+	"flics_animation": "F_ENGINE",
+	"portrait": "P_ENGINR",
+	"icon": "I_ENGINR",
+	"armory_portrait": "A_ENGINR",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0xd933",
+	"plural_name": "0x373a",
+	"description": "0x52b5",
+	"tutorial_description": "0x3fec",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "ENGIN1",
+			"volume": 20
+		},
+		"water_idle": {
+			"resource_id": "ENGIN2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "ENGIN5",
+			"volume": 60
+		},
+		"water_drive": {
+			"resource_id": "ENGIN6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "ENGIN7",
+			"volume": 60
+		},
+		"water_stop": {
+			"resource_id": "ENGIN8",
+			"volume": 60
+		},
+		"building": {
+			"resource_id": "ENGIN10",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "ENGIN15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "ENGIN16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0015",
+	"title": "Nachholen",
+	"description": "Ziel: Als erster ein Ökosphärenergebnis von 150 zu erreichen.\n\nWelt: Hammerkopf\nClan: Musashi\n\nAnmerkungen: Ihr erstes und einziges Bergwerk liefert nur 4 Treibstoffeinheiten pro Runde. Dank \ngeheimer Informationen vor der Landung, war die Treibstoffsituation bekannt, und Sie haben \nTreibstoffreserven auf Treibstoff-Lkws mitgebracht. Die Aktivitäten der Heiligen Acht waren allerdings \nnicht bekannt. Diese zeigen klar an, daß Sie zu spät angekommen sind, und Ihr Feind nun im Vorteil ist.\n\nSie müssen entweder Treibstoffressourcen finden und Ihre Kolonie aufbauen, oder die feindliche Kolonie \nzerstören und ihre Treibstoffreserven übernehmen.\n\n"
+}

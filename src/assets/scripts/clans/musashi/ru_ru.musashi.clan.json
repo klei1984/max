@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/clan_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "ru_ru",
+	"id": "Clan E",
+	"name": "Мусаси",
+	"description": "Лучшая бронетехника:"
+}

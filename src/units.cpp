@@ -23,10 +23,7 @@
 
 #include <SDL3/SDL.h>
 
-#include <fstream>
-#include <nlohmann/json-schema.hpp>
 #include <nlohmann/json.hpp>
-#include <sstream>
 #include <stdexcept>
 #include <unordered_map>
 
@@ -34,7 +31,6 @@
 #include "resourcetable.hpp"
 
 using json = nlohmann::json;
-using validator = nlohmann::json_schema::json_validator;
 
 static const std::unordered_map<std::string, Unit::Flags> FlagMap = {
     {"GROUND_COVER", Unit::Flags::GROUND_COVER},
@@ -98,14 +94,12 @@ static const std::unordered_map<std::string, Unit::SfxType> SfxTypeMap = {
 static uint32_t ParseFlags(const json& flags_array);
 static uint8_t ParseLandType(const json& land_type_array);
 static Unit::CargoType ParseCargoType(const std::string& cargo_type_str);
-static Unit::Gender ParseGender(const std::string& gender_str);
-static Unit::LocalizedGender ParseGenders(const json& gender_data);
 static uint32_t ParseHexString(const std::string& hex_str);
 static ResourceID ParseResourceID(const std::string& resource_str);
 static std::unordered_map<Unit::SfxType, Unit::SoundEffectInfo> ParseSoundEffects(
     const json& sfx_types_data, const json& default_sound_effects_data, const json& unit_sound_effects_data);
-static Unit* CreateUnitFromJson(const json& sfx_types_data, const json& default_sound_effects_data,
-                                const json& unit_data);
+static Unit* CreateUnitFromJson(const std::string& unit_id, const json& sfx_types_data,
+                                const json& default_sound_effects_data, const json& unit_data);
 
 uint32_t ParseFlags(const json& flags_array) {
     uint32_t flags = 0;
@@ -152,43 +146,6 @@ Unit::CargoType ParseCargoType(const std::string& cargo_type_str) {
     SDL_Log("Units: Unknown cargo type '%s'.", cargo_type_str.c_str());
 
     return Unit::CargoType::CARGO_TYPE_NONE;
-}
-
-Unit::Gender ParseGender(const std::string& gender_str) {
-    Unit::Gender result;
-
-    if (gender_str == "M") {
-        result = Unit::Gender::GENDER_MASCULINE;
-
-    } else if (gender_str == "F") {
-        result = Unit::Gender::GENDER_FEMININE;
-
-    } else if (gender_str == "N") {
-        result = Unit::Gender::GENDER_NEUTER;
-
-    } else {
-        SDL_Log("Units: Unknown gender '%s'.", gender_str.c_str());
-
-        result = Unit::Gender::GENDER_NEUTER;
-    }
-
-    return result;
-}
-
-Unit::LocalizedGender ParseGenders(const json& gender_data) {
-    Unit::LocalizedGender result;
-
-    for (const auto& [locale, gender] : gender_data.items()) {
-        result[locale] = ParseGender(gender.get<std::string>());
-    }
-
-    if (!result.count("en-US")) {
-        SDL_Log("Units: Gender table has no en-US fallback.");
-
-        result["en-US"] = Unit::Gender::GENDER_NEUTER;
-    }
-
-    return result;
 }
 
 uint32_t ParseHexString(const std::string& hex_str) {
@@ -298,7 +255,8 @@ std::unordered_map<Unit::SfxType, Unit::SoundEffectInfo> ParseSoundEffects(const
     return sound_effects;
 }
 
-Unit* CreateUnitFromJson(const json& sfx_types_data, const json& default_sound_effects_data, const json& unit_data) {
+Unit* CreateUnitFromJson(const std::string& unit_id, const json& sfx_types_data, const json& default_sound_effects_data,
+                         const json& unit_data) {
     uint32_t flags = ParseFlags(unit_data.at("flags"));
     ResourceID sprite = ParseResourceID(unit_data.at("sprite").get<std::string>());
     ResourceID shadow = ParseResourceID(unit_data.at("shadow").get<std::string>());
@@ -309,7 +267,6 @@ Unit* CreateUnitFromJson(const json& sfx_types_data, const json& default_sound_e
     ResourceID armory_portrait = ParseResourceID(unit_data.at("armory_portrait").get<std::string>());
     uint8_t land_type = ParseLandType(unit_data.at("land_type"));
     Unit::CargoType cargo_type = ParseCargoType(unit_data.at("cargo_type").get<std::string>());
-    Unit::LocalizedGender gender = ParseGenders(unit_data.at("gender"));
     uint32_t singular_name = ParseHexString(unit_data.value("singular_name", "0xffff"));
     uint32_t plural_name = ParseHexString(unit_data.value("plural_name", "0xffff"));
     uint32_t description = ParseHexString(unit_data.value("description", "0xffff"));
@@ -318,9 +275,9 @@ Unit* CreateUnitFromJson(const json& sfx_types_data, const json& default_sound_e
     std::unordered_map<Unit::SfxType, Unit::SoundEffectInfo> sound_effects =
         ParseSoundEffects(sfx_types_data, default_sound_effects_data, unit_sound_effects);
 
-    return new (std::nothrow) Unit(flags, sprite, shadow, data, flics_animation, portrait, icon, armory_portrait,
-                                   land_type, cargo_type, std::move(gender), singular_name, plural_name, description,
-                                   tutorial_description, std::move(sound_effects));
+    return new (std::nothrow)
+        Unit(unit_id, flags, sprite, shadow, data, flics_animation, portrait, icon, armory_portrait, land_type,
+             cargo_type, singular_name, plural_name, description, tutorial_description, std::move(sound_effects));
 }
 
 Units::Units() : m_units(std::make_unique<std::unordered_map<std::string, Unit*>>()) {}
@@ -333,9 +290,7 @@ Units::~Units() {
     }
 }
 
-[[nodiscard]] std::string Units::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEU); }
-
-[[nodiscard]] bool Units::LoadScript(const std::string& script) {
+[[nodiscard]] bool Units::LoadResource() {
     bool result{false};
 
     for (auto& [key, unit] : *m_units) {
@@ -345,19 +300,13 @@ Units::~Units() {
     m_units->clear();
 
     try {
-        validator validator;
-        json jschema = json::parse(LoadSchema());
-        json jscript = json::parse(script);
+        const json sfx = json::parse(ResourceManager_ReadEncodedResource(SC_SFX));
+        const json units = json::parse(ResourceManager_ReadEncodedResource(SC_UNITS));
+        const auto& sfx_types = sfx.at("sfx_types");
+        const auto& default_sound_effects = sfx.at("default_sound_effects");
 
-        validator.set_root_schema(jschema);
-        validator.validate(jscript);
-
-        const auto& sfx_types = jscript["sfx_types"];
-        const auto& default_sound_effects = jscript["default_sound_effects"];
-        const auto& units_object = jscript["units"];
-
-        for (const auto& [unit_name, unit_data] : units_object.items()) {
-            Unit* unit = CreateUnitFromJson(sfx_types, default_sound_effects, unit_data);
+        for (const auto& [unit_name, unit_data] : units.items()) {
+            Unit* unit = CreateUnitFromJson(unit_name, sfx_types, default_sound_effects, unit_data);
 
             if (unit) {
                 (*m_units)[unit_name] = unit;
@@ -377,25 +326,6 @@ Units::~Units() {
     }
 
     return result;
-}
-
-[[nodiscard]] bool Units::LoadFile(const std::string& path) {
-    std::ifstream fs(path.c_str());
-    bool result{false};
-
-    if (fs) {
-        std::string contents((std::istreambuf_iterator<char>(fs)), std::istreambuf_iterator<char>());
-
-        result = LoadScript(contents);
-    }
-
-    return result;
-}
-
-[[nodiscard]] bool Units::LoadResource() {
-    const std::string contents = ResourceManager_ReadEncodedResource(SC_UNITS);
-
-    return !contents.empty() && LoadScript(contents);
 }
 
 [[nodiscard]] Unit* Units::GetUnit(const std::string& unit_id) const {

@@ -51,10 +51,20 @@ struct IcuData {
 [[nodiscard]] bool TrimIcuData(const std::vector<uint8_t>& package, const std::vector<std::string>& items,
                                std::vector<uint8_t>& trimmed, std::string& error);
 
-/* The keep-list is an object with an "items" array that names each item once. */
-[[nodiscard]] bool ParseIcuDataItems(const std::string& text, std::vector<std::string>& items, std::string& error);
-[[nodiscard]] bool LoadIcuDataItems(const std::filesystem::path& path, std::vector<std::string>& items,
+/* The items of one package: those of a language, or those that every language shares. */
+struct IcuDataList {
+    std::string name;
+    std::vector<std::string> items;
+};
+
+/* The keep-list is an object with the "shared" items and the items of each of the "languages". */
+[[nodiscard]] bool ParseIcuDataLists(const std::string& text, std::vector<IcuDataList>& lists, std::string& error);
+[[nodiscard]] bool LoadIcuDataLists(const std::filesystem::path& path, std::vector<IcuDataList>& lists,
                                     std::string& error);
+
+/* A package for each list, in one resource of parts. */
+[[nodiscard]] bool SplitIcuData(const std::vector<uint8_t>& package, const std::vector<IcuDataList>& lists,
+                                std::vector<uint8_t>& resource, std::string& error);
 
 }  // namespace Rpk
 

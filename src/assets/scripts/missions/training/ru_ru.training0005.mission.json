@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "ru_ru",
+	"id": "training0005",
+	"title": "Найти и уничтожить",
+	"description": "Задача: разгромить врага.\n\nС помощью скаутов найдите вражеский комплекс, а затем уничтожьте его ресурсодобывающую станцию.\n\n"
+}

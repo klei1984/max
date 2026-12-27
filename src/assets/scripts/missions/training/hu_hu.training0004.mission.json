@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0004",
+	"title": "Felmérés",
+	"description": "Cél: Keress a felmérővel ásványkincsekben gazdag területet, és építs bányászállomást.\n\nKutass a felmérővel ásványkincsek után. A küldetés teljesítéséhez a második bányászállomásnak körönként legalább 10 egység nyersanyagot kell termelnie.\n\nHa megfelelő helyet találtál, vidd oda az építőjárművedet, és építs bányászállomást. Építs egy generátort is az új bányászállomáshoz.\n\n"
+}

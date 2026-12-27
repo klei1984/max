@@ -19,48 +19,36 @@
  * SOFTWARE.
  */
 
-#include <SDL3/SDL.h>
+#include "test_main.hpp"
+
 #include <gtest/gtest.h>
-#include <unicode/udata.h>
 
 #include <cstdio>
 #include <cstdlib>
-#include <fstream>
+#include <vector>
 
-/* The ICU data that the build generated, in a 16-byte aligned buffer that lives until the process ends. */
-static void* TestMain_LoadIcuData() {
-    std::ifstream file(MAX_TESTS_ICU_DATA, std::ios::binary | std::ios::ate);
-    void* result = nullptr;
+#include "icu_data.hpp"
+#include "language.hpp"
+#include "rpk/rpk_res.hpp"
 
-    if (file) {
-        const std::streamsize size = file.tellg();
-        void* const data = SDL_aligned_alloc(16, static_cast<size_t>(size));
+bool TestMain_SetIcuLanguage(const std::string& tag) {
+    static std::vector<uint8_t> resource;
+    std::string error;
 
-        if (data && file.seekg(0) && file.read(static_cast<char*>(data), size)) {
-            result = data;
-
-        } else {
-            SDL_aligned_free(data);
-        }
-    }
-
-    return result;
+    return (!resource.empty() || Rpk::ReadFile(MAX_TESTS_ICU_DATA, resource, error)) &&
+           IcuData_SetLanguages(resource, {"en", Language_GetSubtag(tag)});
 }
 
-int main(int argc, char **argv) {
-    void* const icu_data = TestMain_LoadIcuData();
-    UErrorCode status = icu_data ? U_ZERO_ERROR : U_FILE_ACCESS_ERROR;
+int main(int argc, char** argv) {
     int result = EXIT_FAILURE;
 
     ::testing::InitGoogleTest(&argc, argv);
 
-    udata_setCommonData(icu_data, &status);
-
-    if (U_SUCCESS(status)) {
+    if (TestMain_SetIcuLanguage("en_us")) {
         result = RUN_ALL_TESTS();
 
     } else {
-        fprintf(stderr, "Failed to load the ICU data %s: %s\n", MAX_TESTS_ICU_DATA, u_errorName(status));
+        fprintf(stderr, "Failed to load the ICU data %s.\n", MAX_TESTS_ICU_DATA);
     }
 
     return result;

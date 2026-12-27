@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0006",
+	"title": "Szenario #6",
+	"description": "Ziel: Nach 200 Runden die meisten Punkte zu erzielen\n\nPlanet: Splittersünde\n\nAlle Teams spielen als die Auserwählte\n\n"
+}

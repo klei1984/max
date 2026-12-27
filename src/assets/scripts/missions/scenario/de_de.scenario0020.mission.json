@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0020",
+	"title": "Alien Angriff",
+	"description": "Ziel: Verteidigung gegen Alien-Angriff und Ökosphärenergebnis von 100 erreichen\n\nWelt: Zufluchtsort\nClan: Ayers Hand\n\nAnmerkungen: Sie haben den Zufluchtsort gemäß allen Regeln kolonisiert, aber Ihr Wohltäter hat \nbeschlossen, daß er ihn besser mit Robotern ausnutzen kann, als durch Abgaben von Ihnen. Daher hat er \neinen der wenigen übrig gebliebenen M.A.X. Kommandanten angeheuert, um Ihnen mit Concord-\nAusrüstung den Planeten abzunehmen. Wenn Sie diesen ungesetzlichen Angriff abwehren können, wird \ndie Concord ihr Mitglied zurückziehen und garantieren, daß so etwas nie wieder vorkommt.\n\nSie haben 3 Ökosphären, 3 Trainingshallen, und 3 Forschungszentren, aber nur eine Behausung. Wenn Sie \ndie 3 Ökosphären verteidigen und betreiben können, sollten Sie Ihren Gegner beim Ökosphärenergebnis \neinholen und überholen können. Aber es ist so gut wie sicher, daß Sie Infiltratoren benötigen, um mit den \nAlien-Kämpfern fertig zu werden, die in Ihren Komplex eindringen. Können Sie es sich leisten, die \nÖkosphären abzuschalten, um die Infiltratoren zu trainieren?\n\n"
+}

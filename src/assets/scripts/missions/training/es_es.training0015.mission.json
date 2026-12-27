@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0015",
+	"title": "Investigación",
+	"description": "Objetivo: Incrementar el blindaje en un 10%\n\nSeleccione un laboratorio de investigación haciendo clic en él. Al aumentar o reducir el número de laboratorios dedicados a un mismo tema se puede modificar la duración de la investigación.\n\n"
+}

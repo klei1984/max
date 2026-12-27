@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "rpk_test_files.hpp"
+#include "rpk_unpack.hpp"
 
 static constexpr size_t TestHeaderSize = 32;
 
@@ -186,34 +187,63 @@ TEST(RpkIcuData, ParsesTheKeepList) {
     static constexpr const char* Invalid[] = {
         "",
         "[]",
-        R"({ "items": "root.res" })",
-        R"({ "items": [1] })",
-        R"({ "items": [""] })",
-        R"({ "items": [], "more": [] })",
-        R"({ "list": [] })",
+        R"({ "shared": ["root.res"] })",
+        R"({ "shared": "root.res", "languages": {} })",
+        R"({ "shared": [], "languages": {} })",
+        R"({ "shared": [1], "languages": {} })",
+        R"({ "shared": [""], "languages": {} })",
+        R"({ "shared": ["root.res"], "languages": [] })",
+        R"({ "shared": ["root.res"], "languages": { "en": [] } })",
+        R"({ "shared": ["root.res"], "languages": {}, "more": [] })",
     };
-    std::vector<std::string> items;
+    std::vector<Rpk::IcuDataList> lists;
     std::string error;
 
-    ASSERT_TRUE(Rpk::ParseIcuDataItems(R"({ "items": ["root.res", "brkitr/line.brk"] })", items, error)) << error;
-    EXPECT_EQ(items, (std::vector<std::string>{"root.res", "brkitr/line.brk"}));
+    ASSERT_TRUE(Rpk::ParseIcuDataLists(
+        R"({ "shared": ["root.res", "brkitr/line.brk"], "languages": { "en": ["en.res"], "hu": ["hu.res"] } })", lists,
+        error))
+        << error;
+    ASSERT_EQ(lists.size(), 3u);
+    EXPECT_EQ(lists[0].name, "shared");
+    EXPECT_EQ(lists[0].items, (std::vector<std::string>{"root.res", "brkitr/line.brk"}));
+    EXPECT_EQ(lists[2].name, "hu");
+    EXPECT_EQ(lists[2].items, std::vector<std::string>{"hu.res"});
 
     for (const char* const text : Invalid) {
-        EXPECT_FALSE(Rpk::ParseIcuDataItems(text, items, error)) << text;
+        EXPECT_FALSE(Rpk::ParseIcuDataLists(text, lists, error)) << text;
     }
 }
 
 TEST(RpkIcuData, LoadsTheKeepList) {
     TempDir dir;
-    std::vector<std::string> items;
+    std::vector<Rpk::IcuDataList> lists;
     std::string error;
 
-    dir.Write("icu_data.json", R"({ "items": ["root.res"] })");
-    dir.Write("broken.json", R"({ "items": [1] })");
+    dir.Write("icu_data.json", R"({ "shared": ["root.res"], "languages": {} })");
+    dir.Write("broken.json", R"({ "shared": [1], "languages": {} })");
 
-    ASSERT_TRUE(Rpk::LoadIcuDataItems(dir.Path() / "icu_data.json", items, error)) << error;
-    EXPECT_EQ(items, std::vector<std::string>{"root.res"});
-    EXPECT_FALSE(Rpk::LoadIcuDataItems(dir.Path() / "broken.json", items, error));
+    ASSERT_TRUE(Rpk::LoadIcuDataLists(dir.Path() / "icu_data.json", lists, error)) << error;
+    ASSERT_EQ(lists.size(), 1u);
+    EXPECT_FALSE(Rpk::LoadIcuDataLists(dir.Path() / "broken.json", lists, error));
     EXPECT_NE(error.find("broken.json: "), std::string::npos) << error;
-    EXPECT_FALSE(Rpk::LoadIcuDataItems(dir.Path() / "missing.json", items, error));
+    EXPECT_FALSE(Rpk::LoadIcuDataLists(dir.Path() / "missing.json", lists, error));
+}
+
+TEST(RpkIcuData, SplitsThePackageByLanguage) {
+    const std::vector<uint8_t> package = MakeTestPackage();
+    std::vector<uint8_t> resource;
+    std::vector<uint8_t> trimmed;
+    std::string error;
+
+    ASSERT_TRUE(
+        Rpk::SplitIcuData(package, {{"shared", {"root.res", "brkitr/line.brk"}}, {"b", {"b.res"}}}, resource, error))
+        << error;
+
+    ASSERT_TRUE(Rpk::TrimIcuData(package, {"root.res", "brkitr/line.brk"}, trimmed, error)) << error;
+    EXPECT_EQ(Rpk::UnpackPart(resource, "shared"), trimmed);
+    ASSERT_TRUE(Rpk::TrimIcuData(package, {"b.res"}, trimmed, error)) << error;
+    EXPECT_EQ(Rpk::UnpackPart(resource, "b"), trimmed);
+    EXPECT_TRUE(Rpk::UnpackPart(resource, "c").empty());
+
+    EXPECT_FALSE(Rpk::SplitIcuData(package, {{"shared", {"d.res"}}}, resource, error));
 }

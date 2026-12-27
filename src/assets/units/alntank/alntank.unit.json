@@ -1,0 +1,57 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ALNTANK",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT",
+		"REGENERATING_UNIT"
+	],
+	"sprite": "ALNTANK",
+	"shadow": "S_ALNTAN",
+	"data": "D_ALTANK",
+	"flics_animation": "F_ALNTAN",
+	"portrait": "P_ALNTAN",
+	"icon": "I_ALNTAN",
+	"armory_portrait": "A_ALNTAN",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xb952",
+	"plural_name": "0x1cff",
+	"description": "0x91b3",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "ALNTK1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "ALNTK5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "ALNTK7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "ALNTK14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "ALNTK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "ALNTK16",
+			"volume": 80
+		}
+	}
+}

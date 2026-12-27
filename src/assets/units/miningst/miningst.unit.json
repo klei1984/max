@@ -1,0 +1,52 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "MININGST",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "MININGST",
+	"shadow": "S_MINING",
+	"data": "D_MINING",
+	"flics_animation": "F_MINING",
+	"portrait": "P_MINING",
+	"icon": "I_MINING",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0x72a5",
+	"plural_name": "0xb41b",
+	"description": "0x0777",
+	"tutorial_description": "0x5a0e",
+	"sound_effects": {
+		"building": {
+			"resource_id": "MSTAT10",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "MSTAT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "MSTAT16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "MSTAT17",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "MSTAT18",
+			"volume": 60
+		}
+	}
+}

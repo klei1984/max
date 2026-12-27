@@ -1,0 +1,154 @@
+{
+	"$schema": "schemas/sfx.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"sfx_types": {
+		"idle": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"water_idle": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"drive": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"water_drive": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"stop": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"water_stop": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"transform": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"building": {
+			"persistent": true,
+			"infinite_looping": true
+		},
+		"shrink": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"expand": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"turret": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"fire": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"hit": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"expload": {
+			"persistent": false,
+			"infinite_looping": false
+		},
+		"power_consumption_start": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"power_consumption_end": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"land": {
+			"persistent": true,
+			"infinite_looping": false
+		},
+		"take": {
+			"persistent": true,
+			"infinite_looping": false
+		}
+	},
+	"default_sound_effects": {
+		"idle": {
+			"resource_id": "GEN_IDLE",
+			"volume": 20
+		},
+		"water_idle": {
+			"resource_id": "WGN_IDLE",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "GEN_DRVE",
+			"volume": 60
+		},
+		"water_drive": {
+			"resource_id": "WGN_DRVE",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "GEN_STOP",
+			"volume": 60
+		},
+		"water_stop": {
+			"resource_id": "WGN_STOP",
+			"volume": 60
+		},
+		"transform": {
+			"resource_id": "GEN_XFRM",
+			"volume": 60
+		},
+		"building": {
+			"resource_id": "GEN_BLDG",
+			"volume": 60
+		},
+		"shrink": {
+			"resource_id": "GEN_SHNK",
+			"volume": 30
+		},
+		"expand": {
+			"resource_id": "GEN_XPND",
+			"volume": 30
+		},
+		"turret": {
+			"resource_id": "GEN_TRRT",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "GEN_FIRE",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "GEN_HIT",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "GEN_XPLD",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "GEN_PRCS",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "GEN_PRCE",
+			"volume": 60
+		},
+		"land": {
+			"resource_id": "GEN_LAND",
+			"volume": 60
+		},
+		"take": {
+			"resource_id": "GEN_TAKE",
+			"volume": 60
+		}
+	}
+}

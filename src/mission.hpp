@@ -41,10 +41,11 @@ enum MissionCategory {
 };
 
 class Mission {
-    std::string& m_language;
     std::unique_ptr<MissionObject> m_mission;
 
-    [[nodiscard]] std::string LoadSchema();
+    [[nodiscard]] bool LoadScript(const std::string& script, const bool needs_check);
+    [[nodiscard]] bool LoadTexts(const std::filesystem::path& path);
+    [[nodiscard]] std::string GetText(const std::string& item) const;
 
 public:
     using ResourceType = std::variant<std::vector<ResourceID>, std::vector<std::filesystem::path>>;
@@ -58,15 +59,18 @@ public:
     };
 
     Mission();
-    Mission(std::string& language);
     Mission(const Mission& other);
     ~Mission();
 
-    [[nodiscard]] bool LoadFile(const std::string& path);
+    [[nodiscard]] bool LoadFile(const std::filesystem::path& path);
     [[nodiscard]] bool LoadBuffer(const std::string& script);
     [[nodiscard]] bool LoadBinaryBuffer(const std::vector<uint8_t>& script);
-    void SetLanguage(const std::string& language);
 
+    /* Only missions from files bring their texts along, those of the game are in the text resource. */
+    [[nodiscard]] bool HasTexts() const;
+    void CopyTexts(const Mission& other);
+
+    [[nodiscard]] std::string GetId() const;
     [[nodiscard]] std::string GetTitle() const;
     [[nodiscard]] MissionCategory GetCategory() const;
     [[nodiscard]] std::string GetDescription() const;

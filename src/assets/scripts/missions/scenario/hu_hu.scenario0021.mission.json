@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0021",
+	"title": "Harckocsihorda",
+	"description": "Cél: Védd meg a bázist 30 körön át a Muszasi harckocsihordája ellen\n\nBolygó: A Legvégső Határ\nKlán: Szent Nyolcak\n\nMegjegyzés: A Muszasi klán egységei minden oldalról nyomulnak az állásaid felé. Ökoszféráid védelmére csak aknászaid, rohamlövegeid és továbbfejlesztett felderítőid vannak.\n\n"
+}

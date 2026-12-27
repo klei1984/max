@@ -18,8 +18,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-# Builds rpk for the build machine, then the resource table, the fonts, the ICU data, PATCHES.RES and the data files
-# next to the game executable.
+# Builds rpk for the build machine, then the resource table, the fonts, the ICU data and PATCHES.RES.
 
 include(ExternalProject)
 
@@ -49,6 +48,8 @@ set(RPK_CMAKE_ARGS
 	-DRPK_LUA_SOURCE_DIR=${lua_SOURCE_DIR}
 	-DRPK_JSON_SOURCE_DIR=${json_SOURCE_DIR}
 	-DRPK_LZ4_SOURCE_DIR=${lz4_SOURCE_DIR}
+	-DRPK_JSONSCHEMA_SOURCE_DIR=${jsonschema_SOURCE_DIR}
+	-DRPK_ICU_SOURCE_DIR=${icu_SOURCE_DIR}
 )
 
 set(RPK_BYPRODUCTS "${RPK_EXECUTABLE}")
@@ -128,26 +129,14 @@ add_custom_command(
 	VERBATIM
 )
 
-set(RPK_DATA_FILES "${RPK_PATCHES}")
-
-foreach(RPK_DATA help.json language.json maxint.json)
-	add_custom_command(
-		OUTPUT "${CMAKE_BINARY_DIR}/${RPK_DATA}"
-		COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_SOURCE_DIR}/src/assets/scripts/${RPK_DATA}"
-			"${CMAKE_BINARY_DIR}/${RPK_DATA}"
-		DEPENDS "${CMAKE_SOURCE_DIR}/src/assets/scripts/${RPK_DATA}"
-		VERBATIM
-	)
-
-	list(APPEND RPK_DATA_FILES "${CMAKE_BINARY_DIR}/${RPK_DATA}")
-endforeach()
-
-add_custom_target(game_data ALL DEPENDS ${RPK_DATA_FILES})
+add_custom_target(game_data ALL DEPENDS "${RPK_PATCHES}")
 add_dependencies(${PROJECT_NAME} game_data)
 
-# The tests read the ICU data and PATCHES.RES of the build tree.
+# The tests read the text files of the source tree, and the fonts, the ICU data and PATCHES.RES of the build tree.
 if(MAX_BUILD_TESTS)
 	target_compile_definitions(max_tests PRIVATE
+		MAX_TESTS_ASSETS="${CMAKE_SOURCE_DIR}/src/assets"
+		MAX_TESTS_GENERATED="${RPK_GENERATED_DIR}"
 		MAX_TESTS_ICU_DATA="${RPK_ICU_DATA}"
 		MAX_TESTS_PATCHES="${RPK_PATCHES}"
 	)

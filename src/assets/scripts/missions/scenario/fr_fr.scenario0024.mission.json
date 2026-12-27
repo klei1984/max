@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0024",
+	"title": "Jour-J",
+	"description": "Objectif: Détruire les éco-sphères ennemies en 30 tours\n\nPlanète: Iceberg\nClan: Musashi\n\nNotes: Les Sept Chevaliers se sont bien retranchés dans la plupart des îles du sud. Ils n'ont aucune force aérienne contre vous, mais l'invasion navale que vous êtes sur le point d'amorcer est loin d'être gagnée.\n\n"
+}

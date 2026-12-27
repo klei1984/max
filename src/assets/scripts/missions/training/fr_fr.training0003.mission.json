@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0003",
+	"title": "Energie & Construction",
+	"description": "Objectif: Construire un générateur d'énergie pour faire fonctionner l'Usine de Véhicules Légers puis construire 3 Eclaireurs. Construire une Usine de Véhicules Lourds.\n\nUtilisez votre Engin du Génie pour construire un Générateur d'Energie. Vérifiez qu'il est connecté. Une fois cela fait, utilisez votre Usine de Véhicules Légers pour construire 3 Eclaireurs. Dans le même temps, utilisez votre Constructeur pour bâtir une Usine de Véhicules Lourds.\n\n"
+}

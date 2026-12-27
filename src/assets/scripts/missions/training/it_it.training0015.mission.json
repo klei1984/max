@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0015",
+	"title": "Ricerche",
+	"description": "Obiettivo: Ridurre i costi delle unità del 10%. \n \nSeleziona un Laboratorio di ricerca cliccandogli sopra. Nota che aumentando o riducendo il numero di \nlaboratori che effettuano ricerche sullo stesso argomento, puoi variare in proporzione i tempi di ricerca.\n"
+}

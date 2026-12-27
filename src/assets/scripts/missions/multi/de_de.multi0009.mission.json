@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0009",
+	"title": "Szenario #9",
+	"description": "Ziel: Nach 150 Runden die meisten Punkte erzielen\n\nPlanet: Blitzpunkt\n\nRotes Team: Ayers Hand\nGrünes Team: Von Griffin\nBlaues Team: die Auserwählte\nGraues Team: Ayers Hand\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "multi0012",
+	"title": "Scénario #12",
+	"description": "Objectif: Posséder le taux de points le plus élevé avant le 50ième tour.\n\nPlanète: Trou dans le sable\n\nToutes les équipes jouent le clan des Septs Chevaliers.\n\n"
+}

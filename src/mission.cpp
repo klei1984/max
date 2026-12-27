@@ -30,6 +30,7 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "language.hpp"
 #include "rpk/rpk_encoding.hpp"
 #include "scripter.hpp"
 #include "sha2.h"
@@ -52,23 +53,17 @@ struct VideoLang {
     std::unordered_map<std::string, Media> languages;
 };
 
-struct TextBlock {
-    std::unordered_map<std::string, std::string> text;
-};
-
 struct ScriptBlock {
     ResourceID script;
 };
 
 struct StoryBlock {
-    TextBlock text;
     std::optional<Media> background;
     std::optional<std::unordered_map<std::string, Media>> video;
     std::optional<Media> music;
 };
 
 struct GameEventMessage {
-    std::unordered_map<std::string, std::string> text;
     std::unordered_map<std::string, Media> voice;
 };
 
@@ -94,14 +89,14 @@ struct GameMusic {
 
 struct MissionObject {
     std::string script;
+    std::string id;
     std::string author;
     std::string copyright;
     std::string license;
     MissionCategory category;
     std::filesystem::path mission;
     std::vector<std::string> hash;
-    TextBlock title;
-    TextBlock description;
+    std::unordered_map<std::string, std::string> texts;
     std::optional<StoryBlock> intro;
     std::optional<StoryBlock> victory;
     std::optional<StoryBlock> defeat;
@@ -111,9 +106,15 @@ struct MissionObject {
     std::optional<GameMusic> game_music;
 };
 
-static inline std::string Mission_GetText(const TextBlock& text, const std::string& language) {
-    auto it = text.text.find(language);
-    return (it != text.text.end()) ? it->second : text.text.at("en-US");
+static constexpr const char* Mission_TextItems[] = {"title", "description", "intro", "victory", "defeat"};
+
+/* Throws an error if the script does not match the schema.
+ */
+static void Mission_Validate(const json& script, const ResourceID schema) {
+    validator validator;
+
+    validator.set_root_schema(json::parse(ResourceManager_ReadEncodedResource(schema)));
+    validator.validate(script);
 }
 
 static inline Mission::ResourceType Mission_GetOptionalMedia(const std::optional<Media>& media) {
@@ -140,7 +141,7 @@ static inline Mission::ResourceType Mission_GetOptionalMedia(
 
     if (media.has_value()) {
         auto it = media.value().find(language);
-        auto& m = (it != media.value().end()) ? it->second : media.value().at("en-US");
+        auto& m = (it != media.value().end()) ? it->second : media.value().at("en");
 
         if (m.resource.file.empty()) {
             resource = m.resource.id;
@@ -157,15 +158,16 @@ static inline Mission::ResourceType Mission_GetOptionalMedia(
 }
 
 static inline bool Mission_GetOptionalStory(Mission::Story& story, const std::optional<StoryBlock>& story_block,
-                                            const std::string& language) {
+                                            const std::string& text) {
     if (!story_block.has_value()) {
         return false;
     }
 
-    story.text = Mission_GetText(story_block.value().text, language);
+    story.text = text;
 
     story.background = Mission_GetOptionalMedia(story_block.value().background);
-    story.video = Mission_GetOptionalMedia(story_block.value().video, language);
+    story.video = Mission_GetOptionalMedia(story_block.value().video,
+                                           Language_GetSubtag(ResourceManager_GetLanguages().GetLanguage()));
     story.music = Mission_GetOptionalMedia(story_block.value().music);
 
     return true;
@@ -325,14 +327,6 @@ static void Mission_ProcessMission(const json& j, MissionObject& m) {
     }
 }
 
-void from_json(const json& j, TextBlock& m) {
-    j.at("text").get_to(m.text);
-
-    if (m.text.find("en-US") == m.text.end()) {
-        throw std::runtime_error("No default language in text block");
-    }
-}
-
 void from_json(const json& j, ScriptBlock& m) {
     std::string error;
 
@@ -409,8 +403,6 @@ void from_json(const json& j, Media& m) {
 }
 
 void from_json(const json& j, StoryBlock& m) {
-    m.text = j.get<TextBlock>();
-
     if (j.contains("background")) {
         m.background = j.at("background").get<Media>();
     }
@@ -425,15 +417,14 @@ void from_json(const json& j, StoryBlock& m) {
 }
 
 void from_json(const json& j, MissionObject& m) {
+    m.id = j.value("id", std::string());
+
     j.at("author").get_to(m.author);
     j.at("copyright").get_to(m.copyright);
     j.at("license").get_to(m.license);
 
     Mission_ProcessCategory(j, m);
     Mission_ProcessMission(j, m);
-
-    m.title = j.at("title").get<TextBlock>();
-    m.description = j.at("description").get<TextBlock>();
 
     if (j.contains("intro")) {
         m.intro = j.at("intro").get<StoryBlock>();
@@ -456,22 +447,45 @@ void from_json(const json& j, MissionObject& m) {
     }
 }
 
-Mission::Mission() : m_language(ResourceManager_GetSystemLocale()), m_mission(std::make_unique<MissionObject>()) {}
+Mission::Mission() : m_mission(std::make_unique<MissionObject>()) {}
 
-Mission::Mission(std::string& language) : m_language(language), m_mission(std::make_unique<MissionObject>()) {}
-
-Mission::Mission(const Mission& other)
-    : m_language(other.m_language), m_mission(std::make_unique<MissionObject>(*other.m_mission)) {}
+Mission::Mission(const Mission& other) : m_mission(std::make_unique<MissionObject>(*other.m_mission)) {}
 
 Mission::~Mission() {}
 
-void Mission::SetLanguage(const std::string& language) { m_language = language; }
+/* A text in the active language, or in the first of its fallbacks that has it.
+ */
+std::string Mission::GetText(const std::string& item) const {
+    const Languages& languages = ResourceManager_GetLanguages();
+    std::string result;
 
-std::string Mission::GetTitle() const { return Mission_GetText(m_mission->title, m_language); }
+    if (HasTexts()) {
+        for (const std::string& tag : languages.GetChain(languages.GetLanguage())) {
+            const auto it = m_mission->texts.find(tag + "/" + item);
+
+            if (result.empty() && it != m_mission->texts.end()) {
+                result = it->second;
+            }
+        }
+
+    } else {
+        result = languages.GetText("mission/" + m_mission->id + "/" + item);
+    }
+
+    return result;
+}
+
+bool Mission::HasTexts() const { return !m_mission->texts.empty(); }
+
+void Mission::CopyTexts(const Mission& other) { m_mission->texts = other.m_mission->texts; }
+
+std::string Mission::GetId() const { return m_mission->id; }
+
+std::string Mission::GetTitle() const { return GetText("title"); }
 
 MissionCategory Mission::GetCategory() const { return m_mission->category; }
 
-std::string Mission::GetDescription() const { return Mission_GetText(m_mission->description, m_language); }
+std::string Mission::GetDescription() const { return GetText("description"); }
 
 std::filesystem::path Mission::GetMission() const { return m_mission->mission; }
 
@@ -491,18 +505,20 @@ bool Mission::SetMission(std::filesystem::path path) {
 
 bool Mission::HasIntroInfo() const { return m_mission->intro.has_value(); }
 
-bool Mission::GetIntroInfo(Story& story) const { return Mission_GetOptionalStory(story, m_mission->intro, m_language); }
+bool Mission::GetIntroInfo(Story& story) const {
+    return Mission_GetOptionalStory(story, m_mission->intro, GetText("intro"));
+}
 
 bool Mission::HasVictoryInfo() const { return m_mission->victory.has_value(); }
 
 bool Mission::GetVictoryInfo(Story& story) const {
-    return Mission_GetOptionalStory(story, m_mission->victory, m_language);
+    return Mission_GetOptionalStory(story, m_mission->victory, GetText("victory"));
 }
 
 bool Mission::HasDefeatInfo() const { return m_mission->defeat.has_value(); }
 
 bool Mission::GetDefeatInfo(Story& story) const {
-    return Mission_GetOptionalStory(story, m_mission->defeat, m_language);
+    return Mission_GetOptionalStory(story, m_mission->defeat, GetText("defeat"));
 }
 
 bool Mission::HasWinLossConditions() const { return m_mission->winloss_conditions.has_value(); }
@@ -527,27 +543,21 @@ ResourceID Mission::GetGameRules() const {
     return (m_mission->game_rules.has_value()) ? m_mission->game_rules.value().script : INVALID_ID;
 }
 
-std::string Mission::LoadSchema() { return ResourceManager_ReadEncodedResource(SC_SCHEM); }
-
-bool Mission::LoadBuffer(const std::string& script) {
+bool Mission::LoadScript(const std::string& script, const bool needs_check) {
     bool result{false};
 
     try {
-        validator validator;
-        json jschema = json::parse(LoadSchema());
-        json jscript = json::parse(script);
+        const json jscript = json::parse(script);
 
-        validator.set_root_schema(jschema);
-        validator.validate(jscript);
+        if (needs_check) {
+            Mission_Validate(jscript, SC_SCHEM);
+        }
 
         *m_mission = jscript.get<MissionObject>();
 
         m_mission->script = jscript.dump();
 
         result = true;
-
-    } catch (const json::parse_error& e) {
-        SDL_Log("JSON parse error: %s.", e.what());
 
     } catch (const std::exception& e) {
         SDL_Log("JSON parse error: %s.", e.what());
@@ -556,6 +566,54 @@ bool Mission::LoadBuffer(const std::string& script) {
     return result;
 }
 
+/* Reads the texts beside a mission file, one file for each language.
+ */
+bool Mission::LoadTexts(const std::filesystem::path& path) {
+    const std::string suffix = "." + path.filename().string();
+    const std::string& base_tag = ResourceManager_GetLanguages().GetIndex().front().tag;
+
+    for (const auto& entry : std::filesystem::directory_iterator(path.parent_path())) {
+        const std::string name = entry.path().filename().string();
+
+        if (entry.is_regular_file() && name.ends_with(suffix)) {
+            const std::string tag = name.substr(0, name.size() - suffix.size());
+
+            try {
+                std::ifstream fs(entry.path());
+                const json texts = json::parse(fs);
+
+                Mission_Validate(texts, SC_SCHMT);
+
+                if (texts.at("tag") != tag || texts.at("id") != m_mission->id) {
+                    throw std::runtime_error("the tag differs from the file name, or the id from the mission");
+                }
+
+                for (const char* const item : Mission_TextItems) {
+                    if (texts.contains(item)) {
+                        m_mission->texts[tag + "/" + item] = texts.at(item).get<std::string>();
+                    }
+                }
+
+            } catch (const std::exception& e) {
+                SDL_Log("Invalid mission texts in %s: %s.", entry.path().string().c_str(), e.what());
+            }
+        }
+    }
+
+    const bool result = m_mission->texts.contains(base_tag + "/title");
+
+    if (!result) {
+        SDL_Log("The mission %s lacks its texts, which belong in %s%s.", path.string().c_str(), base_tag.c_str(),
+                suffix.c_str());
+    }
+
+    return result;
+}
+
+/* Loads one of the game's own missions, which rpk checked when it packed them.
+ */
+bool Mission::LoadBuffer(const std::string& script) { return LoadScript(script, false); }
+
 [[nodiscard]] bool Mission::LoadBinaryBuffer(const std::vector<uint8_t>& script) {
     auto decoded_script = script;
 
@@ -563,17 +621,17 @@ bool Mission::LoadBuffer(const std::string& script) {
 
     std::string jscript(decoded_script.begin(), decoded_script.end());
 
-    return LoadBuffer(jscript);
+    return LoadScript(jscript, true);
 }
 
-bool Mission::LoadFile(const std::string& path) {
-    std::ifstream fs(path.c_str());
+bool Mission::LoadFile(const std::filesystem::path& path) {
+    std::ifstream fs(path);
     bool result{false};
 
     if (fs) {
         std::string contents((std::istreambuf_iterator<char>(fs)), std::istreambuf_iterator<char>());
 
-        result = LoadBuffer(contents);
+        result = LoadScript(contents, true) && LoadTexts(path);
     }
 
     return result;

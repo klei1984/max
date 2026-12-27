@@ -1,0 +1,24 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "AIREXPLD",
+	"flags": [
+		"EXPLODING",
+		"ANIMATED",
+		"STATIONARY"
+	],
+	"sprite": "AIREXPLD",
+	"shadow": "INVALID_ID",
+	"data": "D_UEXPLD",
+	"flics_animation": "INVALID_ID",
+	"portrait": "INVALID_ID",
+	"icon": "INVALID_ID",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_ALL"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x4e33"
+}

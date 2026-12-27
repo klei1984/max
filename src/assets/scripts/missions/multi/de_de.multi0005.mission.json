@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0005",
+	"title": "Szenario #5",
+	"description": "Ziel: Nach 60 Runden die meisten Punkte erzielen\n\nPlanet: Großer Kreis\n\nAlle Teams spielen als Ayers Hand Clan\n\n"
+}

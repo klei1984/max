@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0008",
+	"title": "Estrazione dell'oro",
+	"description": "Obiettivo: Immagazzinare l'oro nei depositi \n \nNote: Esplora la zona attorno al tuo complesso spostando i ricognitori finché non avrai individuato \ngiacimenti d'oro. Usa il costruttore per costruire una  miniera proprio sopra il giacimento. Dai tuoi \ningegneri fa' costruire un caveau dell'oro, una nuova centrale elettrica e i connettori per collegare tutte le \nnuove strutture al resto. Utilizza i carri armati e gli scout per difendere il tuo cantiere. La missione termina \nquando la tua nuova stazione mineraria avrà trasferito almeno 1 unità di oro grezzo nel magazzino.\n\n"
+}

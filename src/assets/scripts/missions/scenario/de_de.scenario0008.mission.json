@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0008",
+	"title": "Mensch gegen Maschine",
+	"description": "Ziel: In der 50. Runde das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Lange Passage\nClan: Von Griffin\n\nAnmerkungen: Der Feind greift mit Panzern und Raketenwerfern an. Sie haben eine Handvoll Infiltratoren, \nInfanterie-Einheiten und einige Späher.\n\nSie starten mit mehr Ökosphären in Betrieb. Wenn Sie in der Lage sind, die Ökosphäre mit all Ihren \nmenschlichen Armeen gegen Musashi's Panzer- und Raketenwerfer-Angriffe zu verteidigen, sollten Sie \ngewinnen.\nIst dies zu schaffen? Können menschliche Einheiten diesen Kriegsmaschinen Widerstand leisten?\n\n"
+}

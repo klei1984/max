@@ -1,0 +1,58 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "MINELAYR",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "MINELAYR",
+	"shadow": "S_MINELA",
+	"data": "D_MOBILE",
+	"flics_animation": "F_MINELA",
+	"portrait": "P_MNELAY",
+	"icon": "I_MNELAY",
+	"armory_portrait": "A_MNELAY",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0xc838",
+	"plural_name": "0xd26f",
+	"description": "0x45c2",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "MLAYER1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "MLAYER5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "MLAYER7",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "MLAYER15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "MLAYER16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "MLAYER17",
+			"volume": 60
+		},
+		"power_consumption_end": {
+			"resource_id": "MLAYER18",
+			"volume": 60
+		}
+	}
+}

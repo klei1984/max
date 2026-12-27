@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0022",
+	"title": "Camouflage nécessité",
+	"description": "Objectif: Avoir le taux éco-sphère le plus élevé au bout de 25 tours\n\nPlanète: Grand Cercle\nClan: Von Griffin\n\nNotes: Les Sept Chevaliers ont trois éco-sphères en action. Elles sont défendues par les légendaires et caractéristiques défenses fixes qui font la réputation des Sept Chevaliers. L'utilisation habile du camouflage est un plus pour gagner cette partie.\n\n"
+}

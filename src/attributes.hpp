@@ -46,13 +46,11 @@ class Attributes {
     std::unique_ptr<std::unordered_map<std::string, UnitAttributes>> m_attributes;
 
     [[nodiscard]] bool LoadScript(const std::string& script);
-    [[nodiscard]] std::string LoadSchema();
 
 public:
     Attributes();
     ~Attributes();
 
-    [[nodiscard]] bool LoadFile(const std::string& path);
     [[nodiscard]] bool LoadResource();
     [[nodiscard]] bool GetUnitAttributes(const std::string unit_id, UnitAttributes* const attributes);
 };

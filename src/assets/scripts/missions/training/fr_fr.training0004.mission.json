@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0004",
+	"title": "Exploration",
+	"description": "Objectif: Utilisez votre Sondeur pour trouver un emplacement riche en ressources et construisez une Station Minière.\n\nUtilisez votre Sondeur pour chercher des ressources. La seconde station minière doit produire au moins 10 minerais par tour pour terminer la mission.\n\nLorsque vous aurez trouvé un emplacement adéquat, déplacez-y votre constructeur et bâtissez une Station Minière. Construisez aussi un générateur d'énergie pour la nouvelle station minière.\n\n"
+}

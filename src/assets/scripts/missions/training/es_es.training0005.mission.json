@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0005",
+	"title": "Buscar y destruir",
+	"description": "Objetivo: Aplastar al enemigo\n\nUse los exploradores para encontrar el complejo enemigo y destruya su estacíon minera.\n\n"
+}

@@ -31,12 +31,19 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(RPK_LUA_SOURCE_DIR "" CACHE PATH "Patched Lua source tree of the game")
 set(RPK_JSON_SOURCE_DIR "" CACHE PATH "nlohmann json source tree")
 set(RPK_LZ4_SOURCE_DIR "" CACHE PATH "LZ4 source tree")
+set(RPK_JSONSCHEMA_SOURCE_DIR "" CACHE PATH "Patched JSON schema validator source tree of the game")
+set(RPK_ICU_SOURCE_DIR "" CACHE PATH "Patched ICU source tree of the game")
 set(RPK_GTEST_SOURCE_DIR "" CACHE PATH "GoogleTest source tree, the tests are built when set")
 
-if(NOT IS_DIRECTORY "${RPK_LUA_SOURCE_DIR}" OR NOT IS_DIRECTORY "${RPK_JSON_SOURCE_DIR}" OR
-	NOT IS_DIRECTORY "${RPK_LZ4_SOURCE_DIR}")
-	message(FATAL_ERROR "RPK_LUA_SOURCE_DIR, RPK_JSON_SOURCE_DIR and RPK_LZ4_SOURCE_DIR must name source trees.")
-endif()
+foreach(RPK_LIBRARY LUA JSON LZ4 JSONSCHEMA ICU)
+	if(NOT IS_DIRECTORY "${RPK_${RPK_LIBRARY}_SOURCE_DIR}")
+		message(FATAL_ERROR "RPK_${RPK_LIBRARY}_SOURCE_DIR must name a source tree.")
+	endif()
+endforeach()
+
+# This build runs beside the jobs of the game build, which does not count its compilers.
+set_property(GLOBAL PROPERTY JOB_POOLS rpk_compile=4)
+set(CMAKE_JOB_POOL_COMPILE rpk_compile)
 
 set(BUILD_SHARED_LIBS OFF)
 set(LUA_BUILD_STATIC ON)
@@ -49,27 +56,42 @@ set(LZ4_BUILD_CLI OFF CACHE BOOL "Do not build lz4 CLI program")
 
 add_subdirectory("${RPK_LZ4_SOURCE_DIR}/build/cmake" lz4 EXCLUDE_FROM_ALL)
 
+# Normal forms have their data built in, so the common library alone is enough.
+add_subdirectory("${RPK_ICU_SOURCE_DIR}" icu EXCLUDE_FROM_ALL)
+
+add_library(rpk_jsonschema STATIC
+	"${RPK_JSONSCHEMA_SOURCE_DIR}/src/json-patch.cpp"
+	"${RPK_JSONSCHEMA_SOURCE_DIR}/src/json-schema-draft7.json.cpp"
+	"${RPK_JSONSCHEMA_SOURCE_DIR}/src/json-uri.cpp"
+	"${RPK_JSONSCHEMA_SOURCE_DIR}/src/json-validator.cpp"
+)
+
+target_include_directories(rpk_jsonschema SYSTEM PUBLIC
+	"${RPK_JSONSCHEMA_SOURCE_DIR}/src"
+	"${RPK_JSON_SOURCE_DIR}/include"
+)
+
+target_compile_definitions(rpk_jsonschema PUBLIC JSON_USE_IMPLICIT_CONVERSIONS=0 JSON_USE_GLOBAL_UDLS=0)
+
 if(MINGW)
 	set(RPK_LINK_OPTIONS -static)
 endif()
 
 add_library(rpk_core STATIC
+	rpk_extract.cpp
 	rpk_icudata.cpp
+	rpk_json.cpp
 	rpk_lua.cpp
 	rpk_meta.cpp
 	rpk_pack.cpp
 	rpk_res.cpp
 	rpk_table.cpp
+	rpk_texts.cpp
 )
 
-target_include_directories(rpk_core PUBLIC
-	"${CMAKE_CURRENT_SOURCE_DIR}"
-	"${RPK_JSON_SOURCE_DIR}/include"
-)
-
-target_compile_definitions(rpk_core PUBLIC JSON_USE_IMPLICIT_CONVERSIONS=0 JSON_USE_GLOBAL_UDLS=0)
+target_include_directories(rpk_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_options(rpk_core PRIVATE -Wall -Wextra)
-target_link_libraries(rpk_core PUBLIC lua_static lz4_static)
+target_link_libraries(rpk_core PUBLIC rpk_jsonschema lua_static lz4_static ICU::uc)
 
 add_executable(rpk rpk.cpp)
 target_compile_options(rpk PRIVATE -Wall -Wextra)

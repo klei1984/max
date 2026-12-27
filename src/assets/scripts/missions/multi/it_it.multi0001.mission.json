@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "multi0001",
+	"title": "Scenario #1",
+	"description": "Obiettivo : Stare in vantaggio dopo 80 turni\n\nPianeta : Grave Ostacolo\n\nTutte le squadre giocano contro \"I Sacri Otto\"\n\n"
+}

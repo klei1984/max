@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0004",
+	"title": "Begutachten",
+	"description": "Ziel: Benutzen Sie einen Gutachter, um eine ressourcenreiches Gebiet zu finden und bauen Sie ein \nBergwerk.\n\nBenutzen Sie Ihren Gutachter, um nach Ressourcen zu suchen. Das zweite Bergwerk muß mindestens 10 \nMaterialien pro Runde produzieren, um die Mission zu erfüllen.\n\nSobald Sie den geeigneten Ort gefunden haben, bewegen Sie Ihren Konstrukteur dorthin und bauen Sie ein \nBergwerk. Bauen Sie auch einen Energie-Generator für das neue Bergwerk. \n\n"
+}

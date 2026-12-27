@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "multi0001",
+	"title": "Escenario #1",
+	"description": "Objetivo: Estar en cabeza al cabo de 80 turnos\n\nPlaneta: Cuello de botella\n\nTodos los equipos juegan para Los Ocho Sagrados\n\n"
+}

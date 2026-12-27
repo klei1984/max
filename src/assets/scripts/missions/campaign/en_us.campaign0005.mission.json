@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "campaign0005",
+	"title": "Slaughter Shore",
+	"description": "Objective: Gain Control of the entire planet in 150 turns\n\nPlanet: Splatterscape\nClan: Crimson Path\n\nNotes: While we have the raw materials for the new weapons, our own industrial facilities are not adequate to use them.  We must capture some concord facilities.\n\nSplatterscape is directly controlled by a Concord member. It has many facilities amongst the human population. The Seven Knights clansmen have been put in charge of the defenses of this planet. You land on an out-of-the-way island. You must build yourself up before you are spotted.\n\nCurrent intelligence states the alien has no vehicle plants. The Seven Knights have one constructor and one engineer.\n\n"
+}

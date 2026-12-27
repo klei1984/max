@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0007",
+	"title": "Emplazamientos mineros",
+	"description": "Objetivo: Aumentar la reserva de combustible sin bajar la producción.\n\nEl complejo tiene actualmente en funcionamiento dos plantas de vehículos y una estación minera, por lo que necesitas tres unidades de energía por turno. Por tanto, tienes tres generadores, cada uno de los cuales necesita dos unidades de combustible para producir una de energía eléctrica. Tu necesidad de combustible total por turno es de seis unidades.\n\nAhora haz clic dos veces en la estación minera, y después haz clic en el botón \"Asignar\" para presentar el panel. En el verás que tus extracciones de combustible actuales coinciden con tu consumo, por lo que no puedes llenar la reserva. Reduce en dos unidades la extracción de materia prima, con lo que podrás aumentar en la misma medida la producción de combustible. Ganarás en el próximo turno.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0011",
+	"title": "Beszivárgó egység",
+	"description": "Cél: Béníts meg vagy ejts zsákmányul egy ellenséges egységet\n\nAz emberi beszivárgó egységek pusztító hatásúak lehetnek a felkészületlen ellenféllel szemben. Beszivárgó egységeket a kiképzőcsarnokokban lehet kiképezni. Ehhez kattints a csarnokra, és válaszd az „Építés” parancsot. Vedd figyelembe, hogy talán le kell állítanod három ökoszférád egyikét, hogy felszabadíts egy munkacsapatot, mert csak egy lakóegységed van.\n\nA beszivárgó egységek minden gépi egység számára láthatatlanok. Csak más emberi egységek észlelhetik őket. Ha azonban észlelték őket, bárki tüzelhet rájuk.\n\nA beszivárgó egységek kitűnően alkalmasak az ellenséges komplexumok felderítésére, a rakétatámadások célpontjainak megfigyelésére és az aknák észlelésére. Képességeik közé tartozik az ellenséges egységek megbénítása („Bénítás”) és ellopása („Lopás”). Épületet nem lehet ellopni. Ha a bénítás vagy a zsákmányolás kísérlete kudarcot vall, vagy a beszivárgó egység elsüti a kézifegyverét, a kör hátralévő részére „észlelt” lesz.\n\nKözelítsd meg a tiédtől délre fekvő ellenséges komplexumot. Állj egy ellenséges mozgó egység mellé a szükséges művelet végrehajtásához. A „Bénítás” parancsot ugyanúgy választhatod ki, mint bármely más egységparancsot.\n\n"
+}

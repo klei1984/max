@@ -47,8 +47,6 @@ struct ClanScriptBlock {
     ResourceID script{INVALID_ID};
 };
 
-using ClanTextBlock = std::unordered_map<std::string, std::string>;
-
 struct UnitTradedoffs {
     int32_t turns_to_build;
     int32_t hit_points;
@@ -70,8 +68,6 @@ struct ClanObject {
     std::string author;
     std::string copyright;
     std::string license;
-    ClanTextBlock name;
-    ClanTextBlock description;
     ClanMedia logo;
     ClanScriptBlock loadout_rules;
     int32_t credits;
@@ -80,10 +76,8 @@ struct ClanObject {
 
 class Clans {
     std::unique_ptr<std::unordered_map<std::string, ClanObject>> m_clans;
-    std::string& m_language;
 
     [[nodiscard]] bool LoadScript(const std::string& script);
-    [[nodiscard]] std::string LoadSchema();
 
 public:
     using ResourceType = std::variant<ResourceID, std::filesystem::path>;
@@ -108,10 +102,7 @@ public:
     Clans();
     ~Clans();
 
-    [[nodiscard]] bool LoadFile(const std::string& path);
     [[nodiscard]] bool LoadResource();
-
-    void SetLanguage(const std::string& language);
 
     [[nodiscard]] bool HasLoadoutRules(const std::string& clan_id) const;
     [[nodiscard]] ResourceID GetLoadoutRules(const std::string& clan_id) const;

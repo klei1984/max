@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0007",
+	"title": "Goldene Gelegenheit",
+	"description": "Ziel: Als erster ein Ökosphärenergebnis von 500 zu erzielen.\n\nPlanet: Blitzpunkt\nClan: 7 Ritter\n\nAnmerkungen: Sie starten mit vielen Konstrukteuren, Pionierfahrzeugen, und Raffinerien. Alles, was Sie \ntun müssen, ist, eine reiche Goldmine zu finden, und es sollte keine Mühe bereiten, eine Armee zu bauen \nund die Kontrolle über diese Welt von den Heiligen Acht zu übernehmen. Leider scheint Gold schwer zu \nfinden zu sein.\n\n"
+}

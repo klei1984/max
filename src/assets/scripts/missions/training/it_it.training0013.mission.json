@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0013",
+	"title": "Riparazioni",
+	"description": "Obiettivo: Riportare tutti i carri armati danneggiati in perfetto stato di efficienza. \n\nNote: I tre carri armati nell'estremità meridionale del tuo complesso sono stati danneggiati, come indica un\nbasso numeri di centri. Per vedere il conteggio dei centri di tutte le tue unità clicca sul bottone \"Centri\" sul \npannello di sinistra. Una barra dei centri gialla indica il 50% o più di danni, una barra rossa indica che i \ndanni sono del 75% o superiori. Le unità riparazioni possono effettuare riparazioni sul campo. Sposta una \ndelle due unità riparazioni che hai vicino ai carri armati e seleziona il comando \"Ripara\" alla solita \nmaniera. Poi clicca sulle unità adiacenti che necessitano riparazioni. Le riparazioni costano materiali che \nvariano a seconda della gravità dei danni da riparare. Le unità riparazioni possono portare un carico \nmassimo di 30 unità di materiali.  In alternativa, si possono portare a riparare i carri armati nei depositi.\n\n"
+}

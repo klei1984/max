@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "FASTBOAT",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "FASTBOAT",
+	"shadow": "S_FASTBO",
+	"data": "D_ESCORT",
+	"flics_animation": "F_FASTBO",
+	"portrait": "P_ESCORT",
+	"icon": "I_ESCORT",
+	"armory_portrait": "A_ESCORT",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x4cc2",
+	"plural_name": "0x363b",
+	"description": "0x365d",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "ESCRT2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "ESCRT6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "ESCRT8",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "ESCRT14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "ESCRT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "ESCRT16",
+			"volume": 80
+		}
+	}
+}

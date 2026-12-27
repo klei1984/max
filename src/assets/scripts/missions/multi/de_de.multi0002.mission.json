@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0002",
+	"title": "Szenario #2",
+	"description": "Ziel: Nach 150 Runden die meisten Punkte erzielen\n\nPlanet:  Eisenkreuz\n\nRotes Team: Die Auserwählte\nGrünes Team: Von Griffin\nBlaues Team : Ayers Hand\nGraues Team: Heilige Acht\n\n"
+}

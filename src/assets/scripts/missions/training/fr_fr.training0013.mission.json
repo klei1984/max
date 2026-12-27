@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0013",
+	"title": "En Réparation",
+	"description": "Objectif: Restaurer tous les tanks endommagés et les remettre à neuf.\n\nLes trois tanks à l'extrémité sud de votre complexe ont été endommagés, ce qui est indiqué par une note coup plus basse. Pour voir la note coup de toutes vos unités, appuyez sur le bouton \"Coups\" sur le panneau de gauche. Une barre jaune indique 50% de dommages ou plus, une barre rouge 75% ou plus.\n\nLes unités de Réparation peuvent exécuter des réparations sur le terrain. Déplacez l'une des deux unités de réparations que vous avez pour la placer à côté des tanks et sélectionnez la commande \"Réparer\" de la manière habituelle. Maintenant, cliquez sur les unités qui ont besoin de réparation. Les réparations coûtent du minerai en fonction de la gravité des dommages. \n\nVous pouvez aussi emmener vos tanks au dépôt pour les réparer. \n\n"
+}

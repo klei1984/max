@@ -1,0 +1,11 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "campaign0009",
+	"title": "Prix de la Liberté",
+	"description": "Objectif: Détruire les éco-sphères dans la base centrale en 100 turns\n\nPlanète: Frigia\nClan: Von Griffin\n\nNotes: Nous avons découvert que les énergies de nos Majestueux Vaisseaux ont été piégés à la bombe pour exploser sur commande en réponse à une onde sous-spatiale qui peut être diffusée à partir d'une installation de la Concorde sur la planète gelée nommée Frigia. Apparemment, la Concorde possédait cette installation par mesure de sécurité au cas où nous nous révolterions. La Concorde actuelle est tellement décadente que nous ne sommes pas sûrs qu'elle se rende compte de l'existence de cette possibilité. Mais nous sommes si près de la liberté que nous ne pouvons pas tenter le coup.\n\nNous sommes le Commandant M.A.X. le plus près de la scène. Nos renseignements indiquent qu'ils sont en train d'utiliser les défenses fixes des Sept Chevaliers et de nombreux véhicules de la Concorde pour défendre l'île centrale mais qu'ils n'ont pas d'autres emplacements de tirs. Choisissez une autre île, installez-y vous, et détruisez la base ennemie dès que possible. Nous pouvons approvisionner quelques véhicules alien, mais une fois utilisés, il n'y en aura plus à moins que vous n'en capturiez. Bonne chance.\n\n",
+	"victory": "La dernière menace des Grands Navires a été vaincu. Les membres de la Concorde font face à une décision \ndifficile; ils doivent soit rapporter les humains dans la Concorde ou utiliser leur capacité supérieure \naérienne pour les isoler dans leur système. Une troisième possibilité est l'élimination de la population \nhumaine sur les planètes, mais maintenant est impossible à cause de l'artillerie des humains sur les planètes. \nMême un bombardement d'astéroïdes échouera ou même mettra inhabitable et inexploitable les planètes. \n \nL'isolation de la population humaine ralentira seulement l'inévitable. Les humains construiront leurs \npropres vaisseaux et se battront contre leurs maîtres précédents. L'introduction des humains dans la \nConcorde est la seule alternative raisonnable. \n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0010",
+	"title": "Szenario #10",
+	"description": "Ziel: Das erste Team mit einem Ökosphäre-Ergebnis von 500\n\nPlanet:  Hammerkopf\n\nRotes Team:   Ayers Hand\nGrünes Team: Musashi\nBlaues Team:  Sieben Ritter\nGraues Team:  Heilige Acht\n\n"
+}

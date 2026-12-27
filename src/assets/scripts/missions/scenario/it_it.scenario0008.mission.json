@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0008",
+	"title": "Uomo contro Macchina",
+	"description": "Obiettivo: Raggiungere il più alto punteggio ecosfera al 50  turno. \n\nPianeta: Lungo Passaggio\nClan Von Griffin \n\nNote: Il nemico è all'attacco con carri armati e lanciarazzi. Tu disponi di un manipolo di infiltratori, unità\ndi fanteria e alcuni scout.\n\nCominci con un maggior numero di ecosfere attive. Se riuscirai a difendere le ecosfere con le sole forze \numane di cui disponi, contro l'assalto di Musashi condotto con carri armati e lanciarazzi, dovresti vincere \nentro il 50  turno. \n\nE possibile? Le unità umane riusciranno a prevalere contro queste macchine da guerra?\n\n"
+}

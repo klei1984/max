@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "campaign0007",
+	"title": "Bastion der Rebellion",
+	"description": "Ziel: Den Planet vor einer Invasion verteidigen. Nach 100 Runden das höchste \nÖkosphäre-Ergebnis haben.\n\nPlanet: Neu Luzon\nClan: Crimson Weg\n\nAnmerkungen: Die Anzahl unserer Von Griffen Landsmänner wurde beim Verteidigen \ndes Planets vor dem Clan Ayers Hand brutal reduziert. Wir müssen bei der Verteidigung \nNeu Luzons vor der Auserwähten übernehmen. Seien Sie äußerst vorsichtig, wir glauben, \nsie haben Waffen der Concord Klasse erhalten.\n\n"
+}

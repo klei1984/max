@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SP_FLAK",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "SP_FLAK",
+	"shadow": "S_FLAK",
+	"data": "D_SP_FLK",
+	"flics_animation": "F_FLAK",
+	"portrait": "P_AA",
+	"icon": "I_AA",
+	"armory_portrait": "A_AA",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xb6ef",
+	"plural_name": "0xa3da",
+	"description": "0x051d",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "MANTI1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "MANTI5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "MANTI7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "MANTI14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "MANTI15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "MANTI16",
+			"volume": 80
+		}
+	}
+}

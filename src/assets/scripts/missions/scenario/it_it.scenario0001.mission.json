@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0001",
+	"title": "Il Lampo e il Tuono",
+	"description": "Obiettivo: Raggiungere il miglior punteggio ecosfera dopo 30 turni. \n\nPianeta: Ultima Thule \nClan: I Sacri Otto \n\nNote: Non dovrebbe accadere, ma sia tu che l'altro Comandante di M.A.X. state comandando unità dei Sacri otto. Ognuno di voi possiede cannoni d'assalto fortemente migliorati, anche se tali miglioramenti differiscono in un caso dall'altro. Ora devi escogitare una tattica che sfrutti al meglio la superiorità dei tuoi cannoni d'assalto per spuntarla in una situazione piuttosto difficile.\n\n"
+}

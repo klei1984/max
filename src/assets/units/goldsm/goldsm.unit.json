@@ -1,0 +1,39 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "GOLDSM",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "GOLDSM",
+	"shadow": "S_GOLDSM",
+	"data": "D_SMLBLD",
+	"flics_animation": "F_GOLDSM",
+	"portrait": "P_SMVLT",
+	"icon": "I_SMVLT",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_GOLD",
+	"singular_name": "0x282f",
+	"plural_name": "0x4340",
+	"description": "0x760c",
+	"tutorial_description": "0x8672",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "SGOLD15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "SGOLD16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "BATTLSHP",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "BATTLSHP",
+	"shadow": "S_BATTLS",
+	"data": "D_BATTLS",
+	"flics_animation": "F_BATTLS",
+	"portrait": "P_GUNBT",
+	"icon": "I_GUNBT",
+	"armory_portrait": "A_GUNBT",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x4ae7",
+	"plural_name": "0x9cbf",
+	"description": "0xfe06",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "GUNBT2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "GUNBT6",
+			"volume": 40
+		},
+		"stop": {
+			"resource_id": "GUNBT8",
+			"volume": 40
+		},
+		"fire": {
+			"resource_id": "GUNBT14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "GUNBT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "GUNBT16",
+			"volume": 80
+		}
+	}
+}

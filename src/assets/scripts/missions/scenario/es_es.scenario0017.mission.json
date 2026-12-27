@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0017",
+	"title": "El Rey debe morir",
+	"description": "Objetivo: Tener la máxima puntuación en ecosferas al final del turno 20\n\nPlaneta: Cuello de botella\n\nClan: Musashi\n\nNotas: Hace ya tiempo que los Siete Caballeros están establecidos en el planeta. Tiene muchas defensas fijas y una pequeña fuerza móvil. Tu fuerza móvil es mucho mayor. Deberás destruir la ecosfera enemiga para poder dominar el planeta.\n\n"
+}

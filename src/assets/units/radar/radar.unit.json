@@ -1,0 +1,44 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "RADAR",
+	"flags": [
+		"ANIMATED",
+		"STATIONARY",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "RADAR",
+	"shadow": "S_RADAR",
+	"data": "D_RADAR",
+	"flics_animation": "F_RADAR",
+	"portrait": "P_RADAR",
+	"icon": "I_RADAR",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x524f",
+	"plural_name": "0x3184",
+	"description": "0xa5d2",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "RADAR13",
+			"volume": 40
+		},
+		"hit": {
+			"resource_id": "RADAR15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "RADAR16",
+			"volume": 80
+		}
+	}
+}

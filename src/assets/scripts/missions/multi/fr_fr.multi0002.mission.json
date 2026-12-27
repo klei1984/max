@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "multi0002",
+	"title": "Scénario #2",
+	"description": "Objectif: Posséder le taux de points le plus élevé avant le 150ième.\n\nPlanète: Croix de fer\n\nEquipe Rouge: Les Elus\nEquipe Verte: Von Griffin\nEquipe Bleue : La Main d'Ayer\nEquipe Grise: Les Huits Sacrés\n\n"
+}

@@ -38,13 +38,13 @@ struct KindKey {
 };
 
 static constexpr KindKey KindKeys[] = {
-    {"json", ContentKind::Json}, {"lua", ContentKind::Lua},       {"text", ContentKind::Text},
-    {"file", ContentKind::File}, {"packed", ContentKind::Packed},
+    {"json", ContentKind::Json},       {"lua", ContentKind::Lua},     {"file", ContentKind::File},
+    {"objects", ContentKind::Objects}, {"texts", ContentKind::Texts},
 };
 
 static constexpr const char* RootKeys[] = {"original", "aliases", "patches", "ranges", "script_fields"};
 static constexpr const char* GroupKeys[] = {"id", "names"};
-static constexpr const char* PatchKeys[] = {"name", "json", "lua", "text", "file", "packed", "generated"};
+static constexpr const char* PatchKeys[] = {"name", "json", "lua", "file", "objects", "texts", "generated"};
 
 static bool IsIdLess(const Resource& a, const Resource& b) { return a.id < b.id; }
 
@@ -166,6 +166,24 @@ static bool ParseOriginal(const Json& root, Meta& meta, std::set<std::string>& n
     return true;
 }
 
+/* The texts patch lists folders, every other one names a single source. */
+static bool ParseSources(const Json& value, const ContentKind kind, std::vector<std::string>& sources) {
+    if (value.is_string() && kind != ContentKind::Texts) {
+        sources = {value.get<std::string>()};
+
+    } else if (value.is_array() && kind == ContentKind::Texts) {
+        for (const Json& source : value) {
+            if (!source.is_string()) {
+                return false;
+            }
+
+            sources.push_back(source.get<std::string>());
+        }
+    }
+
+    return !sources.empty();
+}
+
 static bool ParsePatch(const Json& patch, Resource& resource, std::string& error) {
     if (!patch.is_object() || !patch.contains("name") || !patch.at("name").is_string()) {
         error = "every patch needs a 'name'";
@@ -182,26 +200,26 @@ static bool ParsePatch(const Json& patch, Resource& resource, std::string& error
 
     for (const auto& kind_key : KindKeys) {
         if (patch.contains(kind_key.key)) {
-            if (!patch.at(kind_key.key).is_string()) {
-                error = "patch '" + resource.name + "': '" + kind_key.key + "' must be a string";
+            resource.kind = kind_key.kind;
+            resource.sources.clear();
+
+            if (!ParseSources(patch.at(kind_key.key), resource.kind, resource.sources)) {
+                error = "patch '" + resource.name + "': '" + kind_key.key + "' must be a string, 'texts' a list";
                 return false;
             }
 
-            resource.kind = kind_key.kind;
-            resource.source = patch.at(kind_key.key).get<std::string>();
             ++kinds;
         }
     }
 
     if (kinds != 1) {
-        error = "patch '" + resource.name + "' needs exactly one of 'json', 'lua', 'text', 'file' or 'packed'";
+        error = "patch '" + resource.name + "' needs exactly one of 'json', 'lua', 'file', 'objects' or 'texts'";
         return false;
     }
 
     if (patch.contains("generated")) {
-        if (!patch.at("generated").is_boolean() ||
-            (resource.kind != ContentKind::File && resource.kind != ContentKind::Packed)) {
-            error = "patch '" + resource.name + "': 'generated' is a boolean of 'file' and 'packed' patches";
+        if (!patch.at("generated").is_boolean() || resource.kind != ContentKind::File) {
+            error = "patch '" + resource.name + "': 'generated' is a boolean of 'file' patches";
             return false;
         }
 
@@ -249,7 +267,7 @@ static bool ParsePatches(const Json& root, Meta& meta, std::set<std::string>& na
             }
 
             original.kind = resource.kind;
-            original.source = resource.source;
+            original.sources = resource.sources;
             original.generated = resource.generated;
 
         } else {

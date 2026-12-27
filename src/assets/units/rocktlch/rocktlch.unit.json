@@ -1,0 +1,56 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ROCKTLCH",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "ROCKTLCH",
+	"shadow": "S_ROCKTL",
+	"data": "D_FIRING",
+	"flics_animation": "F_ROCKTL",
+	"portrait": "P_ROCKET",
+	"icon": "I_ROCKET",
+	"armory_portrait": "A_ROCKET",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xdcf4",
+	"plural_name": "0xa685",
+	"description": "0x03cb",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "RLNCH1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "RLNCH5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "RLNCH7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "RLNCH14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "RLNCH15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "RLNCH16",
+			"volume": 80
+		}
+	}
+}

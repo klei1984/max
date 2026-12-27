@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0008",
+	"title": "Goldsuche",
+	"description": "Ziel: Lagern Sie Gold.\n\nAnmerkungen: Bewegen Sie Ihren Gutachter solange umher, bis Sie eine Goldader entdecken. Bauen Sie \nmit Ihrem Konstrukteur eine Mine über der Goldader. Bauen Sie mit Ihren Pionierfahrzeugen einen \nGoldtresor, eine neue Energie-Station und Koppelungen, die alle neuen Strukturen an die restlichen \nanschließen.\n\nBenutzen Sie Ihre Panzer und Späher, um den Gebäudekomplex zu verteidigen. Die Mission endet, wenn \nIhr neues Bergwerk mindestens eine Einheit unraffiniertes Gold in das Lager tranferiert.\n\n"
+}

@@ -1,0 +1,51 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SEATRANS",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "SEATRANS",
+	"shadow": "S_SEATRA",
+	"data": "D_MOBILE",
+	"flics_animation": "F_SEATRA",
+	"portrait": "P_SEATRN",
+	"icon": "I_SEATRN",
+	"armory_portrait": "A_SEATRN",
+	"land_type": [
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_LAND",
+	"singular_name": "0x2b1a",
+	"plural_name": "0xfb02",
+	"description": "0xf368",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "STRANS2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "STRANS6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "STRANS8",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "STRANS15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "STRANS16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0013",
+	"title": "Reparieren",
+	"description": "Ziel: Reparieren Sie alle beschädigten Panzer, so daß sie wieder wie neu sind.\n\nAnmerkungen: Die drei Panzer am südlichen Ende Ihres Komplexes sind beschädigt worden, wie durch \nweniger Trefferpunkte angezeigt wird. Um die Trefferpunkte all Ihrer Einheiten zu sehen, drücken Sie den \n\"Treffer\"-Button auf der linken Seite der Leiste. Ein gelber Trefferbalken bedeutet einen Schaden\nvon 50% oder mehr, ein roter 75 % oder mehr.\n\nReparier-Einheiten können auf dem Feld Reparaturen durchführen. Bewegen Sie eine Ihrer zwei Reparier-\nEinheiten neben die Panzer und wählen sie auf gewohnte Weise \"Reparieren\". Klicken Sie nun auf \nnahegelegene Einheiten, die repariert werden müssen. Reparaturenmaterialkosten sind abhängig von der \nSchwere des Schadens.\n\nAls Alternative können Tanks für Reparaturen ins Depot gebracht werden.\n\n"
+}

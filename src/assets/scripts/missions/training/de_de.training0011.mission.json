@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0011",
+	"title": "Infiltrator",
+	"description": "Ziel: Feindliche Einheit kampfunfähig machen oder gefangen nehmen.\n\nMenschliche Infiltratoren können als zerstörerischer Effekt gegen unvorbereitete Gegner eingesetzt \nwerden. Sie können in Trainingshallen trainiert werden. Um einen zu trainieren, klicken Sie zweimal auf \ndie Halle und wählen Sie \"Bauen\". Beachten Sie, das Sie evtl. eine Ihrer drei Ökosphären stoppen müssen, \num ein Team frei zu machen, da Sie nur eine Behausung haben.\n\nInfiltratoren sind für alle mechanischen Einheiten unsichtbar. Nur andere Infiltratoren und Infanterie-\nEinheiten können sie entdecken. Wenn Sie jedoch entdeckt werden. können sie von alles und jedem \nbeschossen werden.\n\nInfiltratoren sind großartig, um feindliche Komplexe zu erforschen, Ziele für Missilenangriffe auszuspähen \nund Landminen zu entdecken. Ihre Fähigkeiten umfassen \"Unschädlich machen\" und \"Gefangen Nehmen\" \nvon feindlichen Einheiten. Gefangen nehmen funktioniert nicht bei Gebäuden. Bei einem fehlgeschlagenen \nSabotageversuch oder beim Feuern bleibt der Infiltrator für den Rest der Runde \"Entdeckt\".\n\nNäher Sie Sich dem südlich von Ihrem gelegenen Komplex. Stellen Sie sich neben eine feindliche mobile \nEinheit, um die erforderlichen Aktionen auszuführen. Wählen Sie \"Unschädlich machen\" , wie Sie alle \nanderen Befehle wählen würden.\n\n"
+}

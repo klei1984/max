@@ -1,0 +1,36 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ROAD",
+	"flags": [
+		"GROUND_COVER",
+		"STATIONARY",
+		"SELECTABLE"
+	],
+	"sprite": "ROAD",
+	"shadow": "S_ROAD",
+	"data": "D_DEFALT",
+	"flics_animation": "F_ROAD",
+	"portrait": "P_ROAD",
+	"icon": "I_ROAD",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xa22e",
+	"plural_name": "0x02e7",
+	"description": "0x4d4a",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "ROAD15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "ROAD16",
+			"volume": 80
+		}
+	}
+}

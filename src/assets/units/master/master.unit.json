@@ -1,0 +1,53 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "MASTER",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "MASTER",
+	"shadow": "S_MASTER",
+	"data": "D_MOBILE",
+	"flics_animation": "F_MASTER",
+	"portrait": "P_MASTER",
+	"icon": "I_MASTER",
+	"armory_portrait": "A_MASTER",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x4ef8",
+	"plural_name": "0x603b",
+	"description": "0xb66a",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "MASTR1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "MASTR5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "MASTR7",
+			"volume": 60
+		},
+		"transform": {
+			"resource_id": "MASTR15",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "MASTR9",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "MASTR16",
+			"volume": 80
+		}
+	}
+}

@@ -43,7 +43,15 @@ add_executable(
     textwrap.cpp
     ../src/textwrap.cpp
     icu.cpp
+    ../src/icu_data.cpp
+    language.cpp
+    ../src/language.cpp
+    ../src/rpk/rpk_json.cpp
+    ../src/rpk/rpk_lua.cpp
+    ../src/rpk/rpk_meta.cpp
+    ../src/rpk/rpk_pack.cpp
     ../src/rpk/rpk_res.cpp
+    ../src/rpk/rpk_texts.cpp
 )
 
 if(NOT BUILD_SHARED_LIBS)

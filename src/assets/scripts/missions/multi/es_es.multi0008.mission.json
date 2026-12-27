@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "multi0008",
+	"title": "Escenario #8",
+	"description": "Objetivo: Tener la mayor cantidad de puntos en el turno 150\n\nPlaneta: Impacto total\n\nEquipo rojo:  La Mano de Aye\n\nEquipo verde: Musashi\n\nEquipo azul:  Los Ocho Sagrados\n\nEquipo gris:  Von Griffin\n\n"
+}

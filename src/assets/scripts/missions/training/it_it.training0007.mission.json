@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0007",
+	"title": "Allocazione Miniere",
+	"description": "Obiettivo: Aumentare le scorte di combustibile senza interrompere la produzione. \n \nIl tuo complesso dispone attualmente di 2 impianti di veicoli e di una stazione mineraria operante. Ciò \nsignifica che hai attualmente una richiesta di energia di 3 unità a turno. Così, hai anche in funzione 3 \ngeneratori d'energia. Ogni generatore ha bisogno di 2 unità di combustibile per produrre 1 unità di energia, \ncosì il tuo fabbisogno totale di combustibile è di 6 unità a turno. Ora clicca due volte sulla tua stazione \nmineraria, poi clicca sul bottone \"Alloca\"  per richiamare il pannello d'allocazione. Qui vedrai che la tua \nattuale estrazione di combustibile eguaglia il tuo consumo, per cui non va nulla a scorta. Riduci di 2 unità \nla tua estrazione di materie prime in modo da poter aumentare della stessa quantità la produzione di \ncombustibile. Dovresti vincere lo scontro nel prossimo turno. \n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "campaign0006",
+	"title": "Abbordaggio Respinto",
+	"description": "Obiettivo:  Distruggere gli invasori in 100 turni.\n\nPianeta: Nuova Luzon\nClan:  Von Griffin\n \nNota:  Le truppe di Mano di Ayer sono appena atterrate.  Le nostre informazioni sono soltanto una normale operazione di colonizzazione.  Non sembrano rendersi conto che noi siamo qui per qualsiasi altro scopo.  \n\nDebbono essere espulsi dal pianeta.\n\n\n"
+}

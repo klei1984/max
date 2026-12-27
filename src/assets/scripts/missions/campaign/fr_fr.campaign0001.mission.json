@@ -1,0 +1,11 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "campaign0001",
+	"title": "Iles au Soleil",
+	"description": "Objectif: Première mission, la station de recherche de la cible doit être intacte et les éco-sphères de la cible doivent être détruites en 30 tours.\n\nPlanète: Islandia\nClan: Von Griffin\n\nNotes: Les Sept Chevaliers ont trouvé quelques objets alien qu'ils examinent dans un des bâtiments d'Islandia. Vous devez vous emparer de la planète pour que les informations soient collectées par le conseil. Ceci peut être réalisé si vous détruisez leurs éco-sphères et capturez intact le laboratoire de recherche. \n\n",
+	"intro": "Nous sommes le Conseil Secret de la Liberté, une M.A.X. organisation de commandants qui sont dévoués à faire une place pour l'humanité en tant que membre de la Concorde. Au fur et à mesure de la décadente expansion de la Concorde, ils ont laissé entre les mains des humains des prises de décision de plus en plus analytiques. Enfin, nous pouvons agir. Malheureusement, quatre Clans seulement nous ont donné leur support à nos effort: La Voie de Colère, Musashi, Les Huits Sacrés et Von Griffin. Les quatres autres Clans préfèrent se soumettre aux caprices de nos maîtres Concorde.\n\nTant que la Concorde peut détruire les Grands Navires qui contient la majorité de notre population et nos usines de construction principales, ils ont des otages que nous ne pouvons point mettre en danger. Pendant des siècles nous avons analysé comment sauver les Grands Navires. Nous pensons enfin que nous pouvons leur donner au moins une chance de combat.\n\nDes infiltrateurs secrets ont reporté au Conseil qu'il y a des trésors ancients non connus de la Concorde sur les différentes planètes en disputes. Prenant compte de cette information, cela nous donnera un avantage pour la protection des Grands Navires et une négotiation avantageuse avec la Concorde.\n\n"
+}

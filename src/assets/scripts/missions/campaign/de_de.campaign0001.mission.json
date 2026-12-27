@@ -1,0 +1,11 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "campaign0001",
+	"title": "Inseln in der Sonne",
+	"description": "Ziel: Erste Mission, das Ziel Forschungszentrum muß intakt sein, und das Ziel Ökosphäre innerhalb 30 \nRunden zerstört werden.\n\nPlanet: Islandia\nClan: Von Griffin\n\nAnmerkungen: Die Sieben Ritter haben einige Aliens-Kunstwerke gefunden, die sie in einem Komplex auf \nIslandia untersuchen.\n\nSie müssen den Planeten einnehmen, so daß der Council die Informationen erhalten kann. Dies kann durch\nZerstörung ihrer Ökosphären und Eroberung des intakten Forschungszentrums geschehen.\n\n",
+	"intro": "Wir sind Mitglieder des geheimen Friedensrat, eine Organisation von M.A.X. \nKommandanten, die einen Sitz für die Menschheit, als gleichwertige Mitglieder des \nConcords, schaffen wollen. Während die Mitglieder des Concords immer dekadenter \nwerden, werden immer mehr analytische Stellen der Menschen überlassen, die die \nEntscheidungen jetzt treffen. Endlich können wir etwas unternehmen. Leider werden wir \nvon nur vier Clans unterstützt: Crimson Weg, Musashi, heilige Acht und von Griffin. \nDie übrigen vier Clans würden lieber unseren Concord-Meistern ihr Schicksal überlassen.\n\nSolange der Concord unsere Riesenschiffe, die den Hauptteil unserer Bevölkerung und \nHerstellungseinrichtungen tragen, zerstören kann, halten sie Geiseln fest, deren Verlust \nwir nicht riskieren können. Jahrhunderte lang suchen wir einen Weg, indem wir die \nRiesenschiffe schützen könnten. Endlich glauben wir, daß wir mindestens die Aussicht \nauf Erfolg haben.\n\nDer Rat erhielte Berichte über uralte, von dem Concord unbekannte Artefakte, die auf \neinigen der umstrittenen Planeten gefunden wurden. Dieses Wissen gibt uns einen \nVorteil, mit dem wir unsere Riesenschiffe schützen und von einer stärkeren Position mit \ndem Concord handeln können.\n\n"
+}

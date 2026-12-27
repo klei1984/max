@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0002",
+	"title": "Gran abandono",
+	"description": "Objetivo: Ser el primero en obtener una calificación de 20 en ecosferas\n\nPlaneta: Témpanos interminables\n\nClan: Los Elegidos\n\nNotas: Luchas para Los Elegidos. Tus fábricas de aeronaves pueden producir unidades mejoradas, pero el reto es sobrevivir lo suficiente como para producirlas. Las únicas unidades de combate que tendrás al principio son cuatro exploradores. El mundo tiene un solo continente que te deja expuesto a ataques prematuros por parte de poderosas unidades terrestres, como tanques.\n\nPista: La solución se podría esconder bajo el nombre de la misión.\n\n"
+}

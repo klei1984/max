@@ -1,8 +1,5 @@
 install(FILES "LICENSE" DESTINATION ${GAME_INSTALL_PATH})
 install(FILES "${CMAKE_BINARY_DIR}/PATCHES.RES" DESTINATION ${GAME_INSTALL_PATH})
-install(FILES "${CMAKE_SOURCE_DIR}/src/assets/scripts/language.json" DESTINATION ${GAME_INSTALL_PATH})
-install(FILES "${CMAKE_SOURCE_DIR}/src/assets/scripts/maxint.json" DESTINATION ${GAME_INSTALL_PATH})
-install(FILES "${CMAKE_SOURCE_DIR}/src/assets/scripts/help.json" DESTINATION ${GAME_INSTALL_PATH})
 
 if(MINGW)
 	install(FILES ".portable" DESTINATION ${GAME_INSTALL_PATH})

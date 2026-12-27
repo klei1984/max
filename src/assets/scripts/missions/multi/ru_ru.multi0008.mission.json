@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "ru_ru",
+	"id": "multi0008",
+	"title": "Сценарий 8",
+	"description": "Задача: к 150-му туру набрать больше всех очков.\n\nПланета: Прямое Попадание\n\nКрасная команда: Рука Айера\nЗеленая команда: Мусаси\nСиняя команда: Священная Восьмерка\nСерая команда: Фон Гриффин\n\n"
+}

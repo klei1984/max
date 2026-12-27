@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0023",
+	"title": "Hídfőállás",
+	"description": "Cél: 100 körön belül a tiéd legyen a legmagasabb ökoszféra-érték\n\nBolygó: Jéghegy\nKlán: Fényes Ösvény\n\nMegjegyzés: A Hét Lovag a tőle megszokott félelmetes módon védi szigetét. Sikerül-e hídfőállást kiépítened vele szemben?\n\n"
+}

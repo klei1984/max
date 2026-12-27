@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0004",
+	"title": "Pokoli repülőgépek",
+	"description": "Cél: 35 kör alatt a tiéd legyen a legmagasabb ökoszféra-érték\n\nBolygó: Homokzátony\nKlán: Fényes Ösvény\n\nMegjegyzés: Termelni nem tudsz, de van aranyból származó hiteled a fejlesztésekre. Ellenfeled, a Kiválasztottak kolóniája félelmetes légierejéről ismert.\n\n"
+}

@@ -1,0 +1,71 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "CONSTRCT",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"CONSTRUCTOR_UNIT",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "CONSTRCT",
+	"shadow": "S_CONSTR",
+	"data": "D_AMPHIB",
+	"flics_animation": "F_CONSTR",
+	"portrait": "P_CONTRC",
+	"icon": "I_CONTRC",
+	"armory_portrait": "A_CONTRC",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0x7a39",
+	"plural_name": "0x3b10",
+	"description": "0xd28e",
+	"tutorial_description": "0xaafe",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "CONST1",
+			"volume": 20
+		},
+		"water_idle": {
+			"resource_id": "CONST2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "CONST5",
+			"volume": 60
+		},
+		"water_drive": {
+			"resource_id": "CONST6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "CONST7",
+			"volume": 60
+		},
+		"water_stop": {
+			"resource_id": "CONST8",
+			"volume": 60
+		},
+		"building": {
+			"resource_id": "CONST10",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "CONST15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "CONST16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "training0003",
+	"title": "Power & Construction",
+	"description": "Objective: Build a power generator to operate the Light Vehicle Plant, then build 3 Scouts.  Construct a Heavy Vehicle Plant.\n\nUse your engineer to build a Power Generator.  Be sure it's connected. Once complete, use your Light Vehicle Plant to build 3 Scouts. Meanwhile, use your constructor to build a Heavy Vehicle Plant.\n\n"
+}

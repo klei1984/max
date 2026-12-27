@@ -25,6 +25,15 @@
 
 #include <algorithm>
 
+/* True for "<name>.mission.json". The files with the texts have a tag before the name.
+ */
+static bool MissionRegistry_IsMissionFile(const std::filesystem::path& path) {
+    const std::string name = path.filename().string();
+    const std::string suffix{".mission.json"};
+
+    return name.ends_with(suffix) && name.find('.') == name.size() - suffix.size();
+}
+
 MissionRegistry::MissionRegistry(const std::filesystem::path& root) {
     std::array<size_t, MISSION_CATEGORY_COUNT> resource_end_indexes{};
 
@@ -46,13 +55,11 @@ MissionRegistry::MissionRegistry(const std::filesystem::path& root) {
 
     if (std::filesystem::exists(root) && std::filesystem::is_directory(root)) {
         for (const auto& entry : std::filesystem::recursive_directory_iterator(root)) {
-            if (entry.is_regular_file() && entry.path().extension() == ".json") {
-                if (entry.path().filename().string().ends_with(".mission.json")) {
-                    auto mission = std::make_shared<Mission>();
+            if (entry.is_regular_file() && MissionRegistry_IsMissionFile(entry.path())) {
+                auto mission = std::make_shared<Mission>();
 
-                    if (mission->LoadFile(entry.path().string())) {
-                        m_categories[mission->GetCategory()].push_back(std::move(mission));
-                    }
+                if (mission->LoadFile(entry.path())) {
+                    m_categories[mission->GetCategory()].push_back(std::move(mission));
                 }
             }
         }

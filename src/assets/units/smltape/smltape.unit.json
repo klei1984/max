@@ -1,0 +1,26 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SMLTAPE",
+	"flags": [
+		"GROUND_COVER",
+		"STATIONARY",
+		"SELECTABLE"
+	],
+	"sprite": "SMLTAPE",
+	"shadow": "INVALID_ID",
+	"data": "D_LRGRBL",
+	"flics_animation": "INVALID_ID",
+	"portrait": "INVALID_ID",
+	"icon": "INVALID_ID",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xb9f3"
+}

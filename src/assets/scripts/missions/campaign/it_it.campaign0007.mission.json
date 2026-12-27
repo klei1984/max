@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "campaign0007",
+	"title": "Il Bastione della Rivolta",
+	"description": "Obiettivo:  La difesa del pianeta contro invasione estensiva.  Fate in modo di avere la piu alta quotazione arrivando al centesimo turno.\n\nPianeta:  Nuova Luzon\nClan:     Sentierno Scarlatto\n \nNota:  I nostri compatrioti di Von Griffin sono stati selvaggiamente ridotti difendendo il pianeta contro la Mano di Ayer.  Noi dobbiamo sostituirli e difendere \"New Lurzon\" contro I provenienti scelti \"clansmen\".\n\nState attenti pensiamo che a loro sono state date armi di livello Concord da usare.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "campaign0006",
+	"title": "Repousser l'Abordage",
+	"description": "Objectif: Détruisez les envahisseurs en 100 tours\n\nPlanète: Nouveau Luzon\nClan: Von Griffin\n\nNotes: Les troupes de la Main d'Ayer viennent juste de débarquer sur la planète. Nos informations disent que ceci n'est qu'une opération de colonisation normale. Ils ne semblent pas réaliser que nous sommes ici pour un autre projet. Ils doivent être conduit au-dehors de la planète.\n\n"
+}

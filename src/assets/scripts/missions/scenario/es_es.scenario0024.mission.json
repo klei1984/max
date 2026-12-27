@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0024",
+	"title": "Día D",
+	"description": "Objetivo: Destruir las ecosferas enemigas en 30 turnos\n\nPlaneta: Iceberg\n\nClan: Musashi\n\nNotas: Los Siete Caballeros están atrincherados en la isla del sur. No tienen fuerza aérea para hacerte frente, pero no pienses que la invasión naval que estás a punto de desencadenar será fácil.\n\n"
+}

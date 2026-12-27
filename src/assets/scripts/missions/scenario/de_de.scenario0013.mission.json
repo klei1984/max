@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0013",
+	"title": "Kampf auf See",
+	"description": "Ziel: Das höchste Ökosphärenergebnis nach 50 Runden gewinnt.\n\nWelt: Sommersprossen\nClan: Crimson Weg\n\nAnmerkungen: Obwohl normalerweise nicht erlaubt, kommandieren diesmal beide M.A.X. \nKommandanten Einheiten desselben Clans. Beide haben starke See-Einheiten. Eine Seeschlacht, um das \ninnere Meer zu kontrollieren, ist unvermeidlich. Um zu gewinnen, müssen Sie schnell die Stärken und \nSchwächen des Gegners herausfinden und die Schiffswerftproduktion daran anpassen.\n\n"
+}

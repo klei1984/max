@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0002",
+	"title": "Grande Desolazione",
+	"description": "Mossa di Sanjay \n\nIl giocatore combatte per il Clan dei Prescelti. Gli impianti delle sue unità aeree produrranno unità\nsignificativamente migliorate, ma il difficile di questa missione sta nel sopravvivere abbastanza  lungo da \nprodurle. Cominci con solo quattro scout, le uniche sue unità da combattimento all'inizio. Il mondo è un \nunico continente che lo lascia esposto anzitempo a possibili attacchi da parte dei potenti carri armati \n\nModalità di gioca raccomandata: Simultanea \nGrado di difficoltà computer raccomandato: Esperto\n\n"
+}

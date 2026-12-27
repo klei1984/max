@@ -1,0 +1,57 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "TANK",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "TANK",
+	"shadow": "S_TANK",
+	"data": "D_TANK",
+	"flics_animation": "F_TANK",
+	"portrait": "P_TANK",
+	"icon": "I_TANK",
+	"armory_portrait": "A_TANK",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xc0b2",
+	"plural_name": "0xca60",
+	"description": "0xd58b",
+	"tutorial_description": "0x809e",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "TANK1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "TANK5",
+			"volume": 50
+		},
+		"stop": {
+			"resource_id": "TANK7",
+			"volume": 50
+		},
+		"fire": {
+			"resource_id": "TANK14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "TANK15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "TANK16",
+			"volume": 80
+		}
+	}
+}

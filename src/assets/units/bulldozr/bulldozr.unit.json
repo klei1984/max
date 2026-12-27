@@ -1,0 +1,54 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "BULLDOZR",
+	"flags": [
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "BULLDOZR",
+	"shadow": "S_BULLDO",
+	"data": "D_MOBILE",
+	"flics_animation": "F_BULLDO",
+	"portrait": "P_BULLDZ",
+	"icon": "I_BULLDZ",
+	"armory_portrait": "A_BULLDZ",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0xfac3",
+	"plural_name": "0x5be1",
+	"description": "0x3876",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "BULL1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "BULL5",
+			"volume": 40
+		},
+		"stop": {
+			"resource_id": "BULL7",
+			"volume": 40
+		},
+		"building": {
+			"resource_id": "BULL10",
+			"volume": 40
+		},
+		"hit": {
+			"resource_id": "BULL15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "BULL16",
+			"volume": 80
+		}
+	}
+}

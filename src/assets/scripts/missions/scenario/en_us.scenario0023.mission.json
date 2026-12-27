@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0023",
+	"title": "Beachhead",
+	"description": "Objective: Have the highest eco-rating within 100 turns\n\nPlanet: Ice Berg\nClan: Crimson Path\n\nNotes: Seven Knights defend their island in their usual formidable fashion.  Can you successfully secure a beachhead against them? \n\n"
+}

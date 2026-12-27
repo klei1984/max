@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0012",
+	"title": "Sommergibile Insidioso",
+	"description": "Obiettivo: Vince la prima forza che raggiunge un punteggio ecosfera di 100. \n\nMondo: Banco di Sabbia \nClan: Von Griffin \n\nNote: Le tue principali risorse sono una possente forza di scanner, sommergibili e infiltratori. Non sei in grado di fronteggiare i Sette Cavalieri in un combattimento in campo aperto e a loro, per vincere, basta mantenere intatte le ecosfere di cui dispongono. Un piano basato su attacchi furtivi potrebbe funzionare.\n\n"
+}

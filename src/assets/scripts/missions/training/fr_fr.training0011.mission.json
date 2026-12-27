@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0011",
+	"title": "Infiltrateur",
+	"description": "Objectif: Désactiver ou capturer une unité ennemie.\n\nLes infiltrateurs humains peuvent être utilisé avec des effets dévastateurs contre un adversaire mal préparé. \n\nLes infiltrateurs peuvent être formés dans les Halls d'Entraînement. Pour en former un, cliquez deux fois sur le hall et choisissez \"Entraînement\". Notez que vous devrez peut-être arrêter l'une de vos trois Eco-sphères pour libérer une Equipe car vous n'avez qu'un seul habitat.\n\nLes infiltrateurs sont invisibles pour toutes les unités mécaniques. Seuls, les infiltrateurs et les unités d'infanterie peuvent les détecter. Cependant, une fois détectés ils peuvent se faire tirer dessus par tout le monde.\n\nLes infiltrateurs sont parfaits pour explorer les complexes ennemis, pour repérer des cibles pour les attaques de missiles et pour détecter les mines au sol. Leur capacité comprend la possibilité de \"Neutraliser\" et de \"Capturer\" les unités ennemies. Capturer ne marche pas avec les installations. Une fois avoir fait feu avec son arme, l'infiltrateur se fera repéré pour le reste du tour.\n\nApprochez le complexe ennemi situé au sud du votre. Placez vous à côté d'une unité mobile ennemie pour exécuter les actions demandées. Sélectionnez \"Couper\" comme pour toute autre commande d'unité.\n\n"
+}

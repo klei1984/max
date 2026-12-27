@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0015",
+	"title": "Playing Catch Up",
+	"description": "Objective: Be the first to attain an eco-sphere rating of 150\n\nPlanet: Hammerhead\nClan: Musashi\n\nNotes: Your first and only mining station supplies only 4 units of fuel per turn. Thanks to intelligence reports received prior to landing, the fuel situation was expected so you do have some fuel reserves brought down in fuel transport trucks. What was not expected is the level of Sacred Eight activity detected since the landing. This clearly indicates you were late to arrive and your enemy now enjoys a head start.\n\nYou must either find fuel resources and build up your colony or destroy the enemy colony using your fuel reserve and take over their fuel resources.\n\n"
+}

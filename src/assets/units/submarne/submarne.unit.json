@@ -1,0 +1,55 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SUBMARNE",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "SUBMARNE",
+	"shadow": "S_SUBMAR",
+	"data": "D_SUB",
+	"flics_animation": "F_SUBMAR",
+	"portrait": "P_SUB",
+	"icon": "I_SUB",
+	"armory_portrait": "A_SUB",
+	"land_type": [
+		"SURFACE_TYPE_WATER"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x5662",
+	"plural_name": "0x358f",
+	"description": "0x06b2",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "SUB2",
+			"volume": 40
+		},
+		"drive": {
+			"resource_id": "SUB6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "SUB8",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "SUB14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "SUB15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "SUB16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0017",
+	"title": "Der König muß sterben",
+	"description": "Ziel: Nach 20 Runden das höchste Ökosphärenergebnis zu haben.\n\nPlanet: Engpaß\nClan: Musashi\n\nAnmerkungen: Die Sieben Ritter sind schon länger auf diesem Planeten. Sie haben viele feste \nVerteidigungen und eine kleine mobile Armee. Sie haben eine viel größere mobile Armee. Sie müssen die \nfeindliche Sphäre zerstören, um den Planeten zu dominieren.\n\n"
+}

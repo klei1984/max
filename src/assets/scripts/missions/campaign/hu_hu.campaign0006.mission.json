@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "campaign0006",
+	"title": "A betolakodók visszaverése",
+	"description": "Cél: Semmisítsd meg a betolakodókat 100 körön belül\n\nBolygó: Új-Luzon\nKlán: Griff Vérvonal\n\nMegjegyzés: Az Ayer Keze csapatai most szálltak le a szárazföldön. Értesüléseink szerint ez csupán szokványos gyarmatosító művelet. Úgy tűnik, nem is sejtik, hogy mi más céllal vagyunk itt. El kell űzni őket a bolygóról.\n\n"
+}

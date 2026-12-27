@@ -1,0 +1,14 @@
+{
+	"$schema": "../../schemas/mission.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "training0003",
+	"category": "Training",
+	"mission": "SAVE3.TRA",
+	"hash": [
+		"09f2722bf6b01c7b5f3e2be43ce9affeb232e18621df662c6d789c15f2ef6f9d"
+	],
+	"winloss_conditions": "SC_WT003",
+	"game_rules": "SC_RT003"
+}

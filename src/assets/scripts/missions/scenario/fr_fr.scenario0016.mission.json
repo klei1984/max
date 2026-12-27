@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0016",
+	"title": "Défense du Royaume",
+	"description": "Objectif: Avoir le taux d'éco-sphère le plus élevé après la fin du 30ème tour.\n\nPlanète: Goulot d'Etranglement\nClan: Sept Chevaliers\n\nNotes: Vous avez une éco-sphère, une station minière et une station d'énergie. Elle est gardée par une artillerie fixe. Vous avez également une petite force mobile comprenant à la fois des unités terrestres et des unités aériennes.\n\nLe clan Musashi a repéré votre position et maintenant, une force d'assaut impressionnante d'unités terrestres appuyées par des avions et des unités de renseignements, s'approche pour tuer votre éco-sphère et s'emparer de la planète.\n\n"
+}

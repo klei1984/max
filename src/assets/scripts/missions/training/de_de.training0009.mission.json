@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0009",
+	"title": "Verbessern Sie Ihre Panzer",
+	"description": "Ziel: Mindestens einen Mark II Panzer zu besitzen.\n\nAnmerkungen: Ihr Komplex hat nun eine Raffinerie. Die Raffinerie wurde vom Konstrukteur gebaut. Sie \nproduziert pro Runde 5 Einheiten Gold, was Ihre Punkte für neue Upgrades um genau diese Menge erhöht. \nWenn Sie zweimal auf die Raffinerie klicken, erscheinen zwei Buttons. Klicken Sie auf Upgrade, um den \nUpgrade Kaufen Bildschirm aufzurufen. Ihre Punkte sollten zu diesem Zeitpunkt 0 betragen. Beenden sie \ndie Runde und schauen Sie erneut, Nun sollten Sie 5 Goldpunkte sehen. Wählen Sie den Panzer im \nEinheiten-Fenster. Schauen Sie nach, welche Bereiche für 5 oder weniger Punkte aufgerüstet werden \nkönnen, wie die beiden kleinen Pfeile neben den Bereichen anzeigen. Wählen Sie einen und drücken Sie \n\"Fertig\".\n\nNun können Sie entweder warten, bis ein neuer Panzer fertig ist (überprüfen Sie, ob Ihre Schwerfahrzeug-\nFabrik daran arbeitet!), oder ein Depot bauen, in dem Sie Ihre existierenden Panzer mit Upgrades versehen \nkönnen.\n\n"
+}

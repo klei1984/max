@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0010",
+	"title": "Puntos de victoria",
+	"description": "Objetivo: Ganar un punto\n\nCada ecosfera genera un punto por cada turno en que está en funcionamiento. Necesitas una unidad de electricidad por turno, más un equipo de trabajo. Ya deberías saber bastante sobre la energía. Los equipos se van creando al construir hábitats. Cada hábitat nuevo propicia la llegada de nuevos colonos, y tres nuevos equipos están disponibles para hacer funcionar ecosferas, centros de entrenamiento y laboratorios de investigación.\n\nDado que empezarás sin hábitats ni ecosferas, tendrás que poner a los dos constructores a trabajar a la vez en la construcción de un hábitat y una ecosfera. Use los inigéñieros para construir más generadores y conectores a medida que se necesiten. Tan pronto como la ecosfera haya sido construida, pulsa \"Comenzar\". Defiende el complejo de los ataques enemigos durante la construcción.\n\n"
+}

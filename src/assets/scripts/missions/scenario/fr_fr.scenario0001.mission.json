@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0001",
+	"title": "Rapide & Furieux",
+	"description": "Objectif: Avoir le taux d'éco-sphère le plus élevé après 30 tours\n\nPlanète: L'Ultime Thulé\nClan: Les Huit Sacrés\n\nNotes: Cela n'est pas censé arriver mais vous-même et un autre commandant M.A.X. sont placés à la tête des unités des Huit Sacrés. Vous possédez chacun des fusils d'assaut perfectionnés bien que les perfectionnements soient différents pour chacun de vous. Vous devez concevoir les tactiques qui exploiteront au mieux la supériorité de vos fusils d'assaut respectifs afin de triompher de risques élevés.\n\n"
+}

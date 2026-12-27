@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0024",
+	"title": "D-Day",
+	"description": "Ziel: In 30 Runden feindliche Ökosphären zu vernichten.\n\nPlanet: Eisberg\nClan: Musashi\n\nAnmerkungen: Die Sieben Ritter haben sich auf der südlichsten Insel niedergelassen. Sie haben zwar keine \nLuftwaffe zur Verteidigung, aber der Marineangriff, den Sie starten wollen, wird trotzdem alles andere als \nleicht sein.\n\n"
+}

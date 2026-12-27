@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0013",
+	"title": "Battaglia in Mare",
+	"description": "Obiettivo: Vince il maggior punteggio ecosfera al termine di 50 turni. \n\nMondo: Maculato \nClan: Sentiero Scarlatto \n\nEntrambi i Comandanti di M.A.X. si trovano nuovamente a guidare unità dello stesso Clan. Entrambi possono vantare potenti unità navali. E imminente una battaglia per il controllo del mare interno. Per vincere devi rapidamente accertare i punti forti e deboli del nemico e regolare di conseguenza la produzione dei cantieri navali.\n\n"
+}

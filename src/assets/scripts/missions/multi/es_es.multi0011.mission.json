@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "multi0011",
+	"title": "Escenario #11",
+	"description": "Objetivo: Tener la calificación más alta al cabo de 200 turnos.\n\nPlaneta: Veo, veo\n\nEquipo rojo:  Los Elegidos\nEquipo verde: Sendero Carmesí\nEquipo azul:  Los Elegidos\nEquipo gris:  Sendero Carmesí\n\n"
+}

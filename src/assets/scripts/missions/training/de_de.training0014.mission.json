@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0014",
+	"title": "Laden",
+	"description": "Ziel: Alle Panzer in weniger als maximalen Runden mit Munition aufladen.\n\nAnmerkungen: Ihre Panzer 3, 6, und 7 haben keine volle Munition. Um die Panzer zu finden, klicken Sie \nauf die \"Namen\"- Anzeige auf der linken Leiste, was die ID-Nummern Ihrer Einheiten und ihre Namen \nanzeigen wird.\n\nSie können Sie entweder im Depot oder durch einen Versorgungs-Lkw aufladen. Wenn im Depot, wählen \nsie das Depot und wählen Sie den Befehl \"Aktivieren\". Wählen Sie dann \"Alle Aufladen\". Dann \"Alle \nAktivieren\", und sie sind zurück auf dem Feld.\n\nDer Versorgungs-Lkw wird alle nahegelegenen Einheiten aufladen, solange seine Ladung reicht. Beachten \nSie, daß Munitionskosten in Materialien berechnet werden.\n\n"
+}

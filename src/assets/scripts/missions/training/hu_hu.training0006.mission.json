@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0006",
+	"title": "Nyersanyag átrakása",
+	"description": "Cél: A kör végén a mérnökjárműnek éppen ágyútornyot kell építenie.\n\nEgyetlen mérnökjárművednek már csak 4 egység nyersanyaga van. A raktáregység túl messze van ahhoz, hogy a jármű egy kör alatt odaérjen, közvetlenül belőle töltse fel magát, és még az első körben építeni kezdjen. Szerencsére a M.A.X. megengedi, hogy a nyersanyag a komplexum bármely részén átáramoljon, amíg megvan az összeköttetés. Vagyis a mérnökjárműved úgy is feltöltheti magát, hogy egyszerűen a legközelebbi olyan épület mellé áll, amely össze van kötve a nyersanyagtartalékkal.\n\nVidd a mérnökjárművedet a legközelebbi összekötő mellé. Most válaszd ki a raktáregységet vagy a bányászállomást. Kattints rá még egyszer, hogy megjelenjenek a parancsai, és válaszd az „Átrakás” parancsot. Ezután kattints a mérnökjárművedre: így jelölöd ki a másik résztvevőt. Állítsd be az értékeket úgy, hogy az átrakás mindkét résztvevőjénél a kívánt mennyiség legyen. Jegyezd meg, hogy így mindkét irányban lehet átrakni.\n\n"
+}

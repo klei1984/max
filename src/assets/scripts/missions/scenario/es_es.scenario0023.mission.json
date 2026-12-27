@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0023",
+	"title": "Cabeza de playa",
+	"description": "Objetivo: Tener la máxima calificación en ecosferas en 100 turnos.\n\nPlaneta: Iceberg\n\nClan: Sendero Carmesí\n\nNotas: Los Siete Caballeros están defendiendo su isla con la eficacia habitual. ¿Puedes establecer una cabeza de playa segura contra ellos?\n\n"
+}

@@ -1,0 +1,71 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "SCOUT",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"MOBILE_LAND_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "SCOUT",
+	"shadow": "S_SCOUT",
+	"data": "D_AMPHIB",
+	"flics_animation": "F_SCOUT",
+	"portrait": "P_SCOUT",
+	"icon": "I_SCOUT",
+	"armory_portrait": "A_SCOUT",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x8a1d",
+	"plural_name": "0x95a3",
+	"description": "0xb2bb",
+	"tutorial_description": "0x1ccb",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "SCOUT1",
+			"volume": 20
+		},
+		"water_idle": {
+			"resource_id": "SCOUT2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "SCOUT5",
+			"volume": 40
+		},
+		"water_drive": {
+			"resource_id": "SCOUT6",
+			"volume": 40
+		},
+		"stop": {
+			"resource_id": "SCOUT7",
+			"volume": 40
+		},
+		"water_stop": {
+			"resource_id": "SCOUT8",
+			"volume": 40
+		},
+		"fire": {
+			"resource_id": "SCOUT14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "SCOUT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "SCOUT16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "scenario0021",
+	"title": "Horda de tanques",
+	"description": "Objetivo: Defender la base contra la horda de tanques Musashi durante 30 turnos\n\nPlaneta: Ultima Thule\n\nClan: Ocho Sagrados\n\nNotas: Ciertos elementos de Musashi avanzan hacia tu posición desde todos los flancos. Sólo tienes colocadores de minas, cañones de asalto y exploradores mejorados para defender tus ecosferas.\n\n"
+}

@@ -1,59 +1,119 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "Help File Schema",
+	"title": "Message Catalog",
+	"description": "Every message of the game by its key. The packer and the tests read the catalog, the game does not.",
 	"type": "object",
 	"required": [
 		"$schema",
 		"author",
 		"copyright",
 		"license",
-		"language"
+		"arguments",
+		"retired"
 	],
 	"properties": {
 		"$schema": {
 			"type": "string"
 		},
 		"author": {
-			"type": "object",
-			"patternProperties": {
-				"^[a-z]{2}-[A-Z]{2}$": {
-					"type": "string"
-				}
-			},
-			"additionalProperties": false
+			"type": "string"
 		},
 		"copyright": {
-			"type": "object",
-			"patternProperties": {
-				"^[a-z]{2}-[A-Z]{2}$": {
-					"type": "string"
-				}
-			},
-			"additionalProperties": false
+			"type": "string"
 		},
 		"license": {
-			"type": "object",
-			"patternProperties": {
-				"^[a-z]{2}-[A-Z]{2}$": {
-					"type": "string"
-				}
-			},
-			"additionalProperties": false
+			"type": "string"
 		},
-		"language": {
+		"arguments": {
 			"type": "object",
-			"patternProperties": {
-				"^[a-zA-Z0-9]{4}$": {
-					"type": "object",
-					"patternProperties": {
-						"^[a-z]{2}-[A-Z]{2}$": {
-							"type": "string"
-						}
-					},
-					"additionalProperties": false
+			"description": "The arguments of every message pattern and their types",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[0-9a-f]{4}$",
+				"not": {
+					"enum": [
+						"0000",
+						"ffff"
+					]
 				}
 			},
-			"additionalProperties": false
+			"additionalProperties": {
+				"type": "object",
+				"propertyNames": {
+					"pattern": "^[a-z][a-z0-9]*$"
+				},
+				"additionalProperties": {
+					"enum": [
+						"integer",
+						"index",
+						"text",
+						"noun",
+						"unit",
+						"team",
+						"point",
+						"list"
+					]
+				}
+			}
+		},
+		"context": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[0-9a-f]{4}$",
+				"not": {
+					"enum": [
+						"0000",
+						"ffff"
+					]
+				}
+			},
+			"additionalProperties": {
+				"type": "object",
+				"required": [],
+				"properties": {
+					"note": {
+						"type": "string",
+						"description": "Where the text appears and what each argument holds"
+					},
+					"font": {
+						"enum": [
+							1,
+							2,
+							5
+						]
+					},
+					"width": {
+						"type": "integer",
+						"minimum": 1,
+						"description": "Width of the label in pixels"
+					}
+				},
+				"additionalProperties": false,
+				"dependencies": {
+					"font": [
+						"width"
+					],
+					"width": [
+						"font"
+					]
+				}
+			}
+		},
+		"retired": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[0-9a-f]{4}$",
+				"not": {
+					"enum": [
+						"0000",
+						"ffff"
+					]
+				}
+			},
+			"uniqueItems": true,
+			"description": "Keys of removed messages, they never return"
 		}
 	},
 	"additionalProperties": false

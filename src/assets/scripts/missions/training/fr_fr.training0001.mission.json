@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0001",
+	"title": "Minière et Stockage",
+	"description": "Objectif: Obtenir 1 Bâtiment de Stockage du Minerai et un Bâtiment de Stockage du Carburant.\n\nUtilisez l'Engin du Génie pour construire 1 Bâtiment de Stockage du Minerai et 1 Bâtiment de Stockage du Carburant. N'oubliez pas de relier les bâtiments de stockage à l'Exploitation Minière, sinon ils ne se rempliront pas.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0013",
+	"title": "Tengeri ütközet",
+	"description": "Cél: Az győz, akié 50 kör végén a legmagasabb ökoszféra-érték\n\nBolygó: Szeplők\nKlán: Fényes Ösvény\n\nMegjegyzés: Bár rendes körülmények között ez nem megengedett, ezúttal mindkét M.A.X. Parancsnok ugyanannak a klánnak az egységeit irányítja. Mindkettőnek erős tengeri egységei vannak. Küszöbön áll a tengeri ütközet a beltenger feletti uralomért. A győzelemhez gyorsan fel kell mérned az ellenség erős és gyenge pontjait, és ezekhez kell igazítanod a hajógyárak termelését.\n\n"
+}

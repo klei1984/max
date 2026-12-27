@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "campaign0004",
+	"title": "Stone Cold Deadly",
+	"description": "Objective: Capture Cooler in 50 turns\n\nPlanet: Cooler\nClan: Crimson Path\n\nNotes: The Chosen have established control of the central continent of Cooler.  Unfortunately, our surreptitious surveys have found that Cooler is an excellent source of minerals we need to implement the master plan. We have found an uncurious Concord sponsor to allow you to take over the planet as if it was a normal takeover.\n\n"
+}

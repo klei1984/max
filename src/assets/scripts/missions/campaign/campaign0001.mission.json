@@ -1,0 +1,43 @@
+{
+	"$schema": "../../schemas/mission.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "campaign0001",
+	"category": "Campaign",
+	"mission": "SAVE1.CAM",
+	"hash": [
+		"e25f962bf3dcf478335b3163e755f1d394c64fb1fe9653862bc3d38ae1b8d556"
+	],
+	"intro": {
+		"background": {
+			"copyright": "(c) 1996 Interplay Productions",
+			"license": "All rights reserved",
+			"resource": {
+				"id": [
+					"ENDGAME1",
+					"ENDGAME2",
+					"ENDGAME3",
+					"ENDGAME4",
+					"ENDGAME5",
+					"ENDGAME6",
+					"ENDGAME7",
+					"ENDGAME8",
+					"ENDGAME9"
+				]
+			}
+		},
+		"video": {
+			"en": {
+				"copyright": "(c) 1996 Interplay Productions",
+				"license": "All rights reserved",
+				"resource": {
+					"id": [
+						"DEMO2FLC"
+					]
+				}
+			}
+		}
+	},
+	"winloss_conditions": "SC_WC001"
+}

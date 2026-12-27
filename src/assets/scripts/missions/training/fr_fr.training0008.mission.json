@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0008",
+	"title": "Extraction pour l'or",
+	"description": "Objectif: Stocker de l'or\n\nDéplacez votre sondeur autour de votre complexe afin de localiser des gisements d'or. Utilisez votre constructeur pour construire une Exploitation Minière placée au-dessus du gisement. Faites construire par vos engins du génie un coffre pour l'or, une nouvelle centrale d'énergie et des connecteurs pour raccorder toutes les nouvelles structure au reste.\n\nUtilisez vos tanks et vos éclaireurs pour défendre votre chantier de construction. La mission s'arrête quand votre nouvelle exploitation minière est capable de transférer au moins 1 unité d'or brut au stockage.\n\n"
+}

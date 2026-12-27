@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "multi0008",
+	"title": "Scenario #8",
+	"description": "Obiettivo : Avere la maggior parte di punti entro il turno 150\n\nPianeta : Grande Impatto\n\nSquadra Rossa : Mano di Ayers\nSquadra Verde : Musashi\nSquadra Blu : I Sacri Otto\nSquadra Grigia : Von Griffin\n\n"
+}

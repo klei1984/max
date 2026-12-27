@@ -636,7 +636,7 @@ jobs:
             tar zxf "${PACKAGE}" --directory=verify --strip-components=1
             ls -lR verify
 
-            for FILE in max-port PATCHES.RES LICENSE help.json language.json maxint.json; do
+            for FILE in max-port PATCHES.RES LICENSE; do
                if [ ! -f "verify/${FILE}" ]; then
                   echo "::error::The package has no ${FILE} at its top level."
                   exit 1
@@ -837,8 +837,7 @@ jobs:
             ls -l /tmp/max-port-dmg
             ls -lR "${APP}"
 
-            for FILE in Info.plist MacOS/max-port Resources/max-port.icns Resources/PATCHES.RES Resources/LICENSE \
-               Resources/help.json Resources/language.json Resources/maxint.json; do
+            for FILE in Info.plist MacOS/max-port Resources/max-port.icns Resources/PATCHES.RES Resources/LICENSE; do
                if [ ! -f "${APP}/Contents/${FILE}" ]; then
                   echo "::error::The app bundle has no Contents/${FILE}."
                   exit 1

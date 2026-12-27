@@ -33,16 +33,17 @@
 #include <unicode/ures.h>
 #include <unicode/uversion.h>
 
-#include <algorithm>
 #include <iterator>
 #include <memory>
 #include <ostream>
+#include <set>
 #include <string>
 #include <vector>
 
-#include "rpk/rpk_encoding.hpp"
-#include "rpk/rpk_frame.hpp"
+#include "language.hpp"
 #include "rpk/rpk_res.hpp"
+#include "rpk/rpk_unpack.hpp"
+#include "test_main.hpp"
 
 struct IcuTestLocale {
     const char* tag;
@@ -56,49 +57,37 @@ struct IcuTestLocale {
 
 /* The language variants with their plural categories, a formatted message and list, and list genders. */
 static const IcuTestLocale IcuTest_Locales[] = {
-    {"en-US", "one other", "one two few other", "1.5|other", "A, B, and C", UGENDER_OTHER, UGENDER_OTHER},
-    {"en-GB", "one other", "one two few other", "1.5|other", "A, B and C", UGENDER_OTHER, UGENDER_OTHER},
-    {"en-AU", "one other", "one two few other", "1.5|other", "A, B and C", UGENDER_OTHER, UGENDER_OTHER},
-    {"ru-RU", "one few many other", "other", "1,5|few", "A, B и C", UGENDER_MALE, UGENDER_FEMALE},
-    {"es-ES", "one many other", "one other", "1,5|other", "A, B y C", UGENDER_MALE, UGENDER_FEMALE},
-    {"es-419", "one many other", "one other", "1.5|other", "A, B y C", UGENDER_MALE, UGENDER_FEMALE},
-    {"pt-BR", "one many other", "other", "1,5|other", "A, B e C", UGENDER_MALE, UGENDER_FEMALE},
-    {"pt-PT", "one many other", "other", "1,5|other", "A, B e C", UGENDER_MALE, UGENDER_FEMALE},
-    {"de-DE", "one other", "other", "1,5|other", "A, B und C", UGENDER_OTHER, UGENDER_OTHER},
-    {"fr-FR", "one many other", "one other", "1,5|other", "A, B et C", UGENDER_MALE, UGENDER_FEMALE},
-    {"pl-PL", "one few many other", "other", "1,5|few", "A, B i C", UGENDER_MALE, UGENDER_FEMALE},
-    {"tr-TR", "one other", "other", "1,5|other", "A, B ve C", UGENDER_OTHER, UGENDER_OTHER},
-    {"uk-UA", "one few many other", "few other", "1,5|few", "A, B і C", UGENDER_MALE, UGENDER_FEMALE},
-    {"it-IT", "one many other", "many other", "1,5|other", "A, B e C", UGENDER_MALE, UGENDER_FEMALE},
-    {"cs-CZ", "one few many other", "other", "1,5|few", "A, B a C", UGENDER_MALE, UGENDER_FEMALE},
-    {"sk-SK", "one few many other", "other", "1,5|few", "A, B a C", UGENDER_MALE, UGENDER_FEMALE},
-    {"hu-HU", "one other", "one other", "1,5|other", "A, B és C", UGENDER_OTHER, UGENDER_OTHER},
-    {"sr-RS", "one few other", "other", "1,5|few", "A, B и C", UGENDER_MALE, UGENDER_FEMALE},
-    {"sr-Latn-RS", "one few other", "other", "1,5|few", "A, B i C", UGENDER_MALE, UGENDER_FEMALE},
-    {"bg-BG", "one other", "one two few other", "1,5|other", "A, B и C", UGENDER_OTHER, UGENDER_OTHER},
-    {"nl-NL", "one other", "other", "1,5|other", "A, B en C", UGENDER_MALE, UGENDER_FEMALE},
+    {"en_us", "one other", "one two few other", "1.5|other", "A, B, and C", UGENDER_OTHER, UGENDER_OTHER},
+    {"en_gb", "one other", "one two few other", "1.5|other", "A, B and C", UGENDER_OTHER, UGENDER_OTHER},
+    {"en_au", "one other", "one two few other", "1.5|other", "A, B and C", UGENDER_OTHER, UGENDER_OTHER},
+    {"ru_ru", "one few many other", "other", "1,5|few", "A, B и C", UGENDER_MALE, UGENDER_FEMALE},
+    {"es_es", "one many other", "one other", "1,5|other", "A, B y C", UGENDER_MALE, UGENDER_FEMALE},
+    {"es_419", "one many other", "one other", "1.5|other", "A, B y C", UGENDER_MALE, UGENDER_FEMALE},
+    {"pt_br", "one many other", "other", "1,5|other", "A, B e C", UGENDER_MALE, UGENDER_FEMALE},
+    {"pt_pt", "one many other", "other", "1,5|other", "A, B e C", UGENDER_MALE, UGENDER_FEMALE},
+    {"de_de", "one other", "other", "1,5|other", "A, B und C", UGENDER_OTHER, UGENDER_OTHER},
+    {"fr_fr", "one many other", "one other", "1,5|other", "A, B et C", UGENDER_MALE, UGENDER_FEMALE},
+    {"pl_pl", "one few many other", "other", "1,5|few", "A, B i C", UGENDER_MALE, UGENDER_FEMALE},
+    {"tr_tr", "one other", "other", "1,5|other", "A, B ve C", UGENDER_OTHER, UGENDER_OTHER},
+    {"uk_ua", "one few many other", "few other", "1,5|few", "A, B і C", UGENDER_MALE, UGENDER_FEMALE},
+    {"it_it", "one many other", "many other", "1,5|other", "A, B e C", UGENDER_MALE, UGENDER_FEMALE},
+    {"cs_cz", "one few many other", "other", "1,5|few", "A, B a C", UGENDER_MALE, UGENDER_FEMALE},
+    {"sk_sk", "one few many other", "other", "1,5|few", "A, B a C", UGENDER_MALE, UGENDER_FEMALE},
+    {"hu_hu", "one other", "one other", "1,5|other", "A, B és C", UGENDER_OTHER, UGENDER_OTHER},
+    {"sr_rs", "one few other", "other", "1,5|few", "A, B и C", UGENDER_MALE, UGENDER_FEMALE},
+    {"sr_latn_rs", "one few other", "other", "1,5|few", "A, B i C", UGENDER_MALE, UGENDER_FEMALE},
+    {"bg_bg", "one other", "one two few other", "1,5|other", "A, B и C", UGENDER_OTHER, UGENDER_OTHER},
+    {"nl_nl", "one other", "other", "1,5|other", "A, B en C", UGENDER_MALE, UGENDER_FEMALE},
 };
 
-class IcuLocaleTest : public ::testing::TestWithParam<IcuTestLocale> {};
+class IcuLocaleTest : public ::testing::TestWithParam<IcuTestLocale> {
+protected:
+    void SetUp() override { ASSERT_TRUE(TestMain_SetIcuLanguage(GetParam().tag)); }
+};
 
 static void PrintTo(const IcuTestLocale& locale, std::ostream* const stream) { *stream << locale.tag; }
 
-static std::string IcuTest_LocaleName(const ::testing::TestParamInfo<IcuTestLocale>& info) {
-    std::string name = info.param.tag;
-
-    std::replace(name.begin(), name.end(), '-', '_');
-
-    return name;
-}
-
-static icu::Locale IcuTest_ToLocale(const char* const tag) {
-    UErrorCode status = U_ZERO_ERROR;
-    const icu::Locale locale = icu::Locale::forLanguageTag(tag, status);
-
-    EXPECT_TRUE(U_SUCCESS(status)) << u_errorName(status);
-
-    return locale;
-}
+static std::string IcuTest_LocaleName(const ::testing::TestParamInfo<IcuTestLocale>& info) { return info.param.tag; }
 
 /* Plural categories of a locale in the order of CLDR, separated by spaces. */
 static std::string IcuTest_PluralCategories(const icu::Locale& locale, const UPluralType type) {
@@ -286,63 +275,79 @@ TEST(IcuTest, Casing) {
     EXPECT_EQ(IcuTest_ToCapital("hu", "\u0151shaj\u00F3k"), "\u0150shaj\u00F3k");
 }
 
-/* PATCHES.RES holds the generated package as an encoded LZ4 frame. */
+/* PATCHES.RES holds the generated packages, one that all languages share and one for each language. */
 TEST(IcuTest, PackedData) {
     std::vector<uint8_t> image;
-    std::vector<uint8_t> package;
-    std::vector<uint8_t> frame;
+    std::vector<uint8_t> generated;
+    std::vector<uint8_t> packed;
     std::vector<Rpk::ResEntry> entries;
+    std::set<std::string> parts;
     std::string error;
 
     ASSERT_TRUE(Rpk::ReadFile(MAX_TESTS_PATCHES, image, error)) << error;
     ASSERT_TRUE(Rpk::ParseRes(image, entries, error)) << error;
-    ASSERT_TRUE(Rpk::ReadFile(MAX_TESTS_ICU_DATA, package, error)) << error;
+    ASSERT_TRUE(Rpk::ReadFile(MAX_TESTS_ICU_DATA, generated, error)) << error;
 
     for (const auto& entry : entries) {
         if (entry.name == "ICU_DATA") {
-            frame = entry.data;
+            packed = entry.data;
         }
     }
 
-    ASSERT_FALSE(frame.empty());
+    EXPECT_EQ(packed, generated);
 
-    Rpk::Decode(frame.data(), frame.size());
+    for (const auto& part : Rpk::ReadPartTable(packed)) {
+        parts.insert(part.name);
+    }
 
-    std::vector<uint8_t> content(Rpk::GetFrameContentSize(frame.data(), frame.size()));
+    EXPECT_TRUE(parts.contains("shared"));
 
-    ASSERT_EQ(content.size(), package.size());
-    ASSERT_TRUE(Rpk::UnpackFrame(frame.data(), frame.size(), content.data(), content.size()));
-    EXPECT_EQ(content, package);
+    for (const IcuTestLocale& locale : IcuTest_Locales) {
+        EXPECT_TRUE(parts.contains(Language_GetSubtag(locale.tag))) << locale.tag;
+    }
+}
+
+/* ICU has the data of the chosen languages only, and keeps it when a language without data is asked for. */
+TEST(IcuTest, LanguagesComeAndGo) {
+    for (const char* const tag : {"hu_hu", "tr_tr", "hu_hu"}) {
+        ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
+        EXPECT_NE(IcuTest_OpenBundle(icu::Locale(tag)), U_USING_DEFAULT_WARNING) << tag;
+        EXPECT_NE(IcuTest_OpenBundle(icu::Locale("en_us")), U_USING_DEFAULT_WARNING) << tag;
+        EXPECT_EQ(IcuTest_OpenBundle(icu::Locale("de_de")), U_USING_DEFAULT_WARNING) << tag;
+    }
+
+    EXPECT_FALSE(TestMain_SetIcuLanguage("xx_yy"));
+    EXPECT_NE(IcuTest_OpenBundle(icu::Locale("hu_hu")), U_USING_DEFAULT_WARNING);
 }
 
 TEST_P(IcuLocaleTest, LocaleData) {
-    const UErrorCode status = IcuTest_OpenBundle(IcuTest_ToLocale(GetParam().tag));
+    const UErrorCode status = IcuTest_OpenBundle(icu::Locale(GetParam().tag));
 
     EXPECT_TRUE(U_SUCCESS(status) && status != U_USING_DEFAULT_WARNING) << u_errorName(status);
 }
 
 TEST_P(IcuLocaleTest, PluralCategories) {
-    const icu::Locale locale = IcuTest_ToLocale(GetParam().tag);
+    const icu::Locale locale = icu::Locale(GetParam().tag);
 
     EXPECT_EQ(IcuTest_PluralCategories(locale, UPLURAL_TYPE_CARDINAL), GetParam().cardinal);
     EXPECT_EQ(IcuTest_PluralCategories(locale, UPLURAL_TYPE_ORDINAL), GetParam().ordinal);
 }
 
 TEST_P(IcuLocaleTest, Message) {
-    EXPECT_EQ(IcuTest_FormatMessage(IcuTest_ToLocale(GetParam().tag)), GetParam().message);
+    EXPECT_EQ(IcuTest_FormatMessage(icu::Locale(GetParam().tag)), GetParam().message);
 }
 
-TEST_P(IcuLocaleTest, List) { EXPECT_EQ(IcuTest_FormatList(IcuTest_ToLocale(GetParam().tag)), GetParam().list); }
+TEST_P(IcuLocaleTest, List) { EXPECT_EQ(IcuTest_FormatList(icu::Locale(GetParam().tag)), GetParam().list); }
 
 TEST_P(IcuLocaleTest, ListGender) {
-    const icu::Locale locale = IcuTest_ToLocale(GetParam().tag);
+    const icu::Locale locale = icu::Locale(GetParam().tag);
 
     EXPECT_EQ(IcuTest_ListGender(locale, UGENDER_MALE, UGENDER_FEMALE), GetParam().mixed_list);
     EXPECT_EQ(IcuTest_ListGender(locale, UGENDER_FEMALE, UGENDER_FEMALE), GetParam().female_list);
 }
 
 TEST_P(IcuLocaleTest, LineBreak) {
-    EXPECT_EQ(IcuTest_LineBreaks(IcuTest_ToLocale(GetParam().tag), "one two-three"),
+    EXPECT_EQ(IcuTest_LineBreaks(icu::Locale(GetParam().tag), "one two-three"),
               (std::vector<int32_t>{0, 4, 8, 13}));
 }
 

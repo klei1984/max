@@ -1,0 +1,47 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "GUNTURRT",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB",
+		"TURRET_SPRITE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "GUNTURRT",
+	"shadow": "S_GUNTUR",
+	"data": "D_FIXED",
+	"flics_animation": "F_GUNTUR",
+	"portrait": "P_GUNTUR",
+	"icon": "I_GUNTUR",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xe1c0",
+	"plural_name": "0x5cd9",
+	"description": "0x6fae",
+	"tutorial_description": "0x0fc3",
+	"sound_effects": {
+		"fire": {
+			"resource_id": "FGUN14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "FGUN15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "FGUN16",
+			"volume": 80
+		}
+	}
+}

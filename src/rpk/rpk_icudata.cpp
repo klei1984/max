@@ -26,6 +26,7 @@
 #include <nlohmann/json.hpp>
 #include <unordered_map>
 
+#include "rpk_pack.hpp"
 #include "rpk_res.hpp"
 
 namespace Rpk {
@@ -49,12 +50,6 @@ static uint32_t ReadU16(const std::vector<uint8_t>& data, const size_t offset) {
 
 static uint32_t ReadU32(const std::vector<uint8_t>& data, const size_t offset) {
     return ReadU16(data, offset) | (ReadU16(data, offset + 2) << 16);
-}
-
-static void AppendU32(std::vector<uint8_t>& data, const size_t value) {
-    for (size_t shift = 0; shift < 32; shift += 8) {
-        data.push_back(static_cast<uint8_t>(value >> shift));
-    }
 }
 
 static size_t Align(const size_t value) { return (value + IcuDataAlignment - 1) / IcuDataAlignment * IcuDataAlignment; }
@@ -223,10 +218,35 @@ bool TrimIcuData(const std::vector<uint8_t>& package, const std::vector<std::str
     return true;
 }
 
-bool ParseIcuDataItems(const std::string& text, std::vector<std::string>& items, std::string& error) {
+static bool ParseItems(const std::string& name, const Json& items, std::vector<IcuDataList>& lists,
+                       std::string& error) {
+    IcuDataList list;
+
+    list.name = name;
+
+    if (!items.is_array() || items.empty()) {
+        error = "'" + name + "' has to list package items";
+        return false;
+    }
+
+    for (const Json& item : items) {
+        if (!item.is_string() || item.get<std::string>().empty()) {
+            error = "'" + name + "' has to list package items";
+            return false;
+        }
+
+        list.items.push_back(item.get<std::string>());
+    }
+
+    lists.push_back(std::move(list));
+
+    return true;
+}
+
+bool ParseIcuDataLists(const std::string& text, std::vector<IcuDataList>& lists, std::string& error) {
     Json root;
 
-    items.clear();
+    lists.clear();
 
     try {
         root = Json::parse(text);
@@ -236,36 +256,57 @@ bool ParseIcuDataItems(const std::string& text, std::vector<std::string>& items,
         return false;
     }
 
-    if (!root.is_object() || root.size() != 1 || !root.contains("items") || !root.at("items").is_array()) {
-        error = "the keep-list is an object with only an 'items' array";
+    if (!root.is_object() || root.size() != 2 || !root.contains("shared") || !root.contains("languages") ||
+        !root.at("languages").is_object()) {
+        error = "the keep-list is an object with only a 'shared' array and a 'languages' object";
         return false;
     }
 
-    for (const auto& item : root.at("items")) {
-        if (!item.is_string() || item.get<std::string>().empty()) {
-            error = "'items' holds the names of package items";
+    if (!ParseItems("shared", root.at("shared"), lists, error)) {
+        return false;
+    }
+
+    for (const auto& language : root.at("languages").items()) {
+        if (!ParseItems(language.key(), language.value(), lists, error)) {
             return false;
         }
-
-        items.push_back(item.get<std::string>());
     }
 
     return true;
 }
 
-bool LoadIcuDataItems(const std::filesystem::path& path, std::vector<std::string>& items, std::string& error) {
+bool LoadIcuDataLists(const std::filesystem::path& path, std::vector<IcuDataList>& lists, std::string& error) {
     std::vector<uint8_t> data;
 
     if (!ReadFile(path, data, error)) {
         return false;
     }
 
-    if (!ParseIcuDataItems(std::string(data.begin(), data.end()), items, error)) {
+    if (!ParseIcuDataLists(std::string(data.begin(), data.end()), lists, error)) {
         error = path.generic_string() + ": " + error;
         return false;
     }
 
     return true;
+}
+
+bool SplitIcuData(const std::vector<uint8_t>& package, const std::vector<IcuDataList>& lists,
+                  std::vector<uint8_t>& resource, std::string& error) {
+    std::vector<Part> parts;
+
+    for (const IcuDataList& list : lists) {
+        Part part;
+
+        part.name = list.name;
+
+        if (!TrimIcuData(package, list.items, part.content, error)) {
+            return false;
+        }
+
+        parts.push_back(std::move(part));
+    }
+
+    return PackParts(parts, resource, error);
 }
 
 }  // namespace Rpk

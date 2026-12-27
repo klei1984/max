@@ -26,21 +26,39 @@
 #include <string>
 #include <vector>
 
+#include "rpk_json.hpp"
 #include "rpk_meta.hpp"
 #include "rpk_res.hpp"
+#include "rpk_texts.hpp"
 
 namespace Rpk {
 
+/* The files and folders that the result depends on, and the texts that the languages lack. */
 struct PackResult {
     std::vector<ResEntry> entries;
     std::vector<std::filesystem::path> dependencies;
+    std::vector<MissingText> missing_texts;
 };
 
-/* Compact JSON in source key order; string members named in script_fields must name a lua patch. */
-[[nodiscard]] bool MinifyJson(const std::string& text, const Meta& meta, std::string& output, std::string& error);
+struct Part {
+    std::string name;
+    std::vector<uint8_t> content;
+};
+
+/* String members named in script_fields must name a lua patch. */
+[[nodiscard]] bool CheckScriptFields(const Json& node, const Meta& meta, std::string& error);
 
 /* LZ4 frame of LZ4HC level 12 that carries the content size and a content checksum. */
 [[nodiscard]] bool PackFrame(const std::vector<uint8_t>& content, std::vector<uint8_t>& frame, std::string& error);
+
+/* Little-endian number of 32 bits. */
+void AppendU32(std::vector<uint8_t>& data, size_t value);
+
+/* Encoded LZ4 frame of the content. */
+[[nodiscard]] bool PackEncoded(const std::vector<uint8_t>& content, std::vector<uint8_t>& resource, std::string& error);
+
+/* One resource of several parts, each of which can be read without the others. */
+[[nodiscard]] bool PackParts(const std::vector<Part>& parts, std::vector<uint8_t>& resource, std::string& error);
 
 [[nodiscard]] bool BuildPatches(const Meta& meta, const std::filesystem::path& generated_dir, PackResult& result,
                                 std::string& error);

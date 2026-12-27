@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0023",
+	"title": "Tête de Pont",
+	"description": "Objectif: Avoir le taux éco-sphère le plus élevé au bout de 100 tours\n\nPlanète: Iceberg\nClan: Voie de Colère\n\nNotes: Les Sept Chevaliers défendent leur île en employant d'énormes moyens, comme à leur habitude. Pouvez-vous réussir à construire une tête de pont malgré cela? \n\n"
+}

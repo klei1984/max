@@ -38,17 +38,12 @@ struct CaptionEntry {
 /**
  * \brief Manages subtitle loading, caching, and rendering for MVE video playback.
  *
- * This class loads subtitle data from JSON files and provides lookup by frame number. It also handles rendering of
- * subtitles with text outline onto a video frame buffer.
+ * This class loads the cues of a movie with their captions and provides lookup by frame number. It also handles
+ * rendering of subtitles with text outline onto a video frame buffer.
  */
 class MovieSubtitle {
 public:
-    /**
-     * \brief Constructs a MovieSubtitle object.
-     *
-     * \param language Reference to the current language setting (e.g., "en-US").
-     */
-    explicit MovieSubtitle(const std::string& language);
+    MovieSubtitle();
 
     ~MovieSubtitle();
 
@@ -58,12 +53,12 @@ public:
     MovieSubtitle& operator=(MovieSubtitle&&) noexcept = default;
 
     /**
-     * \brief Loads subtitle data from a resource.
+     * \brief Loads the subtitles of a movie.
      *
-     * The resource contains the filename of the subtitle JSON file. The file is loaded from
-     * ResourceManager_FilePathGameBase / filename.
+     * The captions are those of the active language, or of the first of its fallbacks that has them, at the cues of the
+     * audio track that belongs to that language.
      *
-     * \param resource_id The resource ID containing the subtitle filename.
+     * \param resource_id The resource ID of the movie's cues.
      * \return True if loading succeeded, false otherwise.
      */
     [[nodiscard]] bool LoadFromResource(ResourceID resource_id);
@@ -133,8 +128,6 @@ public:
     [[nodiscard]] int32_t GetCopyHeight() const { return m_copy_height; }
 
 private:
-    static std::string LoadSchema();
-    bool ParseJson(const std::string& json_content, const std::string& schema_content = {});
     void RenderTextToCache(const std::string& text, int32_t max_width);
     void ClearCache();
 

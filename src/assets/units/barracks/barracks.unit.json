@@ -1,0 +1,38 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "BARRACKS",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "BARRACKS",
+	"shadow": "S_BARRAC",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_BARRAC",
+	"portrait": "P_BARRCK",
+	"icon": "I_BARRCK",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_LAND",
+	"singular_name": "0xc8d3",
+	"plural_name": "0x10c9",
+	"description": "0x5a81",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "BARRA15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "BARRA16",
+			"volume": 80
+		}
+	}
+}

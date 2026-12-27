@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0024",
+	"title": "D-Day",
+	"description": "Objective: Destroy enemy eco-spheres in 30 turns\n\nPlanet: Ice Berg\nClan: Musashi\n\nNotes: The Seven Knights are well-entrenched on the Southern most island. They have no air force to oppose you, but the naval invasion you are about to initiate will be far from easy.\n\n"
+}

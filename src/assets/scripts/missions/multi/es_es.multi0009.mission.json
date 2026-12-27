@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "multi0009",
+	"title": "Escenario #9",
+	"description": "Objetivo: Tener la mayor puntuación en el turno 150\n\nPlaneta: Punto de ignición\n\nEquipo rojo:  La Mano de Aye\nEquipo verde: Von Griffin\nEquipo azul:  Los Elegidos\nEquipo gris:  La Mano de Aye\n\n"
+}

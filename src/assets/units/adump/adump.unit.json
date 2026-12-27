@@ -1,0 +1,39 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ADUMP",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE",
+		"STANDALONE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "ADUMP",
+	"shadow": "S_ADUMP",
+	"data": "D_SMLBLD",
+	"flics_animation": "F_ADUMP",
+	"portrait": "P_SMSTOR",
+	"icon": "I_SMSTOR",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0xc2d8",
+	"plural_name": "0x5053",
+	"description": "0x53b3",
+	"tutorial_description": "0x656d",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "SSTOR15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "SSTOR16",
+			"volume": 80
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "campaign0002",
+	"title": "Szívügy",
+	"description": "Cél: Tartsd meg a kutatóközpontot 30 körön át\n\nBolygó: Valentinusz Bolygó\nKlán: Muszasi\n\nMegjegyzés: A Tengelyhatalmak kutatólétesítménye ezen a bolygón érdekes dolgokat fedezett fel arról a meteorról, amely az óriási Szívtavat létrehozta. Erőid előőrsei elfoglalták a bázist. Meg kell védened a bolygóért jelenleg harcoló két klán, a Tengelyhatalmak és az Ayer Keze ellen, amíg a kutatók minden szükséges adatot meg nem szereznek.\n\n"
+}

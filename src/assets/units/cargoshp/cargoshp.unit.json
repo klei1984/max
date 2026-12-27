@@ -1,0 +1,55 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "CARGOSHP",
+	"flags": [
+		"MOBILE_SEA_UNIT",
+		"UPGRADABLE",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "CARGOSHP",
+	"shadow": "S_CARGOS",
+	"data": "D_MOBILE",
+	"flics_animation": "F_CARGOS",
+	"portrait": "P_CARGOS",
+	"icon": "I_CARGOS",
+	"armory_portrait": "A_CARGOS",
+	"land_type": [
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST"
+	],
+	"cargo_type": "CARGO_TYPE_RAW",
+	"singular_name": "0xa04b",
+	"plural_name": "0x48bb",
+	"description": "0x2a9f",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "CSHIP2",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "CSHIP6",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "CSHIP8",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "CSHIP15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "CSHIP16",
+			"volume": 80
+		},
+		"power_consumption_start": {
+			"resource_id": "CSHIP17",
+			"volume": 60
+		}
+	}
+}

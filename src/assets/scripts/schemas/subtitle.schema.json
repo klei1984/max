@@ -1,89 +1,64 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"$id": "subtitle_schema.json",
-	"title": "M.A.X. Subtitle Schema",
-	"description": "Schema for M.A.X. video subtitle files with multi-language support",
+	"title": "Subtitles",
+	"description": "The cues of a movie's subtitles",
 	"type": "object",
 	"required": [
 		"$schema",
 		"author",
 		"copyright",
 		"license",
-		"subtitle"
+		"id",
+		"tracks"
 	],
 	"properties": {
 		"$schema": {
-			"type": "string",
-			"description": "Reference to this schema file"
+			"type": "string"
 		},
 		"author": {
-			"type": "object",
-			"description": "Author attribution per language",
-			"patternProperties": {
-				"^[a-z]{2}-[A-Z]{2}$": {
-					"type": "string"
-				}
-			},
-			"additionalProperties": false
+			"type": "string"
 		},
 		"copyright": {
-			"type": "object",
-			"description": "Copyright notice per language",
-			"patternProperties": {
-				"^[a-z]{2}-[A-Z]{2}$": {
-					"type": "string"
-				}
-			},
-			"additionalProperties": false
+			"type": "string"
 		},
 		"license": {
-			"type": "object",
-			"description": "License information per language",
-			"patternProperties": {
-				"^[a-z]{2}-[A-Z]{2}$": {
-					"type": "string"
-				}
-			},
-			"additionalProperties": false
+			"type": "string"
 		},
-		"subtitle": {
+		"id": {
+			"type": "string"
+		},
+		"tracks": {
 			"type": "object",
-			"description": "Container for language-specific subtitle tracks",
-			"minProperties": 1,
+			"description": "The cues of each audio track in frames, by the language of the track. A track without cues of its own uses those of en.",
+			"propertyNames": {
+				"pattern": "^[a-z]{2,3}$"
+			},
+			"required": [
+				"en"
+			],
 			"additionalProperties": {
 				"type": "array",
-				"description": "Array of caption entries for a specific language",
 				"items": {
 					"type": "object",
-					"description": "A single caption entry with timing and text",
 					"required": [
 						"start",
-						"end",
-						"caption"
+						"end"
 					],
 					"properties": {
 						"start": {
 							"type": "integer",
-							"description": "Start frame index (0-based)",
-							"minimum": 0
+							"minimum": 0,
+							"description": "The first frame of the caption"
 						},
 						"end": {
 							"type": "integer",
-							"description": "End frame index (exclusive, must be > start)",
-							"minimum": 1
-						},
-						"caption": {
-							"type": "string",
-							"description": "Subtitle text to display",
-							"minLength": 1
+							"minimum": 1,
+							"description": "The frame after the last one"
 						}
 					},
 					"additionalProperties": false
-				}
-			},
-			"propertyNames": {
-				"pattern": "^[a-z]{2}-[A-Z]{2}$",
-				"description": "Language tags must be in format like 'en-US', 'de-DE'"
+				},
+				"minItems": 1
 			}
 		}
 	},

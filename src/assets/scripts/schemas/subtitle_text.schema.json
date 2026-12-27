@@ -1,0 +1,47 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Subtitle Texts",
+	"description": "The captions of a movie in one language",
+	"type": "object",
+	"required": [
+		"$schema",
+		"author",
+		"copyright",
+		"license",
+		"tag",
+		"id",
+		"captions"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"author": {
+			"type": "string"
+		},
+		"copyright": {
+			"type": "string"
+		},
+		"license": {
+			"type": "string"
+		},
+		"tag": {
+			"type": "string",
+			"description": "ICU locale ID of the language in lower case",
+			"pattern": "^[a-z]{2,3}(_[a-z]{4})?(_([a-z]{2}|[0-9]{3}))?$"
+		},
+		"id": {
+			"type": "string"
+		},
+		"captions": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			},
+			"minItems": 1,
+			"description": "One caption for each cue of the audio track that the language plays"
+		}
+	},
+	"additionalProperties": false
+}

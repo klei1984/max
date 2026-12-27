@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "scenario0018",
+	"title": "In Segreto",
+	"description": "Obiettivo: Distruggere il centro di ricerca del nemico \n\nMondo: Mira \nClan: Von Griffin \n \nNote: Le nostre informazioni mostrano che un'associazione di rinnegati collegata alla Concordia sta \noperando in un centro di ricerca molto avanzato nel complesso di quest'isola. Per difenderlo sono stati \ningaggiati elementi del Clan dei Sette Cavalieri. Devi annientarlo totalmente \n\n"
+}

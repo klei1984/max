@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "it_it",
+	"id": "training0012",
+	"title": "Mine",
+	"description": "Obiettivo: Collocare una mina in un punto qualsiasi della mappa e individuare e distruggere una mina nemica. \n\nCostruisci un posamine nel tuo impianto di Veicoli Leggeri. Caricalo di materiali come hai imparato a fare nella Missione d'Addestramento 9. Fa doppio clic per selezionare il comando \"Colloca\" e sposta l'unità.\n\nUtilizza il tuo infiltratore per individuare le mine nemiche. La stessa funzione può essere eseguita dal tuo ricognitore o dal tuo posamine. Una volta che una mina nemica è stata individuata, rimane visibile anche ad una ricognizione normale. Sposta uno scout o un carro armato nel raggio d'azione per sparare alla mina.\n\n"
+}

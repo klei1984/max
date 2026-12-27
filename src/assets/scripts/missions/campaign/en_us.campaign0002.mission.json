@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "campaign0002",
+	"title": "Heart of the Matter",
+	"description": "Objective: Maintain the research lab for 30 turns\n\nPlanet: Valentine's Planet\nClan: Musashi\n\nNotes: Axis has a research facility on this planet which has discovered some interesting aspects of the meteor that created the gigantic Lake Corazon. Advance elements of your forces have taken over the base. You must defend it against the two clans currently fighting over the planet, Axis and Ayer's Hand, until the researchers can get all the information necessary.\n\n"
+}

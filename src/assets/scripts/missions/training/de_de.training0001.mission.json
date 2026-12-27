@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "training0001",
+	"title": "Rohstoffabbau und Lagerung",
+	"description": "Ziel: 1 Material und 1 Treibstoff beschaffen.\n\nBenutzen Sie das Pionier-Fahrzeug, um 1 Material-Lager-Gebäude und 1 Treibstoff-Lager-Gebäude zu \nbauen. Achten Sie darauf, die Lagergebäude an das Bergwerk anzuschließen, anderenfalls werden sie nicht gefüllt.\n\n"
+}

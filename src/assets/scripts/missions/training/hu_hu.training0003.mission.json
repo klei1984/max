@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "training0003",
+	"title": "Energia és építés",
+	"description": "Cél: Építs generátort a könnyűjármű-üzem működtetéséhez, majd építs 3 felderítőt. Építs egy nehézjármű-üzemet.\n\nÉpíts a mérnökjárműveddel egy generátort. Ügyelj arra, hogy össze legyen kötve. Ha elkészült, építs a könnyűjármű-üzemben 3 felderítőt. Közben az építőjárműveddel építs egy nehézjármű-üzemet.\n\n"
+}

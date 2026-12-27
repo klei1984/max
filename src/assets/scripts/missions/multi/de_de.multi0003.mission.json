@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "multi0003",
+	"title": "Szenario #3",
+	"description": "Ziel: Nach 75 Runden die meisten Punkte erzielen\n\nPlanet:  Kühler\n\nAlle Teams spielen als Musashi Clan\n\n"
+}

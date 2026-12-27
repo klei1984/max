@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "training0001",
+	"title": "Mining and Storage",
+	"description": "Objective: Acquire 1 Material and 1 Fuel\n\nUse the Engineer to Build 1 Materials Storage building and 1 Fuel Tank. Be sure to connect the storage buildings to the mining station, or they won't fill.\n\n"
+}

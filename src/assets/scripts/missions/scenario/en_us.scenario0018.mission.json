@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_us",
+	"id": "scenario0018",
+	"title": "Covert",
+	"description": "Objective: Destroy the enemy reseach facility\n\nPlanet: Peak-a-Boo\nClan: Von Griffin\n\nNotes: Our information shows that a renegade association connected with the Concord is operating a highly advanced reseach facility in this island complex. They have engaged elements of the Seven Knights Clan to defend it. Destroy it utterly.\n\n"
+}

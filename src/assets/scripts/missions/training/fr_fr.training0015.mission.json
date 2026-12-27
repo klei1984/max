@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0015",
+	"title": "Recherche",
+	"description": "Objectif: Augmenter le taux de blindage de 10%.\n\nSélectionnez un Laboratoire de recherche en cliquant dessus. Notez qu'en augmentant/réduisant le nombrede centres qui font des recherches sur le même sujet vous pouvez faire varier le temps de recherche proportionnellement.\n\n"
+}

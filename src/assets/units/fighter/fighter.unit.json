@@ -1,0 +1,67 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "FIGHTER",
+	"flags": [
+		"MOBILE_AIR_UNIT",
+		"UPGRADABLE",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT"
+	],
+	"sprite": "FIGHTER",
+	"shadow": "S_FIGHTE",
+	"data": "D_FIRING",
+	"flics_animation": "F_FIGHTE",
+	"portrait": "P_FIGHTR",
+	"icon": "I_FIGHTR",
+	"armory_portrait": "A_FIGHTR",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST",
+		"SURFACE_TYPE_AIR"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0xfe5b",
+	"plural_name": "0xc8fd",
+	"description": "0x71d6",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "FIGHT1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "FIGHT5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "FIGHT7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "FIGHT14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "FIGHT15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "FIGHT16",
+			"volume": 80
+		},
+		"land": {
+			"resource_id": "FIGHT19",
+			"volume": 30
+		},
+		"take": {
+			"resource_id": "FIGHT20",
+			"volume": 30
+		}
+	}
+}

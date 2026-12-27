@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "training0009",
+	"title": "Mejora de los tanques",
+	"description": "Objetivo: Tener al menos un tanque Mark II.\n\nAhora tu complejo tiene una refinería, edificada por los constructores. Refina cinco unidades de oro por turno, incrementando así tu crédito para las mejoras. Haz clic en la refinería y aparecerán unos botones.  Pulsa \"Comp mej\" para mostrar la pantalla de adquisición de mejoras. Ahora tu crédito es de 0. Finaliza el turno y mira de nuevo. Ahora tendrás 5 créditos de oro. Selecciona Tanque en la ventana de unidades, y busca atributos que puedas mejorar con 5 créditos o menos, como indican las dos flechas colocadas junto a cada atributo. Elige uno y pulsa \"Hecho\".\n\nAhora puedes elegir entre esperar a que se construya un nuevo tanque en la fábrica de vehículos pesados o construir un taller donde aplícar mejor a los tanques ya existentes.\n\n"
+}

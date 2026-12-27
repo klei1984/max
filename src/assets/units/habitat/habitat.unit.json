@@ -1,0 +1,42 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "HABITAT",
+	"flags": [
+		"BUILDING",
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE",
+		"REQUIRES_SLAB"
+	],
+	"sprite": "HABITAT",
+	"shadow": "S_HABITA",
+	"data": "D_LRGBLD",
+	"flics_animation": "F_HABITA",
+	"portrait": "P_HABITA",
+	"icon": "I_HABITA",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x97e9",
+	"plural_name": "0xc2e2",
+	"description": "0x73ae",
+	"sound_effects": {
+		"building": {
+			"resource_id": "DORMI10",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "DORMI15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "DORMI16",
+			"volume": 80
+		}
+	}
+}

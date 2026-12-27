@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "scenario0007",
+	"title": "Aranyat érő alkalom",
+	"description": "Cél: Érj el elsőként 500-as ökoszféra-értéket\n\nBolygó: Gyújtópont\nKlán: Hét Lovag\n\nMegjegyzés: Kezdéskor sok építőjárműved, mérnökjárműved és aranyfinomítód van. Csak bőséges aranyat kell találnod és kitermelned, és nem lesz nehéz olyan haderőt teremtened, amely elragadja ezt a világot a Szent Nyolcaktól. Sajnos ez ásványkincsekben szegény világ. Aranyat nagyon nehéz találni.\n\n"
+}

@@ -1,0 +1,36 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "LANDPAD",
+	"flags": [
+		"STATIONARY",
+		"UPGRADABLE",
+		"SELECTABLE"
+	],
+	"sprite": "LANDPAD",
+	"shadow": "S_LANDPA",
+	"data": "D_DEFALT",
+	"flics_animation": "F_LANDPA",
+	"portrait": "P_LANDPD",
+	"icon": "I_LANDPD",
+	"armory_portrait": "INVALID_ID",
+	"land_type": [
+		"SURFACE_TYPE_LAND"
+	],
+	"cargo_type": "CARGO_TYPE_AIR",
+	"singular_name": "0xbe71",
+	"plural_name": "0xb393",
+	"description": "0x2627",
+	"sound_effects": {
+		"hit": {
+			"resource_id": "LPAD15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "LPAD16",
+			"volume": 80
+		}
+	}
+}

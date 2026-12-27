@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "training0014",
+	"title": "En Rechargement",
+	"description": "Objectif: Réapprovisionner en munitions tous les tanks qui n'ont pas leur pleine capacité de tir.\n\nNotez que vos tanks 3, 6 et 7 ne sont pas pleins en munitions. Pour trouver les tanks, cliquez sur l'affichage \"Noms\" sur le panneau gauche qui affichera les numéros d'identité de toutes les unités le long de leurs noms.\n\nVous pouvez réapprovisionner vos tanks au dépôt ou avec le camion d'approvisionnement. Pour le dépôt, appuyez sur \"Remplir tous\" puis \"Activer tous\" et vos blindés sont de retour sur le terrain.\n\nLe camion d'approvisionnement remplira toutes les unités tant qu'il a encore du stock. Notez que les munitions sont comptabilisées en minerais.\n\n"
+}

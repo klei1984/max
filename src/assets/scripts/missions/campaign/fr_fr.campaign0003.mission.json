@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "campaign0003",
+	"title": "Elément d'Import",
+	"description": "Objectif: Capturer intactes les 2 camions de réserve en 40 tours\n\nPlanète: Trois Anneaux\nClan: Les Huit Sacrés\n\nNotes: Les résultats de la recherche indiquent que, à notre connaissance, certains minerais trouvés sur Trois Anneaux doivent être minés. L'établissement minier de La Main d'Ayer dans cette zone extrait actuellement le minerai comme sous-produit de son activité normale.\n\nVous devez capturer 2 des 5 camions transportant les minerais. \n\n"
+}

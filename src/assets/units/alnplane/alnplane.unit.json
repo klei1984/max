@@ -1,0 +1,67 @@
+{
+	"$schema": "../../scripts/schemas/unit.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"id": "ALNPLANE",
+	"flags": [
+		"MOBILE_AIR_UNIT",
+		"HAS_FIRING_SPRITE",
+		"FIRES_MISSILES",
+		"ELECTRONIC_UNIT",
+		"SELECTABLE",
+		"SENTRY_UNIT",
+		"REGENERATING_UNIT"
+	],
+	"sprite": "ALNPLANE",
+	"shadow": "S_ALNPLA",
+	"data": "D_FIRING",
+	"flics_animation": "F_ALNPLA",
+	"portrait": "P_ALNPLA",
+	"icon": "I_ALNPLA",
+	"armory_portrait": "A_ALNPLA",
+	"land_type": [
+		"SURFACE_TYPE_LAND",
+		"SURFACE_TYPE_WATER",
+		"SURFACE_TYPE_COAST",
+		"SURFACE_TYPE_AIR"
+	],
+	"cargo_type": "CARGO_TYPE_NONE",
+	"singular_name": "0x1d38",
+	"plural_name": "0xa44c",
+	"description": "0x0f27",
+	"sound_effects": {
+		"idle": {
+			"resource_id": "ALNPL1",
+			"volume": 20
+		},
+		"drive": {
+			"resource_id": "ALNPL5",
+			"volume": 60
+		},
+		"stop": {
+			"resource_id": "ALNPL7",
+			"volume": 60
+		},
+		"fire": {
+			"resource_id": "ALNPL14",
+			"volume": 60
+		},
+		"hit": {
+			"resource_id": "ALNPL15",
+			"volume": 60
+		},
+		"expload": {
+			"resource_id": "ALNPL16",
+			"volume": 80
+		},
+		"land": {
+			"resource_id": "ALNPL19",
+			"volume": 30
+		},
+		"take": {
+			"resource_id": "ALNPL20",
+			"volume": 30
+		}
+	}
+}

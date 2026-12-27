@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "de_de",
+	"id": "scenario0021",
+	"title": "Panzertruppe",
+	"description": "Ziel: Verteidigen Sie die Basis gegen die Panzerhorde der Musashi für 30 Runden.\n\nWelt: Letzte Thule\nClan: Heilige Acht\n\nAnmerkungen: Musashi Clan Elemente nähern sich Ihrer Position von allen Seiten. Sie haben nur \nMinenleger, Sturmgeschütze und aufgerüstete Späher, um Ihre Ökosphären zu schützen.\n\n"
+}

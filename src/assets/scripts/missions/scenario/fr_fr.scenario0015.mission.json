@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "fr_fr",
+	"id": "scenario0015",
+	"title": "Jouer la Récupération",
+	"description": "Objectif: Etre le premier à atteindre un taux d'éco-sphère de 150\n\nPlanète: Tête de Marteau\nClan: Musashi\n\nNotes: Votre première et unique mine fournit seulement 4 unités de carburant par tour. Grâce aux rapports de renseignements reçus avant le largage, la situation de carburant était prévue donc vous avez des réserves qui vous sont envoyées par camion-citerne. Ce qui n'était pas prévu était le niveau d'activité des Huit Sacrés depuis le largage. Ceci indique clairement que vous avez mis du temps à arriver. Maintenant votre ennemi possède une avance.\n\nVous devez soit trouver des ressources en carburant et développer votre colonie, soit détruire la colonie ennemie en exploitant votre réserve et en pillant leurs ressources de carburant.\n\n"
+}
