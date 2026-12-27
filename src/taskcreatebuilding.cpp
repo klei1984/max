@@ -355,15 +355,16 @@ void TaskCreateBuilding::Abort() {
 
     building = nullptr;
 
+    // the builder's move to the site ends with the project, whatever else the builder does now
+    if (builder) {
+        Task_RemoveTasksOf(*builder, *this);
+    }
+
     for (auto it = tasks.Begin(), it_end = tasks.End(); it != it_end; ++it) {
         (*it).RemoveSelf();
     }
 
     tasks.Clear();
-
-    if (builder && Task_GetRoot(builder->GetTask()) == this) {
-        TaskManager.ClearUnitTasksAndRemindAvailable(&*builder);
-    }
 
     Finish();
 
@@ -1257,14 +1258,13 @@ bool TaskCreateBuilding::CheckMaterials() {
     return result;
 }
 
-// an aborted project, whose move to the site can outlive it, takes no move results
 void TaskCreateBuilding::MoveFinishedCallback(Task* task, UnitInfo* unit, char result) {
     TaskCreateBuilding* search_task = dynamic_cast<TaskCreateBuilding*>(task);
 
     if (result == TASKMOVE_RESULT_SUCCESS) {
         Task_RemindMoveFinished(unit);
 
-    } else if (result == TASKMOVE_RESULT_BLOCKED && search_task->unit_type != INVALID_ID) {
+    } else if (result == TASKMOVE_RESULT_BLOCKED) {
         const bool is_lost_again = search_task->site_lost_turn == GameManager_TurnCounter - 1;
 
         AILOG(log, "Create {} at [{},{}]: no path to the site{}.",

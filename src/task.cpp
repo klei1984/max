@@ -170,6 +170,24 @@ void Task_RemoveMovementTasks(UnitInfo* unit) {
     }
 }
 
+/* Takes from the unit the tasks that work for the given root task, its moves for example. The root task itself and the
+ * tasks of others stay.
+ */
+void Task_RemoveTasksOf(UnitInfo& unit, const Task& root) {
+    SmartList<Task> tasks;
+
+    for (auto it = unit.GetTasks().Begin(), it_end = unit.GetTasks().End(); it != it_end; ++it) {
+        if (it->Get() != &root && Task_GetRoot(it->Get()) == &root) {
+            tasks.PushBack(*it);
+        }
+    }
+
+    for (auto it = tasks.Begin(), it_end = tasks.End(); it != it_end; ++it) {
+        unit.RemoveTask(it->Get(), false);
+        (*it).RemoveUnit(unit);
+    }
+}
+
 bool Task_ShouldReserveShot(UnitInfo* unit, Point site) {
     bool result;
 
