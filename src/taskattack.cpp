@@ -375,9 +375,11 @@ void TaskAttack::BeginTurn() {
         attack_zone_reached = false;
 
         if (secondary_targets.GetCount()) {
-            if (kill_unit_task && TaskAttack_IsMobile(*kill_unit_task)) {
+            if (kill_unit_task && TaskAttack_IsMobile(*kill_unit_task) && choice_turn != GameManager_TurnCounter) {
                 kill_unit_task = nullptr;
             }
+
+            choice_turn = GameManager_TurnCounter;
 
             ChooseFirstTarget();
             UpdateReconUnit();
@@ -2310,7 +2312,8 @@ TaskKillUnit* TaskAttack::FindNearestTarget() const {
 }
 
 /* The attack keeps its current target until that is gone, or until it puts it back as the leader found no way closer to
- * it in this turn. One that moves is chosen anew each turn. The next one is the nearest.
+ * it in this turn. The next one is the nearest. One that moves is chosen anew once a turn only: a choice can move a
+ * unit between the attack and its kill tasks, and that would change the next choice.
  */
 void TaskAttack::ChooseFirstTarget() {
     AILOG(log, "Task Attack: Deciding which target to attack first.");

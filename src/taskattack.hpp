@@ -56,6 +56,8 @@ class TaskAttack : public Task {
     int32_t march_turn{0};
     // the last turn in which the attack had no unit or destroyed a target
     int32_t success_turn{0};
+    // the last turn in which the attack chose anew among its targets that move
+    int32_t choice_turn{-1};
     SmartPointer<UnitInfo> recon_unit;
     SmartObjectArray<ResourceID> managed_unit_types;
     bool attack_zone_reached;
