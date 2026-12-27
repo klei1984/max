@@ -125,12 +125,14 @@ static int16_t* TaskManageBuildings_GetCargo(Cargo& cargo, int32_t cargo_type);
 static bool TaskManageBuildings_IsSiteValuable(Point site, uint16_t team);
 static bool TaskManageBuildings_IsUnitAvailable(uint16_t team, SmartList<UnitInfo>* units, ResourceID unit_type);
 static bool TaskManageBuildings_IsRepairShop(ResourceID unit_type);
+static bool TaskManageBuildings_IsFuelStore(ResourceID unit_type);
 static bool TaskManageBuildings_NeedsLandAccess(ResourceID unit_type, uint16_t task_priority);
 static bool TaskManageBuildings_IsLandExit(uint16_t** construction_map, int32_t grid_x, int32_t grid_y);
 static bool TaskManageBuildings_IsLandSite(uint16_t** construction_map, ResourceID unit_type, Point site,
                                            int32_t unit_size);
 static bool TaskManageBuildings_NeedsDefense(ResourceID unit_type);
 static bool TaskManageBuildings_IsInRange(Point position, int32_t range, const Rect& bounds);
+static int32_t TaskManageBuildings_GetGap(const Rect& bounds1, const Rect& bounds2);
 static Rect TaskManageBuildings_GetShopRing(const Rect& bounds);
 static void TaskManageBuildings_MarkCells(std::vector<uint8_t>& cells, const Rect& bounds, uint8_t value = 1);
 static uint8_t TaskManageBuildings_GetWaySurfaces(uint16_t team, ResourceID unit_type);
@@ -264,6 +266,10 @@ bool TaskManageBuildings_IsRepairShop(ResourceID unit_type) {
            unit_type == LANDPAD;
 }
 
+bool TaskManageBuildings_IsFuelStore(ResourceID unit_type) {
+    return ResourceManager_GetUnit(unit_type).GetCargoType() == Unit::CargoType::CARGO_TYPE_FUEL;
+}
+
 /* The buildings whose units come and go over land: the land factories, the training hall and the repair shops of land
  * units and of landed aircraft. A request at the land access threshold or more urgent takes any site, except for a
  * further factory.
@@ -322,6 +328,16 @@ bool TaskManageBuildings_IsInRange(Point position, int32_t range, const Rect& bo
     const int32_t distance_y = std::max({bounds.uly - position.y, position.y - (bounds.lry - 1), 0});
 
     return distance_x * distance_x + distance_y * distance_y <= range * range;
+}
+
+/* The distance between the nearest cells of two buildings, in the units of Access_GetApproximateDistance(): 2 when they
+ * share a side.
+ */
+int32_t TaskManageBuildings_GetGap(const Rect& bounds1, const Rect& bounds2) {
+    const int32_t distance_x = std::max({bounds2.ulx - bounds1.lrx + 1, bounds1.ulx - bounds2.lrx + 1, 0});
+    const int32_t distance_y = std::max({bounds2.uly - bounds1.lry + 1, bounds1.uly - bounds2.lry + 1, 0});
+
+    return Access_GetApproximateDistance(distance_x, distance_y);
 }
 
 /* A shop's cells with its ring, cut at the map edge.
@@ -1635,11 +1651,103 @@ void TaskManageBuildings::LimitBlockSize(uint16_t** construction_map, int32_t un
     delete[] block_map;
 }
 
+/* The power building that a fuel store on the cells supplies: the nearest in range, of equally near ones the one whose
+ * supply lasts the fewest turns, -1 without one.
+ */
+int32_t TaskManageBuildings::FindFuelUser(const std::vector<FuelUser>& fuel_users, const Rect& store) {
+    int32_t best_gap = 2 * FuelStoreRange;
+    int32_t best_turns = INT32_MAX;
+    int32_t result = -1;
+
+    for (int32_t i = 0; i < static_cast<int32_t>(fuel_users.size()); ++i) {
+        const int32_t gap = TaskManageBuildings_GetGap(store, fuel_users[i].bounds);
+        const int32_t turns = fuel_users[i].supply / fuel_users[i].usage;
+
+        if (gap < best_gap || (gap == best_gap && turns < best_turns)) {
+            best_gap = gap;
+            best_turns = turns;
+            result = i;
+        }
+    }
+
+    return result;
+}
+
+/* Finds the team's power buildings that burn fuel, with the supply of the team's fuel stores but the task's.
+ */
+void TaskManageBuildings::FindFuelUsers(std::vector<FuelUser>& fuel_users, TaskCreateBuilding* task) {
+    std::vector<FuelStore> stores;
+    Rect bounds;
+
+    for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
+        const int32_t usage = Cargo_GetFuelConsumptionRate((*it).GetUnitType());
+
+        (*it).GetBounds(&bounds);
+
+        if (usage > 0) {
+            fuel_users.push_back({bounds, usage, 0});
+        }
+
+        if (TaskManageBuildings_IsFuelStore((*it).GetUnitType())) {
+            stores.push_back({bounds, (*it).GetBaseValues()->GetAttribute(ATTRIB_STORAGE)});
+        }
+    }
+
+    for (auto it = tasks.Begin(), it_end = tasks.End(); it != it_end; ++it) {
+        if (it->Get() != task && (*it).HasCommittedToSite()) {
+            const int32_t usage = Cargo_GetFuelConsumptionRate((*it).GetUnitType());
+
+            (*it).GetBounds(&bounds);
+
+            if (usage > 0) {
+                fuel_users.push_back({bounds, usage, 0});
+            }
+
+            if (TaskManageBuildings_IsFuelStore((*it).GetUnitType())) {
+                stores.push_back(
+                    {bounds, UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[m_team], (*it).GetUnitType())
+                                 ->GetAttribute(ATTRIB_STORAGE)});
+            }
+        }
+    }
+
+    for (const FuelStore& store : stores) {
+        const int32_t index = FindFuelUser(fuel_users, store.bounds);
+
+        if (index >= 0) {
+            fuel_users[index].supply += store.capacity;
+        }
+    }
+}
+
+/* The value of a fuel store's site by the power building that it supplies: the fewer turns the supply of that one lasts
+ * and the nearer it stands, the better. A site without one in range is valued by its distance from the building site.
+ */
+int32_t TaskManageBuildings::EvaluateFuelSite(const std::vector<FuelUser>& fuel_users, Point site,
+                                              ResourceID unit_type) {
+    const int32_t unit_size = (ResourceManager_GetUnit(unit_type).GetFlags() & BUILDING) ? 2 : 1;
+    const Rect bounds{site.x, site.y, site.x + unit_size, site.y + unit_size};
+    const int32_t index = FindFuelUser(fuel_users, bounds);
+    int32_t turns = FuelTurnsMax;
+    int32_t distance;
+
+    if (index >= 0) {
+        turns = std::min(turns, fuel_users[index].supply / fuel_users[index].usage);
+        distance = TaskManageBuildings_GetGap(bounds, fuel_users[index].bounds);
+
+    } else {
+        distance = Access_GetApproximateDistance(site, building_site);
+    }
+
+    return -turns * FuelTurnValue - distance;
+}
+
 /* The value of a site. A repair shop is drawn toward the nearest enemy base and the kill zones only where the pull is
- * on; without it the shop stays near the building site of the manager.
+ * on; without it the shop stays near the building site of the manager. A fuel store is drawn to the power buildings.
  */
 int32_t TaskManageBuildings::EvaluateSiteValue(uint16_t** construction_map, Point site, ResourceID unit_type,
-                                               const SiteFront& front, bool is_pulled) {
+                                               const SiteFront& front, const std::vector<FuelUser>& fuel_users,
+                                               bool is_pulled) {
     int32_t cargo_total;
 
     if (unit_type == MININGST) {
@@ -1671,6 +1779,9 @@ int32_t TaskManageBuildings::EvaluateSiteValue(uint16_t** construction_map, Poin
         if (front_base >= 0) {
             cargo_total =
                 -TaskManageBuildings_GetEdgeDistance(site, AiPlayer_Teams[m_team].GetEnemyBases()[front_base]);
+
+        } else if (!fuel_users.empty()) {
+            cargo_total = EvaluateFuelSite(fuel_users, site, unit_type);
 
         } else {
             cargo_total = -Access_GetApproximateDistance(site, building_site);
@@ -1960,11 +2071,13 @@ int32_t TaskManageBuildings::GetSiteRank(uint16_t** construction_map, ResourceID
 /* Finds the best site on the site map: the highest rank first, the highest value within a rank. A repair shop that
  * needs land access is drawn toward the front on land only.
  */
-bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID unit_type, Point& site,
-                                       const ShopSite* shop_site, bool needs_land_access, const WayMap& way_map) {
+bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID unit_type, TaskCreateBuilding* task,
+                                       Point& site, const ShopSite* shop_site, bool needs_land_access,
+                                       const WayMap& way_map) {
     const int32_t unit_size = (ResourceManager_GetUnit(unit_type).GetFlags() & BUILDING) ? 2 : 1;
     Point position;
     SiteFront front;
+    std::vector<FuelUser> fuel_users;
     int32_t site_value;
     int32_t best_site_value{INT32_MIN};
     int32_t best_site_rank{SITE_RANK_NONE};
@@ -1976,6 +2089,10 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
     front.zones = AiPlayer_Teams[m_team].GetKillZones().GetZones();
     front.limit = Builder_GetBuildableUnits(m_team, unit_type).empty() ? INT32_MAX : 2 * SiteFrontRange;
 
+    if (TaskManageBuildings_IsFuelStore(unit_type)) {
+        FindFuelUsers(fuel_users, task);
+    }
+
     for (position.x = 0; position.x < ResourceManager_MapSize.x; ++position.x) {
         for (position.y = 0; position.y < ResourceManager_MapSize.y; ++position.y) {
             if (construction_map[position.x][position.y] < AREA_FREE) {
@@ -1984,7 +2101,7 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
 
                 if (site_rank >= best_site_rank && site_rank != SITE_RANK_NONE) {
                     site_value =
-                        EvaluateSiteValue(construction_map, position, unit_type, front,
+                        EvaluateSiteValue(construction_map, position, unit_type, front, fuel_users,
                                           !needs_land_access || site_rank % SITE_RANK_WAY_OUT >= SITE_RANK_LAND);
 
                     if ((!is_site_found || site_rank > best_site_rank || site_value > best_site_value) &&
@@ -2022,6 +2139,18 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
             ++bounds.lrx;
             ++bounds.lry;
         }
+
+#if !defined(NDEBUG)
+        const int32_t index = FindFuelUser(fuel_users, bounds);
+
+        if (index >= 0) {
+            const FuelUser& fuel_user = fuel_users[index];
+
+            AILOG_LOG(log, "{} site [{},{}] supplies the power building at [{},{}], whose stores last {} turns.",
+                      ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1,
+                      fuel_user.bounds.ulx + 1, fuel_user.bounds.uly + 1, fuel_user.supply / fuel_user.usage);
+        }
+#endif /* !defined(NDEBUG) */
 
         for (auto it = tasks.Begin(), it_end = tasks.End(); it != it_end; ++it) {
             if ((*it).GetUnitType() == BRIDGE && !(*it).IsActivelyBuilding()) {
@@ -2090,7 +2219,7 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
             }
         }
 
-        result = EvaluateSite(construction_map, unit_type, site, &shop_site,
+        result = EvaluateSite(construction_map, unit_type, task, site, &shop_site,
                               TaskManageBuildings_NeedsLandAccess(unit_type, task_priority), way_map);
 
         if (result) {
@@ -2121,7 +2250,7 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
         }
 
     } else {
-        result = EvaluateSite(construction_map, unit_type, site, nullptr,
+        result = EvaluateSite(construction_map, unit_type, task, site, nullptr,
                               TaskManageBuildings_NeedsLandAccess(unit_type, task_priority), way_map);
 
 #if !defined(NDEBUG)
@@ -2754,17 +2883,19 @@ void TaskManageBuildings::RaiseMining(Complex* complex, ComplexEconomy& economy,
     }
 }
 
-/* Brings the complex's yield of raw materials or fuel to what its buildings use and half the room left in its
- * storage: down by moving mining to gold where a station has gold left to mine, up from free capacity first and then
+/* Brings the complex's yield of raw materials or fuel to what its buildings use and half of what its stock lacks to the
+ * reserve: down by moving mining to gold where a station has gold left to mine, up from free capacity first and then
  * from gold.
  */
-void TaskManageBuildings::BalanceMining(Complex* complex, ComplexEconomy& economy, int32_t cargo_type) {
+void TaskManageBuildings::BalanceMining(Complex* complex, ComplexEconomy& economy, int32_t cargo_type,
+                                        int32_t reserve_turns) {
     const int32_t factor = Cargo_GetMiningFactor(m_team);
     const int16_t* const yield = TaskManageBuildings_GetCargo(economy.yield, cargo_type);
-    const int32_t room = std::max(*TaskManageBuildings_GetCargo(economy.capacity, cargo_type) -
-                                      *TaskManageBuildings_GetCargo(economy.stock, cargo_type),
-                                  0);
-    const int32_t target = *TaskManageBuildings_GetCargo(economy.usage, cargo_type) + (room + 1) / 2;
+    const int32_t usage = *TaskManageBuildings_GetCargo(economy.usage, cargo_type);
+    const int32_t reserve = std::min<int32_t>(std::max(usage * reserve_turns, ReserveMinimum),
+                                              *TaskManageBuildings_GetCargo(economy.capacity, cargo_type));
+    const int32_t lack = std::max(reserve - *TaskManageBuildings_GetCargo(economy.stock, cargo_type), 0);
+    const int32_t target = usage + (lack + 1) / 2;
 
     if (*yield > target) {
         for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
@@ -2787,7 +2918,7 @@ void TaskManageBuildings::BalanceMining(Complex* complex, ComplexEconomy& econom
 }
 
 /* Once per turn, moves the mining of every complex that stores or refines gold toward gold: raw materials and fuel are
- * mined for what the complex uses and half the room left in their storages, and the rest of the capacity goes to gold.
+ * mined for what the complex uses and for a reserve, and the rest of the capacity goes to gold.
  */
 void TaskManageBuildings::MineTowardGold() {
     if (mining_turn != GameManager_TurnCounter) {
@@ -2801,8 +2932,8 @@ void TaskManageBuildings::MineTowardGold() {
             if (economy.capacity.gold > 0 || economy.usage.gold > 0) {
                 const Cargo yield = economy.yield;
 
-                BalanceMining(it->Get(), economy, CARGO_FUEL);
-                BalanceMining(it->Get(), economy, CARGO_MATERIALS);
+                BalanceMining(it->Get(), economy, CARGO_FUEL, FuelReserveTurns);
+                BalanceMining(it->Get(), economy, CARGO_MATERIALS, RawReserveTurns);
 
                 for (auto station = UnitsManager_StationaryUnits.Begin(), end = UnitsManager_StationaryUnits.End();
                      station != end; ++station) {
@@ -4234,17 +4365,15 @@ void TaskManageBuildings::EndTurn() {
         }
     }
 
-    if (raw_mining_max > 0 && ((cargo.raw >= (capacity.raw * 3) / 4) || (capacity.raw < 2 * adump_capacity)) &&
-        capacity.raw < 500) {
+    if (raw_mining_max > 0 && (cargo.raw >= (capacity.raw * 3) / 4 || capacity.raw < 2 * adump_capacity)) {
         CreateBuilding(ADUMP, this, TASK_PRIORITY_BUILDING_DUMP);
     }
 
-    if (fuel_mining_max > 0 && (cargo.fuel >= (capacity.fuel * 3) / 4) && capacity.fuel < 500) {
+    if (fuel_mining_max > 0 && cargo.fuel >= (capacity.fuel * 3) / 4) {
         CreateBuilding(FDUMP, this, TASK_PRIORITY_BUILDING_DUMP);
     }
 
-    if (gold_mining_max > 0 && (cargo.gold >= (capacity.gold * 3) / 4) && capacity.gold < 500 &&
-        Builder_IsBuildable(m_team, GOLDSM)) {
+    if (gold_mining_max > 0 && cargo.gold >= (capacity.gold * 3) / 4 && Builder_IsBuildable(m_team, GOLDSM)) {
         CreateBuilding(GOLDSM, this, TASK_PRIORITY_BUILDING_DUMP);
     }
 }

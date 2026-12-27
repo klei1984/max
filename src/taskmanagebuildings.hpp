@@ -44,6 +44,23 @@ class TaskManageBuildings : public Task {
      */
     static constexpr int32_t GoldStockTurns{20};
 
+    /* A complex that mines gold stocks raw materials and fuel for this many turns of their use, but not less than the
+     * minimum.
+     */
+    static constexpr int32_t RawReserveTurns{3};
+    static constexpr int32_t FuelReserveTurns{10};
+    static constexpr int32_t ReserveMinimum{500};
+
+    /* The farthest, in cells, that a fuel store stands from the power building that it supplies.
+     */
+    static constexpr int32_t FuelStoreRange{4};
+
+    /* What a fuel store's site loses for every turn that the supply of its power building lasts already, up to the most
+     * turns. A site without a power building in range loses as much as one with the longest supply.
+     */
+    static constexpr int32_t FuelTurnValue{100};
+    static constexpr int32_t FuelTurnsMax{50};
+
     /* Once the other mining needs are met, the gold demand that has a mining station planned on a gold deposit.
      */
     static constexpr int32_t GoldDepositDemand{8};
@@ -126,6 +143,22 @@ class TaskManageBuildings : public Task {
         int32_t limit;
     };
 
+    /* A power building of the team that burns fuel, standing or with its site taken: its cells, the fuel it burns per
+     * turn, and what the fuel stores that supply it hold when full.
+     */
+    struct FuelUser {
+        Rect bounds;
+        int32_t usage;
+        int32_t supply;
+    };
+
+    /* A fuel store of the team, standing or with its site taken: its cells and what it holds when full.
+     */
+    struct FuelStore {
+        Rect bounds;
+        int32_t capacity;
+    };
+
     /* The ways out of the team's factories and repair shops that a site search keeps: the cells they take, and for
      * the building whose site it seeks, the surfaces of its own way out, none if it keeps none, the steps from each
      * cell to the nearest open cell on them, and the cells of a sea where its units cannot pass land.
@@ -164,15 +197,18 @@ class TaskManageBuildings : public Task {
     void ClearBlocks(uint16_t** construction_map, struct Block** block_map, Rect bounds, int32_t area_marker,
                      int32_t unit_size);
     void LimitBlockSize(uint16_t** construction_map, int32_t unit_size);
+    static int32_t FindFuelUser(const std::vector<FuelUser>& fuel_users, const Rect& store);
+    void FindFuelUsers(std::vector<FuelUser>& fuel_users, TaskCreateBuilding* task);
+    int32_t EvaluateFuelSite(const std::vector<FuelUser>& fuel_users, Point site, ResourceID unit_type);
     int32_t EvaluateSiteValue(uint16_t** construction_map, Point site, ResourceID unit_type, const SiteFront& front,
-                              bool is_pulled);
+                              const std::vector<FuelUser>& fuel_users, bool is_pulled);
     bool IsFavorableMiningSite(Point site);
     bool IsViableMiningSite(uint16_t** construction_map, int32_t ulx, int32_t uly, int32_t lrx, int32_t lry);
     bool IsSafeSite(uint16_t** construction_map, Point site, ResourceID unit_type);
     int32_t GetSiteRank(uint16_t** construction_map, ResourceID unit_type, Point site, const ShopSite* shop_site,
                         bool needs_land_access, const WayMap& way_map);
-    bool EvaluateSite(uint16_t** construction_map, ResourceID unit_type, Point& site, const ShopSite* shop_site,
-                      bool needs_land_access, const WayMap& way_map);
+    bool EvaluateSite(uint16_t** construction_map, ResourceID unit_type, TaskCreateBuilding* task, Point& site,
+                      const ShopSite* shop_site, bool needs_land_access, const WayMap& way_map);
     bool FindSite(ResourceID unit_type, TaskCreateBuilding* task, Point& site, uint16_t task_priority);
     int32_t GetUnitCount(ResourceID unit_type, uint16_t task_priority);
     bool IsSupremeTeam(uint16_t team);
@@ -190,7 +226,7 @@ class TaskManageBuildings : public Task {
     ComplexEconomy GetComplexEconomy(Complex* complex);
     void MoveMining(UnitInfo& station, ComplexEconomy& economy, int32_t from_type, int32_t to_type);
     void RaiseMining(Complex* complex, ComplexEconomy& economy, int32_t cargo_type, int32_t target, int32_t from_type);
-    void BalanceMining(Complex* complex, ComplexEconomy& economy, int32_t cargo_type);
+    void BalanceMining(Complex* complex, ComplexEconomy& economy, int32_t cargo_type, int32_t reserve_turns);
     void MineTowardGold();
     Complex* FindMainComplex();
 
