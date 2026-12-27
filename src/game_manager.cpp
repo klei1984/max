@@ -170,6 +170,15 @@ SmartList<UnitInfo> GameManager_LockedUnits;
 int32_t GameManager_TurnCounter;
 uint32_t GameManager_ArrowKeyFlags;
 int32_t GameManager_TurnTimerValue;
+
+static constexpr int32_t GameManager_TicksPerSecond = 24;
+
+// the longest turn of computers alone in seconds of the game, several times what the largest armies need
+static constexpr int32_t GameManager_DemoTurnTime = 3600;
+
+// the ticks played since they were last taken off the turn timer
+static int32_t GameManager_TurnTimerTicks;
+
 uint64_t GameManager_FlicFrameTimeStamp;
 bool GameManager_MaxSpy;
 int32_t GameManager_HumanPlayerCount;
@@ -436,6 +445,7 @@ static void GameManager_DrawInfoDisplayRow(const char* label, int32_t window_id,
 static void GameManager_DrawInfoDisplayType2(UnitInfo* unit);
 static void GameManager_DrawInfoDisplayType1(UnitInfo* unit);
 static void GameManager_DrawInfoDisplayType3(UnitInfo* unit);
+static bool GameManager_IsWaitingForComputers();
 static bool GameManager_SyncTurnTimer();
 static bool GameManager_IsTickDue();
 static bool GameManager_IsTickRenderDue();
@@ -911,8 +921,10 @@ bool GameManager_RefreshOrders(uint16_t team, bool check_production) {
     return true;
 }
 
+/* Limits the time of the others when a team has ended its turn. Nobody waits for computers that play alone.
+ */
 void GameManager_HandleTurnTimer() {
-    if (GameManager_PlayMode != PLAY_MODE_TURN_BASED) {
+    if (GameManager_PlayMode != PLAY_MODE_TURN_BASED && !AiPlayer::IsDemoMode()) {
         int32_t timer_setting = ResourceManager_GetSettings()->GetNumericValue("endturn");
         bool flag = false;
 
@@ -2299,6 +2311,7 @@ void GameManager_UpdateTurnTimer(bool mode, int32_t turn_time) {
 
         if (Remote_UpdatePauseTimer) {
             Remote_PauseTimeStamp = timer_get();
+            GameManager_TurnTimerTicks = 0;
         }
     } else {
         Remote_UpdatePauseTimer = false;
@@ -2506,10 +2519,6 @@ void GameManager_UpdateGui(uint16_t team, int32_t game_state, bool enable_autosa
         GameManager_GameState = GAME_STATE_11_TURN_ACTIVE;
     }
 
-    if (ini_timer_setting == 0 && UnitsManager_TeamInfo[GameManager_PlayerTeam].team_type == TEAM_TYPE_COMPUTER) {
-        ini_timer_setting = 45;
-    }
-
     switch (UnitsManager_TeamInfo[team].team_type) {
         case TEAM_TYPE_ELIMINATED:
         case TEAM_TYPE_NONE: {
@@ -2571,6 +2580,11 @@ void GameManager_UpdateGui(uint16_t team, int32_t game_state, bool enable_autosa
     }
 
     GameManager_IsTurnTimerActive = true;
+
+    if (AiPlayer::IsDemoMode()) {
+        // only a turn that goes round in circles runs out of time
+        ini_timer_setting = GameManager_DemoTurnTime;
+    }
 
     GameManager_UpdateTurnTimer(true, ini_timer_setting);
 
@@ -5060,19 +5074,52 @@ void GameManager_ProcessTeamMissionSupplyUnits(uint16_t team) {
     GameManager_GameState = GAME_STATE_7_SITE_SELECT;
 }
 
+/* Whether every player has ended the turn and only computers still play.
+ */
+bool GameManager_IsWaitingForComputers() {
+    bool result = true;
+
+    if (GameManager_PlayMode == PLAY_MODE_TURN_BASED) {
+        result = UnitsManager_TeamInfo[GameManager_ActiveTurnTeam].team_type == TEAM_TYPE_COMPUTER;
+
+    } else {
+        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
+            const CTInfo& team_info = UnitsManager_TeamInfo[team];
+
+            if ((team_info.team_type == TEAM_TYPE_PLAYER || team_info.team_type == TEAM_TYPE_REMOTE) &&
+                !team_info.finished_turn) {
+                result = false;
+            }
+        }
+    }
+
+    return result;
+}
+
+/* Takes the time that has passed off the turn timer. The time of players goes by the clock, that of computers by the
+ * ticks of the game, so they get the same done on every machine.
+ */
 bool GameManager_SyncTurnTimer() {
     bool result;
 
     if (Remote_UpdatePauseTimer) {
-        uint64_t time_stamp;
+        const uint64_t time_stamp = timer_get();
         int32_t seconds_elapsed;
 
-        time_stamp = timer_get();
+        if (GameManager_IsWaitingForComputers()) {
+            seconds_elapsed = GameManager_TurnTimerTicks / GameManager_TicksPerSecond;
 
-        seconds_elapsed = (time_stamp - Remote_PauseTimeStamp) / TIMER_FPS_TO_MS(1);
+            GameManager_TurnTimerTicks %= GameManager_TicksPerSecond;
+            Remote_PauseTimeStamp = time_stamp;
+
+        } else {
+            seconds_elapsed = (time_stamp - Remote_PauseTimeStamp) / TIMER_FPS_TO_MS(1);
+
+            GameManager_TurnTimerTicks = 0;
+            Remote_PauseTimeStamp += seconds_elapsed * TIMER_FPS_TO_MS(1);
+        }
 
         if (seconds_elapsed) {
-            Remote_PauseTimeStamp += seconds_elapsed * TIMER_FPS_TO_MS(1);
             GameManager_TurnTimerValue -= seconds_elapsed;
 
             if (GameManager_TurnTimerValue <= 0) {
@@ -5107,6 +5154,8 @@ void GameManager_ProcessState(bool process_tick, bool clear_mouse_events) {
         if (Remote_IsNetworkGame) {
             if (Remote_UiProcessTick()) {
                 UnitsManager_ProcessOrders();
+
+                ++GameManager_TurnTimerTicks;
             }
 
         } else {
@@ -5135,7 +5184,7 @@ void GameManager_ProcessState(bool process_tick, bool clear_mouse_events) {
 }
 
 bool GameManager_IsTickDue() {
-    if (!TickTimer_HaveTimeToThink(TIMER_FPS_TO_MS(24))) {
+    if (!TickTimer_HaveTimeToThink(TIMER_FPS_TO_MS(GameManager_TicksPerSecond))) {
         return true;
     }
 
@@ -5174,10 +5223,10 @@ void GameManager_ToggleTimerMode() {
     }
 }
 
-/* Logs why a turn of computers alone ran out of time without the timer mode.
+/* Logs why a turn of computers alone ran out of time.
  */
 void GameManager_LogTurnTimeout() {
-    if (!GameManager_TimerMode && !Remote_IsNetworkGame && AiPlayer::IsDemoMode() &&
+    if (AiPlayer::IsDemoMode() &&
         (GameManager_GameState == GAME_STATE_8_IN_GAME || GameManager_GameState == GAME_STATE_9_END_TURN)) {
         Ai_LogTurnTimeout();
     }
@@ -5223,6 +5272,8 @@ bool GameManager_ProcessTick(bool render_screen) {
 
         if (GameManager_GameState != GAME_STATE_11_TURN_ACTIVE) {
             UnitsManager_ProcessOrders();
+
+            ++GameManager_TurnTimerTicks;
         }
 
         if (GameManager_IsTickRenderDue()) {
