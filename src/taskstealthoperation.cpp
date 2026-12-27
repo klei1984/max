@@ -369,6 +369,16 @@ static void TaskStealthOperation_AddBaseCenters(const std::vector<BaseCircle>& b
     }
 }
 
+/* Whether other units of the unit's team see the site already.
+ */
+static bool TaskStealthOperation_IsWatched(UnitInfo& unit, Point site) {
+    const auto& heat_map = UnitsManager_TeamInfo[unit.team].heat_map;
+    const int32_t scan = unit.GetBaseValues()->GetAttribute(ATTRIB_SCAN);
+    const uint32_t own_sight = (Access_GetSquaredDistance(&unit, site) <= scan * scan) ? 1 : 0;
+
+    return heat_map && heat_map->GetComplete(site.x, site.y) > own_sight;
+}
+
 /* The price of the submarines of the team that the enemies' reaction fire around the target destroys.
  */
 static int32_t TaskStealthOperation_GetLoss(uint16_t team, const SpottedUnit& target) {
@@ -997,7 +1007,12 @@ bool TaskStealthOperation::FindPost(UnitInfo& unit, Point* site) {
     const Point position(unit.grid_x, unit.grid_y);
     std::vector<TaskStealthOperation_PostCenter> centers;
     Point point;
+    bool is_scout = false;
     bool result = false;
+
+    if (m_parent && m_parent->GetType() == TaskType_TaskStealthManager) {
+        is_scout = dynamic_cast<TaskStealthManager*>(m_parent.Get())->IsScout(*this);
+    }
 
     if (operation == STEALTH_OPERATION_STANDBY) {
         UnitInfo* infiltrator = nullptr;
@@ -1038,7 +1053,8 @@ bool TaskStealthOperation::FindPost(UnitInfo& unit, Point* site) {
     }
 
     for (size_t i = 0; i < centers.size() && !result; ++i) {
-        result = FindSite(unit, centers[i].center, centers[i].radius, -1, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE, site);
+        result = !(is_scout && TaskStealthOperation_IsWatched(unit, centers[i].center)) &&
+                 FindSite(unit, centers[i].center, centers[i].radius, -1, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE, site);
     }
 
     if (!result && operation != STEALTH_OPERATION_STANDBY && TaskStealthOperation_FindUnsearchedCell(unit, &point)) {

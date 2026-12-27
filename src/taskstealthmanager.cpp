@@ -865,6 +865,23 @@ bool TaskStealthManager::StartSabotage(UnitInfo& unit) {
     return result;
 }
 
+bool TaskStealthManager::IsScout(const TaskStealthOperation& operation) const {
+    int32_t count = 0;
+    bool result = false;
+
+    for (auto it = operations.Begin(), it_end = operations.End();
+         it != it_end && count < recon_submarines && !result; ++it) {
+        if ((*it).GetOperation() == STEALTH_OPERATION_RECON && (*it).GetUnits().GetCount() > 0 &&
+            (*it).GetUnits().Front().GetUnitType() == SUBMARNE) {
+            result = it->Get() == &operation;
+
+            ++count;
+        }
+    }
+
+    return result;
+}
+
 bool TaskStealthManager::IsReconUnitType(uint16_t team, ResourceID unit_type) {
     UnitValues* const values = UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[team], unit_type);
 
@@ -896,7 +913,6 @@ void TaskStealthManager::BeginTurn() {
         const int32_t strategy = AiPlayer_Teams[m_team].GetStrategy();
         const int32_t counter_infiltrators = TaskStealthManager_GetCounterInfiltrators(m_team);
         int32_t recon_infiltrators = 0;
-        int32_t recon_submarines = 0;
         int32_t wanted_carriers = 0;
         bool has_idle_carrier = false;
 
@@ -915,6 +931,9 @@ void TaskStealthManager::BeginTurn() {
 
         if (opponent >= OPPONENT_TYPE_AVERAGE) {
             recon_submarines = (strategy == AI_STRATEGY_SEA) ? 2 : 1;
+
+        } else {
+            recon_submarines = 0;
         }
 
         AILOG_LOG(log,

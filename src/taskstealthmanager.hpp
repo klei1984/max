@@ -44,6 +44,8 @@ class TaskStealthManager : public Task {
     SmartList<TaskStealthOperation> operations;
     std::vector<UnreachableTarget> unreachable_targets;
     int32_t planned_turn{-1};
+    // the submarines that the team keeps for reconnaissance
+    int32_t recon_submarines{0};
 
     /* Starts an operation of the kind against the target and hands the units over to it.
      */
@@ -130,6 +132,11 @@ public:
      * carrier, that pays best and is worth the risk, a disabled target first; false when there is none.
      */
     bool StartSabotage(UnitInfo& unit);
+
+    /* Whether the submarine of the operation is one of those that the team keeps for reconnaissance and that watch what
+     * no other unit sees. The others wait near the enemies for their next strike.
+     */
+    bool IsScout(const TaskStealthOperation& operation) const;
 
     bool IsUnitUsable(UnitInfo& unit);
     std::string WriteStatusLog() const;
