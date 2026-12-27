@@ -46,6 +46,9 @@ add_executable(
     ../src/icu_data.cpp
     language.cpp
     ../src/language.cpp
+    messages.cpp
+    ../src/message.cpp
+    ../src/message_formatter.cpp
     ../src/rpk/rpk_json.cpp
     ../src/rpk/rpk_lua.cpp
     ../src/rpk/rpk_meta.cpp

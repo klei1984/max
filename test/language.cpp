@@ -33,6 +33,7 @@
 #include <iterator>
 #include <set>
 
+#include "message.hpp"
 #include "rpk/rpk_meta.hpp"
 #include "rpk/rpk_pack.hpp"
 #include "rpk/rpk_res.hpp"
@@ -338,15 +339,14 @@ TEST_F(LanguageFilesTest, FontsDrawEveryLetter) {
     FT_Done_FreeType(library);
 }
 
-/* What PATCHES.RES holds is what the source files say, or what the fallbacks say where a file has no text. */
-TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
+/* The text resource of the build tree, empty if there is none. */
+static std::vector<uint8_t> LanguageTest_ReadTexts() {
     std::vector<uint8_t> image;
     std::vector<uint8_t> resource;
     std::vector<Rpk::ResEntry> entries;
-    Languages languages;
+    std::string error;
 
-    ASSERT_TRUE(Rpk::ReadFile(MAX_TESTS_PATCHES, image, error)) << error;
-    ASSERT_TRUE(Rpk::ParseRes(image, entries, error)) << error;
+    EXPECT_TRUE(Rpk::ReadFile(MAX_TESTS_PATCHES, image, error) && Rpk::ParseRes(image, entries, error)) << error;
 
     for (const auto& entry : entries) {
         if (entry.name == "SC_TEXT") {
@@ -354,10 +354,57 @@ TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
         }
     }
 
+    return resource;
+}
+
+static MessageTeam LanguageTest_GetTeam(const int64_t) { return {"Bordeaux", ""}; }
+
+/* A message with a value for each argument that the catalog declares, and with a number for every quantity. */
+static Message LanguageTest_MakeMessage(const std::string& key, const Rpk::Json& arguments, const int64_t number) {
+    Message message(std::stoul(key, nullptr, 16));
+
+    for (const auto& item : arguments.items()) {
+        const std::string type = item.value().get<std::string>();
+
+        if (type == "integer") {
+            message.AddInteger(item.key(), number);
+
+        } else if (type == "index") {
+            message.AddIndex(item.key(), number);
+
+        } else if (type == "text") {
+            message.AddText(item.key(), "text");
+
+        } else if (type == "noun") {
+            message.AddNoun(item.key(), "TANK");
+
+        } else if (type == "unit") {
+            message.AddUnit(item.key(), {"TANK", 5, 2, ""});
+
+        } else if (type == "team") {
+            message.AddTeam(item.key(), 0);
+
+        } else if (type == "point") {
+            message.AddPoint(item.key(), {16, 22});
+
+        } else if (type == "list") {
+            message.AddList(item.key(), {});
+        }
+    }
+
+    return message;
+}
+
+/* What PATCHES.RES holds is what the source files say, or what the fallbacks say where a file has no text. A message
+ * without arguments has no quotes, so its text is its pattern. */
+TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
+    const std::vector<uint8_t> resource = LanguageTest_ReadTexts();
+    const auto& arguments = objects.at("language").at("").data->at("arguments");
+    const auto& base = objects.at("language").at("").texts.at("en_us")->at("messages");
+    Languages languages;
+
     ASSERT_TRUE(languages.LoadIndex(resource));
     ASSERT_EQ(languages.GetIndex().size(), GetTags(false).size());
-
-    const auto& base = objects.at("language").at("").texts.at("en_us")->at("messages");
 
     for (const std::string& tag : GetTags(false)) {
         const auto& messages = objects.at("language").at("").texts.at(tag)->at("messages");
@@ -368,10 +415,55 @@ TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
         for (const auto& item : base.items()) {
             const Rpk::Json& text = messages.contains(item.key()) ? messages.at(item.key()) : item.value();
 
-            EXPECT_EQ(languages.GetMessage(std::stoul(item.key(), nullptr, 16)), text.get<std::string>())
-                << tag << " " << item.key();
+            if (arguments.at(item.key()).empty()) {
+                EXPECT_EQ(languages.GetMessage(std::stoul(item.key(), nullptr, 16)), text.get<std::string>())
+                    << tag << " " << item.key();
+            }
         }
 
         EXPECT_EQ(languages.GetText("mission/campaign0001/intro"), mission->at("intro").get<std::string>()) << tag;
+    }
+}
+
+/* Every pattern is right in its language and names only arguments that the catalog declares, in ways that fit their
+ * types. */
+TEST_F(LanguageFilesTest, EveryMessageFormats) {
+    static constexpr int64_t Numbers[] = {0, 1, 2, 5, 1000000};
+    const std::vector<uint8_t> resource = LanguageTest_ReadTexts();
+    const auto& arguments = objects.at("language").at("").data->at("arguments");
+    Languages languages(LanguageTest_GetTeam);
+
+    ASSERT_TRUE(languages.LoadIndex(resource));
+
+    for (const std::string& tag : GetTags(false)) {
+        languages.ReleaseFormatter();
+
+        ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
+        ASSERT_TRUE(languages.SetLanguage(tag, resource)) << tag;
+
+        for (const auto& item : arguments.items()) {
+            for (const int64_t number : Numbers) {
+                const std::string text = languages.Format(LanguageTest_MakeMessage(item.key(), item.value(), number));
+
+                EXPECT_FALSE(text.starts_with("<format error") || text.starts_with("<missing string"))
+                    << tag << " " << item.key() << ": " << text;
+            }
+        }
+    }
+
+    languages.ReleaseFormatter();
+
+    EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
+}
+
+/* An apostrophe before a brace would quote it. */
+TEST_F(LanguageFilesTest, NoApostropheStandsBeforeABrace) {
+    for (const auto& [tag, content] : objects.at("language").at("").texts) {
+        for (const auto& item : content->at("messages").items()) {
+            const std::string text = item.value().get<std::string>();
+
+            EXPECT_TRUE(text.find("'{") == std::string::npos && text.find("'}") == std::string::npos)
+                << tag << " " << item.key();
+        }
     }
 }

@@ -1108,7 +1108,16 @@
 		"f7a1": {},
 		"f7a2": {},
 		"bd00": {},
-		"7423": {}
+		"7423": {},
+		"1ed9": {
+			"name": "text",
+			"serial": "index"
+		}
+	},
+	"context": {
+		"1ed9": {
+			"note": "Name of a unit that the player has not named. name: the name of its type, serial: its number."
+		}
 	},
 	"retired": []
 }

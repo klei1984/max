@@ -110,7 +110,8 @@ static std::shared_ptr<Attributes> ResourceManager_UnitAttributes;
 static std::shared_ptr<Clans> ResourceManager_Clans;
 static std::unique_ptr<Units> ResourceManager_Units;
 static std::shared_ptr<Settings> ResourceManager_Settings;
-static Languages ResourceManager_Languages;
+static MessageTeam ResourceManager_GetMessageTeam(const int64_t team);
+static Languages ResourceManager_Languages(ResourceManager_GetMessageTeam);
 static std::shared_ptr<Help> ResourceManager_HelpManager;
 static std::unique_ptr<PathsManager> ResourceManager_PathsManager;
 static std::unique_ptr<SoundManager> ResourceManager_SoundManager;
@@ -1587,6 +1588,16 @@ void ResourceManager_InitLanguages() {
     }
 }
 
+/* The name of a team for messages. The settings hold one for every team, so it needs no noun.
+ */
+MessageTeam ResourceManager_GetMessageTeam(const int64_t team) {
+#if !defined(NDEBUG)
+    SDL_assert(team >= PLAYER_TEAM_RED && team < PLAYER_TEAM_MAX);
+#endif /* !defined(NDEBUG) */
+
+    return {ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]), std::string()};
+}
+
 bool ResourceManager_SetLanguage(const std::string& language) {
     const std::string tag = ResourceManager_Languages.Select(language, ResourceManager_GetSystemLocales());
     std::vector<std::string> subtags;
@@ -1594,6 +1605,8 @@ bool ResourceManager_SetLanguage(const std::string& language) {
     for (const std::string& variant : ResourceManager_Languages.GetChain(tag)) {
         subtags.push_back(Language_GetSubtag(variant));
     }
+
+    ResourceManager_Languages.ReleaseFormatter();
 
     return IcuData_SetLanguages(ResourceManager_ReadResourceData(ICU_DATA), subtags) &&
            ResourceManager_Languages.SetLanguage(tag, ResourceManager_ReadResourceData(SC_TEXT));

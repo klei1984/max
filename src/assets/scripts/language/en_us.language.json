@@ -1111,6 +1111,7 @@
 		"f7a1": "Waiting for the remote players to respond...\n\nPress Cancel to return to the main menu.",
 		"f7a2": "Verifying game synchronization...\n\nPress Cancel to abort the audit and leave the game.",
 		"bd00": "Credit",
-		"7423": "Credits"
+		"7423": "Credits",
+		"1ed9": "{name} {serial}"
 	}
 }

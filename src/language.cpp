@@ -29,6 +29,7 @@
 #include <nlohmann/json.hpp>
 #include <stdexcept>
 
+#include "message_formatter.hpp"
 #include "rpk/rpk_unpack.hpp"
 
 using json = nlohmann::json;
@@ -61,17 +62,17 @@ bool Language::Load(const std::vector<uint8_t>& resource) {
     bool result{false};
 
     try {
-        const json content = json::parse(part.begin(), part.end());
+        json content = json::parse(part.begin(), part.end());
+        json& language = content.at("language");
+
+        for (const auto& [key, message] : language.at("messages").items()) {
+            m_messages[static_cast<uint32_t>(std::stoul(key, nullptr, 16))] = message.get<std::string>();
+        }
+
+        language.erase("messages");
 
         for (const auto& [type, texts] : content.items()) {
-            if (type == "language") {
-                for (const auto& [key, message] : texts.at("messages").items()) {
-                    m_messages[static_cast<uint32_t>(std::stoul(key, nullptr, 16))] = message.get<std::string>();
-                }
-
-            } else {
-                Language_AddTexts(texts, type, m_texts);
-            }
+            Language_AddTexts(texts, type, m_texts);
         }
 
         result = true;
@@ -96,6 +97,10 @@ const std::string* Language::FindText(const std::string& place) const {
 
     return (it != m_texts.end()) ? &it->second : nullptr;
 }
+
+Languages::Languages(const MessageTeamLookup get_team) : m_get_team(get_team) {}
+
+Languages::~Languages() {}
 
 const LanguageInfo* Languages::FindInfo(const std::string& tag) const {
     const LanguageInfo* result{nullptr};
@@ -195,6 +200,8 @@ bool Languages::SetLanguage(const std::string& tag, const std::vector<uint8_t>& 
     const bool result = !chain.empty() && languages.size() == chain.size();
 
     if (result) {
+        ReleaseFormatter();
+
         m_active = std::move(languages);
     }
 
@@ -203,23 +210,55 @@ bool Languages::SetLanguage(const std::string& tag, const std::vector<uint8_t>& 
 
 const std::string& Languages::GetLanguage() const { return m_active.empty() ? m_empty : m_active.front()->GetTag(); }
 
-const std::string& Languages::GetMessage(const uint32_t key) {
+void Languages::ReleaseFormatter() { m_formatter.reset(); }
+
+MessageFormatter& Languages::GetFormatter() {
+    if (!m_formatter) {
+        m_formatter = std::make_unique<MessageFormatter>(m_active, m_get_team);
+    }
+
+    return *m_formatter;
+}
+
+/* The pattern of a message in the active language, or in the first of its fallbacks where it is not empty.
+ */
+const std::string* Languages::FindMessage(const uint32_t key) const {
     const std::string* result{nullptr};
 
-    if (key == 0xffff) {
-        result = &m_empty;
+    for (size_t i = 0; i < m_active.size() && (!result || result->empty()); ++i) {
+        const std::string* const message = m_active[i]->FindMessage(key);
 
-    } else {
-        for (size_t i = 0; i < m_active.size() && (!result || result->empty()); ++i) {
-            const std::string* const message = m_active[i]->FindMessage(key);
-
-            if (message) {
-                result = message;
-            }
+        if (message) {
+            result = message;
         }
     }
 
-    return result ? *result : GetMissingMessage(key);
+    return result;
+}
+
+/* Only a pattern with a quote or a brace differs from its text, which the game keeps like the pattern.
+ */
+const std::string& Languages::GetMessage(const uint32_t key) {
+    const std::string* result = (key == 0xffff) ? &m_empty : FindMessage(key);
+
+    if (!result) {
+        result = &GetMissingMessage(key);
+
+    } else if (result->find_first_of("'{") != std::string::npos) {
+        const auto [it, inserted] = m_formatted.try_emplace(result);
+
+        if (inserted) {
+            it->second = GetFormatter().Format(Message(key));
+        }
+
+        result = &it->second;
+    }
+
+    return *result;
+}
+
+std::string Languages::Format(const Message& message) {
+    return FindMessage(message.GetKey()) ? GetFormatter().Format(message) : GetMissingMessage(message.GetKey());
 }
 
 const std::string& Languages::GetMissingMessage(const uint32_t key) {

@@ -401,6 +401,8 @@ bool Text_HasGlyphs(const char* const text) {
     return result;
 }
 
+std::string Text_Format(const Message& message) { return ResourceManager_GetLanguages().Format(message); }
+
 void Text_BlitTTF(uint8_t* buf, const char* str, int32_t swidth, int32_t fullw, int32_t color) {
     uint8_t* data;
     uint8_t* bstart;

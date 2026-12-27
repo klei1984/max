@@ -202,6 +202,8 @@ set(LOCAL_GAME_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/missionmanager.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/campaign.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/language.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/message.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/message_formatter.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/icu_data.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/help.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/clans.cpp

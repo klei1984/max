@@ -24,6 +24,7 @@
 
 #include "fonts.hpp"
 #include "gnw.h"
+#include "message.hpp"
 #include "smartstring.hpp"
 
 extern uint32_t Text_TypeWriter_CharacterTimeMs;
@@ -50,6 +51,10 @@ void Text_AutofitTextBox(uint8_t* buffer, uint16_t pitch, const char* text, Rect
                          int32_t color, bool horizontal_align);
 
 bool Text_HasGlyphs(const char* text);
+
+/* The text of a message in the active language.
+ */
+[[nodiscard]] std::string Text_Format(const Message& message);
 
 /**
  * \brief Appends UTF-8 text to a bounded buffer without splitting a code point.

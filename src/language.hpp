@@ -29,6 +29,10 @@
 #include <unordered_map>
 #include <vector>
 
+#include "message.hpp"
+
+class MessageFormatter;
+
 /* What the index of the text resource says about a language. A tag is the ICU locale ID in lower case. The fallbacks of
  * every language end in the first one of the index, which lacks no text.
  */
@@ -61,16 +65,26 @@ public:
  * that has it. Languages stay loaded, so a text that was handed out stays valid when the language changes.
  */
 class Languages {
+    const MessageTeamLookup m_get_team;
     std::vector<LanguageInfo> m_index;
     std::map<std::string, std::unique_ptr<Language>> m_languages;
     std::vector<const Language*> m_active;
+    std::unique_ptr<MessageFormatter> m_formatter;
+    std::unordered_map<const std::string*, std::string> m_formatted;
     std::unordered_map<uint32_t, std::string> m_missing;
     const std::string m_empty;
 
     [[nodiscard]] const LanguageInfo* FindInfo(const std::string& tag) const;
+    [[nodiscard]] const std::string* FindMessage(const uint32_t key) const;
     [[nodiscard]] const std::string& GetMissingMessage(const uint32_t key);
+    [[nodiscard]] MessageFormatter& GetFormatter();
 
 public:
+    /* Messages with teams need the function that names them.
+     */
+    explicit Languages(const MessageTeamLookup get_team = nullptr);
+    ~Languages();
+
     [[nodiscard]] bool LoadIndex(const std::vector<uint8_t>& resource);
     [[nodiscard]] const std::vector<LanguageInfo>& GetIndex() const;
 
@@ -85,7 +99,17 @@ public:
     [[nodiscard]] bool SetLanguage(const std::string& tag, const std::vector<uint8_t>& resource);
     [[nodiscard]] const std::string& GetLanguage() const;
 
+    /* Lets go of every object of ICU, which has to happen before ICU is reset. The next message makes them again.
+     */
+    void ReleaseFormatter();
+
+    /* The text of a message without arguments.
+     */
     [[nodiscard]] const std::string& GetMessage(const uint32_t key);
+
+    /* A message in the active language, or in the first of its fallbacks that has a pattern for it.
+     */
+    [[nodiscard]] std::string Format(const Message& message);
 
     /* Empty if no language has the text.
      */
