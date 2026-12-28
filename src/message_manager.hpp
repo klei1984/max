@@ -24,6 +24,7 @@
 
 #include <string>
 
+#include "message.hpp"
 #include "smartfile.hpp"
 #include "unitinfo.hpp"
 
@@ -50,6 +51,15 @@ enum MessageBoxMode : uint8_t {
     MESSAGE_BOX_MODAL,     ///< Opens a WINDOW_MODAL dialog that runs its own event loop until dismissed.
 };
 
+/* The log keeps a message without its text, and shows it in the language that the game has at that time.
+ */
+void MessageManager_AddMessage(const Message& message, ResourceID id);
+void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, UnitInfo* unit, Point point);
+void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, const MessageBoxMode mode,
+                                bool center_align_text = false, bool save_to_log = false);
+
+/* The log keeps text as it is.
+ */
 void MessageManager_AddMessage(const char* text, ResourceID id);
 void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, UnitInfo* unit, Point point);
 void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, const MessageBoxMode mode,
@@ -72,21 +82,25 @@ void MessageManager_BuildMessageBoxColorTables(const World* world);
 
 class MessageLogEntry : public SmartObject {
     ResourceID id;
-    std::string text;
+    Message message;
     SmartPointer<UnitInfo> unit;
     Point point;
     bool is_alert_message;
 
 public:
     MessageLogEntry(SmartFileReader& file);
-    MessageLogEntry(const char* text, ResourceID id);
-    MessageLogEntry(const char* text, UnitInfo* unit, Point point);
+    MessageLogEntry(const Message& message, ResourceID id);
+    MessageLogEntry(const Message& message, UnitInfo* unit, Point point);
 
     void FileSave(SmartFileWriter& file);
 
     UnitInfo* GetUnit() const;
     Point GetPosition() const;
-    const char* GetCStr() const;
+
+    /* The text of the message in the language of the game.
+     */
+    std::string GetText() const;
+
     ResourceID GetIcon() const;
     void Select();
 };

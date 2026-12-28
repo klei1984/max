@@ -90,6 +90,8 @@ bool Language::Load(const std::vector<uint8_t>& resource) {
             m_messages[static_cast<uint32_t>(std::stoul(key, nullptr, 16))] = message.get<std::string>();
         }
 
+        m_messages[Message_TextKey] = "{text}";
+
         language.erase("messages");
 
         m_plural_form =

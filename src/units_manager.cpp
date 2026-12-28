@@ -4996,11 +4996,11 @@ bool UnitsManager_AttemptStealthAction(UnitInfo* unit) {
             if (parent->IsDisabled()) {
                 if (GameManager_PlayerTeam == unit->team) {
                     if (unit->GetOrder() == ORDER_AWAIT_STEAL_UNIT) {
-                        MessageManager_DrawMessage(_(1141), MESSAGE_BOX_NOTICE, unit,
+                        MessageManager_DrawMessage(Message(0x1141), MESSAGE_BOX_NOTICE, unit,
                                                    Point(unit->grid_x, unit->grid_y));
 
                     } else {
-                        MessageManager_DrawMessage(_(1c5c), MESSAGE_BOX_NOTICE, unit,
+                        MessageManager_DrawMessage(Message(0x1c5c), MESSAGE_BOX_NOTICE, unit,
                                                    Point(unit->grid_x, unit->grid_y));
                     }
                 }
@@ -5024,11 +5024,11 @@ bool UnitsManager_AttemptStealthAction(UnitInfo* unit) {
 
                 } else if (GameManager_PlayerTeam == unit->team) {
                     if (unit->GetOrder() == ORDER_AWAIT_STEAL_UNIT) {
-                        MessageManager_DrawMessage(_(f876), MESSAGE_BOX_NOTICE, unit,
+                        MessageManager_DrawMessage(Message(0xf876), MESSAGE_BOX_NOTICE, unit,
                                                    Point(unit->grid_x, unit->grid_y));
 
                     } else {
-                        MessageManager_DrawMessage(_(a939), MESSAGE_BOX_NOTICE, unit,
+                        MessageManager_DrawMessage(Message(0xa939), MESSAGE_BOX_NOTICE, unit,
                                                    Point(unit->grid_x, unit->grid_y));
                     }
 
@@ -5054,7 +5054,7 @@ void UnitsManager_CaptureUnit(UnitInfo* unit) {
         GameManager_NotifyEvent(&*parent, 2);
 
     } else if (GameManager_PlayerTeam == old_team) {
-        MessageManager_DrawMessage(_(8c00), MESSAGE_BOX_INFO, &*parent, Point(parent->grid_x, parent->grid_y));
+        MessageManager_DrawMessage(Message(0x8c00), MESSAGE_BOX_INFO, &*parent, Point(parent->grid_x, parent->grid_y));
         ResourceManager_GetSoundManager().PlayVoice(V_M239, V_F242);
     }
 
@@ -5807,7 +5807,8 @@ bool UnitsManager_LoadUnit(UnitInfo* unit) {
                 unit->RestoreOrders();
 
                 if (GameManager_SelectedUnit == unit) {
-                    MessageManager_DrawMessage(_(7c8d), MESSAGE_BOX_NOTICE, unit, Point(unit->grid_x, unit->grid_y));
+                    MessageManager_DrawMessage(Message(0x7c8d), MESSAGE_BOX_NOTICE, unit,
+                                               Point(unit->grid_x, unit->grid_y));
                 }
 
             } else {

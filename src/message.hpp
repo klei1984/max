@@ -41,6 +41,12 @@ enum MessageArgumentType : uint8_t {
 };
 
 class Message;
+class SmartFileReader;
+class SmartFileWriter;
+
+/* The key of text that stays as it is, which no language file has.
+ */
+static constexpr uint32_t Message_TextKey{0};
 
 /* What a message says about one unit. The message has it from the unit, which may be gone when the message is shown.
  */
@@ -76,6 +82,16 @@ class Message {
 
 public:
     explicit Message(const uint32_t key);
+
+    /* Text that is the same in every language, such as what a player typed.
+     */
+    explicit Message(const std::string& text);
+
+    /* A message of a save file. V70 has its text alone.
+     */
+    explicit Message(SmartFileReader& file);
+
+    void FileSave(SmartFileWriter& file) const;
 
     /* A quantity in the number format of the language.
      */

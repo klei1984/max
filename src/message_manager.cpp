@@ -58,6 +58,8 @@ static_assert(std::size(MessageManager_MessageBox_BgColorArray) == MESSAGE_BOX_S
 
 SmartList<MessageLogEntry> MessageManager_TeamMessageLog[PLAYER_TEAM_MAX - 1];
 
+static void MessageManager_LogMessage(MessageLogEntry* const entry);
+
 void MessageManager_WrapText(const char* text, int16_t width) {
     int32_t row_count{0};
     auto strings = Text_SplitText(text, 10, width, &row_count);
@@ -117,35 +119,49 @@ void MessageManager_DrawMessageBoxText(uint8_t* buffer, int32_t width, int32_t l
     } while (text[offset] != '\0');
 }
 
-void MessageManager_AddMessage(const char* text, ResourceID id) {
-    MessageManager_TeamMessageLog[GameManager_PlayerTeam].PushBack(
-        *dynamic_cast<MessageLogEntry*>(new (std::nothrow) MessageLogEntry(text, id)));
+/* Adds an entry to the log of the player, which holds a limited number of them.
+ */
+void MessageManager_LogMessage(MessageLogEntry* const entry) {
+    SmartList<MessageLogEntry>& log = MessageManager_TeamMessageLog[GameManager_PlayerTeam];
 
-    if (MessageManager_TeamMessageLog[GameManager_PlayerTeam].GetCount() > MESSAGE_MANAGER_MAX_COUNT) {
-        MessageManager_TeamMessageLog[GameManager_PlayerTeam].Remove(
-            *MessageManager_TeamMessageLog[GameManager_PlayerTeam].Begin());
+    log.PushBack(*entry);
+
+    if (log.GetCount() > MESSAGE_MANAGER_MAX_COUNT) {
+        log.Remove(*log.Begin());
     }
+}
+
+void MessageManager_AddMessage(const Message& message, ResourceID id) {
+    MessageManager_LogMessage(new (std::nothrow) MessageLogEntry(message, id));
+}
+
+void MessageManager_AddMessage(const char* text, ResourceID id) { MessageManager_AddMessage(Message(text), id); }
+
+void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, UnitInfo* unit, Point point) {
+    MessageManager_LogMessage(new (std::nothrow) MessageLogEntry(message, unit, point));
+    MessageManager_DrawMessage(message, style, MESSAGE_BOX_MODELESS);
 }
 
 void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, UnitInfo* unit, Point point) {
     if (text[0] != '\0') {
-        MessageManager_TeamMessageLog[GameManager_PlayerTeam].PushBack(
-            *dynamic_cast<MessageLogEntry*>(new (std::nothrow) MessageLogEntry(text, unit, point)));
-
-        if (MessageManager_TeamMessageLog[GameManager_PlayerTeam].GetCount() > MESSAGE_MANAGER_MAX_COUNT) {
-            MessageManager_TeamMessageLog[GameManager_PlayerTeam].Remove(
-                *MessageManager_TeamMessageLog[GameManager_PlayerTeam].Begin());
-        }
-
-        MessageManager_DrawMessage(text, style, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(text), style, unit, point);
     }
 }
 
 void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, const MessageBoxMode mode,
                                 bool center_align_text, bool save_to_log) {
-    if (text && *text != '\0') {
+    if (text) {
+        MessageManager_DrawMessage(Message(text), style, mode, center_align_text, save_to_log);
+    }
+}
+
+void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, const MessageBoxMode mode,
+                                bool center_align_text, bool save_to_log) {
+    const std::string text = Text_Format(message);
+
+    if (!text.empty()) {
         if (mode == MESSAGE_BOX_MODAL) {
-            DialogMenu dialog(text, center_align_text);
+            DialogMenu dialog(text.c_str(), center_align_text);
             dialog.Run();
         } else {
             WindowInfo* window_message_box;
@@ -160,13 +176,7 @@ void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, c
             }
 
             if (save_to_log) {
-                MessageManager_TeamMessageLog[GameManager_PlayerTeam].PushBack(
-                    *dynamic_cast<MessageLogEntry*>(new (std::nothrow) MessageLogEntry(text, I_CMPLX)));
-
-                if (MessageManager_TeamMessageLog[GameManager_PlayerTeam].GetCount() > MESSAGE_MANAGER_MAX_COUNT) {
-                    MessageManager_TeamMessageLog[GameManager_PlayerTeam].Remove(
-                        *MessageManager_TeamMessageLog[GameManager_PlayerTeam].Begin());
-                }
+                MessageManager_AddMessage(message, I_CMPLX);
             }
 
             Text_SetFont(GNW_TEXT_FONT_5);
@@ -177,7 +187,7 @@ void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, c
             MessageManager_MessageBuffer_Length = 0;
             MessageManager_MessageBox_Height = 20;
 
-            MessageManager_WrapText(text, width - 20);
+            MessageManager_WrapText(text.c_str(), width - 20);
 
             MessageManager_MessageBuffer[MessageManager_MessageBuffer_Length] = '\0';
             MessageManager_MessageBox_Width += 20;
@@ -291,41 +301,31 @@ void MessageManager_ClearMessageLogs() {
     }
 }
 
-MessageLogEntry::MessageLogEntry(SmartFileReader& file) {
-    uint16_t length;
-
-    file.Read(length);
-
-    std::string buffer(length, '\0');
-
-    file.Read(buffer.data(), length);
-    text = buffer.c_str();
+MessageLogEntry::MessageLogEntry(SmartFileReader& file) : message(file) {
     unit = dynamic_cast<UnitInfo*>(file.ReadObject());
     file.Read(point);
     file.Read(is_alert_message);
     file.Read(id);
 }
 
-MessageLogEntry::MessageLogEntry(const char* text, ResourceID id) : id(id), text(text), is_alert_message(false) {}
+MessageLogEntry::MessageLogEntry(const Message& message, ResourceID id)
+    : id(id), message(message), is_alert_message(false) {}
 
-MessageLogEntry::MessageLogEntry(const char* text, UnitInfo* unit, Point point)
-    : text(text), unit(unit), point(point), is_alert_message(true), id(INVALID_ID) {}
+MessageLogEntry::MessageLogEntry(const Message& message, UnitInfo* unit, Point point)
+    : id(INVALID_ID), message(message), unit(unit), point(point), is_alert_message(true) {}
 
 void MessageLogEntry::FileSave(SmartFileWriter& file) {
-    uint16_t length = text.size() + 1;
-
-    file.Write(length);
-    file.Write(text.c_str(), length);
+    message.FileSave(file);
     file.WriteObject(&*unit);
     file.Write(point);
     file.Write(is_alert_message);
     file.Write(id);
 }
 
-const char* MessageLogEntry::GetCStr() const { return text.c_str(); }
+std::string MessageLogEntry::GetText() const { return Text_Format(message); }
 
 void MessageLogEntry::Select() {
-    MessageManager_DrawMessage(text.c_str(), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+    MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
     if (is_alert_message) {
         if (unit != nullptr && unit->hits > 0 && unit->IsVisibleToTeam(GameManager_PlayerTeam)) {

@@ -637,7 +637,7 @@ void ReportMenu::InitMessages() {
     for (auto it = MessageManager_TeamMessageLog[GameManager_PlayerTeam].Begin(),
               it_end = MessageManager_TeamMessageLog[GameManager_PlayerTeam].End();
          it != it_end; ++it) {
-        rows = Text_SplitText((*it).GetCStr(), 100, report_screen_image->GetWidth() - 95, &row_count);
+        rows = Text_SplitText((*it).GetText().c_str(), 100, report_screen_image->GetWidth() - 95, &row_count);
 
         if (rows) {
             if (!skip_new_paragraph) {

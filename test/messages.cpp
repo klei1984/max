@@ -28,6 +28,7 @@
 #include "message.hpp"
 #include "rpk/rpk_json.hpp"
 #include "rpk/rpk_pack.hpp"
+#include "smartfile.hpp"
 #include "test_main.hpp"
 
 enum : uint32_t {
@@ -313,6 +314,21 @@ protected:
         SDL_SetLogOutputFunction(function, userdata);
 
         return count;
+    }
+
+    std::vector<std::string> FormatAll(const std::vector<Message>& messages) {
+        std::vector<std::string> result;
+
+        for (const Message& message : messages) {
+            result.push_back(languages.Format(message));
+        }
+
+        return result;
+    }
+
+    /* A file for the running test alone, as tests run side by side. */
+    static std::string GetFilePath() {
+        return testing::TempDir() + testing::UnitTest::GetInstance()->current_test_info()->name() + ".dat";
     }
 
     static Message MakeCount(const uint32_t key, const std::string& unit, const int64_t count) {
@@ -613,6 +629,101 @@ TEST_F(MessagesTest, AMessageOutlivesAChangeOfTheLanguage) {
     SetLanguage("en_us");
 
     EXPECT_EQ(languages.Format(message), "Begin turn 1012.\n2 new tanks are available this turn.");
+}
+
+TEST_F(MessagesTest, TextStaysAsItIs) {
+    const Message text("Team: it''s {x}, {count, plural, other {#}}\n");
+    const std::vector<Message> names = {Message("ilyas"), Message("Bordeaux")};
+
+    EXPECT_EQ(languages.Format(text), "Team: it''s {x}, {count, plural, other {#}}\n");
+    EXPECT_EQ(languages.Format(Message("")), "");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_ALL_READY).AddList("units", names)), "Ilyas and Bordeaux are ready.");
+
+    SetLanguage("tr_tr");
+
+    EXPECT_EQ(languages.Format(text), "Team: it''s {x}, {count, plural, other {#}}\n");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_ALL_READY).AddList("units", names)), "İlyas ve Bordeaux hazır.");
+}
+
+TEST_F(MessagesTest, SavesKeepMessages) {
+    const std::vector<Message> messages = {
+        Message(MESSAGE_REACTION)
+            .AddUnit("unit", {"TANK", 1012, 14, ""})
+            .AddPoint("place", {16, 22})
+            .AddUnit("enemy", {"CORVETTE", 1, 1, "Şükrü"})
+            .AddPoint("target", {-1, 32766}),
+        Message(MESSAGE_UPGRADE).AddUnit("unit", {"TANK", UINT16_MAX, 14, ""}).AddInteger("amount", INT64_MIN),
+        MakeReport({MakeCount(MESSAGE_NEW_UNITS, "TANK", 1), MakeCount(MESSAGE_NEW_UNITS, "CORVETTE", 2)}, 3),
+        Message(MESSAGE_CONTACT).AddNoun("unit", "SUBMARNE"),
+        Message(MESSAGE_TEAM_LEFT).AddTeam("team", 0),
+        Message(MESSAGE_TEAM_LEFT).AddTeam("team", 1),
+        Message(MESSAGE_QUOTES).AddText("name", "{x}\n''").AddIndex("turn", -7),
+        Message("Bordeaux: it''s {x}"),
+        Message(MESSAGE_KEY_HINT)};
+    const std::vector<std::string> english = FormatAll(messages);
+    std::vector<Message> loaded;
+    SmartFileWriter writer(GetFilePath());
+    SmartFileReader reader;
+    uint16_t format{0};
+    uint8_t byte{0};
+
+    writer.Write(SmartFileFormat::LATEST);
+
+    for (const Message& message : messages) {
+        message.FileSave(writer);
+    }
+
+    ASSERT_TRUE(writer.Close());
+    ASSERT_TRUE(reader.Open(GetFilePath()));
+    ASSERT_TRUE(reader.Read(format));
+
+    for (size_t i = 0; i < messages.size(); ++i) {
+        loaded.emplace_back(reader);
+    }
+
+    EXPECT_FALSE(reader.Read(byte));
+    EXPECT_TRUE(reader.Close());
+
+    EXPECT_EQ(english[0], "Tank 1012 at [17,23] reacting to enemy Şükrü at [0,32767].");
+    EXPECT_EQ(english[7], "Bordeaux: it''s {x}");
+    EXPECT_EQ(FormatAll(loaded), english);
+
+    SetLanguage("de_de");
+
+    EXPECT_EQ(FormatAll(loaded), FormatAll(messages));
+    EXPECT_EQ(languages.Format(loaded[2]),
+              "Runde 1012.\nIn dieser Runde sind ein neuer Panzer und 2 neue Korvetten verfügbar.");
+    EXPECT_EQ(languages.Format(loaded[7]), "Bordeaux: it''s {x}");
+
+    std::remove(GetFilePath().c_str());
+}
+
+TEST_F(MessagesTest, OldSavesHoldTextAlone) {
+    static constexpr char Text[] = "Enemy Tank in radar range. It''s {x}";
+    SmartFileWriter writer(GetFilePath());
+    SmartFileReader reader;
+    uint16_t number{0};
+
+    writer.Write(SmartFileFormat::V70);
+    writer.Write(static_cast<uint16_t>(sizeof(Text)));
+    writer.Write(Text, sizeof(Text));
+    writer.Write(static_cast<uint16_t>(0x1234));
+
+    ASSERT_TRUE(writer.Close());
+    ASSERT_TRUE(reader.Open(GetFilePath()));
+    ASSERT_TRUE(reader.Read(number));
+
+    const Message message(reader);
+
+    ASSERT_TRUE(reader.Read(number));
+    EXPECT_EQ(number, 0x1234);
+    EXPECT_TRUE(reader.Close());
+
+    SetLanguage("de_de");
+
+    EXPECT_EQ(languages.Format(message), Text);
+
+    std::remove(GetFilePath().c_str());
 }
 
 TEST_F(MessagesTest, NamesWhatItCannotFormat) {
