@@ -41,6 +41,12 @@ void Text_TextBox(WindowInfo* window, const char* text, int32_t ulx, int32_t uly
 void Text_TextLine(WindowInfo* window, const char* str, int32_t ulx, int32_t uly, int32_t swidth,
                    bool horizontal_align = false, FontColor color = Fonts_GoldColor);
 
+/* Draws a label in the middle of its box. A label that would pass the limit on its right starts further left.
+ * Returns the place where it starts.
+ */
+int32_t Text_Label(WindowInfo* window, const char* text, int32_t ulx, int32_t uly, int32_t width, int32_t height,
+                   int32_t limit);
+
 void Text_TypeWriter_TextBox(WindowInfo* window, const char* text, int32_t ulx, int32_t uly, int32_t width,
                              int32_t alignment);
 

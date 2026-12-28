@@ -901,7 +901,7 @@
 			},
 			"DELETE_BUTTON": {
 				"coordinates": {
-					"ux": 412,
+					"ux": 390,
 					"uy": 240,
 					"lx": 462,
 					"ly": 259
@@ -973,7 +973,7 @@
 			},
 			"BUY_BUTTON": {
 				"coordinates": {
-					"ux": 590,
+					"ux": 560,
 					"uy": 386,
 					"lx": 626,
 					"ly": 406
@@ -3051,7 +3051,7 @@
 			},
 			"DELETE_BUTTON": {
 				"coordinates": {
-					"ux": 412,
+					"ux": 390,
 					"uy": 293,
 					"lx": 464,
 					"ly": 316

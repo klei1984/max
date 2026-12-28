@@ -121,6 +121,8 @@ CargoMenu::CargoMenu(uint16_t team) : AbstractUpgradeMenu(team, CARGOPIC) {
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
+    button_delete->FitCaption(_(4d73));
+    button_buy->FitCaption(_(64e3));
     button_delete->SetCaption(_(4d73));
     button_buy->SetCaption(_(64e3));
 
@@ -268,10 +270,12 @@ CargoMenu::CargoMenu(uint16_t team) : AbstractUpgradeMenu(team, CARGOPIC) {
     Text_SetFont(GNW_TEXT_FONT_5);
 
     Text_TextBox(dialog_window.buffer, dialog_window.width, _(eb71), 473, 7, 158, 18, COLOR_GREEN, true);
-    Text_TextBox(&dialog_window, _(57a6), 209, 264, 80, 17, true, true);
-    Text_TextBox(&dialog_window, _(ab7e), 320, 283, 48, 16, true, true);
-    Text_TextBox(&dialog_window, _(3201), 358, 283, 48, 16, true, true);
-    Text_TextBox(&dialog_window, _(fc09), 409, 283, 48, 16, true, true);
+    Text_Label(&dialog_window, _(57a6), 209, 264, 80, 17, 289);
+
+    const int32_t cargo_ulx = Text_Label(&dialog_window, _(fc09), 409, 283, 48, 16, 457);
+    const int32_t credit_ulx = Text_Label(&dialog_window, _(3201), 358, 283, 48, 16, cargo_ulx - 2);
+
+    Text_Label(&dialog_window, _(ab7e), 320, 283, 48, 16, credit_ulx - 2);
 
     Init();
 

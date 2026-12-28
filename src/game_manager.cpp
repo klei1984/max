@@ -23,6 +23,7 @@
 
 #include <SDL3/SDL.h>
 
+#include <algorithm>
 #include <ctime>
 #include <format>
 #include <vector>
@@ -376,6 +377,7 @@ static bool GameManager_InitGame();
 static void GameManager_UpdateHumanPlayerCount();
 static void GameManager_MenuAnimateDisplayControls();
 static bool GameManager_InitPopupButtons(UnitInfo* unit);
+static int32_t GameManager_GetPopupButtonGrowth(int32_t width);
 static bool GameManager_IsPlayerTurn();
 static bool GameManager_IsPlayerOrderAdmitted(UnitInfo* unit);
 static bool GameManager_IsPopupAdmitted(UnitInfo* unit);
@@ -3579,6 +3581,23 @@ void GameManager_ManagePlayerAction() {
     }
 }
 
+/* How much wider than their picture the popup buttons have to be for their captions. */
+int32_t GameManager_GetPopupButtonGrowth(int32_t width) {
+    int32_t caption_width = 0;
+    int32_t result = 0;
+
+    for (int32_t i = 0; i < GameManager_PopupButtons.popup_count; ++i) {
+        caption_width = std::max(caption_width, Text_GetWidth(GameManager_PopupButtons.caption[i]));
+    }
+
+    if (caption_width > width - 6) {
+        // the stripes of the picture repeat every 4 columns
+        result = (caption_width + 10 - width + 3) / 4 * 4;
+    }
+
+    return result;
+}
+
 bool GameManager_InitPopupButtons(UnitInfo* unit) {
     WindowInfo* main_map_window;
     WindowInfo* popups_window;
@@ -3593,12 +3612,17 @@ bool GameManager_InitPopupButtons(UnitInfo* unit) {
 
         if (GameManager_PopupButtons.popup_count) {
             struct ImageSimpleHeader* image;
+            int32_t growth;
             int32_t ulx;
             int32_t uly;
 
             image = reinterpret_cast<struct ImageSimpleHeader*>(ResourceManager_LoadResource(UNTBTN_U));
 
-            GameManager_PopupButtons.width = image->width + 6;
+            Text_SetFont(GNW_TEXT_FONT_2);
+
+            growth = GameManager_GetPopupButtonGrowth(image->width);
+
+            GameManager_PopupButtons.width = image->width + growth + 6;
             GameManager_PopupButtons.height =
                 image->height * GameManager_PopupButtons.popup_count + (GameManager_PopupButtons.popup_count + 1) * 3;
 
@@ -3632,8 +3656,6 @@ bool GameManager_InitPopupButtons(UnitInfo* unit) {
             ulx += 3;
             uly += 3;
 
-            Text_SetFont(GNW_TEXT_FONT_2);
-
             for (int32_t i = 0; i < GameManager_PopupButtons.popup_count; ++i) {
                 Button* button;
                 ResourceID image_up;
@@ -3647,8 +3669,9 @@ bool GameManager_InitPopupButtons(UnitInfo* unit) {
                     image_down = UNTBTN_D;
                 }
 
-                button = new (std::nothrow) Button(image_up, image_down, ulx, uly);
+                button = new (std::nothrow) Button(image_up, image_down, ulx + growth, uly);
 
+                button->Widen(growth);
                 button->SetFlags(0x20);
                 button->SetCaption(GameManager_PopupButtons.caption[i], -1, 2);
                 button->SetRFunc(GameManager_PopupButtons.r_func[i], reinterpret_cast<intptr_t>(unit));

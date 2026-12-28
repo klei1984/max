@@ -91,6 +91,35 @@ void Image::Allocate() {
     SDL_assert(allocated && data);
 }
 
+void Image::Widen(int32_t growth) {
+    if (growth > 0) {
+        const int32_t left = width / 2;
+        const int32_t new_width = width + growth;
+        uint8_t* const buffer = new (std::nothrow) uint8_t[new_width * height];
+
+        for (int32_t y = 0; y < height; ++y) {
+            const uint8_t* const source = &data[width * y];
+            uint8_t* const row = &buffer[new_width * y];
+
+            memcpy(row, source, left);
+
+            for (int32_t x = 0; x < growth; ++x) {
+                row[left + x] = source[left + x % 8];
+            }
+
+            memcpy(&row[left + growth], &source[left], width - left);
+        }
+
+        if (allocated) {
+            delete[] data;
+        }
+
+        data = buffer;
+        width = new_width;
+        allocated = true;
+    }
+}
+
 Rect Image::GetBounds() const { return {ulx, uly, width + ulx, height + uly}; }
 
 void Image::Copy(WindowInfo* w) {

@@ -44,6 +44,10 @@ public:
     int16_t GetHeight() const;
 
     void Allocate();
+
+    /* Makes the image wider by this many columns. The eight columns right of its middle repeat. */
+    void Widen(int32_t growth);
+
     Rect GetBounds() const;
     void Copy(WindowInfo* w);
     void Copy(const Image& other);

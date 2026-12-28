@@ -24,6 +24,7 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
+#include <algorithm>
 #include <map>
 #include <set>
 
@@ -618,6 +619,16 @@ void Text_TextLine(WindowInfo* window, const char* str, int32_t ulx, int32_t uly
                      window->width);
 
     delete[] buffer;
+}
+
+int32_t Text_Label(WindowInfo* window, const char* text, int32_t ulx, int32_t uly, int32_t width, int32_t height,
+                   int32_t limit) {
+    const int32_t text_width = Text_GetWidth(text) + 1;
+    const int32_t text_ulx = std::min(ulx + std::max((width - text_width) / 2, 0), limit - text_width);
+
+    Text_TextBox(window, text, text_ulx, uly, text_width, height);
+
+    return text_ulx;
 }
 
 void Text_TypeWriter_TextBox(WindowInfo* window, const char* text, int32_t ulx, int32_t uly, int32_t width,

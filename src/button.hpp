@@ -31,6 +31,7 @@ class Button {
     int32_t uly;
     int32_t width;
     int32_t height;
+    int32_t growth{0};
     Image* up;
     Image* down;
     Image* up_disabled;
@@ -88,6 +89,13 @@ public:
     void SetPValue(intptr_t p_value);
     void SetRValue(intptr_t r_value);
     void SetFlags(uint32_t flags);
+
+    /* Makes the button wider by this many columns. Its right edge keeps its place. */
+    void Widen(int32_t growth);
+
+    /* Makes the button wide enough for the caption. Its right edge keeps its place. */
+    void FitCaption(const char* caption);
+
     void SetCaption(const char* caption, int16_t x = 0, int16_t y = 0, FontColor color_up = Fonts_GoldColor,
                     FontColor color_down = Fonts_DarkOrageColor, FontColor color_up_disabled = Fonts_DarkGrayColor,
                     FontColor color_down_disabled = Fonts_DarkGrayColor);

@@ -73,9 +73,11 @@ UpgradeMenu::UpgradeMenu(uint16_t team, Complex* complex) : AbstractUpgradeMenu(
         Text_SetFont(GNW_TEXT_FONT_5);
 
         Text_TextBox(dialog_window.buffer, dialog_window.width, _(0b85), 327, 7, 158, 18, COLOR_GREEN, true);
-        Text_TextBox(&dialog_window, _(7a2c), 209, 264, 80, 17, true, true);
-        Text_TextBox(&dialog_window, _(f199), 320, 283, 48, 16, true, true);
-        Text_TextBox(&dialog_window, _(fb18), 358, 284, 48, 17, true, true);
+        Text_Label(&dialog_window, _(7a2c), 209, 264, 80, 17, 289);
+
+        const int32_t credit_ulx = Text_Label(&dialog_window, _(fb18), 358, 284, 48, 17, 406);
+
+        Text_Label(&dialog_window, _(f199), 320, 283, 48, 16, credit_ulx - 2);
 
         Init();
 

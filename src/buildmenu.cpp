@@ -888,9 +888,11 @@ MobileBuildMenu::MobileBuildMenu(UnitInfo* unit) : AbstractBuildMenu(CONBUILD, u
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
-    Text_TextBox(&window, _(526e), 209, 264, 80, 17, true, true);
-    Text_TextBox(&window, _(53cf), 368, 330, 41, 13, true, true);
-    Text_TextBox(&window, _(204a), 409, 330, 41, 13, true, true);
+    Text_Label(&window, _(526e), 209, 264, 80, 17, 289);
+
+    const int32_t cost_ulx = Text_Label(&window, _(204a), 409, 330, 41, 13, 466);
+
+    Text_Label(&window, _(53cf), 368, 330, 41, 13, cost_ulx - 2);
 }
 
 MobileBuildMenu::~MobileBuildMenu() {}
@@ -1012,6 +1014,7 @@ FactoryBuildMenu::FactoryBuildMenu(UnitInfo* unit)
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
+    button_build_queue_delete->FitCaption(_(e2d0));
     button_build_queue_delete->SetCaption(_(e2d0));
     button_build_queue_build->SetCaption(_(bdd2));
 
@@ -1050,10 +1053,12 @@ FactoryBuildMenu::FactoryBuildMenu(UnitInfo* unit)
     Text_SetFont(GNW_TEXT_FONT_5);
 
     Text_TextBox(window.buffer, window.width, _(faaf), 327, 7, 158, 18, COLOR_GREEN, true);
-    Text_TextBox(&window, _(207f), 209, 264, 80, 17, true, true);
-    Text_TextBox(&window, _(2180), 368, 357, 41, 13, true, true);
-    Text_TextBox(&window, _(064b), 409, 357, 41, 13, true, true);
-    Text_TextBox(&window, _(b6b7), 395, 322, 50, 17, true, true);
+    Text_Label(&window, _(207f), 209, 264, 80, 17, 289);
+
+    const int32_t cost_ulx = Text_Label(&window, _(064b), 409, 357, 41, 13, 466);
+
+    Text_Label(&window, _(2180), 368, 357, 41, 13, cost_ulx - 2);
+    Text_Label(&window, _(b6b7), 395, 322, 50, 17, 445);
 }
 
 FactoryBuildMenu::~FactoryBuildMenu() {

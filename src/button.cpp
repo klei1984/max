@@ -21,10 +21,14 @@
 
 #include "button.hpp"
 
+#include <algorithm>
+
 #include "enums.hpp"
 #include "sound_manager.hpp"
 #include "text.hpp"
 #include "window_manager.hpp"
+
+static constexpr int32_t BUTTON_CAPTION_MARGIN = 12;
 
 void Button_PFunc(ButtonID bid, Button* b) {
     if (!b->rest_state) {
@@ -261,21 +265,25 @@ void Button::CopyDisabled(WindowInfo* w) {
 void Button::CopyUp(ResourceID id) {
     delete up;
     up = new (std::nothrow) Image(id, ulx, uly);
+    up->Widen(growth);
 }
 
 void Button::CopyDown(ResourceID id) {
     delete down;
     down = new (std::nothrow) Image(id, ulx, uly);
+    down->Widen(growth);
 }
 
 void Button::CopyUpDisabled(ResourceID id) {
     delete up_disabled;
     up_disabled = new (std::nothrow) Image(id, ulx, uly);
+    up_disabled->Widen(growth);
 }
 
 void Button::CopyDownDisabled(ResourceID id) {
     delete down_disabled;
     down_disabled = new (std::nothrow) Image(id, ulx, uly);
+    down_disabled->Widen(growth);
 }
 
 void Button::CopyUp(uint8_t* buffer) {
@@ -408,6 +416,22 @@ void Button::SetPValue(intptr_t p_value) { this->p_value = p_value; }
 void Button::SetRValue(intptr_t r_value) { this->r_value = r_value; }
 
 void Button::SetFlags(uint32_t flags) { this->flags = flags; }
+
+void Button::Widen(int32_t growth) {
+    ulx -= growth;
+    width += growth;
+    this->growth += growth;
+
+    for (Image* const image : {up, down, up_disabled, down_disabled}) {
+        if (image) {
+            image->Widen(growth);
+        }
+    }
+}
+
+void Button::FitCaption(const char* caption) {
+    Widen(std::max(Text_GetWidth(caption) + BUTTON_CAPTION_MARGIN - width, 0));
+}
 
 void Button::SetCaption(const char* caption, int16_t x, int16_t y, FontColor color_up, FontColor color_down,
                         FontColor color_up_disabled, FontColor color_down_disabled) {
