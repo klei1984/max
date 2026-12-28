@@ -3468,10 +3468,9 @@ bool GameManager_LoadGame(int32_t save_slot, Color* palette_buffer) {
 }
 
 void GameManager_NotifyEvent(UnitInfo* unit, int32_t event) {
-    const char* const GameManager_EventStrings_EnemySpotted[] = {_(a2a6), _(7ccc), _(1f7a)};
+    Message message("");
     ResourceID resource_id1;
     ResourceID resource_id2;
-    char text[300];
 
     resource_id1 = INVALID_ID;
 
@@ -3482,9 +3481,7 @@ void GameManager_NotifyEvent(UnitInfo* unit, int32_t event) {
 
     switch (event) {
         case 0: {
-            sprintf(text,
-                    GameManager_EventStrings_EnemySpotted[ResourceManager_GetUnit(unit->GetUnitType()).GetGender()],
-                    ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+            message = Message(0xa2a6);
 
             if (!GameManager_IsInsideMapView(unit) && timer_elapsed_time(GameManager_NotifyTimeout) > 5000) {
                 resource_id1 = V_M070;
@@ -3496,14 +3493,20 @@ void GameManager_NotifyEvent(UnitInfo* unit, int32_t event) {
         } break;
 
         case 1: {
-            sprintf(text, unit->hits ? _(fd20) : _(73cc),
-                    ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+            if (unit->hits) {
+                message = Message(0xfd20);
 
-            if (unit->hits && !GameManager_IsInsideMapView(unit)) {
-                resource_id1 = V_M229;
-                resource_id2 = V_F232;
+                if (!GameManager_IsInsideMapView(unit)) {
+                    resource_id1 = V_M229;
+                    resource_id2 = V_F232;
+                }
 
-            } else if (!GameManager_IsInsideMapView(unit)) {
+            } else if (GameManager_IsInsideMapView(unit)) {
+                message = Message(0x2bb5);
+
+            } else {
+                message = Message(0x73cc);
+
                 GameManager_UnknownUnit3 = nullptr;
 
                 resource_id1 = V_M234;
@@ -3512,39 +3515,37 @@ void GameManager_NotifyEvent(UnitInfo* unit, int32_t event) {
         } break;
 
         case 2: {
-            sprintf(text, _(3206), ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+            message = Message(0x3206);
 
             resource_id1 = V_M243;
             resource_id2 = V_F243;
         } break;
 
         case 3: {
-            sprintf(text, _(20c3), ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+            message = Message(0x20c3);
 
             resource_id1 = V_M249;
             resource_id2 = V_F249;
         } break;
 
         case 4: {
-            sprintf(text, _(f900), ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+            message = Message(0xf900);
 
             resource_id1 = V_M012;
             resource_id2 = V_F012;
         } break;
 
         case 5: {
-            sprintf(text, _(eb6c), ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+            message = Message(0xeb6c);
 
             resource_id1 = V_M012;
             resource_id2 = V_F012;
         } break;
     }
 
-    if (GameManager_UnknownUnit3 != nullptr) {
-        Text_AppendUtf8(text, _(c719), sizeof(text));
-    }
+    message.AddNoun("unit", ResourceManager_GetUnit(unit->GetUnitType()).GetId());
 
-    MessageManager_DrawMessage(text, MESSAGE_BOX_NOTICE, unit, GameManager_SpottedEnemyPosition);
+    MessageManager_DrawMessage(message, MESSAGE_BOX_NOTICE, unit, GameManager_SpottedEnemyPosition);
 
     if (resource_id1 != INVALID_ID) {
         ResourceManager_GetSoundManager().PlayVoice(resource_id1, resource_id2);
@@ -7970,26 +7971,21 @@ void GameManager_MenuDeinitButtons() {
 
 void GameManager_DrawBuilderUnitStatusMessage(UnitInfo* unit) {
     Message message("");
-    const char* const GameManager_EventStrings_FinishedBuilding[] = {_(1200), _(74d3), _(8c62)};
-    const char* const GameManager_EventStrings_FinishedConstruction[] = {_(276c), _(d82e), _(01d0)};
 
     if (unit->GetUnitType() == BULLDOZR) {
         message = Message(0xb9b7).AddInteger("turns", unit->build_time);
 
     } else if (unit->IsHoldingFinishedUnit()) {
-        const Unit& base_unit1 = ResourceManager_GetUnit(unit->GetUnitType());
-        const Unit& base_unit2 = ResourceManager_GetUnit(unit->GetParent()->GetUnitType());
-        SmartString string;
+        const std::string& finished_unit = ResourceManager_GetUnit(unit->GetParent()->GetUnitType()).GetId();
 
         if (unit->flags & STATIONARY) {
-            string.Sprintf(200, GameManager_EventStrings_FinishedBuilding[base_unit2.GetGender()],
-                           base_unit2.GetSingularName().data(), base_unit2.GetSingularName().data());
-        } else {
-            string.Sprintf(200, GameManager_EventStrings_FinishedConstruction[base_unit1.GetGender()],
-                           base_unit2.GetSingularName().data(), base_unit1.GetSingularName().data());
-        }
+            message = Message(0x1200).AddNoun("unit", finished_unit);
 
-        message = Message(string.GetCStr());
+        } else {
+            message = Message(0x276c)
+                          .AddNoun("unit", finished_unit)
+                          .AddNoun("builder", ResourceManager_GetUnit(unit->GetUnitType()).GetId());
+        }
 
     } else {
         SmartObjectArray<ResourceID> build_list = unit->GetBuildList();

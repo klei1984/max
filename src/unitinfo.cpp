@@ -1679,16 +1679,11 @@ void UnitInfo::AttackUnit(UnitInfo* enemy, uint16_t enemy_team, bool is_enemy_cr
             }
 
         } else if (IsVisibleToTeam(GameManager_PlayerTeam) && hits == 0) {
-            const char* formats[] = {_(e6d7), _(2962), _(01c2)};
+            const Point position(grid_x, grid_y);
 
-            const Unit& base_unit = ResourceManager_GetUnit(unit_type);
-            Point position(grid_x, grid_y);
-            SmartString message;
-
-            message.Sprintf(80, formats[base_unit.GetGender()], base_unit.GetSingularName().data(), grid_x + 1,
-                            grid_y + 1);
-
-            MessageManager_DrawMessage(message.GetCStr(), MESSAGE_BOX_INFO, this, position);
+            MessageManager_DrawMessage(
+                Message(0xe6d7).AddNoun("unit", ResourceManager_GetUnit(unit_type).GetId()).AddPoint("place", position),
+                MESSAGE_BOX_INFO, this, position);
         }
 
         CheckIfDestroyed();

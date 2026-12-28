@@ -5411,17 +5411,14 @@ bool UnitsManager_CheckReaction(UnitInfo* unit1, UnitInfo* unit2) {
                                    unit1->GetBaseValues()->GetAttribute(ATTRIB_RANGE)) &&
         Access_IsValidAttackTarget(unit1, unit2) && UnitsManager_ShouldAttack(unit1, unit2)) {
         if (GameManager_PlayerTeam == unit1->team) {
-            const char* const UnitsManager_ReactionsToEnemy[] = {_(1b93), _(5a01), _(eb57)};
-            const Unit& base_unit = ResourceManager_GetUnit(unit2->GetUnitType());
-            Point position(unit1->grid_x, unit1->grid_y);
-            SmartString message;
+            const Point position(unit1->grid_x, unit1->grid_y);
 
-            message.Sprintf(150, UnitsManager_ReactionsToEnemy[base_unit.GetGender()],
-                            ResourceManager_GetUnit(unit1->GetUnitType()).GetSingularName().data(), unit1->grid_x + 1,
-                            unit1->grid_y + 1, base_unit.GetSingularName().data(), unit2->grid_x + 1,
-                            unit2->grid_y + 1);
-
-            MessageManager_DrawMessage(message.GetCStr(), MESSAGE_BOX_INFO, unit1, position);
+            MessageManager_DrawMessage(Message(0x1b93)
+                                           .AddNoun("unit", ResourceManager_GetUnit(unit1->GetUnitType()).GetId())
+                                           .AddPoint("place", position)
+                                           .AddNoun("enemy", ResourceManager_GetUnit(unit2->GetUnitType()).GetId())
+                                           .AddPoint("enemyplace", Point(unit2->grid_x, unit2->grid_y)),
+                                       MESSAGE_BOX_INFO, unit1, position);
         }
 
         UnitsManager_SetNewOrder(unit1, ORDER_REQUEST_REACTION, ORDER_FIRE, ORDER_STATE_INIT,

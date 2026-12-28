@@ -61,7 +61,7 @@ static void DrawMap_RenderColorsDisplay(int32_t ulx, int32_t uly, int32_t width,
                                         int32_t color);
 static void DrawMap_RenderUnitDisplays(UnitInfoGroup* group, UnitInfo* unit);
 static void DrawMap_RenderColorsDisplay(UnitInfo* unit);
-static void DrawMap_RenderTextBox(UnitInfo* unit, char* text, int32_t color);
+static void DrawMap_RenderTextBox(UnitInfo* unit, const char* text, int32_t color);
 static void DrawMap_RenderNamesDisplay(UnitInfo* unit);
 static void DrawMap_RenderMiniMapUnitList(SmartList<UnitInfo>* units);
 static void DrawMap_RenderMiniMap();
@@ -689,7 +689,7 @@ void DrawMap_RenderColorsDisplay(UnitInfo* unit) {
     }
 }
 
-void DrawMap_RenderTextBox(UnitInfo* unit, char* text, int32_t color) {
+void DrawMap_RenderTextBox(UnitInfo* unit, const char* text, int32_t color) {
     WindowInfo* window;
     int32_t unit_size;
     Rect text_area;
@@ -748,7 +748,6 @@ void DrawMap_RenderNamesDisplay(UnitInfo* unit) {
     char text[400];
     const char* const ResearchMenu_TopicLabels[] = {_(4cd5), _(7382), _(86bc), _(a592),
                                                     _(07f9), _(5857), _(920c), _(dbae)};
-    const char* const DrawMap_UnitCompletionLabels[] = {_(d7d0), _(2ec0), _(7c23)};
 
     if (unit->GetUnitType() == RESEARCH && unit->IsSwitchedOn() &&
         UnitsManager_TeamInfo[unit->team].research_topics[unit->research_topic].turns_to_complete == 0) {
@@ -759,14 +758,14 @@ void DrawMap_RenderNamesDisplay(UnitInfo* unit) {
         UnitInfo* parent = unit->GetParent();
 
         if (unit->IsHoldingFinishedUnit()) {
-            sprintf(text, DrawMap_UnitCompletionLabels[ResourceManager_GetUnit(parent->GetUnitType()).GetGender()],
-                    ResourceManager_GetUnit(parent->GetUnitType()).GetSingularName().data());
+            const std::string label =
+                Text_Format(Message(0xd7d0).AddNoun("unit", ResourceManager_GetUnit(parent->GetUnitType()).GetId()));
 
             if (parent->flags & STATIONARY) {
                 unit = parent;
             }
 
-            DrawMap_RenderTextBox(unit, text, GNW_TEXT_OUTLINE | 0x1F);
+            DrawMap_RenderTextBox(unit, label.c_str(), GNW_TEXT_OUTLINE | 0x1F);
         }
 
     } else if (GameManager_DisplayButtonNames && (unit->flags & SELECTABLE) && unit->GetUnitType() != LRGTAPE &&

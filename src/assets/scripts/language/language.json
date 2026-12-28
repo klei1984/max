@@ -70,9 +70,9 @@
 		"2180": {},
 		"064b": {},
 		"b6b7": {},
-		"1031": {},
-		"05fa": {},
-		"ff73": {},
+		"1031": {
+			"unit": "noun"
+		},
 		"fa62": {
 			"unit": "unit",
 			"turns": "integer"
@@ -123,9 +123,9 @@
 		"a1f0": {},
 		"755b": {},
 		"e3a4": {},
-		"d7d0": {},
-		"2ec0": {},
-		"7c23": {},
+		"d7d0": {
+			"unit": "noun"
+		},
 		"71f1": {},
 		"77de": {},
 		"bb4a": {},
@@ -182,13 +182,27 @@
 		"2cd0": {},
 		"9753": {},
 		"9733": {},
-		"fd20": {},
-		"73cc": {},
-		"3206": {},
-		"20c3": {},
-		"f900": {},
-		"eb6c": {},
-		"c719": {},
+		"fd20": {
+			"unit": "noun"
+		},
+		"73cc": {
+			"unit": "noun"
+		},
+		"2bb5": {
+			"unit": "noun"
+		},
+		"3206": {
+			"unit": "noun"
+		},
+		"20c3": {
+			"unit": "noun"
+		},
+		"f900": {
+			"unit": "noun"
+		},
+		"eb6c": {
+			"unit": "noun"
+		},
 		"dcc6": {},
 		"e285": {},
 		"470e": {},
@@ -306,21 +320,22 @@
 		"1925": {},
 		"bc06": {},
 		"c331": {},
-		"1200": {},
-		"74d3": {},
-		"8c62": {},
-		"276c": {},
-		"d82e": {},
-		"01d0": {},
+		"1200": {
+			"unit": "noun"
+		},
+		"276c": {
+			"unit": "noun",
+			"builder": "noun"
+		},
 		"c64e": {},
 		"8d3e": {},
 		"9df3": {},
 		"5e9c": {},
 		"6fe5": {},
 		"2488": {},
-		"a2a6": {},
-		"7ccc": {},
-		"1f7a": {},
+		"a2a6": {
+			"unit": "noun"
+		},
 		"f0d6": {},
 		"4bfa": {},
 		"ceb6": {},
@@ -776,9 +791,10 @@
 		"660b": {},
 		"d6a7": {},
 		"d23e": {},
-		"e6d7": {},
-		"2962": {},
-		"01c2": {},
+		"e6d7": {
+			"unit": "noun",
+			"place": "point"
+		},
 		"a0ee": {
 			"amount": "integer"
 		},
@@ -858,9 +874,12 @@
 		},
 		"c15c": {},
 		"60f3": {},
-		"1b93": {},
-		"5a01": {},
-		"eb57": {},
+		"1b93": {
+			"unit": "noun",
+			"place": "point",
+			"enemy": "noun",
+			"enemyplace": "point"
+		},
 		"c366": {},
 		"36f9": {},
 		"2690": {},
@@ -925,14 +944,59 @@
 		},
 		"13b0": {
 			"note": "The score of a team. team: its name, points: its points, ecospheres: how many of its Eco-spheres work."
+		},
+		"1031": {
+			"note": "A builder stands where the type that the player chose cannot be built. unit: the type of the builder."
+		},
+		"1200": {
+			"note": "A factory has built a unit, and the player chooses a square for it. unit: its type."
+		},
+		"276c": {
+			"note": "An Engineer or a Constructor has finished a building and has to leave the site. unit: the type of the building, builder: the type of the builder."
+		},
+		"1b93": {
+			"note": "A unit of the player fires at an enemy that has come into its range. unit: its type, place: where it stands, enemy: the type of the enemy, enemyplace: where the enemy stands."
+		},
+		"e6d7": {
+			"note": "The player sees an enemy unit destroyed. unit: its type, place: where it stood."
+		},
+		"a2a6": {
+			"note": "An enemy unit has come into sight. F1 shows the place. unit: its type."
+		},
+		"fd20": {
+			"note": "A unit of the player has taken a hit. F1 shows the place. unit: its type."
+		},
+		"73cc": {
+			"note": "A unit of the player was destroyed outside the part of the map that the screen shows. unit: its type."
+		},
+		"2bb5": {
+			"note": "A unit of the player was destroyed. F1 shows the place. unit: its type."
+		},
+		"3206": {
+			"note": "The enemy has captured a unit of the player. F1 shows the place. unit: its type."
+		},
+		"20c3": {
+			"note": "The enemy has disabled a unit of the player. F1 shows the place. unit: its type."
+		},
+		"f900": {
+			"note": "The enemy has failed to capture a unit of the player. F1 shows the place. unit: its type."
+		},
+		"eb6c": {
+			"note": "The enemy has failed to disable a unit of the player. F1 shows the place. unit: its type."
+		},
+		"d7d0": {
+			"note": "Stands on the map over a finished unit until it leaves its factory or its site. unit: its type."
 		}
 	},
 	"retired": [
+		"01c2",
+		"01d0",
 		"01fa",
 		"02e7",
 		"0334",
 		"03cb",
 		"051d",
+		"05fa",
 		"06b2",
 		"0777",
 		"0886",
@@ -957,6 +1021,7 @@
 		"1ccb",
 		"1cff",
 		"1d38",
+		"1f7a",
 		"23bb",
 		"24cb",
 		"24e7",
@@ -965,9 +1030,11 @@
 		"2693",
 		"27ca",
 		"282f",
+		"2962",
 		"29b9",
 		"2a9f",
 		"2b1a",
+		"2ec0",
 		"301e",
 		"30c9",
 		"3184",
@@ -1024,6 +1091,7 @@
 		"53d5",
 		"5662",
 		"5972",
+		"5a01",
 		"5a0e",
 		"5a81",
 		"5a91",
@@ -1060,6 +1128,7 @@
 		"731e",
 		"73ae",
 		"7423",
+		"74d3",
 		"751e",
 		"75d4",
 		"75fb",
@@ -1069,6 +1138,8 @@
 		"79a5",
 		"79b5",
 		"7a39",
+		"7c23",
+		"7ccc",
 		"7dd4",
 		"7ed6",
 		"803c",
@@ -1078,6 +1149,7 @@
 		"8672",
 		"883c",
 		"8a1d",
+		"8c62",
 		"8def",
 		"8f0d",
 		"8fdf",
@@ -1138,6 +1210,7 @@
 		"c498",
 		"c4e7",
 		"c597",
+		"c719",
 		"c75e",
 		"c838",
 		"c8d3",
@@ -1153,6 +1226,7 @@
 		"d28e",
 		"d2c2",
 		"d58b",
+		"d82e",
 		"d8d2",
 		"d91c",
 		"d932",
@@ -1170,6 +1244,7 @@
 		"e812",
 		"e8a8",
 		"e9d2",
+		"eb57",
 		"eb92",
 		"ee2f",
 		"ee79",
@@ -1189,6 +1264,7 @@
 		"fb02",
 		"fbcd",
 		"fe06",
-		"fe5b"
+		"fe5b",
+		"ff73"
 	]
 }

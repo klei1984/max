@@ -898,7 +898,6 @@ MobileBuildMenu::~MobileBuildMenu() {}
 void MobileBuildMenu::Build() {
     ResourceID unit_type;
     const auto mission_category = ResourceManager_GetMissionManager()->GetMission()->GetCategory();
-    const char* const BuildMenu_EventStrings_InvalidSquare[] = {_(1031), _(05fa), _(ff73)};
 
     unit_type = selector->GetLast();
 
@@ -975,13 +974,9 @@ void MobileBuildMenu::Build() {
             }
 
         } else {
-            SmartString string;
-
-            string.Sprintf(
-                150, BuildMenu_EventStrings_InvalidSquare[ResourceManager_GetUnit(unit->GetUnitType()).GetGender()],
-                ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
-
-            MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(
+                Message(0x1031).AddNoun("unit", ResourceManager_GetUnit(unit->GetUnitType()).GetId()),
+                MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
         }
 
     } else {
