@@ -39,6 +39,7 @@ set(RPK_TABLE_SOURCE "${RPK_GENERATED_DIR}/resourcetable.cpp")
 set(RPK_ICU_KEEP_LIST "${CMAKE_SOURCE_DIR}/src/assets/icu_data.json")
 set(RPK_ICU_DATA "${RPK_GENERATED_DIR}/icu_data.dat")
 set(RPK_PATCHES "${CMAKE_BINARY_DIR}/PATCHES.RES")
+set(RPK_FILE_LIST "${RPK_GENERATED_DIR}/json_files.txt")
 
 set(RPK_CMAKE_ARGS
 	-DCMAKE_BUILD_TYPE=Release
@@ -119,11 +120,17 @@ foreach(RPK_FONT FONT1 FONT2 FONT5)
 	list(APPEND RPK_GENERATED_FILES "${RPK_FONT_FILE}")
 endforeach()
 
+# A new file changes the time of its folder, but on Windows Ninja may see the old time for long. The list of the files
+# makes sure that a new file gets packed.
+file(GLOB_RECURSE RPK_JSON_FILES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/assets/*.json")
+list(JOIN RPK_JSON_FILES "\n" RPK_JSON_LIST)
+file(CONFIGURE OUTPUT "${RPK_FILE_LIST}" CONTENT "${RPK_JSON_LIST}\n" @ONLY)
+
 add_custom_command(
 	OUTPUT "${RPK_PATCHES}"
 	COMMAND "${RPK_EXECUTABLE}" pack "${RPK_META}" "${RPK_PATCHES}" --generated-dir "${RPK_GENERATED_DIR}"
 		--depfile "${RPK_PATCHES}.d"
-	DEPENDS rpk_tool "${RPK_EXECUTABLE}" "${RPK_META}" ${RPK_GENERATED_FILES}
+	DEPENDS rpk_tool "${RPK_EXECUTABLE}" "${RPK_META}" "${RPK_FILE_LIST}" ${RPK_GENERATED_FILES}
 	DEPFILE "${RPK_PATCHES}.d"
 	COMMENT "Packing PATCHES.RES"
 	VERBATIM
