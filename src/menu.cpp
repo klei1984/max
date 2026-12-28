@@ -349,14 +349,15 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
 
     Text_TypeWriter_TextBox(window, _(1b9b), 0, 326, 172, 1);
 
-    ulx = 80;
+    // the credits need the whole width of their column
+    ulx = 70;
     visible_team = PLAYER_TEAM_RED;
 
     for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
         if (UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
             ulx += 110;
             ++visible_team;
-            lrx = ulx + 90;
+            lrx = ulx + 110;
 
             const uint32_t credits_spent = UnitsManager_TeamInfo[team].stats_gold_spent_on_upgrades;
 
