@@ -156,6 +156,7 @@ public:
     Unit(const Unit&) = delete;
     Unit& operator=(const Unit&) = delete;
 
+    [[nodiscard]] const std::string& GetId() const;
     [[nodiscard]] uint32_t GetFlags() const;
     void SetFlags(const uint32_t flags);
 

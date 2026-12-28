@@ -899,7 +899,6 @@ void MobileBuildMenu::Build() {
     ResourceID unit_type;
     const auto mission_category = ResourceManager_GetMissionManager()->GetMission()->GetCategory();
     const char* const BuildMenu_EventStrings_InvalidSquare[] = {_(1031), _(05fa), _(ff73)};
-    const char* const BuildMenu_EventStrings_Available1[] = {_(fa62), _(9eb5), _(01fa)};
 
     unit_type = selector->GetLast();
 
@@ -961,26 +960,17 @@ void MobileBuildMenu::Build() {
                     }
 
                 } else {
-                    SmartString string;
-                    Point point;
+                    const bool is_first_mission = ResourceManager_GetMissionManager()->GetMission()->IdentifyMission(
+                        "24c19a1201ad24cfdc0c4cfc158596a505284992e57b34d65f2ddc2b243ce549");
 
                     unit->BuildOrder(ORDER_REQUEST_COMMAND, {.move_to = Point(grid_x, grid_y)});
 
                     unit->GetTurnsToBuild(unit_type, build_rate, &turns_to_build);
 
-                    string.Sprintf(250, BuildMenu_EventStrings_Available1[base_unit.GetGender()],
-                                   base_unit.GetSingularName().data(),
-                                   UnitsManager_TeamInfo[unit->team].unit_counters[unit_type], turns_to_build);
-
-                    if (ResourceManager_GetMissionManager()->GetMission()->IdentifyMission(
-                            "24c19a1201ad24cfdc0c4cfc158596a505284992e57b34d65f2ddc2b243ce549")) {
-                        string += _(6682);
-                    }
-
-                    point.x = unit->grid_x;
-                    point.y = unit->grid_y;
-
-                    MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_INFO, unit, point);
+                    MessageManager_DrawMessage(Message(is_first_mission ? 0xf27f : 0xfa62)
+                                                   .AddUnit("unit", UnitsManager_GetNextUnit(unit->team, unit_type))
+                                                   .AddInteger("turns", turns_to_build),
+                                               MESSAGE_BOX_INFO, unit, Point(unit->grid_x, unit->grid_y));
                 }
             }
 
@@ -1196,17 +1186,13 @@ int32_t FactoryBuildMenu::GetTurnsToBuild(ResourceID unit_type) {
 }
 
 void FactoryBuildMenu::Build() {
-    const char* const BuildMenu_EventStrings_Available2[] = {_(c4e7), _(803c), _(3346)};
-
     event_click_cancel = true;
 
     if (build_queue->GetCount() == 0) {
         UnitsManager_SetNewOrder(unit, ORDER_REQUEST_COMMAND, ORDER_CANCEL_BUILD, ORDER_STATE_BUILD_CANCEL);
 
     } else if (OrderGate_AdmitRequest(unit, ORDER_REQUEST_COMMAND, ORDER_BUILD, ORDER_STATE_INIT)) {
-        SmartString string;
         const ResourceID unit_type = *build_queue[0];
-        const auto& base_unit = ResourceManager_GetUnit(unit_type);
 
         // the list and the rate change only for a build that the factory takes
         unit->SetBuildList(build_queue);
@@ -1215,11 +1201,10 @@ void FactoryBuildMenu::Build() {
 
         event_success = true;
 
-        string.Sprintf(250, BuildMenu_EventStrings_Available2[base_unit.GetGender()],
-                       base_unit.GetSingularName().data(), UnitsManager_TeamInfo[unit->team].unit_counters[unit_type],
-                       (unit->build_time + build_rate - 1) / build_rate);
-
-        MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_NOTICE, unit, Point(unit->grid_x, unit->grid_y));
+        MessageManager_DrawMessage(Message(0xfa62)
+                                       .AddUnit("unit", UnitsManager_GetNextUnit(unit->team, unit_type))
+                                       .AddInteger("turns", (unit->build_time + build_rate - 1) / build_rate),
+                                   MESSAGE_BOX_NOTICE, unit, Point(unit->grid_x, unit->grid_y));
     }
 }
 

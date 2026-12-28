@@ -28,6 +28,8 @@
 #include "teamunits.hpp"
 #include "unitinfo.hpp"
 
+struct MessageUnit;
+
 struct PopupFunctions {
     void (*init)(UnitInfo* unit, struct PopupButtons* buttons);
     bool (*test)(UnitInfo* unit);
@@ -68,6 +70,11 @@ extern TeamMissionSupplies UnitsManager_TeamMissionSupplies[PLAYER_TEAM_MAX];
 void UnitsManager_PerformAction(UnitInfo* unit);
 int32_t UnitsManager_CalculateAttackDamage(UnitInfo* attacker_unit, UnitInfo* target_unit, int32_t damage_potential);
 UnitValues* UnitsManager_GetCurrentUnitValues(CTInfo* team_info, ResourceID unit_type);
+
+/* What a message says about the next unit of a type that a team builds.
+ */
+MessageUnit UnitsManager_GetNextUnit(uint16_t team, ResourceID unit_type);
+
 bool UnitsManager_IsMasterBuilderPlaceable(UnitInfo* unit, int32_t grid_x, int32_t grid_y);
 void UnitsManager_InitPopupMenus();
 

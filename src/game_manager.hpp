@@ -22,6 +22,8 @@
 #ifndef GAME_MANAGER_HPP
 #define GAME_MANAGER_HPP
 
+#include <string>
+
 #include "button.hpp"
 #include "flicsmgr.hpp"
 #include "smartstring.hpp"
@@ -66,7 +68,7 @@ void GameManager_MenuInitButtons(bool mode);
 void GameManager_MenuDeinitButtons();
 void GameManager_InitLandingSequenceMenu(bool enable_controls);
 void GameManager_DeinitPopupButtons(bool clear_mouse_events);
-SmartString GameManager_GetUnitStatusMessage(UnitInfo* unit);
+std::string GameManager_GetUnitStatusMessage(UnitInfo* unit);
 uint8_t GameManager_GetDialogWindowCenterMode();
 
 extern uint32_t GameManager_LastZoomLevel;

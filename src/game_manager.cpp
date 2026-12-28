@@ -7686,20 +7686,15 @@ void GameManager_DrawInfoDisplayType3(UnitInfo* unit) {
                                    current_value, value_limit);
 }
 
-SmartString GameManager_GetUnitStatusMessage(UnitInfo* unit) {
-    SmartString message;
+std::string GameManager_GetUnitStatusMessage(UnitInfo* unit) {
+    std::string message;
     const char* const GameManager_OrderStatusMessages[] = {
         _(1f51), _(e96b), _(8dac), _(1d99), _(87c5), _(0010), _(2200), _(feff), _(2c8d), _(ce0f), _(dfe7),
         _(0664), _(5ece), _(68b7), _(6553), _(dc38), _(ab01), _(e2c5), _(1469), _(a4b3), _(5e16), _(6172),
         _(7bcd), _(5f83), _(8115), _(e843), _(7508), _(d80d), _(85f8), _(1925), _(bc06), _(c331)};
 
     if (unit->IsDisabled() && unit->team != PLAYER_TEAM_ALIEN) {
-        if (unit->disabled_turns_remaining == 1) {
-            message = _(54ba);
-
-        } else {
-            message.Sprintf(25, _(45e4), unit->disabled_turns_remaining);
-        }
+        message = Text_Format(Message(0x54ba).AddInteger("turns", unit->disabled_turns_remaining));
 
     } else if (unit->IsOnSentry()) {
         message = GameManager_OrderStatusMessages[ORDER_SENTRY];
@@ -7757,7 +7752,7 @@ void GameManager_UpdateInfoDisplay(UnitInfo* unit) {
 
         Text_SetFont(GNW_TEXT_FONT_2);
 
-        win_print(window->id, GameManager_GetUnitStatusMessage(unit).GetCStr(), 128, window->window.ulx,
+        win_print(window->id, GameManager_GetUnitStatusMessage(unit).c_str(), 128, window->window.ulx,
                   window->window.uly + Text_GetHeight(), GNW_TEXT_REFRESH_WINDOW | GNW_TEXT_ALLOW_TRUNCATED | 0xA2);
 
         GameManager_FillOrRestoreWindow(WINDOW_STAT_WINDOW, COLOR_BLACK, false);
@@ -7974,16 +7969,17 @@ void GameManager_MenuDeinitButtons() {
 }
 
 void GameManager_DrawBuilderUnitStatusMessage(UnitInfo* unit) {
-    SmartString string;
+    Message message("");
     const char* const GameManager_EventStrings_FinishedBuilding[] = {_(1200), _(74d3), _(8c62)};
     const char* const GameManager_EventStrings_FinishedConstruction[] = {_(276c), _(d82e), _(01d0)};
 
     if (unit->GetUnitType() == BULLDOZR) {
-        string.Sprintf(80, _(af4a), unit->build_time);
+        message = Message(0xb9b7).AddInteger("turns", unit->build_time);
 
     } else if (unit->IsHoldingFinishedUnit()) {
         const Unit& base_unit1 = ResourceManager_GetUnit(unit->GetUnitType());
         const Unit& base_unit2 = ResourceManager_GetUnit(unit->GetParent()->GetUnitType());
+        SmartString string;
 
         if (unit->flags & STATIONARY) {
             string.Sprintf(200, GameManager_EventStrings_FinishedBuilding[base_unit2.GetGender()],
@@ -7993,34 +7989,35 @@ void GameManager_DrawBuilderUnitStatusMessage(UnitInfo* unit) {
                            base_unit2.GetSingularName().data(), base_unit1.GetSingularName().data());
         }
 
+        message = Message(string.GetCStr());
+
     } else {
         SmartObjectArray<ResourceID> build_list = unit->GetBuildList();
 
         SDL_assert(build_list.GetCount() > 0);
 
         if (unit->GetOrder() == ORDER_CANCEL_BUILD || unit->IsBuildSuspended()) {
-            string.Sprintf(200, _(cdf8), ResourceManager_GetUnit(*build_list[0]).GetSingularName().data(),
-                           unit->build_time);
+            message = Message(0xcdf8)
+                          .AddNoun("unit", ResourceManager_GetUnit(*build_list[0]).GetId())
+                          .AddInteger("turns", unit->build_time);
 
         } else {
             int32_t turns_to_build;
 
             unit->GetTurnsToBuild(*build_list[0], unit->GetBuildRate(), &turns_to_build);
 
-            string.Sprintf(200, _(ee24), ResourceManager_GetUnit(*build_list[0]).GetSingularName().data(),
-                           turns_to_build);
+            message = Message(0xee24)
+                          .AddNoun("unit", ResourceManager_GetUnit(*build_list[0]).GetId())
+                          .AddInteger("turns", turns_to_build);
         }
     }
 
-    MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+    MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 }
 
 void GameManager_DrawDisabledUnitStatusMessage(UnitInfo* unit) {
-    SmartString string;
-
-    string.Sprintf(200, _(bda4), unit->disabled_turns_remaining);
-
-    MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+    MessageManager_DrawMessage(Message(0xbda4).AddInteger("turns", unit->disabled_turns_remaining), MESSAGE_BOX_INFO,
+                               MESSAGE_BOX_MODELESS);
 }
 
 void GameManager_PlayUnitStatusVoice(UnitInfo* unit) {

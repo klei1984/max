@@ -785,7 +785,6 @@ void ReportMenu::DrawCasualties() {
 }
 
 void ReportMenu::DrawScores() {
-    SmartString string;
     int32_t window_ulx;
     int32_t window_uly;
     int32_t item_max;
@@ -797,7 +796,6 @@ void ReportMenu::DrawScores() {
     int32_t ecosphere_counts[PLAYER_TEAM_MAX - 1];
     int32_t team_score;
     int32_t max_score;
-    const char* unit_name;
     int32_t width;
     int32_t height;
     int32_t y_min;
@@ -835,17 +833,12 @@ void ReportMenu::DrawScores() {
                 }
             }
 
-            if (ecosphere_counts[team] == 1) {
-                unit_name = _(0334);
+            const std::string score = Text_Format(Message(0x13b0)
+                                                      .AddText("team", ReportMenu_TeamNames[team])
+                                                      .AddInteger("points", UnitsManager_TeamInfo[team].team_points)
+                                                      .AddInteger("ecospheres", ecosphere_counts[team]));
 
-            } else {
-                unit_name = _(3baf);
-            }
-
-            string.Sprintf(70, _(13b0), ReportMenu_TeamNames[team], UnitsManager_TeamInfo[team].team_points,
-                           ecosphere_counts[team], unit_name);
-
-            Text_Blit(&window.buffer[window_ulx + window.width * window_uly], string.GetCStr(),
+            Text_Blit(&window.buffer[window_ulx + window.width * window_uly], score.c_str(),
                       report_screen_image->GetWidth(), window.width, ReportMenu_TeamColors[team]);
 
             window_uly += 12;
@@ -1102,7 +1095,7 @@ int64_t ReportMenu::GetWorkingEcoSphereCount(uint16_t team) {
 
 void ReportMenu::UpdateSelectedUnitStatus(UnitInfo* unit, WindowInfo* window, int32_t ulx, int32_t uly, int32_t width,
                                           int32_t height) {
-    SmartString string;
+    std::string text;
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
@@ -1111,10 +1104,10 @@ void ReportMenu::UpdateSelectedUnitStatus(UnitInfo* unit, WindowInfo* window, in
     if (unit->GetOrder() == ORDER_BUILD || unit->GetOrder() == ORDER_CLEAR || unit->GetOrder() == ORDER_CANCEL_BUILD ||
         unit->IsBuildSuspended()) {
         if (unit->GetUnitType() == BULLDOZR) {
-            string.Sprintf(80, _(138d), unit->build_time);
+            text = Text_Format(Message(0xb9b7).AddInteger("turns", unit->build_time));
 
         } else if (unit->GetOrderState() == ORDER_STATE_UNIT_READY) {
-            string = GameManager_GetUnitStatusMessage(unit);
+            text = GameManager_GetUnitStatusMessage(unit);
 
         } else {
             SmartObjectArray<ResourceID> build_list = unit->GetBuildList();
@@ -1122,16 +1115,18 @@ void ReportMenu::UpdateSelectedUnitStatus(UnitInfo* unit, WindowInfo* window, in
             SDL_assert(build_list.GetCount() > 0);
 
             if (unit->GetOrder() == ORDER_CANCEL_BUILD || unit->IsBuildSuspended()) {
-                string.Sprintf(200, _(abea), ResourceManager_GetUnit(*build_list[0]).GetSingularName().data(),
-                               unit->build_time);
+                text = Text_Format(Message(0xcdf8)
+                                       .AddNoun("unit", ResourceManager_GetUnit(*build_list[0]).GetId())
+                                       .AddInteger("turns", unit->build_time));
 
             } else {
                 int32_t turns_to_build;
 
                 unit->GetTurnsToBuild(*build_list[0], unit->GetBuildRate(), &turns_to_build);
 
-                string.Sprintf(200, _(4262), ResourceManager_GetUnit(*build_list[0]).GetSingularName().data(),
-                               turns_to_build);
+                text = Text_Format(Message(0xee24)
+                                       .AddNoun("unit", ResourceManager_GetUnit(*build_list[0]).GetId())
+                                       .AddInteger("turns", turns_to_build));
 
                 ReportStats_DrawListItemIcon(window->buffer, window->width, *build_list[0], GameManager_PlayerTeam,
                                              ulx + width + 20, (height / 2) + uly);
@@ -1139,10 +1134,10 @@ void ReportMenu::UpdateSelectedUnitStatus(UnitInfo* unit, WindowInfo* window, in
         }
 
     } else {
-        string = GameManager_GetUnitStatusMessage(unit);
+        text = GameManager_GetUnitStatusMessage(unit);
     }
 
-    Text_TextBox(window->buffer, window->width, string.GetCStr(), ulx, uly, width, height, 0xA2, false);
+    Text_TextBox(window->buffer, window->width, text.c_str(), ulx, uly, width, height, 0xA2, false);
 }
 
 void ReportMenu::SelectUnit(int64_t index) {

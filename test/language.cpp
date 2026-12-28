@@ -48,7 +48,15 @@
 #include "test_main.hpp"
 
 using LanguageTestLetters = std::set<UChar32>;
-using LanguageTestNames = std::map<std::string, std::set<std::string>>;
+
+/* A name in a pattern, with the cases that the pattern tells apart by it. */
+struct LanguageTestName {
+    std::string name;
+    UMessagePatternArgType type;
+    std::set<std::string> cases;
+
+    bool operator==(const LanguageTestName&) const = default;
+};
 
 static Rpk::Part LanguageTest_MakePart(const std::string& name, const std::string& text) {
     return {name, std::vector<uint8_t>(text.begin(), text.end())};
@@ -503,12 +511,12 @@ TEST_F(LanguageFilesTest, EveryMessageFormats) {
     EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
 }
 
-/* The names in a pattern, each with the cases that the pattern tells apart by it. */
-static LanguageTestNames LanguageTest_ListNames(const std::string& text) {
+/* The names in a pattern in their order. */
+static std::vector<LanguageTestName> LanguageTest_ListNames(const std::string& text) {
     UErrorCode status = U_ZERO_ERROR;
     const icu::MessagePattern pattern(icu::UnicodeString::fromUTF8(text), nullptr, status);
-    std::vector<std::string> open;
-    LanguageTestNames names;
+    std::vector<size_t> open;
+    std::vector<LanguageTestName> names;
 
     EXPECT_TRUE(U_SUCCESS(status)) << text;
 
@@ -519,14 +527,14 @@ static LanguageTestNames LanguageTest_ListNames(const std::string& text) {
         pattern.getSubstring(part).toUTF8String(value);
 
         if (part.getType() == UMSGPAT_PART_TYPE_ARG_START) {
-            open.emplace_back();
+            open.push_back(names.size());
+            names.push_back({"", part.getArgType(), {}});
 
         } else if (part.getType() == UMSGPAT_PART_TYPE_ARG_NAME) {
-            open.back() = value;
-            names[value];
+            names[open.back()].name = value;
 
         } else if (part.getType() == UMSGPAT_PART_TYPE_ARG_SELECTOR) {
-            names[open.back()].insert(value);
+            names[open.back()].cases.insert(value);
 
         } else if (part.getType() == UMSGPAT_PART_TYPE_ARG_LIMIT) {
             open.pop_back();
@@ -537,11 +545,12 @@ static LanguageTestNames LanguageTest_ListNames(const std::string& text) {
 }
 
 TEST(LanguageNamesTest, StandInAPatternWithTheirCases) {
-    EXPECT_EQ(
-        LanguageTest_ListNames("{unit_gender, select, feminine {a {place}} other {b}} {count, plural, =1 {c} "
-                               "other {# {unit_gen_cap}}}"),
-        (LanguageTestNames{
-            {"unit_gender", {"feminine", "other"}}, {"place", {}}, {"count", {"=1", "other"}}, {"unit_gen_cap", {}}}));
+    EXPECT_EQ(LanguageTest_ListNames("{unit_gender, select, feminine {a {place}} other {b}} {count, plural, =1 {c} "
+                                     "other {# {unit_gen_cap}}}"),
+              (std::vector<LanguageTestName>{{"unit_gender", UMSGPAT_ARG_TYPE_SELECT, {"feminine", "other"}},
+                                             {"place", UMSGPAT_ARG_TYPE_NONE, {}},
+                                             {"count", UMSGPAT_ARG_TYPE_PLURAL, {"=1", "other"}},
+                                             {"unit_gen_cap", UMSGPAT_ARG_TYPE_NONE, {}}}));
 }
 
 /* What a name in a pattern shows of its argument, empty for the argument itself. */
@@ -571,7 +580,7 @@ TEST_F(LanguageFilesTest, MessagesKnowTheGrammarOfTheirLanguage) {
         const auto& forms = content->at("grammar").at("forms");
 
         for (const auto& item : content->at("messages").items()) {
-            for (const auto& [name, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
+            for (const auto& [name, type, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
                 const std::string suffix = LanguageTest_GetSuffix(name);
 
                 for (const std::string& gender : cases) {
@@ -613,10 +622,11 @@ static std::set<std::string> LanguageTest_GetFeature(const std::string& tag, con
     return values;
 }
 
-/* The categories that a language sorts counts into. */
-static std::set<std::string> LanguageTest_GetPluralCategories(const std::string& tag) {
+/* The categories that a language sorts counts into, or the ordinal numbers. */
+static std::set<std::string> LanguageTest_GetPluralCategories(const std::string& tag,
+                                                              const UPluralType type = UPLURAL_TYPE_CARDINAL) {
     UErrorCode status = U_ZERO_ERROR;
-    const std::unique_ptr<icu::PluralRules> rules(icu::PluralRules::forLocale(icu::Locale(tag.c_str()), status));
+    const std::unique_ptr<icu::PluralRules> rules(icu::PluralRules::forLocale(icu::Locale(tag.c_str()), type, status));
     const std::unique_ptr<icu::StringEnumeration> keywords(rules->getKeywords(status));
     std::set<std::string> categories;
 
@@ -630,6 +640,35 @@ static std::set<std::string> LanguageTest_GetPluralCategories(const std::string&
     EXPECT_TRUE(U_SUCCESS(status)) << tag << ": " << u_errorName(status);
 
     return categories;
+}
+
+/* A plural has a text for every category of its language and for no other, besides texts for single numbers. */
+TEST_F(LanguageFilesTest, PluralsHaveTheCategoriesOfTheirLanguage) {
+    for (const auto& [tag, content] : objects.at("language").at("").texts) {
+        ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
+
+        const std::map<UMessagePatternArgType, std::set<std::string>> categories = {
+            {UMSGPAT_ARG_TYPE_PLURAL, LanguageTest_GetPluralCategories(tag)},
+            {UMSGPAT_ARG_TYPE_SELECTORDINAL, LanguageTest_GetPluralCategories(tag, UPLURAL_TYPE_ORDINAL)}};
+
+        for (const auto& item : content->at("messages").items()) {
+            for (const auto& [name, type, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
+                if (categories.contains(type)) {
+                    std::set<std::string> shown;
+
+                    for (const std::string& category : cases) {
+                        if (!category.starts_with("=")) {
+                            shown.insert(category);
+                        }
+                    }
+
+                    EXPECT_EQ(shown, categories.at(type)) << tag << " " << item.key() << ": " << name;
+                }
+            }
+        }
+    }
+
+    EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
 }
 
 /* CLDR knows the cases and categories of each form, and a message or the plural of the game shows the form. */
@@ -647,8 +686,8 @@ TEST_F(LanguageFilesTest, FormsSuitTheirLanguage) {
         std::set<std::string> shown = {language.GetPluralForm()};
 
         for (const auto& item : content->at("messages").items()) {
-            for (const auto& [name, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
-                shown.insert(LanguageTest_GetSuffix(name));
+            for (const LanguageTestName& name : LanguageTest_ListNames(item.value().get<std::string>())) {
+                shown.insert(LanguageTest_GetSuffix(name.name));
             }
         }
 

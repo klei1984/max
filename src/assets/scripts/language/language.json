@@ -63,7 +63,6 @@
 		"204a": {},
 		"c529": {},
 		"06cb": {},
-		"6682": {},
 		"e2d0": {},
 		"bdd2": {},
 		"faaf": {},
@@ -74,12 +73,14 @@
 		"1031": {},
 		"05fa": {},
 		"ff73": {},
-		"fa62": {},
-		"9eb5": {},
-		"01fa": {},
-		"c4e7": {},
-		"803c": {},
-		"3346": {},
+		"fa62": {
+			"unit": "unit",
+			"turns": "integer"
+		},
+		"f27f": {
+			"unit": "unit",
+			"turns": "integer"
+		},
 		"f6f4": {},
 		"0de3": {},
 		"bd89": {},
@@ -163,10 +164,17 @@
 		"07f8": {},
 		"aeb0": {},
 		"773a": {},
-		"af4a": {},
-		"cdf8": {},
-		"ee24": {},
-		"bda4": {},
+		"cdf8": {
+			"unit": "noun",
+			"turns": "integer"
+		},
+		"ee24": {
+			"unit": "noun",
+			"turns": "integer"
+		},
+		"bda4": {
+			"turns": "integer"
+		},
 		"e3ee": {},
 		"0a07": {},
 		"a8bd": {},
@@ -233,8 +241,9 @@
 		"160c": {},
 		"c54a": {},
 		"5f25": {},
-		"54ba": {},
-		"45e4": {},
+		"54ba": {
+			"turns": "integer"
+		},
 		"2a38": {},
 		"c35e": {},
 		"bd3a": {},
@@ -693,12 +702,11 @@
 		"045b": {},
 		"e5ae": {},
 		"64cf": {},
-		"138d": {},
-		"abea": {},
-		"4262": {},
-		"0334": {},
-		"3baf": {},
-		"13b0": {},
+		"13b0": {
+			"team": "text",
+			"points": "integer",
+			"ecospheres": "integer"
+		},
 		"a18e": {},
 		"f3cd": {},
 		"2b0e": {},
@@ -767,14 +775,19 @@
 		"89a3": {},
 		"660b": {},
 		"d6a7": {},
-		"e3e0": {},
 		"d23e": {},
 		"e6d7": {},
 		"2962": {},
 		"01c2": {},
-		"a0ee": {},
-		"8967": {},
-		"2693": {},
+		"a0ee": {
+			"amount": "integer"
+		},
+		"8967": {
+			"count": "integer",
+			"unit": "noun",
+			"mark": "text",
+			"amount": "integer"
+		},
 		"d5cb": {},
 		"ef77": {},
 		"b0b9": {},
@@ -827,7 +840,9 @@
 		"e7b6": {},
 		"7a07": {},
 		"a615": {},
-		"b9b7": {},
+		"b9b7": {
+			"turns": "integer"
+		},
 		"bc20": {},
 		"9737": {},
 		"5e0b": {},
@@ -838,16 +853,14 @@
 		"f876": {},
 		"a939": {},
 		"8c00": {},
-		"ea13": {},
-		"836d": {},
+		"ea13": {
+			"turns": "integer"
+		},
 		"c15c": {},
 		"60f3": {},
 		"1b93": {},
 		"5a01": {},
 		"eb57": {},
-		"360a": {},
-		"16f4": {},
-		"7101": {},
 		"c366": {},
 		"36f9": {},
 		"2690": {},
@@ -865,8 +878,9 @@
 		"e81f": {},
 		"f7a1": {},
 		"f7a2": {},
-		"bd00": {},
-		"7423": {},
+		"bd00": {
+			"count": "integer"
+		},
 		"1ed9": {
 			"name": "text",
 			"serial": "index"
@@ -875,10 +889,48 @@
 	"context": {
 		"1ed9": {
 			"note": "Name of a unit that the player has not named. name: the name of its type, serial: its number."
+		},
+		"a0ee": {
+			"note": "A unit cannot be upgraded. amount: the raw material that the upgrade needs."
+		},
+		"8967": {
+			"note": "All buildings of a type were upgraded. count: how many, unit: their type, mark: their new mark as a Roman numeral, amount: the raw material that they took."
+		},
+		"b9b7": {
+			"note": "A Bulldozer clears a site. turns: how long it still takes."
+		},
+		"fa62": {
+			"note": "A builder starts to build. unit: the new unit, turns: how long it takes."
+		},
+		"f27f": {
+			"note": "The Engineer of the first training mission starts to build, with a hint for the player. unit: the new unit, turns: how long it takes."
+		},
+		"cdf8": {
+			"note": "A builder has stopped its work. unit: the type that it was building, turns: how long it would still take."
+		},
+		"ee24": {
+			"note": "A builder is at work. unit: the type that it builds, turns: how long it still takes."
+		},
+		"bda4": {
+			"note": "A disabled unit of the player. turns: how long it stays disabled."
+		},
+		"ea13": {
+			"note": "An Infiltrator of the player has disabled a unit. turns: how long it stays disabled."
+		},
+		"54ba": {
+			"note": "What the selected unit does, in the short words of a status line. turns: how long it stays disabled."
+		},
+		"bd00": {
+			"note": "The table at the end of a game, what a team has spent on upgrades. count: the credits."
+		},
+		"13b0": {
+			"note": "The score of a team. team: its name, points: its points, ecospheres: how many of its Eco-spheres work."
 		}
 	},
 	"retired": [
+		"01fa",
 		"02e7",
+		"0334",
 		"03cb",
 		"051d",
 		"06b2",
@@ -892,10 +944,12 @@
 		"0f27",
 		"0fc3",
 		"10c9",
+		"138d",
 		"1522",
 		"154f",
 		"155f",
 		"156b",
+		"16f4",
 		"1801",
 		"1a05",
 		"1c3b",
@@ -908,6 +962,7 @@
 		"24e7",
 		"2627",
 		"2643",
+		"2693",
 		"27ca",
 		"282f",
 		"29b9",
@@ -917,7 +972,9 @@
 		"30c9",
 		"3184",
 		"331b",
+		"3346",
 		"358f",
+		"360a",
 		"363b",
 		"365d",
 		"373a",
@@ -930,18 +987,21 @@
 		"3a41",
 		"3b10",
 		"3b31",
+		"3baf",
 		"3fa1",
 		"3fa5",
 		"3fd7",
 		"3fec",
 		"4044",
 		"4195",
+		"4262",
 		"42ec",
 		"4340",
 		"43a4",
 		"43e4",
 		"4582",
 		"45c2",
+		"45e4",
 		"461c",
 		"470d",
 		"48bb",
@@ -982,6 +1042,7 @@
 		"656d",
 		"65a8",
 		"65cf",
+		"6682",
 		"6689",
 		"66ad",
 		"66e9",
@@ -992,11 +1053,13 @@
 		"703f",
 		"7084",
 		"70ae",
+		"7101",
 		"71d4",
 		"71d6",
 		"72a5",
 		"731e",
 		"73ae",
+		"7423",
 		"751e",
 		"75d4",
 		"75fb",
@@ -1008,8 +1071,10 @@
 		"7a39",
 		"7dd4",
 		"7ed6",
+		"803c",
 		"8061",
 		"809e",
+		"836d",
 		"8672",
 		"883c",
 		"8a1d",
@@ -1028,6 +1093,7 @@
 		"9b5d",
 		"9cbf",
 		"9dff",
+		"9eb5",
 		"9ed6",
 		"9f7c",
 		"a04b",
@@ -1045,8 +1111,10 @@
 		"a8d9",
 		"aaad",
 		"aafe",
+		"abea",
 		"ac8d",
 		"ad96",
+		"af4a",
 		"b2bb",
 		"b393",
 		"b41b",
@@ -1068,6 +1136,7 @@
 		"c323",
 		"c3d2",
 		"c498",
+		"c4e7",
 		"c597",
 		"c75e",
 		"c838",
@@ -1094,6 +1163,7 @@
 		"e103",
 		"e1a5",
 		"e1c0",
+		"e3e0",
 		"e4c1",
 		"e531",
 		"e7f8",

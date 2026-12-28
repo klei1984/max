@@ -398,6 +398,13 @@ UnitValues* UnitsManager_GetCurrentUnitValues(CTInfo* team_info, ResourceID unit
     return team_info->team_units->GetCurrentUnitValues(unit_type);
 }
 
+MessageUnit UnitsManager_GetNextUnit(uint16_t team, ResourceID unit_type) {
+    CTInfo* const team_info = &UnitsManager_TeamInfo[team];
+
+    return {ResourceManager_GetUnit(unit_type).GetId(), static_cast<uint16_t>(team_info->unit_counters[unit_type]),
+            static_cast<uint16_t>(UnitsManager_GetCurrentUnitValues(team_info, unit_type)->GetVersion()), ""};
+}
+
 void UnitsManager_Popup_OnClick_Sentry(ButtonID bid, UnitInfo* unit) {
     const UnitOrderStateType state = unit->IsOnSentry() ? ORDER_STATE_INACTIVE : ORDER_STATE_EXECUTING_ORDER;
 
@@ -487,30 +494,23 @@ void UnitsManager_Popup_OnClick_UpgradeAll(ButtonID bid, UnitInfo* unit) {
         UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[unit->team], unit->GetUnitType())->GetVersion());
 
     if (unit_count <= 0) {
-        SmartString string;
-
-        MessageManager_DrawMessage(string.Sprintf(80, _(a0ee), unit->GetUpgradeCost()).GetCStr(),
-                                   MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
-
-    } else if (unit_count == 1) {
-        SmartString string;
-
-        MessageManager_DrawMessage(
-            string
-                .Sprintf(80, _(8967), ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), mark_level,
-                         material_cost)
-                .GetCStr(),
-            MESSAGE_BOX_INFO, upgraded_unit, Point(upgraded_unit->grid_x, upgraded_unit->grid_y));
+        MessageManager_DrawMessage(Message(0xa0ee).AddInteger("amount", unit->GetUpgradeCost()), MESSAGE_BOX_WARNING,
+                                   MESSAGE_BOX_MODELESS);
 
     } else {
-        SmartString string;
+        const Message message = Message(0x8967)
+                                    .AddInteger("count", unit_count)
+                                    .AddNoun("unit", ResourceManager_GetUnit(unit->GetUnitType()).GetId())
+                                    .AddText("mark", mark_level)
+                                    .AddInteger("amount", material_cost);
 
-        MessageManager_DrawMessage(
-            string
-                .Sprintf(80, _(2693), unit_count, ResourceManager_GetUnit(unit->GetUnitType()).GetPluralName().data(),
-                         mark_level, material_cost)
-                .GetCStr(),
-            MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+        if (unit_count == 1) {
+            MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, upgraded_unit,
+                                       Point(upgraded_unit->grid_x, upgraded_unit->grid_y));
+
+        } else {
+            MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+        }
     }
 }
 
@@ -1131,7 +1131,6 @@ void UnitsManager_Popup_OnClick_StopRemove(ButtonID bid, UnitInfo* unit) {
 
         if (rubble != nullptr) {
             int32_t clearing_time;
-            char message[400];
 
             if (rubble->flags & BUILDING) {
                 clearing_time = 4;
@@ -1146,9 +1145,8 @@ void UnitsManager_Popup_OnClick_StopRemove(ButtonID bid, UnitInfo* unit) {
             GameManager_UpdateInfoDisplay(unit);
             GameManager_AutoSelectNext(unit);
 
-            sprintf(message, _(b9b7), unit->build_time);
-
-            MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, unit, Point(unit->grid_x, unit->grid_y));
+            MessageManager_DrawMessage(Message(0xb9b7).AddInteger("turns", unit->build_time), MESSAGE_BOX_INFO, unit,
+                                       Point(unit->grid_x, unit->grid_y));
 
         } else {
             MessageManager_DrawMessage(_(a615), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
@@ -1709,8 +1707,6 @@ void UnitsManager_StartBuild(UnitInfo* unit) {
     unit->BuildOrder(ORDER_REQUEST_COMMAND, context);
 
     {
-        const char* const UnitsManager_BuildTimeEstimates[] = {_(360a), _(16f4), _(7101)};
-        SmartString string;
         SmartObjectArray<ResourceID> build_list;
         ResourceID unit_type;
         int32_t build_speed_multiplier;
@@ -1724,11 +1720,10 @@ void UnitsManager_StartBuild(UnitInfo* unit) {
 
         unit->GetTurnsToBuild(unit_type, build_speed_multiplier, &turns_to_build_unit);
 
-        string.Sprintf(250, UnitsManager_BuildTimeEstimates[ResourceManager_GetUnit(unit_type).GetGender()],
-                       ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-                       UnitsManager_TeamInfo[GameManager_PlayerTeam].unit_counters[unit_type], turns_to_build_unit);
-
-        MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_INFO, unit, Point(unit->grid_x, unit->grid_y));
+        MessageManager_DrawMessage(Message(0xfa62)
+                                       .AddUnit("unit", UnitsManager_GetNextUnit(GameManager_PlayerTeam, unit_type))
+                                       .AddInteger("turns", turns_to_build_unit),
+                                   MESSAGE_BOX_INFO, unit, Point(unit->grid_x, unit->grid_y));
     }
 }
 
@@ -5125,18 +5120,8 @@ void UnitsManager_DisableUnit(UnitInfo* unit) {
         GameManager_NotifyEvent(&*parent, 3);
 
     } else if (GameManager_PlayerTeam == unit_team) {
-        Point position(parent->grid_x, parent->grid_y);
-
-        if (turns_disabled == 1) {
-            MessageManager_DrawMessage(_(ea13), MESSAGE_BOX_INFO, &*parent, position);
-
-        } else {
-            SmartString message;
-
-            message.Sprintf(100, _(836d), turns_disabled);
-
-            MessageManager_DrawMessage(message.GetCStr(), MESSAGE_BOX_INFO, &*parent, position);
-        }
+        MessageManager_DrawMessage(Message(0xea13).AddInteger("turns", turns_disabled), MESSAGE_BOX_INFO, &*parent,
+                                   Point(parent->grid_x, parent->grid_y));
 
         ResourceManager_GetSoundManager().PlayVoice(V_M244, V_F244);
     }

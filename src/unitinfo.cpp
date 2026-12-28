@@ -4791,11 +4791,8 @@ bool UnitInfo::Upgrade(UnitInfo* parent) {
             result = true;
 
         } else if (GameManager_PlayerTeam == team && state != ORDER_STATE_EXECUTING_ORDER) {
-            SmartString message;
-
-            message.Sprintf(80, _(e3e0), materials_cost);
-
-            MessageManager_DrawMessage(message.GetCStr(), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0xa0ee).AddInteger("amount", materials_cost), MESSAGE_BOX_WARNING,
+                                       MESSAGE_BOX_MODELESS);
         }
     }
 

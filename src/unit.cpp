@@ -74,6 +74,8 @@ Unit::Unit(const std::string& id, uint32_t flags, ResourceID sprite, ResourceID 
 
 Unit::~Unit() {}
 
+const std::string& Unit::GetId() const { return m_id; }
+
 uint32_t Unit::GetFlags() const { return m_flags; }
 
 void Unit::SetFlags(const uint32_t flags) {
