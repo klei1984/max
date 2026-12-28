@@ -488,6 +488,45 @@ TEST_F(LanguageFilesTest, EveryMessageFormats) {
     EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
 }
 
+/* The teams as the game names them if nobody typed a name for them, the last one a computer's. */
+static MessageTeam LanguageTest_GetNamelessTeam(const int64_t team) {
+    static constexpr const char* Colors[] = {"red_team", "green_team", "blue_team", "gray_team"};
+
+    return {"", team == 3 ? "computer" : Colors[team], Colors[team]};
+}
+
+/* A team always has a name to show. */
+TEST_F(LanguageFilesTest, TeamsHaveNames) {
+    const std::vector<uint8_t> resource = LanguageTest_ReadTexts();
+    Languages languages(LanguageTest_GetNamelessTeam);
+
+    ASSERT_TRUE(languages.LoadIndex(resource));
+
+    for (const std::string& tag : GetTags(false)) {
+        std::set<std::string> names;
+
+        languages.ReleaseFormatter();
+
+        ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
+        ASSERT_TRUE(languages.SetLanguage(tag, resource)) << tag;
+
+        for (int64_t team = 0; team < 4; ++team) {
+            names.insert(languages.Format(Message(0xd226).AddTeam("team", team)));
+            names.insert(languages.Format(Message(0xd699).AddTeam("team", team)));
+        }
+
+        EXPECT_EQ(names.size(), 5u) << tag;
+
+        for (const std::string& name : names) {
+            EXPECT_TRUE(!name.empty() && name.find_first_of("<_") == std::string::npos) << tag << " " << name;
+        }
+    }
+
+    languages.ReleaseFormatter();
+
+    EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
+}
+
 /* The names in a pattern in their order. */
 static std::vector<LanguageTestName> LanguageTest_ListNames(const std::string& text) {
     UErrorCode status = U_ZERO_ERROR;

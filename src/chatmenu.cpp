@@ -25,11 +25,9 @@
 #include "cursor.hpp"
 #include "game_manager.hpp"
 #include "helpmenu.hpp"
-#include "menu.hpp"
 #include "message_manager.hpp"
 #include "remote.hpp"
 #include "resource_manager.hpp"
-#include "settings.hpp"
 #include "text.hpp"
 #include "textedit.hpp"
 #include "units_manager.hpp"
@@ -213,7 +211,7 @@ void ChatMenu::DrawMessage() {
         if (UnitsManager_TeamInfo[i].team_type == TEAM_TYPE_REMOTE) {
             int32_t team_ulx{0};
             int32_t team_uly{0};
-            const auto team_name = ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[i]);
+            const std::string team_name = Text_Format(Message(0xd226).AddTeam("team", i));
 
             switch (i) {
                 case PLAYER_TEAM_RED: {

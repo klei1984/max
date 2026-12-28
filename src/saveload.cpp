@@ -59,6 +59,7 @@ static uint32_t SaveLoad_TranslateHashKeyToWorldIndex(const std::string hash);
 static std::string SaveLoad_TranslateWorldIndexToHashKey(const uint32_t index);
 static MissionCategory SaveLoad_TranslateSaveFileCategory(const uint32_t save_file_type);
 static void SaveLoad_LoadOptions(SmartFileReader& file, bool mode);
+static std::string SaveLoad_GetTypedTeamName(const int32_t team, const std::string& name);
 
 void SaveLoad_TeamClearUnitList(SmartList<UnitInfo>& units, uint16_t team) {
     for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
@@ -140,6 +141,15 @@ void SaveLoad_LoadOptions(SmartFileReader& file, bool mode) {
     }
 }
 
+/* The name that a player typed for a team of a V70 file. v1.04 writes a default name for a team without one.
+ */
+std::string SaveLoad_GetTypedTeamName(const int32_t team, const std::string& name) {
+    static constexpr const char* DefaultNames[PLAYER_TEAM_MAX - 1] = {"Red Team", "Green Team", "Blue Team",
+                                                                      "Gray Team"};
+
+    return (name == DefaultNames[team]) ? std::string() : name;
+}
+
 bool SaveLoad_GetSaveFileInfoV70(SmartFileReader& file, struct SaveFileInfo& save_file_info, const bool load_options) {
     std::string mission_hash;
     uint32_t save_file_category;
@@ -199,7 +209,7 @@ bool SaveLoad_GetSaveFileInfoV70(SmartFileReader& file, struct SaveFileInfo& sav
         save_file_info.world = SaveLoad_TranslateWorldIndexToHashKey(world_index);
 
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
-            save_file_info.team_names[team] = team_names[team];
+            save_file_info.team_names[team] = SaveLoad_GetTypedTeamName(team, team_names[team]);
         }
 
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
@@ -417,7 +427,6 @@ bool SaveLoad_LoadSlotMission(const MissionCategory save_file_category, const in
 }
 
 bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save_name, const uint32_t rng_seed) {
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
     bool result{false};
     const auto mission = ResourceManager_GetMissionManager().get()->GetMission();
     const auto mission_category = mission->GetCategory();
@@ -472,10 +481,6 @@ bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save
 
                 if (UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
                     team_name = ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]);
-
-                    if (team_name.empty()) {
-                        team_name = menu_team_names[team];
-                    }
                 }
 
                 error |= !file.Write(team_name);
@@ -794,7 +799,6 @@ bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save
 
 bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_kind, bool is_remote_game,
                             bool ini_load_mode) {
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
     const auto settings = ResourceManager_GetSettings();
     bool result;
     bool save_load_flag;
@@ -836,7 +840,7 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
 
     if (!is_remote_game) {
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
-            settings->SetStringValue(menu_team_name_setting[team], team_names[team]);
+            settings->SetStringValue(menu_team_name_setting[team], SaveLoad_GetTypedTeamName(team, team_names[team]));
         }
     }
 
@@ -1042,7 +1046,7 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
                     } break;
 
                     case TEAM_TYPE_COMPUTER: {
-                        settings->SetStringValue(menu_team_name_setting[team], menu_team_names[team]);
+                        settings->SetStringValue(menu_team_name_setting[team], std::string());
                     } break;
 
                     case TEAM_TYPE_REMOTE: {
@@ -1116,7 +1120,6 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
 
 bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory file_kind, bool is_remote_game,
                             bool ini_load_mode) {
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
     const auto settings = ResourceManager_GetSettings();
     bool result;
     bool save_load_flag;
@@ -1389,7 +1392,7 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory file_ki
                     } break;
 
                     case TEAM_TYPE_COMPUTER: {
-                        settings->SetStringValue(menu_team_name_setting[team], menu_team_names[team]);
+                        settings->SetStringValue(menu_team_name_setting[team], std::string());
                     } break;
 
                     case TEAM_TYPE_REMOTE: {

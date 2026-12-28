@@ -186,8 +186,8 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
             Text_TextLine(window, SmartString().Sprintf(3, "%i", visible_team).GetCStr(), ulx, 44, 90, true,
                           team_fonts[team]);
 
-            Text_TextBox(window, ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]).c_str(),
-                         ulx, 61, lrx - ulx, 55, true, true, Fonts_BrightSilverColor);
+            Text_TextBox(window, Text_Format(Message(0xd226).AddTeam("team", team)).c_str(), ulx, 61, lrx - ulx, 55,
+                         true, true, Fonts_BrightSilverColor);
         }
     }
 
@@ -1867,7 +1867,6 @@ int32_t menu_options_menu_loop(int32_t game_mode) {
 int32_t menu_choose_player_menu_loop(bool is_single_player) {
     ChoosePlayerMenu choose_player_menu;
     bool event_release;
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
 
     if (is_single_player) {
         ResourceManager_GetSettings()->SetNumericValue(menu_team_player_setting[PLAYER_TEAM_RED], TEAM_TYPE_PLAYER);
@@ -1939,7 +1938,7 @@ int32_t menu_choose_player_menu_loop(bool is_single_player) {
             is_single_player = false;
 
         } else {
-            ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[i], menu_team_names[i]);
+            ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[i], std::string());
         }
     }
 

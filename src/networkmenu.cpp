@@ -33,6 +33,7 @@
 #include "resource_manager.hpp"
 #include "settings.hpp"
 #include "text.hpp"
+#include "utf8.hpp"
 #include "window_manager.hpp"
 
 #define MENU_ITEM_NAME_LABEL 0
@@ -64,6 +65,8 @@
 std::string NetworkMenu_GetScenarioName(const int32_t number) {
     return Text_Format(Message(0x2954).AddIndex("number", number));
 }
+
+std::string NetworkMenu_GetPlayerLabel(const std::string& name) { return utf8_is_blank(name) ? _(0cb7) : name; }
 
 bool NetworkMenu_MenuLoop(bool is_host_mode) {
     NetworkMenu network_menu;
@@ -322,6 +325,8 @@ void NetworkMenu::Init() {
         team_nodes[i] = 0;
         team_names[i][0] = '\0';
         team_jar_in_use[i] = 0;
+        team_in_save_file[i] = false;
+        default_team_names[i][0] = '\0';
     }
 
     chat_input_buffer[0] = '\0';
@@ -333,10 +338,6 @@ void NetworkMenu::Init() {
 
     if (is_host_mode) {
         ReadIniSettings(GAME_STATE_6_GAME_SETUP);
-
-        for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
-            default_team_names[i][0] = '\0';
-        }
 
         player_node = Randomizer_Generate(31991) + 10;
         host_node = player_node;
@@ -632,7 +633,7 @@ void NetworkMenu::DrawScreen() {
 void NetworkMenu::InitPlayerPanel() {
     images[1]->Write(window);
 
-    network_menu_titles[MENU_ITEM_NAME_FIELD].title = player_name;
+    network_menu_titles[MENU_ITEM_NAME_FIELD].title = NetworkMenu_GetPlayerLabel(player_name);
 
     menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_NAME_LABEL], 0xA2);
     menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_NAME_FIELD], 0xA2, true);
@@ -695,14 +696,7 @@ void NetworkMenu::DrawTextLine(int32_t line_index, const char* text, int32_t hei
 }
 
 void NetworkMenu::ResetJar(int32_t team) {
-    if (default_team_names[team][0]) {
-        SDL_utf8strlcpy(team_names[team], "<", sizeof(team_names[team]));
-        Text_AppendUtf8(team_names[team], default_team_names[team], sizeof(team_names[team]));
-        Text_AppendUtf8(team_names[team], ">", sizeof(team_names[team]));
-    } else {
-        SDL_utf8strlcpy(team_names[team], default_team_names[team], sizeof(team_names[team]));
-    }
-
+    team_names[team][0] = '\0';
     team_nodes[team] = 0;
     team_jar_in_use[team] = false;
 }
@@ -712,12 +706,9 @@ void NetworkMenu::UpdateSaveSettings(struct SaveFileInfo* save_file_info) {
         is_multi_scenario = true;
 
         for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
-            SDL_utf8strlcpy(default_team_names[i], save_file_info->team_names[i].c_str(), 30);
-
-            if (!strlen(default_team_names[i]) && (save_file_info->team_type[i] == TEAM_TYPE_PLAYER ||
-                                                   save_file_info->team_type[i] == TEAM_TYPE_REMOTE)) {
-                SDL_utf8strlcpy(default_team_names[i], _(0cb7), sizeof(default_team_names[i]));
-            }
+            team_in_save_file[i] = save_file_info->team_type[i] != TEAM_TYPE_NONE;
+            SDL_utf8strlcpy(default_team_names[i], save_file_info->team_names[i].c_str(),
+                            sizeof(default_team_names[i]));
         }
 
         rng_seed = save_file_info->random_seed;
@@ -727,6 +718,7 @@ void NetworkMenu::UpdateSaveSettings(struct SaveFileInfo* save_file_info) {
         is_multi_scenario = false;
 
         for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
+            team_in_save_file[i] = false;
             default_team_names[i][0] = '\0';
         }
     }
@@ -941,23 +933,23 @@ void NetworkMenu::NetSync(int32_t team) {
     if (game_found) {
         int32_t index = TRANSPORT_MAX_TEAM_COUNT;
 
-        if (is_multi_scenario) {
+        if (is_multi_scenario && !utf8_is_blank(player_name)) {
             for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
-                if (!SDL_strcasecmp(player_name.c_str(), default_team_names[i]) && !team_nodes[i]) {
+                if (team_in_save_file[i] && !team_nodes[i] &&
+                    !SDL_strcasecmp(player_name.c_str(), default_team_names[i])) {
                     index = i;
                     break;
                 }
             }
         }
 
-        if (index == TRANSPORT_MAX_TEAM_COUNT && !team_nodes[team] &&
-            (!is_multi_scenario || default_team_names[team][0] != '\0')) {
+        if (index == TRANSPORT_MAX_TEAM_COUNT && !team_nodes[team] && (!is_multi_scenario || team_in_save_file[team])) {
             index = team;
         }
 
         if (index == TRANSPORT_MAX_TEAM_COUNT) {
             for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
-                if (!team_nodes[i] && (!is_multi_scenario || default_team_names[i][0] != '\0')) {
+                if (!team_nodes[i] && (!is_multi_scenario || team_in_save_file[i])) {
                     index = i;
                     break;
                 }
@@ -1058,6 +1050,27 @@ void NetworkMenu::DrawTextWindow() {
     }
 }
 
+/* The text at the seat of a team: its player, or between angle brackets whose seat it was in the saved game.
+ */
+std::string NetworkMenu::GetSeatLabel(const int32_t team) const {
+    std::string result;
+
+    if (team_nodes[team]) {
+        result = NetworkMenu_GetPlayerLabel(team_names[team]);
+
+    } else if (is_multi_scenario) {
+        result = default_team_names[team];
+
+        if (utf8_is_blank(result)) {
+            result = Text_Format(Message(0xd699).AddTeam("team", team));
+        }
+
+        result = "<" + result + ">";
+    }
+
+    return result;
+}
+
 void NetworkMenu::DrawJars() {
     int32_t button_index;
 
@@ -1071,13 +1084,6 @@ void NetworkMenu::DrawJars() {
 
             remote_player_count = 0;
             player_team = -1;
-
-        } else {
-            for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
-                if (!team_nodes[i]) {
-                    team_names[i][0] = '\0';
-                }
-            }
         }
     }
 
@@ -1087,12 +1093,12 @@ void NetworkMenu::DrawJars() {
         images[3 + i]->Write(window);
         images[9 + i]->Write(window);
 
-        if (is_multi_scenario && default_team_names[i][0] == '\0') {
+        if (is_multi_scenario && !team_in_save_file[i]) {
             delete buttons[button_index];
             buttons[button_index] = nullptr;
 
         } else {
-            network_menu_titles[MENU_ITEM_TEXT_WINDOW + i].title = team_names[i];
+            network_menu_titles[MENU_ITEM_TEXT_WINDOW + i].title = GetSeatLabel(i);
 
             menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_TEXT_WINDOW + i], 0xA2, false);
 
@@ -1140,7 +1146,7 @@ void NetworkMenu::DrawJoinScreen() {
             NetNode* host_node_pointer = Remote_Hosts[i];
 
             if (host_node_pointer) {
-                DrawTextLine(i, host_node_pointer->name, 20, false);
+                DrawTextLine(i, NetworkMenu_GetPlayerLabel(host_node_pointer->name).c_str(), 20, false);
                 SetButtonState(index, true);
             } else {
                 SetButtonState(index, false);
@@ -1203,13 +1209,9 @@ void NetworkMenu::LeaveEditField() {
         if (text_edit1 == text_edit3) {
             player_name = text_buffer;
 
-            if (player_name.empty()) {
-                player_name = _(0cb7);
-            }
-
             images[1]->Write(window);
 
-            network_menu_titles[MENU_ITEM_NAME_FIELD].title = player_name;
+            network_menu_titles[MENU_ITEM_NAME_FIELD].title = NetworkMenu_GetPlayerLabel(player_name);
 
             menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_NAME_FIELD], 0xA2, true);
 
@@ -1219,7 +1221,7 @@ void NetworkMenu::LeaveEditField() {
                 images[3 + player_team]->Write(window);
                 SDL_utf8strlcpy(team_names[player_team], player_name.c_str(), sizeof(team_names[player_team]));
 
-                network_menu_titles[MENU_ITEM_TEXT_WINDOW + player_team].title = team_names[player_team];
+                network_menu_titles[MENU_ITEM_TEXT_WINDOW + player_team].title = GetSeatLabel(player_team);
 
                 menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_TEXT_WINDOW + player_team], 0xA2, false);
 

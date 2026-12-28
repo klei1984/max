@@ -29,11 +29,9 @@
 #include "buildmenu.hpp"
 #include "game_manager.hpp"
 #include "hash.hpp"
-#include "menu.hpp"
 #include "production_manager.hpp"
 #include "randomizer.hpp"
 #include "resource_manager.hpp"
-#include "settings.hpp"
 #include "task_manager.hpp"
 #include "taskattack.hpp"
 #include "taskautosurvey.hpp"
@@ -155,11 +153,7 @@ void Ai_SelectStartingPosition(uint16_t team) {
     UnitsManager_TeamMissionSupplies[team].starting_position = position;
 }
 
-bool Ai_SetupStrategy(uint16_t team) {
-    ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[team], "Computer");
-
-    return AiPlayer_Teams[team].SelectStrategy();
-}
+bool Ai_SetupStrategy(uint16_t team) { return AiPlayer_Teams[team].SelectStrategy(); }
 
 void Ai_SetInfoMapPoint(Point point, uint16_t team) {
     if (UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_COMPUTER) {

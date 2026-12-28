@@ -1583,7 +1583,8 @@ void ResourceManager_InitLanguages() {
     }
 }
 
-/* The names of a team for messages.
+/* The names of a team for messages. A team without a name that shows something has the name of its color, or the name
+ * for a computer.
  */
 MessageTeam ResourceManager_GetMessageTeam(const int64_t team) {
     static constexpr const char* Colors[PLAYER_TEAM_MAX - 1] = {"red_team", "green_team", "blue_team", "gray_team"};
@@ -1592,7 +1593,10 @@ MessageTeam ResourceManager_GetMessageTeam(const int64_t team) {
     SDL_assert(team >= PLAYER_TEAM_RED && team < PLAYER_TEAM_MAX - 1);
 #endif /* !defined(NDEBUG) */
 
-    return {ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]), Colors[team], Colors[team]};
+    const std::string name = ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]);
+    const bool is_computer = UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_COMPUTER;
+
+    return {utf8_is_blank(name) ? std::string() : name, is_computer ? "computer" : Colors[team], Colors[team]};
 }
 
 bool ResourceManager_SetLanguage(const std::string& language) {

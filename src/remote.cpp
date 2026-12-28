@@ -288,6 +288,7 @@ void Remote_WriteGameSettings(NetPacket& packet, const std::shared_ptr<Mission> 
     packet << Remote_NetworkMenu->ini_victory_limit;
     packet << Remote_NetworkMenu->is_map_changed;
     packet << Remote_NetworkMenu->is_multi_scenario;
+    packet << Remote_NetworkMenu->team_in_save_file;
     packet << Remote_NetworkMenu->default_team_names;
     packet << Remote_NetworkMenu->rng_seed;
 }
@@ -344,6 +345,7 @@ void Remote_ReadGameSettings(NetPacket& packet) {
     packet >> Remote_NetworkMenu->ini_victory_limit;
     packet >> Remote_NetworkMenu->is_map_changed;
     packet >> Remote_NetworkMenu->is_multi_scenario;
+    packet >> Remote_NetworkMenu->team_in_save_file;
     packet >> Remote_NetworkMenu->default_team_names;
     packet >> Remote_NetworkMenu->rng_seed;
 
@@ -2111,13 +2113,7 @@ void Remote_SendNetPacket_09(int32_t team) {
     packet << UnitsManager_TeamInfo[team].research_topics;
     packet << UnitsManager_TeamInfo[team].enemy_halt;
 
-    const auto team_name = ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]);
-
-    if (team_name.empty()) {
-        SDL_assert(0);
-    }
-
-    packet << SmartString(team_name.c_str());
+    packet << ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]);
 
     Remote_TransmitPacket(packet, REMOTE_MULTICAST);
 }
@@ -2125,7 +2121,7 @@ void Remote_SendNetPacket_09(int32_t team) {
 void Remote_ReceiveNetPacket_09(NetPacket& packet) {
     uint16_t entity_id;
     uint32_t gold;
-    SmartString team_name;
+    std::string team_name;
 
     packet >> entity_id;
 
@@ -2141,7 +2137,7 @@ void Remote_ReceiveNetPacket_09(NetPacket& packet) {
     packet >> UnitsManager_TeamInfo[entity_id].enemy_halt;
     packet >> team_name;
 
-    ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[entity_id], team_name.GetCStr());
+    ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[entity_id], team_name);
 }
 
 void Remote_SendNetPacket_10(int32_t team, ResourceID unit_type) {
@@ -3251,7 +3247,8 @@ void Remote_SendNetPacket_33() {
         packet << static_cast<uint8_t>(REMOTE_PACKET_33);
         packet << static_cast<uint16_t>(Remote_NetworkMenu->host_node);
 
-        const std::string string = Remote_NetworkMenu->player_name + ": " + Remote_NetworkMenu->chat_input_buffer;
+        const std::string string =
+            NetworkMenu_GetPlayerLabel(Remote_NetworkMenu->player_name) + ": " + Remote_NetworkMenu->chat_input_buffer;
 
         packet << string;
 

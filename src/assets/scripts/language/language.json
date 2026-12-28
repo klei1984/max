@@ -796,13 +796,15 @@
 			"team": "team",
 			"text": "text"
 		},
+		"d226": {
+			"team": "team"
+		},
+		"d699": {
+			"team": "team"
+		},
 		"87d7": {},
 		"1dc1": {},
 		"6da5": {},
-		"f394": {},
-		"a8a6": {},
-		"a3ee": {},
-		"319d": {},
 		"76a7": {},
 		"deb1": {},
 		"bda3": {},
@@ -837,14 +839,10 @@
 		"e5ae": {},
 		"64cf": {},
 		"13b0": {
-			"team": "text",
+			"team": "team",
 			"points": "integer",
 			"ecospheres": "integer"
 		},
-		"a18e": {},
-		"f3cd": {},
-		"2b0e": {},
-		"7e3b": {},
 		"3609": {},
 		"d181": {},
 		"e228": {},
@@ -1094,7 +1092,7 @@
 			"note": "The table at the end of a game, what a team has spent on upgrades. count: the credits."
 		},
 		"13b0": {
-			"note": "The score of a team. team: its name, points: its points, ecospheres: how many of its Eco-spheres work."
+			"note": "The score of a team. team: its name by its color, points: its points, ecospheres: how many of its Eco-spheres work."
 		},
 		"1031": {
 			"note": "A builder stands where the type that the player chose cannot be built. unit: the type of the builder."
@@ -1419,6 +1417,12 @@
 		},
 		"7e1a": {
 			"note": "A line in the list of the missions or scenarios. number: its place in the list, title: the name of the mission."
+		},
+		"d226": {
+			"note": "The name of a team alone, in a table or a list. team: what its player typed, or its name by its color if the player typed nothing. A team that the computer plays has the name of the noun computer."
+		},
+		"d699": {
+			"note": "The name of a team by its color alone: in a table, and between < and > for a free seat in the lobby of a network game."
 		}
 	},
 	"retired": [
@@ -1478,6 +1482,7 @@
 		"29b9",
 		"2a9f",
 		"2acf",
+		"2b0e",
 		"2b1a",
 		"2cd0",
 		"2ec0",
@@ -1485,6 +1490,7 @@
 		"301e",
 		"30c9",
 		"3184",
+		"319d",
 		"331b",
 		"3346",
 		"358f",
@@ -1598,6 +1604,7 @@
 		"7c23",
 		"7ccc",
 		"7dd4",
+		"7e3b",
 		"7ed6",
 		"803c",
 		"8061",
@@ -1635,16 +1642,19 @@
 		"9f7c",
 		"a04b",
 		"a135",
+		"a18e",
 		"a22e",
 		"a28a",
 		"a2c3",
 		"a309",
 		"a325",
 		"a3da",
+		"a3ee",
 		"a415",
 		"a44c",
 		"a5d2",
 		"a685",
+		"a8a6",
 		"a8bd",
 		"a8d9",
 		"aaad",
@@ -1739,7 +1749,9 @@
 		"f260",
 		"f2b2",
 		"f368",
+		"f394",
 		"f3a3",
+		"f3cd",
 		"f511",
 		"f5be",
 		"f5c8",

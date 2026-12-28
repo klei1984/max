@@ -117,6 +117,7 @@ class NetworkMenu {
     void NetSync(struct SaveFileInfo& save_file_info);
     TextEdit* CreateTextEdit(int32_t index);
     void DrawTextWindow();
+    [[nodiscard]] std::string GetSeatLabel(const int32_t team) const;
     void DrawJars();
     void DrawJoinScreen();
     void InitJoinScreen();
@@ -163,8 +164,9 @@ public:
     char is_multi_scenario;
     std::string player_name;
     char world_name[30];  // the scenario or the saved game
-    char default_team_names[TRANSPORT_MAX_TEAM_COUNT][30];
-    char team_names[TRANSPORT_MAX_TEAM_COUNT][30];
+    char team_in_save_file[TRANSPORT_MAX_TEAM_COUNT];
+    char default_team_names[TRANSPORT_MAX_TEAM_COUNT][30];  // the names that players typed, in the saved game
+    char team_names[TRANSPORT_MAX_TEAM_COUNT][30];          // the names that players typed
     char text_buffer[150];
     char chat_input_buffer[150];
     char chat_message_buffer[150];
@@ -196,5 +198,9 @@ bool NetworkMenu_MenuLoop(bool is_host_mode);
 /* The name of a scenario by its place in the list of scenarios.
  */
 [[nodiscard]] std::string NetworkMenu_GetScenarioName(const int32_t number);
+
+/* What the lobby shows for the name of a player, who may have typed none.
+ */
+[[nodiscard]] std::string NetworkMenu_GetPlayerLabel(const std::string& name);
 
 #endif /* NETWORKMENU_HPP */

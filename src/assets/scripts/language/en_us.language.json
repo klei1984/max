@@ -24,6 +24,9 @@
 		"blue_team": {
 			"name": "Blue Team"
 		},
+		"computer": {
+			"name": "Computer"
+		},
 		"cost": {
 			"name": "Cost"
 		},
@@ -666,10 +669,7 @@
 		"87d7": "Game saved.",
 		"1dc1": "Game Paused.\nClick OK to continue.",
 		"6da5": "Waiting for remote player\nto select starting location...",
-		"f394": "Red Team",
-		"a8a6": "Green Team",
-		"a3ee": "Blue Team",
-		"319d": "Gray Team",
+		"d226": "{team}",
 		"76a7": "Power",
 		"deb1": "Usage",
 		"bda3": "Total",
@@ -703,11 +703,8 @@
 		"045b": "Damaged Units",
 		"e5ae": "Stealthy Units",
 		"64cf": "Done",
-		"13b0": "{team}: {points} points, {ecospheres, plural, one {{ecospheres} Eco-sphere} other {{ecospheres} Eco-spheres}}",
-		"a18e": "Red Team",
-		"f3cd": "Green Team",
-		"2b0e": "Blue Team",
-		"7e3b": "Gray Team",
+		"13b0": "{team_color}: {points} points, {ecospheres, plural, one {{ecospheres} Eco-sphere} other {{ecospheres} Eco-spheres}}",
+		"d699": "{team_color}",
 		"3609": "Research Topics",
 		"d181": "Labs",
 		"e228": "Topics",

@@ -92,7 +92,6 @@ public:
 
 class ReportMenu : public Window {
     char radio_button_index;
-    const char* ReportMenu_TeamNames[PLAYER_TEAM_MAX] = {_(a18e), _(f3cd), _(2b0e), _(7e3b), ""};
 
     SmartArray<UnitInfo> units;
     SmartObjectArray<ResourceID> unit_types;
@@ -753,8 +752,10 @@ void ReportMenu::DrawCasualties() {
 
     for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
         if (UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) {
-            Text_TextBox(window.buffer, window.width, ReportMenu_TeamNames[team], window_ulx,
-                         report_screen_image->GetULY(), width, Text_GetHeight() + 1, ReportMenu_TeamColors[team], true);
+            const std::string team_name = Text_Format(Message(0xd699).AddTeam("team", team));
+
+            Text_TextBox(window.buffer, window.width, team_name.c_str(), window_ulx, report_screen_image->GetULY(),
+                         width, Text_GetHeight() + 1, ReportMenu_TeamColors[team], true);
             window_ulx += width;
         }
     }
@@ -834,7 +835,7 @@ void ReportMenu::DrawScores() {
             }
 
             const std::string score = Text_Format(Message(0x13b0)
-                                                      .AddText("team", ReportMenu_TeamNames[team])
+                                                      .AddTeam("team", team)
                                                       .AddInteger("points", UnitsManager_TeamInfo[team].team_points)
                                                       .AddInteger("ecospheres", ecosphere_counts[team]));
 
