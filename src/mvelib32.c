@@ -72,6 +72,13 @@ struct __attribute__((packed)) MveHeader {
 
 static_assert(sizeof(struct MveHeader) == 30, "The structure needs to be packed.");
 
+struct __attribute__((packed)) MveOpcodeAudioFrame {
+    uint16_t id;
+    uint16_t mask;
+    uint16_t length;
+    uint8_t data;
+};
+
 struct mve_data_source {
     ma_data_source_base base;
     ma_data_source_vtable vtable;
@@ -1031,6 +1038,41 @@ void MVE_rmFrameCounts(int32_t* frame_count, int32_t* drop_count) {
     *drop_count = rm_FrameDropCount;
 }
 
+/* Whether a movie has sound in an audio track. A movie holds silence for the tracks that it lacks. */
+int32_t MVE_rmHasTrack(FILE* handle, int32_t track) {
+    const long position = ftell(handle);
+    int32_t result = -1;
+
+    if (ioReset(handle)) {
+        uint8_t* buffer = ioNextRecord();
+
+        while (buffer && result < 0) {
+            const struct MveControlBlock cb = *(struct MveControlBlock*)buffer;
+
+            buffer += sizeof(struct MveControlBlock);
+
+            if (cb.opcode == MVE_OPCODE_END_OF_STREAM) {
+                result = 0;
+
+            } else if (cb.opcode == MVE_OPCODE_END_OF_RECORD) {
+                buffer = ioNextRecord();
+
+            } else {
+                if ((cb.opcode == MVE_OPCODE_AUDIO_FRAME || cb.opcode == MVE_OPCODE_SILENCE_FRAME) &&
+                    (((struct MveOpcodeAudioFrame*)buffer)->mask & (1 << track))) {
+                    result = (cb.opcode == MVE_OPCODE_AUDIO_FRAME);
+                }
+
+                buffer += cb.size;
+            }
+        }
+    }
+
+    fseek(handle, position, SEEK_SET);
+
+    return result > 0;
+}
+
 int32_t MVE_rmPrepMovie(FILE* handle, int32_t dx, int32_t dy, int32_t track) {
     int32_t result;
 
@@ -1284,12 +1326,7 @@ int32_t MVE_rmStepMovie(void) {
 
             case MVE_OPCODE_AUDIO_FRAME:
             case MVE_OPCODE_SILENCE_FRAME: {
-                struct __attribute__((packed)) MveOpcodeAudioFrame {
-                    uint16_t id;
-                    uint16_t mask;
-                    uint16_t length;
-                    uint8_t data;
-                }* const opcode = (struct MveOpcodeAudioFrame*)buffer;
+                struct MveOpcodeAudioFrame* const opcode = (struct MveOpcodeAudioFrame*)buffer;
 
                 if (rm_track_bit & opcode->mask) {
                     sndAdd((cb.opcode == MVE_OPCODE_AUDIO_FRAME) ? &opcode->data : NULL, opcode->length);

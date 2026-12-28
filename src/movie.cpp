@@ -148,7 +148,8 @@ static void movie_init_palette(void) {
     Svga_SetPaletteColor(PALETTE_SIZE - 1, &color);
 }
 
-/* The movies have English, French, German and Spanish audio tracks. */
+/* A movie can have English, French, German and Spanish audio tracks. The movies of the game CDs have only one voice, in
+ * the first track. */
 static int32_t movie_get_track_for_language(void) {
     const std::string language = Language_GetSubtag(ResourceManager_GetLanguages().GetLanguage());
     int32_t track;
@@ -219,6 +220,10 @@ int32_t movie_run(ResourceID resource_id, int32_t track, ResourceID subtitle_id)
         memset(gfx_buf, 0, gfx_buf_size);
 
         MVE_sfSVGA(Svga_GetScreenWidth(), Svga_GetScreenHeight(), Svga_GetScreenWidth(), 0, nullptr, 0, 0, nullptr, 0);
+
+        if (!MVE_rmHasTrack(fp, track)) {
+            track = Track_English;
+        }
 
         if (!MVE_rmPrepMovie(fp, -1, -1, track)) {
             int32_t aborted = 0;

@@ -52,6 +52,7 @@ void MVE_rmFastMode(int32_t fastmode);
 void MVE_rmHScale(int32_t hscale_step);
 void MVE_rmFrameCounts(int32_t* frame_count, int32_t* drop_count);
 int32_t MVE_rmUnprotect(void);
+int32_t MVE_rmHasTrack(FILE* handle, int32_t track);
 int32_t MVE_rmPrepMovie(FILE* handle, int32_t dx, int32_t dy, int32_t track);
 int32_t MVE_rmHoldMovie(void);
 int32_t MVE_rmStepMovie(void);
