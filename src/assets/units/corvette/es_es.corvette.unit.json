@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "CORVETTE",
+	"gender": "feminine",
 	"name": "Corbeta",
 	"forms": {
-		"pl": "Corbetas"
+		"pl": "corbetas",
+		"def": "la corbeta",
+		"ind": "una corbeta"
 	},
-	"description": "Barcos de alta velocidad provistos de tubos de torpedos y sonar. Las corbetas pueden atacar a cualquier unidad naval, pero su fuerza reside en su capacidad paradetectar y atacar submarinos."
+	"description": "Barco de gran velocidad provisto de tubos lanzatorpedos y sonar. Las corbetas pueden atacar a cualquier unidad naval, pero su verdadera fuerza es su capacidad para detectar y atacar submarinos."
 }

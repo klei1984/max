@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "MSSLBOAT",
+	"gender": "masculine",
 	"name": "Crucero de misiles",
 	"forms": {
-		"pl": "Cruceros de misiles"
+		"pl": "cruceros de misiles",
+		"def": "el crucero de misiles",
+		"ind": "un crucero de misiles"
 	},
-	"description": "Lanzamisiles montado sobre un buque. Su excelente alcance, su alto poder destructivo y su blindaje medio hacen de ésta una potente unidad."
+	"description": "Lanzamisiles montado en un barco. Su excelente alcance, su gran potencia de ataque y su blindaje medio lo convierten en una unidad poderosa."
 }

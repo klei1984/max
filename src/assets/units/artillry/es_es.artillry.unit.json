@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ARTILLRY",
+	"gender": "masculine",
 	"name": "Cañón de asalto",
 	"forms": {
-		"pl": "Cañones de asalto"
+		"pl": "cañones de asalto",
+		"def": "el cañón de asalto",
+		"ind": "un cañón de asalto"
 	},
-	"description": "Vehículo de blindaje ligero dotado de un cañón de largo alcance que puede disparar proyectiles de alto explosivo. Rápido y eficaz en ataque, pero frágil."
+	"description": "Vehículo de blindaje ligero con un cañón de largo alcance que dispara proyectiles de alto poder explosivo. Rápido y eficaz en el ataque, pero frágil."
 }

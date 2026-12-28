@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "GOLDSM",
+	"gender": "masculine",
 	"name": "Depósito de oro",
 	"forms": {
-		"pl": "Depósitos de oro"
+		"pl": "depósitos de oro",
+		"def": "el depósito de oro",
+		"ind": "un depósito de oro"
 	},
-	"description": "Almacena el mineral de oro sin refinar. Las estaciones mineras producen oro en cada turno si hay mineral en su subsuelo. Para almacenarlo, la estación minera debe estar conectada a un depósito de oro.",
-	"tutorial_description": "Almacena el mineral de oro sin refinar. Las estaciones mineras producen oro en cada turno si hay mineral en su subsuelo. Para almacenarlo, la estación minera debe estar conectada a un depósito de oro."
+	"description": "Almacena oro en bruto. Las estaciones mineras producen oro en cada turno si debajo de ellas hay oro en bruto. Para almacenarlo, la estación minera debe estar conectada a un depósito de oro.",
+	"tutorial_description": "Almacena oro en bruto. Las estaciones mineras producen oro en cada turno si debajo de ellas hay oro en bruto. Para almacenarlo, la estación minera debe estar conectada a un depósito de oro."
 }

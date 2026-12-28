@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "AIRTRANS",
+	"gender": "masculine",
 	"name": "Transporte aéreo",
 	"forms": {
-		"pl": "Transportes aéreos"
+		"pl": "transportes aéreos",
+		"def": "el transporte aéreo",
+		"ind": "un transporte aéreo"
 	},
-	"description": "Avión pesado capaz de albergar hasta tres unidades terrestres."
+	"description": "Avión pesado capaz de llevar hasta tres unidades terrestres."
 }

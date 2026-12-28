@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "BARRACKS",
+	"gender": "masculine",
 	"name": "Cuartel",
 	"forms": {
-		"pl": "Cuarteles"
+		"pl": "cuarteles",
+		"def": "el cuartel",
+		"ind": "un cuartel"
 	},
-	"description": "Los cuarteles alojan infiltrados y unidades de infantería.  Dentro de los cuarteles hay un taller mecánico para reparar y mejorar los equipos de combate y para fabricar munición. Los cuarteles necesitan materia prima para todas estas tareas, así que deberán estar conectados a unidades de almacenamiento o estaciones mineras."
+	"description": "Un cuartel aloja infiltrados y unidades de infantería. Dentro del cuartel hay un taller mecánico para reparar y mejorar los trajes de combate y para fabricar munición. El cuartel necesita materia prima para reparar, mejorar o reabastecer, así que debe estar conectado a una unidad de almacenamiento o a una estación minera."
 }

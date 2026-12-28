@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "BATTLSHP",
+	"gender": "feminine",
 	"name": "Cañonera",
 	"forms": {
-		"pl": "Cañoneras"
+		"pl": "cañoneras",
+		"def": "la cañonera",
+		"ind": "una cañonera"
 	},
-	"description": "Buque fuertemente blindado, dotado de un cañón de alto calibre y alcance medio. Excelente para destruir otras naves y bombardear objetivos costeros."
+	"description": "Buque fuertemente blindado con un cañón de gran calibre y alcance medio. Excelente para destruir otros barcos y bombardear objetivos costeros."
 }

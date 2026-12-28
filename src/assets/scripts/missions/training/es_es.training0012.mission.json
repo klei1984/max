@@ -6,5 +6,5 @@
 	"tag": "es_es",
 	"id": "training0012",
 	"title": "Minas",
-	"description": "Objetivo: Colocar una mina en cualquier lugar, y detectar y destruir una mina enemiga.\n\nConstruye un colocador de minas en la fábrica de vehículos ligeros. Cárgalo de la forma que hemos visto en la misión 9. Haz doble clic para seleccionar \"Colocar\" y mueve la unidad.\n\nUse el infiltrador para detectar las minas enemigas. También puedes usar el rastreador o el colocador de minas para esto. Cuando se detecta una mina enemiga, ésta permanece visible al rastreo normal. Lleva un explorador o un tanque a la distancia suficiente para disparar contra la mina.\n\n"
+	"description": "Objetivo: Colocar una mina en cualquier lugar del mapa, y detectar y destruir una mina enemiga.\n\nConstruye un colocador de minas en la fábrica de vehículos ligeros. Cárgalo de materia prima como aprendiste en la misión de entrenamiento 6. Haz clic dos veces en él para elegir la orden “colocar” y mueve la unidad.\n\nUsa el infiltrado para detectar las minas enemigas. También puedes usar para ello el rastreador o el colocador de minas. Cuando se detecta una mina enemiga, permanece visible dentro del alcance de visión normal. Acerca un explorador o un tanque hasta tener la mina a tiro y dispara contra ella.\n\n"
 }

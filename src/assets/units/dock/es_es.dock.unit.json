@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "DOCK",
+	"gender": "masculine",
 	"name": "Puerto",
 	"forms": {
-		"pl": "Puertos"
+		"pl": "puertos",
+		"def": "el puerto",
+		"ind": "un puerto"
 	},
-	"description": "Los puertos reparan desperfectos, fabrican munición y dotan a los buques     de la tecnología más reciente. Todas estas  operaciones requieren materia prima, por lo que los puertos deben estar conectados a almacenes de material."
+	"description": "Un puerto puede reparar daños, fabricar munición y dotar a los barcos de la tecnología más reciente. Todas estas operaciones requieren materia prima, así que los puertos deben estar conectados a las reservas de materia prima."
 }

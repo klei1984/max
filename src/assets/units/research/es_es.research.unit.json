@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "RESEARCH",
+	"gender": "masculine",
 	"name": "Centro de investigación",
 	"forms": {
-		"pl": "Centros de investigación"
+		"pl": "centros de investigación",
+		"def": "el centro de investigación",
+		"ind": "un centro de investigación"
 	},
-	"description": "En los centros de investigación se estudian las formas de mejorar las unidades. A diferencia de las mejoras compradas con oro refinado, la investigación lleva tiempo y los avances son pequeños. No obstante, la investigación se aplica a todas las unidades en vez de a una sola, y no requiere una fuente de oro en bruto. Los centros de investigación necesitan para funcionar colonos de un hábitat, además de energía."
+	"description": "Los centros de investigación estudian formas de mejorar tus unidades. A diferencia de las mejoras compradas con oro refinado, la investigación lleva tiempo y los avances son pequeños. Sin embargo, beneficia a todas tus unidades, no a un solo tipo, y no requiere oro en bruto. Para funcionar, un centro de investigación necesita colonos de un hábitat y energía."
 }

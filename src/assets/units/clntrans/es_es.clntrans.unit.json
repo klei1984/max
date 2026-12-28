@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "CLNTRANS",
+	"gender": "masculine",
 	"name": "Transporte de tropas",
 	"forms": {
-		"pl": "Transportes de tropas"
+		"pl": "transportes de tropas",
+		"def": "el transporte de tropas",
+		"ind": "un transporte de tropas"
 	},
-	"description": "Vehículo blindado rápido que se usa para transportar infantería e infiltrados. Los APC pueden moverse bajo el agua, pero más lentamente que en tierra. Solamente las corbetas enemigas pueden detectarlos cuando están bajo el agua."
+	"description": "Vehículo blindado rápido para transportar infantería e infiltrados. El transporte de tropas puede moverse por tierra y también, lentamente, bajo el agua. Solo las corbetas enemigas pueden detectar un transporte de tropas sumergido."
 }

@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SUBMARNE",
+	"gender": "masculine",
 	"name": "Submarino",
 	"forms": {
-		"pl": "Submarinos"
+		"pl": "submarinos",
+		"def": "el submarino",
+		"ind": "un submarino"
 	},
-	"description": "Escondidos bajo la superficie, los submarinos deben aproximarse furtivamente al enemigo para disparar sus potentes torpedos. Estos buques no llevan sonar activo, ya que podría revelar su posición. Sólo las corbetas pueden detectarlos antes de disparar. Los submarinos son vulnerables a corbetas, otros submarinos y aviones de ataque a tierra."
+	"description": "Al acecho bajo la superficie, los submarinos deben acercarse furtivamente al enemigo para disparar sus potentes torpedos. No llevan sonar activo, porque podría revelar su posición. Solo las corbetas pueden descubrir un submarino antes de que dispare. Solo los submarinos, las corbetas y los aviones de ataque a tierra pueden atacarlos."
 }

@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "GOLDTRCK",
+	"gender": "masculine",
 	"name": "Camión de oro",
 	"forms": {
-		"pl": "Camiones de oro"
+		"pl": "camiones de oro",
+		"def": "el camión de oro",
+		"ind": "un camión de oro"
 	},
-	"description": "Unidad para el transporte de oro de un lugar a otro."
+	"description": "Unidad para transportar oro en bruto de un lugar a otro."
 }

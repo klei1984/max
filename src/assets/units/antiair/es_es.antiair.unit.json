@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ANTIAIR",
+	"gender": "masculine",
 	"name": "Antiaéreo",
 	"forms": {
-		"pl": "Antiaéreo"
+		"pl": "antiaéreos",
+		"def": "el antiaéreo",
+		"ind": "un antiaéreo"
 	},
-	"description": "Cañón antiaéreo de alta cadencia de fuego y bajo calibre.  A los antiaéreos se les dan bien los aviones, pero no pueden atacar unidades terrestres."
+	"description": "Cañón antiaéreo de bajo calibre y alta cadencia de fuego. Los antiaéreos acaban pronto con los aviones, pero no pueden atacar unidades terrestres."
 }

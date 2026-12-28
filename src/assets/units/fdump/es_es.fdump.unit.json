@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "FDUMP",
+	"gender": "masculine",
 	"name": "Depósito de combustible",
 	"forms": {
-		"pl": "Depósitos de combustible"
+		"pl": "depósitos de combustible",
+		"def": "el depósito de combustible",
+		"ind": "un depósito de combustible"
 	},
-	"description": "Almacena las reservas de combustible. Las estaciones mineras producen combustible en cada turno. Para guardar los excedentes, estas estaciones deben estar conectadas a un depósito de combustible.",
-	"tutorial_description": "Almacena las reservas de combustible. Las estaciones mineras producen combustible en cada turno. Para guardar los excedentes, estas estaciones deben estar conectadas a un depósito de combustible."
+	"description": "Almacena las reservas de combustible. Las estaciones mineras producen combustible en cada turno. Para guardar los excedentes, la estación minera debe estar conectada a un depósito de combustible.",
+	"tutorial_description": "Almacena las reservas de combustible. Las estaciones mineras producen combustible en cada turno. Para guardar los excedentes, la estación minera debe estar conectada a un depósito de combustible."
 }

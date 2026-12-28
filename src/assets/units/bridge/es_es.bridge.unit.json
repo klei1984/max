@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "BRIDGE",
+	"gender": "masculine",
 	"name": "Puente",
 	"forms": {
-		"pl": "Puentes"
+		"pl": "puentes",
+		"def": "el puente",
+		"ind": "un puente"
 	},
-	"description": "Pontón para cruzar las aguas. Los puentes, al contrario que las plataformas de agua, no bloquean el movimiento de los barcos."
+	"description": "Puente de pontones para cruzar el agua. A diferencia de las plataformas de agua, los puentes no cortan el paso a los barcos."
 }

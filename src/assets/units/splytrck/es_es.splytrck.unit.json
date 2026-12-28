@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SPLYTRCK",
+	"gender": "masculine",
 	"name": "Camión de suministro",
 	"forms": {
-		"pl": "Camiones de suministro"
+		"pl": "camiones de suministro",
+		"def": "el camión de suministro",
+		"ind": "un camión de suministro"
 	},
-	"description": "Camión para el transporte de materia prima. Util para el reabastecimiento de ingenieros y constructores y para el suministro de nueva munición parta las unidades de combate."
+	"description": "Camión para transportar materia prima. Útil para reabastecer a ingenieros y constructores y para suministrar munición nueva a las unidades de combate."
 }

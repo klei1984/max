@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "JUGGRNT",
+	"gender": "feminine",
 	"name": "Cañonera alienígena",
 	"forms": {
-		"pl": "Cañoneras alienígenas"
+		"pl": "cañoneras alienígenas",
+		"def": "la cañonera alienígena",
+		"ind": "una cañonera alienígena"
 	},
-	"description": "Buque de guerra de diseño alienígena dotado de un fuerte blindaje y extenso armamento. Al igual que el modelo humano, sobresale en la destrucción de otros barcos y objetivos terrestres costeros. Todas lasunidades alienígenas se reparan solas, y mejoran su capacidad con la experiencia."
+	"description": "Buque de guerra de diseño alienígena, fuertemente blindado y armado. Al igual que la cañonera humana, la alienígena destaca en la destrucción de otros barcos y de objetivos terrestres cercanos a la costa. Todas las unidades alienígenas se reparan solas y mejoran sus capacidades con la experiencia."
 }

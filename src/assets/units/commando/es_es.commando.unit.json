@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "COMMANDO",
+	"gender": "masculine",
 	"name": "Infiltrado",
 	"forms": {
-		"pl": "Infiltrados"
+		"pl": "infiltrados",
+		"def": "el infiltrado",
+		"ind": "un infiltrado"
 	},
-	"description": "Soldado de élite entrenado en las artes de la furtividad y la guerra electrónica. Los infiltrados pueden neutralizar y capturar unidades enemigas. Normalmente, los infiltrados son invisibles al enemigo hasta que cometen un error al intentar capturar unidades enemigas, o hasta que son localizados por la infantería o los infiltrados enemigos."
+	"description": "Soldado de élite entrenado en las artes de la furtividad y de la guerra electrónica. Los infiltrados pueden neutralizar o capturar unidades enemigas. Normalmente son invisibles hasta que cometen un error al intentar capturar unidades enemigas o hasta que los descubren la infantería u otros infiltrados."
 }

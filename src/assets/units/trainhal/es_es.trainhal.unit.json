@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "TRAINHAL",
+	"gender": "masculine",
 	"name": "Centro de entrenamiento",
 	"forms": {
-		"pl": "Centros de entrenamiento"
+		"pl": "centros de entrenamiento",
+		"def": "el centro de entrenamiento",
+		"ind": "un centro de entrenamiento"
 	},
-	"description": "Forman a los infiltrados en la técnica de incapacitar o capturar unidades enemigas, y a la infantería para hacer frente a los infiltrados enemigos.  Sólo la infantería y otros infiltrados pueden detectar a los infiltrados. Los centros de entrenamiento necesitan colonos de un hábitat y energía para funcionar."
+	"description": "Forma infiltrados que pueden neutralizar o capturar unidades enemigas, e infantería para protegerse de los infiltrados. Solo la infantería y otros infiltrados pueden detectar a los infiltrados. Para funcionar, un centro de entrenamiento necesita colonos de un hábitat y energía."
 }

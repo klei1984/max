@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "REPAIR",
+	"gender": "feminine",
 	"name": "Unidad de reparación",
 	"forms": {
-		"pl": "Unidades de reparación"
+		"pl": "unidades de reparación",
+		"def": "la unidad de reparación",
+		"ind": "una unidad de reparación"
 	},
-	"description": "Vehículo ligero que puede reparar rápidamente unidades terrestres y edificaciones. Las reparaciones requieren material, y cuanto mayor sea el daño, más material se necesita. También se pueden reparar las unidades en hangares y cuarteles."
+	"description": "Vehículo ligero que repara rápidamente unidades terrestres y edificios. Las reparaciones requieren materia prima: cuanto mayor es el daño, más materia prima hace falta. Los talleres, los puertos, los hangares y los cuarteles también pueden reparar unidades."
 }

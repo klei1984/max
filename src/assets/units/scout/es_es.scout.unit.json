@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SCOUT",
+	"gender": "masculine",
 	"name": "Explorador",
 	"forms": {
-		"pl": "Exploradores"
+		"pl": "exploradores",
+		"def": "el explorador",
+		"ind": "un explorador"
 	},
-	"description": "Vehículo de reconocimiento de gran velocidad para la búsqueda de unidades enemigas. Puede cruzar el agua sin que haya un puente, pero es más rápido en tierra.\n\nMuy veloz y de gran alcance en la exploración, pero mucho más débil que la mayoría de las unidades de combate.",
-	"tutorial_description": "Un explorador puede ver a gran distancia y es muy rápido. También posee un pequeño cañón para molestar al enemigo. Para mover el explorador, haz clic en él y luego haz clic en el lugar al que quieras que se desplace. Para atacar a un enemigo, aproxímate a 3 casillas y haz clic en el objetivo."
+	"description": "Vehículo de reconocimiento de gran velocidad para explorar y localizar unidades enemigas. Puede cruzar el agua sin puente, pero es más rápido en tierra.\n\nMuy veloz y con un buen alcance de visión, pero mucho más débil que la mayoría de las unidades de combate.",
+	"tutorial_description": "Un explorador ve a gran distancia y es muy rápido. También tiene un pequeño cañón para hostigar al enemigo. Para mover el explorador, haz clic en él y luego en el lugar al que quieras ir. Para atacar a un enemigo, acércate a 3 casillas y haz clic en él."
 }

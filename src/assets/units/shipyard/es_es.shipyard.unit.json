@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SHIPYARD",
+	"gender": "masculine",
 	"name": "Astillero",
 	"forms": {
-		"pl": "Astilleros"
+		"pl": "astilleros",
+		"def": "el astillero",
+		"ind": "un astillero"
 	},
-	"description": "Los astilleros fabrican naves, tales como submarinos, transportes marítimos y cruceros de misiles. Un astillero requiere para funcionar tres unidades de materia prima por turno, y energía de un generador o central eléctrica."
+	"description": "Los astilleros fabrican barcos, como submarinos, transportes marítimos y cruceros de misiles. Un astillero necesita para funcionar tres unidades de materia prima por turno y energía de un generador eléctrico o de una central eléctrica."
 }

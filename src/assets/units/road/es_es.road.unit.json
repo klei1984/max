@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ROAD",
+	"gender": "feminine",
 	"name": "Carretera",
 	"forms": {
-		"pl": "Carreteras"
+		"pl": "carreteras",
+		"def": "la carretera",
+		"ind": "una carretera"
 	},
-	"description": "Las unidades se desplazan a doble velocidad sobre casillas con carreteras."
+	"description": "Las unidades se mueven el doble de rápido por las casillas con carretera."
 }

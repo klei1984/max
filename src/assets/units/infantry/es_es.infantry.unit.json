@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "INFANTRY",
+	"gender": "feminine",
 	"name": "Infantería",
 	"forms": {
-		"pl": "Infantería"
+		"pl": "unidades de infantería",
+		"def": "la unidad de infantería",
+		"ind": "una unidad de infantería"
 	},
-	"description": "Soldados humanos equipados con armas ligeras antitanque. La infantería puede detectar a los comandos enemigos."
+	"description": "Soldados humanos equipados con armas antitanque ligeras de hombro. La infantería puede descubrir a los infiltrados enemigos."
 }

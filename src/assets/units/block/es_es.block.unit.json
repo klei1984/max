@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "BLOCK",
+	"gender": "masculine",
 	"name": "Bloque de hormigón",
 	"forms": {
-		"pl": "Bloques de hormigón"
+		"pl": "bloques de hormigón",
+		"def": "el bloque de hormigón",
+		"ind": "un bloque de hormigón"
 	},
-	"description": "Masa de hormigón reforzada y blindada para bloquear el movimiento enemigo."
+	"description": "Bloque reforzado y blindado para cortar el paso al enemigo."
 }

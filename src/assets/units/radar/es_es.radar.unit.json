@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "RADAR",
+	"gender": "masculine",
 	"name": "Radar",
 	"forms": {
-		"pl": "Radares"
+		"pl": "radares",
+		"def": "el radar",
+		"ind": "un radar"
 	},
-	"description": "Radar estacionario de largo alcance. Las unidades de largo alcance, como los lanzamisiles y la artillería, no pueden disparar a lo queno ven, por lo que es importante tener un escáner o radar cerca."
+	"description": "Radar fijo de largo alcance. Las unidades de mayor alcance, como los lanzamisiles y la artillería, no pueden disparar a lo que no ven, así que es importante tener cerca un escáner o un radar."
 }

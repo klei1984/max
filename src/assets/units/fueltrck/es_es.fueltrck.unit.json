@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "FUELTRCK",
+	"gender": "masculine",
 	"name": "Camión cisterna",
 	"forms": {
-		"pl": "Camiones cisterna"
+		"pl": "camiones cisterna",
+		"def": "el camión cisterna",
+		"ind": "un camión cisterna"
 	},
-	"description": "Camión dedicado al transporte de combustible."
+	"description": "Camión para transportar combustible."
 }

@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "DEPOT",
+	"gender": "masculine",
 	"name": "Taller",
 	"forms": {
-		"pl": "Talleres"
+		"pl": "talleres",
+		"def": "el taller",
+		"ind": "un taller"
 	},
-	"description": "Un taller puede reparar desperfectos, fabricar munición y reequipar las unidades terrestres con la última tecnología. Todas estas operaciones requieren materia prima, por lo que los talleres deben estar conectados a almacenes de material.",
-	"tutorial_description": "Los talleres llevan a cabo reparaciones y suministran munición. Para conducir una unidad al taller, haz clic en `Cargar' y luego en la unidad. Para echar un vistazo dentro del taller, haz clic en 'Activar'."
+	"description": "Un taller puede reparar daños, fabricar munición y dotar a las unidades terrestres de la tecnología más reciente. Todas estas operaciones requieren materia prima, así que los talleres deben estar conectados a las reservas de materia prima.",
+	"tutorial_description": "Los talleres hacen reparaciones y suministran munición. Para meter una unidad en el taller, haz clic en “Cargar” y luego en la unidad. Para ver el interior del taller, haz clic en “Activar”."
 }

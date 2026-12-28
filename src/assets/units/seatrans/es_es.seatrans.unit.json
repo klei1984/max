@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SEATRANS",
+	"gender": "masculine",
 	"name": "Transporte marítimo",
 	"forms": {
-		"pl": "Transportes marítimos"
+		"pl": "transportes marítimos",
+		"def": "el transporte marítimo",
+		"ind": "un transporte marítimo"
 	},
-	"description": "Buque dotado de fuerte blindaje con espacio para seis unidades terrestres. Los transportes marítimos son mucho más lentos que los aéreos, pero también mucho más resistentes a los ataques enemigos."
+	"description": "Barco fuertemente blindado con espacio para seis unidades terrestres. Los transportes marítimos son mucho más lentos que los aéreos, pero también tienen muchas más probabilidades de sobrevivir a un ataque enemigo."
 }

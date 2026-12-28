@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "HABITAT",
+	"gender": "masculine",
 	"name": "Hábitat",
 	"forms": {
-		"pl": "Hábitats"
+		"pl": "hábitats",
+		"def": "el hábitat",
+		"ind": "un hábitat"
 	},
-	"description": "Los hábitats alojan a los colonos. Cada hábitat da cobijo a los colonos suficientes para manejar tres centros de investigación, centros de entrenamiento, o ecosferas.  Las instalaciones de la colonia deben estar conectadas al hábitat antes de ponerse en funcionamiento."
+	"description": "Los hábitats alojan a los colonos. Cada hábitat aloja colonos suficientes para tres centros de investigación, centros de entrenamiento o ecosferas. Los edificios de los colonos deben estar conectados al hábitat para poder funcionar."
 }

@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "FIGHTER",
+	"gender": "masculine",
 	"name": "Caza",
 	"forms": {
-		"pl": "Cazas"
+		"pl": "cazas",
+		"def": "el caza",
+		"ind": "un caza"
 	},
-	"description": "Avión rápido pero frágil. Puede transportar una carga limitada de misiles aire-aire. Los cazas son la mejor herramienta para alejar a los aviones enemigos de una zona y defender a las fuerzas propias cuando  están en movimiento. Para defender una zona fija es mejor recurrir a los antiaéreos.."
+	"description": "Avión rápido pero frágil que lleva un número limitado de misiles aire-aire. Los cazas son el mejor medio para expulsar a los aviones enemigos de una zona y para defender a las fuerzas en movimiento. Para defender una zona fija son preferibles los antiaéreos de tierra."
 }

@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "LANDMINE",
+	"gender": "feminine",
 	"name": "Mina terrestre",
 	"forms": {
-		"pl": "Minas terrestres"
+		"pl": "minas terrestres",
+		"def": "la mina terrestre",
+		"ind": "una mina terrestre"
 	},
-	"description": "Dispositivo explosivo pequeño y difícil de detectar. Sólo los rastreadores, los colocadores de minas y los infiltrados pueden descubrirlas. Una vez localizadas, son muy fáciles de destruir."
+	"description": "Pequeño artefacto explosivo difícil de detectar. Solo los rastreadores, los colocadores de minas y los infiltrados pueden descubrir las minas. Una vez descubierta una mina, casi cualquier daño la destruye."
 }

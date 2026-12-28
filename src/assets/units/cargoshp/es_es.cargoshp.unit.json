@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "CARGOSHP",
+	"gender": "masculine",
 	"name": "Carguero",
 	"forms": {
-		"pl": "Carguero"
+		"pl": "cargueros",
+		"def": "el carguero",
+		"ind": "un carguero"
 	},
-	"description": "Buques para el transporte de materia prima. Utiles para reabastecer a ingenieros y unidades navales con nueva munición."
+	"description": "Barco para el transporte de materia prima. Útil para reabastecer a los ingenieros y para suministrar munición nueva a las unidades navales de combate."
 }

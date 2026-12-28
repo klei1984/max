@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ARTYTRRT",
+	"gender": "feminine",
 	"name": "Artillería",
 	"forms": {
-		"pl": "Artillería"
+		"pl": "piezas de artillería",
+		"def": "la pieza de artillería",
+		"ind": "una pieza de artillería"
 	},
-	"description": "Arma fija de alta potencia.  La artillería es un término medio entre la económica torreta de cañones y las costosas torretas de misiles de largo alcance."
+	"description": "Cañón fijo de alta potencia. La artillería es un término medio entre la torreta de cañones, económica y robusta, y el lanzamisiles, caro y de largo alcance."
 }

@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SHIELDGN",
+	"gender": "feminine",
 	"name": "Mina de monopolos",
 	"forms": {
-		"pl": "Minas de monopolos"
+		"pl": "minas de monopolos",
+		"def": "la mina de monopolos",
+		"ind": "una mina de monopolos"
 	},
 	"description": "Estación minera especializada en la extracción de monopolos magnéticos."
 }

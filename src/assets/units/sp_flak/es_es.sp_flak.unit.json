@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SP_FLAK",
+	"gender": "masculine",
 	"name": "Antiaéreo móvil",
 	"forms": {
-		"pl": "Antiaéreos móviles"
+		"pl": "antiaéreos móviles",
+		"def": "el antiaéreo móvil",
+		"ind": "un antiaéreo móvil"
 	},
-	"description": "Vehículo ligero y veloz provisto de un cañón rápido para derribar aviones enemigos. Los antiaéreos móviles son por lo general unidades defensivas, ya que no son tan rápidos como los aviones y no se pueden mover mientras disparan. Usalos para proteger una zona mientras tus cazas ahuyentan a los aviones de ataque a tierra enemigos."
+	"description": "Vehículo ligero y veloz con un cañón de tiro rápido para derribar aviones enemigos. Los antiaéreos móviles son por lo general unidades defensivas, porque no son tan rápidos como los aviones y no pueden disparar en movimiento. Úsalos para proteger una zona después de que tus cazas hayan ahuyentado a los aviones de ataque a tierra enemigos."
 }

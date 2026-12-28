@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "AWAC",
+	"gender": "masculine",
 	"name": "AWAC",
 	"forms": {
-		"pl": "AWACs"
+		"pl": "AWAC",
+		"def": "el AWAC",
+		"ind": "un AWAC"
 	},
-	"description": "Sistema de alerta y control aerotransportado. Esencialmente un radar volante, el AWAC es fundamental para localizar a los antiaéreos enemigos antes de que tus aviones lleguen a su punto de mira."
+	"description": "Avión de alerta y control aerotransportado. Es, en esencia, un radar volante, indispensable para localizar los antiaéreos enemigos antes de que tus aviones entren en su alcance de tiro."
 }

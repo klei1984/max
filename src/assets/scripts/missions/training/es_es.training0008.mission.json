@@ -6,5 +6,5 @@
 	"tag": "es_es",
 	"id": "training0008",
 	"title": "Búsqueda de oro",
-	"description": "Objetivo: Conservar oro en el almacén\n\nDesplase el rastreador por el complejo hasta encontrar yacimientos de oro. Use el constructor para colocar una mina sobre el lugar que tenga oro. Haz que tus ingenieros construyan un depósito de oro, un nuevo generador eléctrico, y conectores que conecten las nuevas estructuras a las demás.\n\nUse los tanques y los exploradores para defender el lugar de la construcción. La misión termina cuando tu nueva estación minera transfiere por lo menos una unidad de oro sin refinar al depósito.\n\n"
+	"description": "Objetivo: Almacenar oro\n\nMueve el rastreador por los alrededores del complejo hasta encontrar yacimientos de oro. Usa el constructor para construir una estación minera sobre el lugar que tenga oro. Haz que tus ingenieros construyan un depósito de oro, un nuevo generador eléctrico y conectores que unan todos los edificios nuevos con los demás.\n\nUsa los tanques y los exploradores para defender la obra. La misión termina cuando la nueva estación minera transfiere al menos 1 unidad de oro en bruto al depósito de oro.\n\n"
 }

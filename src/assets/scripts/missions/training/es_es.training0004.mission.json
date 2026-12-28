@@ -6,5 +6,5 @@
 	"tag": "es_es",
 	"id": "training0004",
 	"title": "Rastreo",
-	"description": "Objetivo: Use el rastreador para buscar una zona rica en recursos y construye una estación minera.\n\nUse el rastreador para buscar recursos. La segunda estación minera debe producir al menos diez unidades de materia prima por turno.\n\nUna vez que hayas encontrado el lugar adecuado, desplaza hasta él el constructor y construye una estación minera. Debes edificar un generador para la nueva estación.\n\n"
+	"description": "Objetivo: Usar el rastreador para encontrar una zona rica en recursos y construir una estación minera.\n\nUsa el rastreador para buscar recursos. Para cumplir la misión, la segunda estación minera debe producir al menos 10 unidades de materia prima por turno.\n\nCuando hayas encontrado un lugar adecuado, lleva allí el constructor y construye una estación minera. Construye también un generador eléctrico para la nueva estación minera.\n\n"
 }

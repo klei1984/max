@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "LIGHTPLT",
+	"gender": "feminine",
 	"name": "Fábrica de vehículos ligeros",
 	"forms": {
-		"pl": "Fábricas de vehículos ligeros"
+		"pl": "fábricas de vehículos ligeros",
+		"def": "la fábrica de vehículos ligeros",
+		"ind": "una fábrica de vehículos ligeros"
 	},
-	"description": "Construye vehículos ligeros: ingenieros, camiones, unidades móviles de reparación, exploradores y unidades móviles antiaéreas. Una fábrica de vehículos ligeros  necesita para funcionar tres unidades de materia prima por turno, y energía procedente de un generador eléctrico o una central eléctrica.",
-	"tutorial_description": "Haz clic en la fábrica de vehículos ligeros para que aparezca el botón Construir. Las fábricas tienen que estar conectadas a fuentes de electricidad y materia prima (normalmente estaciones mineras) para funcionar."
+	"description": "Produce vehículos ligeros: ingenieros, camiones, unidades de reparación, exploradores y antiaéreos móviles. Una fábrica de vehículos ligeros necesita para funcionar tres unidades de materia prima por turno y energía de un generador eléctrico o de una central eléctrica.",
+	"tutorial_description": "Haz clic en la fábrica de vehículos ligeros para que aparezca el botón “Construir”. Para funcionar, las fábricas deben estar conectadas a una fuente de energía y a otra de materia prima (normalmente una estación minera)."
 }

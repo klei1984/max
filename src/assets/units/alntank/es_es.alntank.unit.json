@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ALNTANK",
+	"gender": "masculine",
 	"name": "Tanque alienígena",
 	"forms": {
-		"pl": "Tanques alienígenas"
+		"pl": "tanques alienígenas",
+		"def": "el tanque alienígena",
+		"ind": "un tanque alienígena"
 	},
-	"description": "Tanques de diseño alienígena fuertemente blindados. Estos tanques se usan principalmente en el frente para ablandar el fuego enemigo. Todas las unidades alienígenas se reparan solas, y mejoran su capacidad con la experiencia."
+	"description": "Tanque de diseño alienígena, fuertemente blindado. Lo mejor es usar los tanques alienígenas al frente de un ataque para absorber el fuego enemigo. Todas las unidades alienígenas se reparan solas y mejoran sus capacidades con la experiencia."
 }

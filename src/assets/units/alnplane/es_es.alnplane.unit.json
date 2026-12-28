@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ALNPLANE",
+	"gender": "masculine",
 	"name": "Avión de ataque alienígena",
 	"forms": {
-		"pl": "Aviones de ataque alienígenas"
+		"pl": "aviones de ataque alienígenas",
+		"def": "el avión de ataque alienígena",
+		"ind": "un avión de ataque alienígena"
 	},
-	"description": "Cazabombardero alienígena. Está diseñado principalmente para atacar a objetivos terrestres, pero también puede lanzar misiles a otros aviones. Aunque es un arma potente, sigue siendo vulnerable al fuego antiaéreo. Al igual que otras unidades alienígenas se repara por sí solo y mejora su capacidad con la experiencia."
+	"description": "Cazabombardero alienígena. Está diseñado principalmente para atacar objetivos terrestres, pero también puede disparar sus misiles contra otros aviones. Aunque es potente, sigue siendo vulnerable al fuego antiaéreo. Como las demás unidades alienígenas, se repara solo y mejora sus capacidades con la experiencia."
 }

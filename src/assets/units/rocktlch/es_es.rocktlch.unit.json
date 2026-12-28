@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ROCKTLCH",
+	"gender": "masculine",
 	"name": "Lanzacohetes",
 	"forms": {
-		"pl": "Lanzacohetes"
+		"pl": "lanzacohetes",
+		"def": "el lanzacohetes",
+		"ind": "un lanzacohetes"
 	},
-	"description": "Vehículo de blindaje ligero que dispara cohetes de medio alcance capaces de dañar a todas las unidades que se encuentren a 2 casillas del objetivo. Muy efectivo contra grupos de unidades enemigas."
+	"description": "Vehículo de blindaje ligero que dispara cohetes de alcance medio. Los cohetes afectan a todas las unidades situadas a 2 casillas o menos del blanco. Muy eficaz contra grupos de unidades enemigas."
 }

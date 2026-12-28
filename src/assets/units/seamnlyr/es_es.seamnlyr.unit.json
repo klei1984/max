@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SEAMNLYR",
+	"gender": "masculine",
 	"name": "Navío colocador de minas",
 	"forms": {
-		"pl": "Navíos colocadores de minas"
+		"pl": "navíos colocadores de minas",
+		"def": "el navío colocador de minas",
+		"ind": "un navío colocador de minas"
 	},
-	"description": "Versión naval del colocador de minas terrestre. Al igual que éste, puede fabricar minas, detectarlas y volverlas a convertir en materia prima."
+	"description": "Versión naval del colocador de minas. Igual que su equivalente terrestre, el navío colocador de minas puede fabricar minas, detectarlas y convertirlas de nuevo en materia prima."
 }

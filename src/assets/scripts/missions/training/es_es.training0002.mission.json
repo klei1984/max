@@ -6,5 +6,5 @@
 	"tag": "es_es",
 	"id": "training0002",
 	"title": "Fábricas y estructuras",
-	"description": "Objetivo: Construir una fábrica de vehículos ligeros y una torreta de cañones.\n\nUse el constructor para la fábrica de vehículos ligeros, y el ingeniero para la torreta de cañones.\n\n\n"
+	"description": "Objetivo: Construir una fábrica de vehículos ligeros y una torreta de cañones.\n\nUsa el constructor para construir la fábrica de vehículos ligeros y el ingeniero para construir la torreta de cañones.\n\n"
 }

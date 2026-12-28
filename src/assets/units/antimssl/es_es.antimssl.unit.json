@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ANTIMSSL",
+	"gender": "masculine",
 	"name": "Lanzamisiles",
 	"forms": {
-		"pl": "Lanzamisiles"
+		"pl": "lanzamisiles",
+		"def": "el lanzamisiles",
+		"ind": "un lanzamisiles"
 	},
-	"description": "Lanzamisiles de largo alcance montado sobre una base fija. Excelentes alcance y potencia de fuego, pero blindaje ligeramente superior al de la versión móvil. Lo mejor es rodearlo de torretas de cañones y antiaéreos."
+	"description": "Lanzamisiles de largo alcance montado sobre una base fija. Alcance y potencia de fuego excelentes, pero un blindaje solo ligeramente superior al de la versión móvil. Lo mejor es rodearlo de torretas de cañones y antiaéreos."
 }

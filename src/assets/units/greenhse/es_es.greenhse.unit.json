@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "GREENHSE",
+	"gender": "feminine",
 	"name": "Ecosfera",
 	"forms": {
-		"pl": "Ecosferas"
+		"pl": "ecosferas",
+		"def": "la ecosfera",
+		"ind": "una ecosfera"
 	},
-	"description": "Edificios abovedados que contienen un entorno similar al terrestre.   Tu objetivo principal consiste en suministrar a los colonos tantas ecosferas como te sea posible. En cada turno en que funciona la ecosfera, se incrementa la puntuación de la colonia. Si es destruida, perderás todas las contribuciones que la ecosfera haya hecho a tu puntuación. Las ecosferas necesitan colonos de un hábitat y energía para funcionar."
+	"description": "Edificio abovedado que contiene un entorno similar al terrestre. Tu objetivo final es proporcionar a tus colonos tantas ecosferas como sea posible. En cada turno en que funciona, una ecosfera aumenta la puntuación de tu colonia. Si es destruida, pierdes todos los puntos que haya aportado. Para funcionar, las ecosferas necesitan colonos de un hábitat y energía."
 }

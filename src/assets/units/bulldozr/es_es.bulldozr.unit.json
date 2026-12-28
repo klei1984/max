@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "BULLDOZR",
+	"gender": "feminine",
 	"name": "Excavadora",
 	"forms": {
-		"pl": "Excavadoras"
+		"pl": "excavadoras",
+		"def": "la excavadora",
+		"ind": "una excavadora"
 	},
-	"description": "Vehículo dedicado a la limpieza de escombros y a la demolición de edificaciones. Las excavadoras pueden extraer material de los desechos."
+	"description": "Vehículo para limpiar escombros y demoler edificios. Las excavadoras pueden recuperar materia prima de los escombros."
 }

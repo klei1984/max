@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "MASTER",
+	"gender": "masculine",
 	"name": "Autoinstalador",
 	"forms": {
-		"pl": "Autoinstaladores"
+		"pl": "autoinstaladores",
+		"def": "el autoinstalador",
+		"ind": "un autoinstalador"
 	},
-	"description": "Vehículo especializado que se autotransforma en una nueva estación minera."
+	"description": "Vehículo especializado que se transforma en una nueva estación minera."
 }

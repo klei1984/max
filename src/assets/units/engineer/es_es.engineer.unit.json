@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ENGINEER",
+	"gender": "masculine",
 	"name": "Ingeniero",
 	"forms": {
-		"pl": "Ingenieros"
+		"pl": "ingenieros",
+		"def": "el ingeniero",
+		"ind": "un ingeniero"
 	},
-	"description": "Pequeño vehículo que se encarga de la construcción de pequeñas edificaciones y armas fijas.",
-	"tutorial_description": "Una vez seleccionado al ingeniero, para presentar el botón Construir, haz clic de nuevo en el ingeniero. Haz clic en cualquier otra unidad para seleccionarla."
+	"description": "Pequeño vehículo de construcción para crear edificios pequeños y armas fijas.",
+	"tutorial_description": "Has seleccionado un ingeniero. Para que aparezca el botón “Construir”, haz clic otra vez en el ingeniero. Haz clic en cualquier otra unidad para seleccionarla."
 }

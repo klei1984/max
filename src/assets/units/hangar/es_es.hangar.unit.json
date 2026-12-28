@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "HANGAR",
+	"gender": "masculine",
 	"name": "Hangar",
 	"forms": {
-		"pl": "Hangares"
+		"pl": "hangares",
+		"def": "el hangar",
+		"ind": "un hangar"
 	},
-	"description": "Un hangar se dedica a reparar desperfectos, fabricar munición y dotar a los aviones de la tecnología más reciente. Todas estas operaciones requieren materia prima, por lo que los hangares deben estar conectados a almacenes de material."
+	"description": "Un hangar puede reparar daños, fabricar munición y dotar a los aviones de la tecnología más reciente. Todas estas operaciones requieren materia prima, así que los hangares deben estar conectados a las reservas de materia prima."
 }

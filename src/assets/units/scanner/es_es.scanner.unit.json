@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SCANNER",
+	"gender": "masculine",
 	"name": "Escáner",
 	"forms": {
-		"pl": "Escáners"
+		"pl": "escáneres",
+		"def": "el escáner",
+		"ind": "un escáner"
 	},
-	"description": "Plataforma de radar móvil. Más lenta y cara que un explorador, pero con mayor alcance de búsqueda. Estos vehículos son excelentes a la hora de localizar objetivos para las unidades que trabajan a larga distancia, como los lanzamisiles móviles."
+	"description": "Plataforma de radar móvil. Más lenta y cara que un explorador, pero con mayor alcance de visión. Un escáner es excelente para localizar blancos para las unidades de muy largo alcance, como los portamisiles."
 }

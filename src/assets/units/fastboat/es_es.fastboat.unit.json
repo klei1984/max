@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "FASTBOAT",
+	"gender": "feminine",
 	"name": "Escolta",
 	"forms": {
-		"pl": "Escoltas"
+		"pl": "escoltas",
+		"def": "la escolta",
+		"ind": "una escolta"
 	},
-	"description": "Barcos de alta velocidad dotados de un buen radar y fuego rápido antiaéreo. Las escoltas son los ojos de la flota, y su protección contra los aviones."
+	"description": "Barco de gran velocidad con un buen radar y un cañón antiaéreo de tiro rápido. Las escoltas son los ojos de una flota y su protección contra los aviones."
 }

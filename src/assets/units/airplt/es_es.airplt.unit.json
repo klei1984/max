@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "AIRPLT",
-	"name": "Planta de unidades aéreas",
+	"gender": "feminine",
+	"name": "Fábrica de unidades aéreas",
 	"forms": {
-		"pl": "Plantas de unidades aéreas"
+		"pl": "fábricas de unidades aéreas",
+		"def": "la fábrica de unidades aéreas",
+		"ind": "una fábrica de unidades aéreas"
 	},
-	"description": "Construye cazas, aviones de ataque a tierra y transportes aéreos. Estas plantas necesitan para funcionar tres unidades de materia prima por turno  y energía procedente de un generador eléctrico o una central eléctrica."
+	"description": "Produce cazas, aviones de ataque a tierra y transportes aéreos. Una fábrica de unidades aéreas necesita para funcionar tres unidades de materia prima por turno y energía de un generador eléctrico o de una central eléctrica."
 }

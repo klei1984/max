@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "CONSTRCT",
+	"gender": "masculine",
 	"name": "Constructor",
 	"forms": {
-		"pl": "Constructores"
+		"pl": "constructores",
+		"def": "el constructor",
+		"ind": "un constructor"
 	},
-	"description": "Gran vehículo de construcción para edificar grandes instalaciones, como minas y fábricas. Los constructores consumen dos unidades de materia prima por turno para funcionar.",
-	"tutorial_description": "Los constructores edifican grandes instalaciones, como fábricas.  Haz clic una vez en el constructor para seleccionarlo y luego haz clic por segunda vez para que aparezca el botón Construir."
+	"description": "Gran vehículo de construcción para crear edificios grandes, como minas y fábricas. Un constructor consume dos unidades de materia prima por turno mientras trabaja.",
+	"tutorial_description": "Los constructores levantan edificios grandes, como las fábricas. Haz clic una vez en el constructor para seleccionarlo y otra vez para que aparezca el botón “Construir”."
 }

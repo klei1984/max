@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ADUMP",
+	"gender": "feminine",
 	"name": "Unidad de almacenamiento",
 	"forms": {
-		"pl": "Unidades de almacenamiento"
+		"pl": "unidades de almacenamiento",
+		"def": "la unidad de almacenamiento",
+		"ind": "una unidad de almacenamiento"
 	},
-	"description": "Permiten almacenar materia prima. Las estaciones mineras producen materia prima en cada turno. Para guardar los excedentes, estas estaciones deberán estar conectadas a unidades de almacenamiento.",
-	"tutorial_description": "En las unidades de almacenamiento se recoge la materia prima producida por las estaciones mineras conectadas a ellas. Para llenar un ingeniero o constructor adyacente, haz clic en el botón Xfer y luego hazotro clic en el ingeniero o constructor."
+	"description": "Almacena materia prima. Las estaciones mineras producen materia prima en cada turno. Para guardar los excedentes, la estación minera debe estar conectada a una unidad de almacenamiento.",
+	"tutorial_description": "Las unidades de almacenamiento guardan la materia prima que producen las estaciones mineras conectadas a ellas. Para llenar un ingeniero o un constructor adyacente, haz clic en el botón “Transferir” y luego en el ingeniero o el constructor."
 }

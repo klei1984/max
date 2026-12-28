@@ -5,8 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "RECCENTR",
-	"name": "Centros de recreo",
+	"gender": "masculine",
+	"name": "Centro de recreo",
 	"forms": {
-		"pl": "Centros de recreo"
+		"pl": "centros de recreo",
+		"def": "el centro de recreo",
+		"ind": "un centro de recreo"
 	}
 }

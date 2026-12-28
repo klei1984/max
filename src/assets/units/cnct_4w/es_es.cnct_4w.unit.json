@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "CNCT_4W",
+	"gender": "masculine",
 	"name": "Conector",
 	"forms": {
-		"pl": "Conectores"
+		"pl": "conectores",
+		"def": "el conector",
+		"ind": "un conector"
 	},
-	"description": "Las edificaciones deben estar conectadas para compartir energía, combustible, materia prima y oro.  Esto se puede llevar a cabo colocando las edificaciones juntas o construyendo conectores entre una y otra.",
-	"tutorial_description": "Las edificaciones deben estar conectadas para compartir energía, combustible, materia prima y oro.  Esto se puede llevar a cabo colocando las edificaciones juntas o construyendo conectores entre una y otra."
+	"description": "Los edificios deben estar conectados para compartir energía, combustible, materia prima y oro. Puedes conectar los edificios colocándolos uno junto a otro o construyendo conectores entre ellos.",
+	"tutorial_description": "Los edificios deben estar conectados para compartir energía, combustible, materia prima y oro. Puedes conectar los edificios colocándolos uno junto a otro o construyendo conectores entre ellos."
 }

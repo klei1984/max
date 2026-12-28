@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "SURVEYOR",
+	"gender": "masculine",
 	"name": "Rastreador",
 	"forms": {
-		"pl": "Rastreadores"
+		"pl": "rastreadores",
+		"def": "el rastreador",
+		"ind": "un rastreador"
 	},
-	"description": "Vehículo anfibio ligero con sensores sofisticados para la detección de minerales subterráneos y minas enemigas. A diferencia de la mayoría de las unidades anfibias, los rastreadores son tan rápidos en tierra como en agua.",
-	"tutorial_description": "Los rastreadores localizan minerales en el subsuelo. Para buscar un buen sitio para una estación minera, desplaza el rastreador por la zona hasta que encuentres una casilla con el símbolo blanco de `Materia prima'. Esto puede llevarte varios turnos."
+	"description": "Vehículo anfibio ligero con sensores sofisticados para detectar minerales subterráneos y minas enemigas. A diferencia de la mayoría de las unidades anfibias, los rastreadores son tan rápidos en el agua como en tierra.",
+	"tutorial_description": "Los rastreadores localizan minerales en el subsuelo. Para encontrar un buen lugar para una estación minera, mueve el rastreador hasta que halles una casilla con un símbolo blanco de “materia prima”. Esto puede llevar varios turnos."
 }

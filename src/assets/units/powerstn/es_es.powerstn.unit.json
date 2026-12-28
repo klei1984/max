@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "POWERSTN",
+	"gender": "feminine",
 	"name": "Central eléctrica",
 	"forms": {
-		"pl": "Centrales eléctricas"
+		"pl": "centrales eléctricas",
+		"def": "la central eléctrica",
+		"ind": "una central eléctrica"
 	},
-	"description": "Una central eléctrica consume seis unidades de combustible en cada turno, y suministra la energía suficiente para el funcionamiento de seis fábricas o estaciones mineras.\n"
+	"description": "Una central eléctrica consume seis unidades de combustible por turno y suministra energía suficiente para seis fábricas o estaciones mineras."
 }

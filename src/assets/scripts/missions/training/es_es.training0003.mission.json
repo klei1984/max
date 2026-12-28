@@ -6,5 +6,5 @@
 	"tag": "es_es",
 	"id": "training0003",
 	"title": "Energía y construcción",
-	"description": "Objetivo: Construir un generador para la fábrica de vehículos ligeros y hacer tres exploradores. Construir una fábrica de vehículos pesados.\n\nConstruya un generador con el ingeniero y conéctalo. Usa la fábrica de vehículos ligeros para construir tres exploradores, y el constructor para hacer una fábrica de vehículos pesados.\n\n"
+	"description": "Objetivo: Construir un generador eléctrico para la fábrica de vehículos ligeros y después tres exploradores. Construir una fábrica de vehículos pesados.\n\nUsa el ingeniero para construir un generador eléctrico. Asegúrate de que esté conectado. Cuando esté terminado, usa la fábrica de vehículos ligeros para construir tres exploradores. Mientras tanto, usa el constructor para construir una fábrica de vehículos pesados.\n\n"
 }

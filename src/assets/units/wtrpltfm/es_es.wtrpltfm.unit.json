@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "WTRPLTFM",
+	"gender": "feminine",
 	"name": "Plataforma de agua",
 	"forms": {
-		"pl": "Plataformas de agua"
+		"pl": "plataformas de agua",
+		"def": "la plataforma de agua",
+		"ind": "una plataforma de agua"
 	},
-	"description": "Proporciona una superficie sobre el agua en la que construyen otras instalaciones. Los ingenieros pueden construyen estas plataformas tanto en las orillas como en mar abierto. Las plataformas de agua son particularmente importantes en los archipiélagos, o cuando existe un importante deposito mineral bajo el agua."
+	"description": "Proporciona una superficie sobre el agua en la que construir otros edificios. Los ingenieros pueden construir plataformas de agua tanto en la costa como en mar abierto. Son especialmente importantes en los mapas de islas o cuando hay un yacimiento valioso bajo el agua."
 }

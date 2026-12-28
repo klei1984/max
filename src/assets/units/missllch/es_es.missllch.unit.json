@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "MISSLLCH",
+	"gender": "masculine",
 	"name": "Portamisiles",
 	"forms": {
-		"pl": "Portamisiles"
+		"pl": "portamisiles",
+		"def": "el portamisiles",
+		"ind": "un portamisiles"
 	},
-	"description": "Lanzamisiles montado en un chasis ligeramente blindado. Esta plataforma móvil es un poco menos resistente que la versión estática y requiere más material para ser construida. Sin embargo, su capacidad para moverse la hace mucho más flexible."
+	"description": "Lanzamisiles montado en un chasis de blindaje ligero. Esta versión móvil es algo menos resistente que la fija y requiere más materia prima para su construcción. Sin embargo, su capacidad de moverse la hace mucho más flexible."
 }

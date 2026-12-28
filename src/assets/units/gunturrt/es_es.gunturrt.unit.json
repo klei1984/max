@@ -5,10 +5,13 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "GUNTURRT",
+	"gender": "feminine",
 	"name": "Torreta de cañones",
 	"forms": {
-		"pl": "Torretas de cañones"
+		"pl": "torretas de cañones",
+		"def": "la torreta de cañones",
+		"ind": "una torreta de cañones"
 	},
-	"description": "Las torretas de cañones son fijas y están fuertemente blindadas, además de poseer una buena potencia de fuego y alcance medio. Dado que precisan de poco tiempo de  construcción, son una buena opción cuando se tiene prisa por defender algo..",
-	"tutorial_description": "Las torretas de cañones disparan automáticamente contra las unidades enemigas. Desde luego, no pueden disparar a lo que no ven, así que es importante tener un explorador, escáner o radar cerca."
+	"description": "Torreta fija fuertemente blindada. Las torretas de cañones tienen buena potencia de fuego, fuerte blindaje y alcance moderado. Como se construyen en poco tiempo, son una buena opción cuando necesitas defenderte con urgencia.",
+	"tutorial_description": "Las torretas de cañones disparan automáticamente contra las unidades enemigas. Por supuesto, no pueden disparar a lo que no ven, así que es importante tener cerca un explorador, un escáner o un radar."
 }

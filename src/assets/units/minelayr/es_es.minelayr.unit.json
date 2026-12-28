@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "MINELAYR",
+	"gender": "masculine",
 	"name": "Colocador de minas",
 	"forms": {
-		"pl": "Colocadores de minas"
+		"pl": "colocadores de minas",
+		"def": "el colocador de minas",
+		"ind": "un colocador de minas"
 	},
-	"description": "Los colocadores de minas son vehículos de construcción especializados que colocan, detectan y quitan minas. Pueden convertir la materia prima transportada en minas. También pueden quitar esas minas más tarde para convertirlas de nuevo en material. No pueden limpiar los campos de minas enemigos, ya que éstos han de ser neutralizados con fuego de cañón y cohetes."
+	"description": "Los colocadores de minas son vehículos de construcción especializados que colocan, detectan y quitan minas. Convierten en minas la materia prima que llevan a bordo. Más tarde también pueden quitar esas minas y convertirlas de nuevo en materia prima. No pueden quitar los campos de minas enemigos: hay que hacerlos estallar con cañones y cohetes."
 }

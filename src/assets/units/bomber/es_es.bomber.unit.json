@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "BOMBER",
+	"gender": "masculine",
 	"name": "Avión de ataque a tierra",
 	"forms": {
-		"pl": "Aviones de ataque a tierra"
+		"pl": "aviones de ataque a tierra",
+		"def": "el avión de ataque a tierra",
+		"ind": "un avión de ataque a tierra"
 	},
-	"description": "Avión pesado que puede transportar una carga completa de misiles aire-tierra. Los aviones de ataque a tierra son caros, pero las ventajas que ofrecen hacen que merezca la pena su precio. Su gran velocidad les permite alcanzar cualquier lugar problemático rápidamente, y una vez que llegan, sólo los antiaéreos y los cazas les pueden hacer daño."
+	"description": "Avión más pesado que lleva una carga completa de misiles aire-tierra. Los aviones de ataque a tierra son caros, pero sus ventajas valen lo que cuestan. Su gran velocidad les permite llegar rápidamente a cualquier punto conflictivo y, una vez allí, solo los cazas y los antiaéreos pueden hacerles frente."
 }

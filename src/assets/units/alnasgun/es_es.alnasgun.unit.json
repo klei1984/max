@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "es_es",
 	"id": "ALNASGUN",
+	"gender": "masculine",
 	"name": "Cañón de asalto alienígena",
 	"forms": {
-		"pl": "Cañones de asalto alienígenas"
+		"pl": "cañones de asalto alienígenas",
+		"def": "el cañón de asalto alienígena",
+		"ind": "un cañón de asalto alienígena"
 	},
-	"description": "Poderosa arma de plasma montada en un chasis rápido, medianamente blindado. No es tan frágil como la versión humana, pero es recomendable evitar el fuego enemigo en la medida de lo posible. Todas las unidades alienígenas se reparan solas, y mejoran su capacidad con la experiencia."
+	"description": "Potente arma de plasma montada en un chasis rápido de blindaje medio. No es tan frágil como los cañones de asalto humanos, pero aun así debe evitar el fuego enemigo siempre que sea posible. Todas las unidades alienígenas se reparan solas y mejoran sus capacidades con la experiencia."
 }
