@@ -40,7 +40,7 @@
 				"minLength": 1
 			},
 			"minItems": 1,
-			"description": "One caption for each cue of the audio track that the language plays"
+			"description": "One caption for each cue of the movie"
 		}
 	},
 	"additionalProperties": false

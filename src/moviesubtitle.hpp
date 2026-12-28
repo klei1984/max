@@ -55,13 +55,14 @@ public:
     /**
      * \brief Loads the subtitles of a movie.
      *
-     * The captions are those of the active language, or of the first of its fallbacks that has them, at the cues of the
-     * audio track that belongs to that language.
+     * The captions are those of the active language, or of the first of its fallbacks that has them, at the times of
+     * the voice that speaks.
      *
      * \param resource_id The resource ID of the movie's cues.
+     * \param voice The language that is spoken in the movie.
      * \return True if loading succeeded, false otherwise.
      */
-    [[nodiscard]] bool LoadFromResource(ResourceID resource_id);
+    [[nodiscard]] bool LoadFromResource(ResourceID resource_id, const std::string& voice);
 
     /**
      * \brief Gets the subtitle text for a specific frame.

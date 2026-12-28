@@ -181,11 +181,18 @@ TEST_F(RpkTexts, RetiredKeysNeverReturn) {
                 "3c4d is retired");
 }
 
-TEST_F(RpkTexts, CaptionsMatchTheTrack) {
+TEST_F(RpkTexts, EveryVoiceHasTheSameCues) {
     ExpectError("subtitles/intro/intro.subtitle.json",
                 R"({"$schema": "../../schemas/subtitle.schema.json", "id": "intro",
                     "tracks": {"en": [{}, {}], "hu": [{}, {}, {}]}})",
-                "hu_hu: the track has 3 cues, not 2");
+                "the voice hu has 3 cues, not 2");
+}
+
+TEST_F(RpkTexts, EveryCueHasACaption) {
+    ExpectError("subtitles/intro/intro.subtitle.json",
+                R"({"$schema": "../../schemas/subtitle.schema.json", "id": "intro",
+                    "tracks": {"en": [{}, {}, {}]}})",
+                "en_us has 2 captions, not 3");
 }
 
 TEST_F(RpkTexts, StoryTextsNeedABlock) {

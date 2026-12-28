@@ -411,15 +411,25 @@ static bool CheckCatalog(const Json& catalog, std::string& error) {
     return true;
 }
 
-/* A language has a caption for each cue of the audio track that it plays, or of the English one. */
-static bool CheckCaptions(const Json& data, const std::string& tag, const Json& text, std::string& error) {
-    const Json& tracks = data.at("tracks");
-    const std::string language = GetLanguagePart(tag);
-    const size_t cues = tracks.at(tracks.contains(language) ? language : "en").size();
+/* Every voice speaks the same cues at times of its own, and every language has a caption for each cue. */
+static bool CheckCaptions(const TextObject& object, std::string& error) {
+    const Json& tracks = object.data->at("tracks");
+    const size_t cues = tracks.at("en").size();
 
-    if (text.at("captions").size() != cues) {
-        error = "the track has " + std::to_string(cues) + " cues, not " + std::to_string(text.at("captions").size());
-        return false;
+    for (const auto& track : tracks.items()) {
+        if (track.value().size() != cues) {
+            error = "the voice " + track.key() + " has " + std::to_string(track.value().size()) + " cues, not " +
+                    std::to_string(cues);
+            return false;
+        }
+    }
+
+    for (const auto& [tag, text] : object.texts) {
+        if (text->at("captions").size() != cues) {
+            error =
+                tag + " has " + std::to_string(text->at("captions").size()) + " captions, not " + std::to_string(cues);
+            return false;
+        }
     }
 
     return true;
@@ -448,11 +458,10 @@ static bool CheckObject(const std::string& type, const std::string& id, const Te
                 return false;
             }
         }
+    }
 
-        if (type == "subtitle" && !CheckCaptions(*object.data, tag, *text, error)) {
-            error = tag + ": " + error;
-            return false;
-        }
+    if (type == "subtitle") {
+        return CheckCaptions(object, error);
     }
 
     return type != "language" || CheckCatalog(*object.data, error);

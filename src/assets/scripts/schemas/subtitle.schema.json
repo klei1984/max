@@ -29,7 +29,7 @@
 		},
 		"tracks": {
 			"type": "object",
-			"description": "The cues of each audio track in frames, by the language of the track. A track without cues of its own uses those of en.",
+			"description": "The times of the cues in frames for each voice, by the language of the voice. Every voice has the same cues. A voice that is not listed uses the times of en.",
 			"propertyNames": {
 				"pattern": "^[a-z]{2,3}$"
 			},

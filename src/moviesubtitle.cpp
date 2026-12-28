@@ -54,7 +54,7 @@ MovieSubtitle::MovieSubtitle() {}
 
 MovieSubtitle::~MovieSubtitle() { ClearCache(); }
 
-bool MovieSubtitle::LoadFromResource(ResourceID resource_id) {
+bool MovieSubtitle::LoadFromResource(ResourceID resource_id, const std::string& voice) {
     m_captions.clear();
 
     try {
@@ -67,12 +67,11 @@ bool MovieSubtitle::LoadFromResource(ResourceID resource_id) {
             throw std::runtime_error("no language has captions");
         }
 
-        const std::string track = Language_GetSubtag(language->GetTag());
         size_t index{0};
 
         m_language = language->GetTag();
 
-        for (const json& cue : tracks.at(tracks.contains(track) ? track : "en")) {
+        for (const json& cue : tracks.at(tracks.contains(voice) ? voice : "en")) {
             const std::string* const text = language->FindText(place + std::to_string(index));
             CaptionEntry caption;
 

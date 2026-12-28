@@ -23,6 +23,7 @@
 
 #include <SDL3/SDL.h>
 
+#include <filesystem>
 #include <memory>
 
 #include "cursor.hpp"
@@ -38,6 +39,12 @@
 
 // track list is determined by multiplexer of MVE container
 enum MovieAudioTrack : int32_t { Track_English, Track_French, Track_German, Track_Italian, Track_Spanish };
+
+/* The size of the English intro, which is the same movie in every release of the game. */
+static constexpr std::uintmax_t MOVIE_ENGLISH_INTRO_SIZE{71325284};
+
+/* The languages of the audio tracks. */
+static const char* const movie_voices[] = {"en", "fr", "de", "it", "es"};
 
 static void* mve_cb_alloc(size_t size);
 static void mve_cb_free(void* p);
@@ -178,22 +185,15 @@ int32_t movie_run(ResourceID resource_id, int32_t track, ResourceID subtitle_id)
 
     WindowManager_ClearWindow();
 
-    auto fp{ResourceManager_OpenFileResource(resource_id, ResourceType_GameData)};
+    std::filesystem::path path;
+    auto fp{ResourceManager_OpenFileResource(resource_id, ResourceType_GameData, "rb", &path)};
 
     if (fp) {
+        const char* voice = movie_voices[track];
+
         palette = Color_GetSystemPalette();
         Cursor_SetCursor(CURSOR_HIDDEN);
         mouse_show();
-
-        if (subtitle_id != INVALID_ID) {
-            movie_subtitle = std::make_unique<MovieSubtitle>();
-
-            if (!movie_subtitle->LoadFromResource(subtitle_id)) {
-                movie_subtitle.reset();
-
-                SDL_Log("movie_run: Failed to load subtitle resource %d.", subtitle_id);
-            }
-        }
 
         movie_frame_index = 0;
 
@@ -222,7 +222,23 @@ int32_t movie_run(ResourceID resource_id, int32_t track, ResourceID subtitle_id)
         MVE_sfSVGA(Svga_GetScreenWidth(), Svga_GetScreenHeight(), Svga_GetScreenWidth(), 0, nullptr, 0, 0, nullptr, 0);
 
         if (!MVE_rmHasTrack(fp, track)) {
+            std::error_code error;
+
             track = Track_English;
+
+            if (std::filesystem::file_size(path, error) == MOVIE_ENGLISH_INTRO_SIZE) {
+                voice = movie_voices[Track_English];
+            }
+        }
+
+        if (subtitle_id != INVALID_ID) {
+            movie_subtitle = std::make_unique<MovieSubtitle>();
+
+            if (!movie_subtitle->LoadFromResource(subtitle_id, voice)) {
+                movie_subtitle.reset();
+
+                SDL_Log("movie_run: Failed to load subtitle resource %d.", subtitle_id);
+            }
         }
 
         if (!MVE_rmPrepMovie(fp, -1, -1, track)) {
