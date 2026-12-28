@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Panzer",
 	"forms": {
-		"nom_pl": "Panzer"
+		"nom_pl": "Panzer",
+		"def": "der Panzer",
+		"def_acc": "den Panzer"
 	},
-	"description": "Schwer gepanzerte Kampffahrzeuge.  Am besten an der Frontlinie eingesetzt, wo sie feindliche Einheiten daran hindern können, leicht gepanzerte Hilfseinheiten wie z.B. Sturmgeschütze und Raketenwerfer zu erreichen.",
-	"tutorial_description": "Panzer sind groß und hart im Nehmen, aber nicht so schnell wie die Späher.  Wie die meisten Einheiten, können Panzer sich entweder bewegen oder feuern, aber nicht immer beides.  Wenn Sie einen Panzer nicht bewegen, kann er zweimal pro Runde feuern. Wenn Sie ihn über eine kurze Strecke bewegen, kann er einmal feuern.  Wenn Sie ihn über eine lange Strecke bewegen, kann er überhaupt nicht feuern."
+	"description": "Schwer gepanzertes Kampffahrzeug. Am besten in vorderster Linie einzusetzen, um feindliche Einheiten von leicht gepanzerten Unterstützungseinheiten wie Sturmgeschützen und Raketenwerfern fernzuhalten.",
+	"tutorial_description": "Panzer sind groß und robust, aber nicht so schnell wie Späher. Wie die meisten Einheiten können Panzer entweder fahren oder feuern, aber nicht immer beides. Wenn Sie einen Panzer nicht bewegen, kann er in jeder Runde zweimal feuern. Bewegen Sie ihn ein kurzes Stück, kann er einmal feuern. Bewegen Sie ihn weit, kann er überhaupt nicht feuern."
 }

@@ -6,8 +6,10 @@
 	"tag": "de_de",
 	"id": "RECCENTR",
 	"gender": "neuter",
-	"name": "Erholungs-Zentrum",
+	"name": "Erholungszentrum",
 	"forms": {
-		"nom_pl": "Erholungs-Zentren"
+		"nom_pl": "Erholungszentren",
+		"def": "das Erholungszentrum",
+		"def_acc": "das Erholungszentrum"
 	}
 }

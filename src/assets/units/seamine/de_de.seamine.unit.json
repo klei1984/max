@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Seemine",
 	"forms": {
-		"nom_pl": "Seeminen"
+		"nom_pl": "Seeminen",
+		"def": "die Seemine",
+		"def_acc": "die Seemine"
 	},
-	"description": "Kleines, schwer zu entdeckendes, explosives Geschütz.  Nur Gutachter, Minenleger und Infiltratoren können Minen ausspähen.  Sobald sie entdeckt werden, wird fast jede Beschädigung sie zerstören."
+	"description": "Kleiner, schwer zu entdeckender Sprengkörper. Nur Vermesser, Minenleger und Infiltratoren können Minen entdecken. Ist eine Mine einmal entdeckt, zerstört sie fast jeder Schaden."
 }

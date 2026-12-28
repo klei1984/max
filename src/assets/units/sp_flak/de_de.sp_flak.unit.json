@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Mobile Luftabwehr",
 	"forms": {
-		"nom_pl": "Mobile Luftabwehr"
+		"nom_pl": "Mobile Luftabwehrgeschütze",
+		"def": "die Mobile Luftabwehr",
+		"def_acc": "die Mobile Luftabwehr"
 	},
-	"description": "Leichtes, schnelles Fahrzeug mit einer schnellen Feuer-Kanone zum Abschießen von feindlichen Flugzeugen.  Mobile Luftabwehr sind normalerweise Verteidigungs-Einheiten, da sie nicht so schnell wie Flugzeuge sind und sich nicht bewegen können, solange sie feuern.  Benutzen Sie sie, um ein Gebiet zu beschützen, nachdem Ihre Jäger die feindlichen Bomber verjagt haben."
+	"description": "Leichtes, schnelles Fahrzeug mit einer Schnellfeuerkanone zum Abschießen feindlicher Flugzeuge. Mobile Luftabwehr dient vor allem der Verteidigung, da sie nicht so schnell wie Flugzeuge ist und sich beim Feuern nicht bewegen kann. Schützen Sie mit ihr ein Gebiet, aus dem Ihre Jäger die feindlichen Bomber vertrieben haben."
 }

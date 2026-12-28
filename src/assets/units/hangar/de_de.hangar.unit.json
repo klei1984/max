@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Hangar",
 	"forms": {
-		"nom_pl": "Hangars"
+		"nom_pl": "Hangars",
+		"def": "der Hangar",
+		"def_acc": "den Hangar"
 	},
-	"description": "Ein Hangar kann Schäden reparieren, Munition liefern, und Flugzeuge mit der neuesten Technologie aufrüsten. All diese Operationen erfordern Rohstoffe, daher sollte ein Depot an die Lagerreserven angeschlossen sein."
+	"description": "Ein Hangar kann Schäden reparieren, Munition herstellen und Flugzeuge mit der neuesten Technologie ausrüsten. All das erfordert Rohstoff, daher sollten Hangars mit gelagertem Rohstoff verbunden sein."
 }

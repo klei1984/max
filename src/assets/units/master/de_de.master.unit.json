@@ -5,10 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "MASTER",
-	"gender": "neuter",
-	"name": "Meister-Konstrukteur",
+	"gender": "masculine",
+	"name": "Meisterkonstrukteur",
 	"forms": {
-		"nom_pl": "Meister-Konstrukteure"
+		"nom_pl": "Meisterkonstrukteure",
+		"def": "der Meisterkonstrukteur",
+		"def_acc": "den Meisterkonstrukteur"
 	},
-	"description": "Spezialisiertes Fahrzeug, das sich in ein neues Bergwerk umwandelt."
+	"description": "Spezialfahrzeug, das sich in ein neues Bergwerk verwandelt."
 }

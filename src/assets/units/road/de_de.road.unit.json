@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Straße",
 	"forms": {
-		"nom_pl": "Straßen"
+		"nom_pl": "Straßen",
+		"def": "die Straße",
+		"def_acc": "die Straße"
 	},
-	"description": "Einheiten bewegen sich mit zweifacher Geschwindigkeit über Straßenflächen."
+	"description": "Auf Feldern mit einer Straße bewegen sich Einheiten doppelt so schnell."
 }

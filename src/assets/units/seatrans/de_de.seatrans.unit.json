@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "SEATRANS",
 	"gender": "masculine",
-	"name": "See-Transporter",
+	"name": "Seetransporter",
 	"forms": {
-		"nom_pl": "See-Transporter"
+		"nom_pl": "Seetransporter",
+		"def": "der Seetransporter",
+		"def_acc": "den Seetransporter"
 	},
-	"description": "Schwer gepanzertes Schiff mit Platz, um bis zu sechsLandeinheiten zu transportieren See-Transporter sind viel langsamer als Transportflugzeuge, aber sie überleben auch eher einen feindlichen Angriff."
+	"description": "Schwer gepanzertes Schiff mit Platz für bis zu sechs Landeinheiten. Seetransporter sind viel langsamer als Transportflugzeuge, haben aber auch weit bessere Aussichten, einen feindlichen Angriff zu überstehen."
 }

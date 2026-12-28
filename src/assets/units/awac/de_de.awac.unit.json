@@ -5,10 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "AWAC",
-	"gender": "feminine",
+	"gender": "neuter",
 	"name": "AWAC",
 	"forms": {
-		"nom_pl": "AWACs"
+		"nom_pl": "AWACs",
+		"def": "das AWAC",
+		"def_acc": "das AWAC"
 	},
-	"description": "Luftwarnung   und Kontrollflugzeug.  Im Grunde ein fliegender Radar-Reflektor , ein AWAC ist notwendig, um feindliche Luftabwehr auszumachen , bevor Ihre Flugzeuge in Feuerreichweite fliegen."
+	"description": "Frühwarn- und Leitflugzeug. Ein AWAC ist im Grunde eine fliegende Radarantenne und unentbehrlich, um feindliche Luftabwehr zu entdecken, bevor Ihre Flugzeuge in deren Schussweite geraten."
 }

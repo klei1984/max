@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Landefläche",
 	"forms": {
-		"nom_pl": "Landeflächen"
+		"nom_pl": "Landeflächen",
+		"def": "die Landefläche",
+		"def_acc": "die Landefläche"
 	},
-	"description": "Landemöglichkeit für Flugzeuge.  Kann Flugzeuge weder reparieren, noch aufladen oder auftanken.  Um ein Flugzeug auf einer Landefläche wieder aufzuladen, benutzen Sie nahegelegenen LKW oder Lagereinheit."
+	"description": "Landeplatz für Flugzeuge. Flugzeuge werden hier weder repariert noch mit Munition versorgt oder aufgetankt. Um ein Flugzeug auf einer Landefläche mit Munition zu versorgen, benutzen Sie einen Lkw oder eine Lagereinheit in der Nähe."
 }

@@ -8,8 +8,10 @@
 	"gender": "feminine",
 	"name": "Koppelung",
 	"forms": {
-		"nom_pl": "Koppelungen"
+		"nom_pl": "Koppelungen",
+		"def": "die Koppelung",
+		"def_acc": "die Koppelung"
 	},
-	"description": "Gebäude müssen verbunden sein, um Energie, Treibstoff und Gold zu teilen.  Sie können Gebäude verbinden, indem Sie sie nebeneinander plazieren oder, indem Sie Koppelungen von einem Gebäude zum anderen bauen.",
-	"tutorial_description": "Gebäude müssen verbunden sein, um Energie, Treibstoff und Gold zu teilen.  Sie können Gebäude verbinden, indem Sie sie nebeneinander plazieren oder, indem Sie Koppelungen von einem Gebäude zum anderen bauen."
+	"description": "Gebäude müssen miteinander verbunden sein, um Energie, Treibstoff, Rohstoff und Gold zu teilen. Sie können Gebäude verbinden, indem Sie sie nebeneinander bauen oder indem Sie Koppelungen von einem Gebäude zum anderen bauen.",
+	"tutorial_description": "Gebäude müssen miteinander verbunden sein, um Energie, Treibstoff, Rohstoff und Gold zu teilen. Sie können Gebäude verbinden, indem Sie sie nebeneinander bauen oder indem Sie Koppelungen von einem Gebäude zum anderen bauen."
 }

@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Gefechtsturm",
 	"forms": {
-		"nom_pl": "Gefechtstürme"
+		"nom_pl": "Gefechtstürme",
+		"def": "der Gefechtsturm",
+		"def_acc": "den Gefechtsturm"
 	},
-	"description": "Schwer gepanzerter stationärer Gefechtsturm.  Gefechtstürme haben gute Feuerkraft, schwere Panzerung  und eine mittlere Reichweite.  Da sie in kurzer Zeit gebaut werden können, sind sie eine gute Wahl, wenn Sie möglichst schnell Verteidigung benötigen.",
-	"tutorial_description": "Gefechtstürme feuern automatisch auf feindliche Einheiten.  Natürlich können sie nur auf etwas feuern, das sie auch sehen, daher ist es wichtig, einen Späher, einen Scanner oder ein Radar in der Nähe zu haben."
+	"description": "Schwer gepanzerter, stationärer Geschützturm. Gefechtstürme haben gute Feuerkraft, eine schwere Panzerung und mittlere Reichweite. Weil sie schnell gebaut sind, sind sie eine gute Wahl, wenn Sie rasch eine Verteidigung brauchen.",
+	"tutorial_description": "Gefechtstürme feuern automatisch auf feindliche Einheiten. Natürlich können sie nicht auf etwas schießen, das sie nicht sehen, daher ist es wichtig, einen Späher, einen Scanner oder ein Radar in der Nähe zu haben."
 }

@@ -6,10 +6,12 @@
 	"tag": "de_de",
 	"id": "SURVEYOR",
 	"gender": "masculine",
-	"name": "Gutachter",
+	"name": "Vermesser",
 	"forms": {
-		"nom_pl": "Gutachter"
+		"nom_pl": "Vermesser",
+		"def": "der Vermesser",
+		"def_acc": "den Vermesser"
 	},
-	"description": "Leichtes, amphibisches Fahrzeug mit sehr feinen Sensoren zum Auffinden von Untergrund Mineralien und feindlichen Minen.  Im Gegensatz zu den meisten amphibischen Einheiten sind Gutachter auf Wasser fast genauso schnell wie auf Land.",
-	"tutorial_description": "Gutachter spüren Mineralien unter der Erde auf. Um einen geeigneten Standort für ein Bergwerk zu finden, bewegen Sie ihren Gutachter umher, bis Sie eine Fläche mit einem weißen 'Rohstoff'-Symbol finden.  Dies kann durchaus mehrere Runden dauern."
+	"description": "Leichtes Amphibienfahrzeug mit hochentwickelten Sensoren zum Aufspüren von Bodenschätzen und feindlichen Minen. Anders als die meisten Amphibieneinheiten sind Vermesser auf dem Wasser genauso schnell wie an Land.",
+	"tutorial_description": "Vermesser spüren Bodenschätze auf. Um einen guten Standort für ein Bergwerk zu finden, bewegen Sie den Vermesser umher, bis Sie ein Feld mit einem weißen „Rohstoff“-Symbol finden. Das kann mehrere Runden dauern."
 }

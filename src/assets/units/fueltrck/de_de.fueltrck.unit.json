@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Treibstoff-Lkw",
 	"forms": {
-		"nom_pl": "Treibstoff-Lkws"
+		"nom_pl": "Treibstoff-Lkws",
+		"def": "der Treibstoff-Lkw",
+		"def_acc": "den Treibstoff-Lkw"
 	},
-	"description": "Lkw, um Treibstoff zu transportieren."
+	"description": "Lkw für den Transport von Treibstoff."
 }

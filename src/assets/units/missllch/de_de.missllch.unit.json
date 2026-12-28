@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "MISSLLCH",
 	"gender": "masculine",
-	"name": "Mobiler Missilenwerfer",
+	"name": "Mobiler Lenkraketenwerfer",
 	"forms": {
-		"nom_pl": "Mobile Missilenwerfer"
+		"nom_pl": "Mobile Lenkraketenwerfer",
+		"def": "der Mobile Lenkraketenwerfer",
+		"def_acc": "den Mobilen Lenkraketenwerfer"
 	},
-	"description": "Missilenwerfer auf einem leicht gepanzerten Fahrgestell.  Dieser mobile Werfer ist ein bißchen weniger robust als die stationäre Version und erfordert mehr Material beim Bau.  Allerdings macht ihn seine Bewegungsfähigkeit wesentlich flexibler."
+	"description": "Lenkraketenwerfer auf einem leicht gepanzerten Fahrgestell. Dieser mobile Werfer ist etwas weniger robust als die stationäre Version, und sein Bau erfordert mehr Rohstoff. Durch seine Beweglichkeit ist er jedoch viel flexibler."
 }

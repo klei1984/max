@@ -5,10 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "MSSLBOAT",
-	"gender": "neuter",
-	"name": "Missilenschiff",
+	"gender": "masculine",
+	"name": "Raketenkreuzer",
 	"forms": {
-		"nom_pl": "Missilenschiffe"
+		"nom_pl": "Raketenkreuzer",
+		"def": "der Raketenkreuzer",
+		"def_acc": "den Raketenkreuzer"
 	},
-	"description": "Auf einem Schiff montierter Missilenwerfer.  Exzellente Reichweite, große Angriffsstärke und mittlere Panzerung machen dies zu einer kraftvollen Einheit."
+	"description": "Schiff mit Lenkraketenwerfer. Hervorragende Reichweite, hohe Angriffsstärke und mittlere Panzerung machen es zu einer mächtigen Einheit."
 }

@@ -6,10 +6,12 @@
 	"tag": "de_de",
 	"id": "FDUMP",
 	"gender": "masculine",
-	"name": "Treibstoff-Tank",
+	"name": "Treibstofftank",
 	"forms": {
-		"nom_pl": "Treibstoff-Tanks"
+		"nom_pl": "Treibstofftanks",
+		"def": "der Treibstofftank",
+		"def_acc": "den Treibstofftank"
 	},
-	"description": "Lagert Treibstoff-Reserven.  Bergwerke produzieren in jeder Runde Treibstoff.  Um überschüssigen Treibstoff zu lagern, muß das Bergwerk an einen Treibstoff-Tank angeschlossen sein.",
-	"tutorial_description": "Lagert Treibstoff-Reserven.  Bergwerke produzieren in jeder Runde Treibstoff.  Um überschüssigen Treibstoff zu lagern, muß das Bergwerk an einen Treibstoff-Tank angeschlossen sein."
+	"description": "Lagert Treibstoffreserven. Bergwerke fördern in jeder Runde Treibstoff. Um überschüssigen Treibstoff zu lagern, muss ein Bergwerk an einen Treibstofftank angeschlossen sein.",
+	"tutorial_description": "Lagert Treibstoffreserven. Bergwerke fördern in jeder Runde Treibstoff. Um überschüssigen Treibstoff zu lagern, muss ein Bergwerk an einen Treibstofftank angeschlossen sein."
 }

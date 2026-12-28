@@ -8,8 +8,10 @@
 	"gender": "neuter",
 	"name": "Bergwerk",
 	"forms": {
-		"nom_pl": "Bergwerke"
+		"nom_pl": "Bergwerke",
+		"def": "das Bergwerk",
+		"def_acc": "das Bergwerk"
 	},
-	"description": "Fördert in jeder Runde Rohstoffe, Treibstoff und Gold aus der Erde. Gebäude müssen an ein Bergwerk angeschlossen sein, um die Dinge zu nutzen, die ein Bergwerk produziert.  Wenn keine Lagergebäude, Treibstofftanks oder Goldtresore vorhanden sind, um überschüssiges Material, Gold oder überschüssigen Treibstoff zu lagern, gehen diese Überschüsse verloren.",
-	"tutorial_description": "Ein Bergwerk produziert Rohstoffe, Treibstoff und Gold in jeder Runde.  Gebäude müssen an das Bergwerk angeschlossen sein, um die Dinge zu nutzen, die es produziert."
+	"description": "Fördert in jeder Runde Rohstoff, Treibstoff und Gold aus dem Boden. Gebäude müssen an ein Bergwerk angeschlossen sein, um die Ressourcen zu nutzen, die es fördert. Sind keine Lagereinheiten, Treibstofftanks oder Goldtresore vorhanden, um überschüssigen Rohstoff, Treibstoff oder Gold zu lagern, gehen die Überschüsse verloren.",
+	"tutorial_description": "Ein Bergwerk fördert in jeder Runde Rohstoff, Treibstoff und Gold. Gebäude müssen an das Bergwerk angeschlossen sein, um die Ressourcen zu nutzen, die es fördert."
 }

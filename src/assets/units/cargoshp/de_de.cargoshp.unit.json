@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Frachtschiff",
 	"forms": {
-		"nom_pl": "Frachtschiff"
+		"nom_pl": "Frachtschiffe",
+		"def": "das Frachtschiff",
+		"def_acc": "das Frachtschiff"
 	},
-	"description": "Schiffe für den Transport von Rohstoffen.   Nützlich, um Pionier-Fahrzeuge und See-Kampfeinheiten wieder mit Munition aufzuladen."
+	"description": "Schiff für den Transport von Rohstoff. Nützlich, um Pionierfahrzeuge zu versorgen und Kampfeinheiten auf See mit neuer Munition auszustatten."
 }

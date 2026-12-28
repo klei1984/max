@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "SEAMNLYR",
 	"gender": "masculine",
-	"name": "Seeminen-Leger",
+	"name": "Seeminenleger",
 	"forms": {
-		"nom_pl": "Seeminen-Leger"
+		"nom_pl": "Seeminenleger",
+		"def": "der Seeminenleger",
+		"def_acc": "den Seeminenleger"
 	},
-	"description": "See-Version des Minenlegers.  Wie sein Gegenpart auf dem Land, kann der Seeminen-Leger Minen herstellen,  sie ausspähen, und sie in Rohstoffe zurückverwandeln."
+	"description": "Seegestützte Version des Minenlegers. Wie sein Gegenstück an Land kann der Seeminenleger Minen herstellen, entdecken und in Rohstoff zurückverwandeln."
 }

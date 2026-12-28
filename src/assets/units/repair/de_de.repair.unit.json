@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "REPAIR",
 	"gender": "feminine",
-	"name": "Reparier-Einheit",
+	"name": "Reparatureinheit",
 	"forms": {
-		"nom_pl": "Reparier-Einheiten"
+		"nom_pl": "Reparatureinheiten",
+		"def": "die Reparatureinheit",
+		"def_acc": "die Reparatureinheit"
 	},
-	"description": "Leichtes Fahrzeug, das schnell Bodeneinheiten und Gebäude reparieren kann.  Reparaturen erfordern Materialien.  Je größer der Schaden, desto mehr Materialien benötigt die Instandsetzung.  Depots, Docks, Hangars und Kasernen können auch Einheiten reparieren."
+	"description": "Leichtes Fahrzeug, das Bodeneinheiten und Gebäude schnell reparieren kann. Reparaturen erfordern Rohstoff: Je größer der Schaden, desto mehr Rohstoff wird benötigt. Auch Depots, Docks, Hangars und Kasernen können Einheiten reparieren."
 }

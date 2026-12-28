@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Infanterie",
 	"forms": {
-		"nom_pl": "Infanterie"
+		"nom_pl": "Infanterieeinheiten",
+		"def": "die Infanterie",
+		"def_acc": "die Infanterie"
 	},
-	"description": "Soldaten, die mit leichten Panzer-Abwehr-Waffen ausgestattet sind.  Infanterie kann feindliche Infiltratoren ausfindig machen."
+	"description": "Menschliche Soldaten mit leichten Panzerabwehrwaffen, die von der Schulter abgefeuert werden. Infanterie kann feindliche Infiltratoren entdecken."
 }

@@ -8,8 +8,10 @@
 	"gender": "feminine",
 	"name": "Lagereinheit",
 	"forms": {
-		"nom_pl": "Lagereinheiten"
+		"nom_pl": "Lagereinheiten",
+		"def": "die Lagereinheit",
+		"def_acc": "die Lagereinheit"
 	},
-	"description": "Lagert Rohstoffe. Bergwerke produzieren Rohstoffe in jeder Runde.   Um überschüssige Rohstoffe zu lagern, muß ein  Bergwerk an eine Lagereinheit angeschlossen sein.",
-	"tutorial_description": "Lagereinheiten lagern Rohstoffe, die von allen angeschlossenen Bergwerken produziert werden.  Um ein benachbartes Pionier-Fahrzeug oder Konstrukteur zu beladen, klicken sie den Trsfr.-Button, und danach klicken Sie auf Pionier-Fahrzeug oder Konstrukteur."
+	"description": "Lagert Rohstoff. Bergwerke fördern in jeder Runde Rohstoff. Um überschüssigen Rohstoff zu lagern, muss ein Bergwerk an eine Lagereinheit angeschlossen sein.",
+	"tutorial_description": "Lagereinheiten lagern den Rohstoff, den die angeschlossenen Bergwerke fördern. Um ein benachbartes Pionierfahrzeug oder einen benachbarten Konstrukteur zu beladen, klicken Sie auf den Button „Transfer“ und dann auf das Pionierfahrzeug oder den Konstrukteur."
 }

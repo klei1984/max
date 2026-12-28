@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Goldtresor",
 	"forms": {
-		"nom_pl": "Goldtresore"
+		"nom_pl": "Goldtresore",
+		"def": "der Goldtresor",
+		"def_acc": "den Goldtresor"
 	},
-	"description": "Beinhaltet unraffiniertes Golderz Bergwerke produzieren in jeder Runde Gold, wenn sich Goldadern unter ihnen befinden.  Um das Erz zu lagern, muß ein Bergwerk mit einem Goldtresor verbunden sein.",
-	"tutorial_description": "Beinhaltet unraffiniertes Golderz Bergwerke produzieren in jeder Runde Gold, wenn sich Goldadern unter ihnen befinden.  Um das Erz zu lagern, muß ein Bergwerk mit einem Goldtresor verbunden sein."
+	"description": "Lagert unraffiniertes Golderz. Bergwerke fördern in jeder Runde Gold, wenn sich Golderz unter ihnen befindet. Um das Erz zu lagern, muss ein Bergwerk an einen Goldtresor angeschlossen sein.",
+	"tutorial_description": "Lagert unraffiniertes Golderz. Bergwerke fördern in jeder Runde Gold, wenn sich Golderz unter ihnen befindet. Um das Erz zu lagern, muss ein Bergwerk an einen Goldtresor angeschlossen sein."
 }

@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Betonklotz",
 	"forms": {
-		"nom_pl": "Betonklotz"
+		"nom_pl": "Betonklötze",
+		"def": "der Betonklotz",
+		"def_acc": "den Betonklotz"
 	},
-	"description": "Gehärteter, gepanzerter Block zur Blockade feindlicher Bewegungen."
+	"description": "Gehärteter, gepanzerter Klotz, der feindlichen Einheiten den Weg versperrt."
 }

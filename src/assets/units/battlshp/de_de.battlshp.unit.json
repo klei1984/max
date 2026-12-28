@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Kanonenboot",
 	"forms": {
-		"nom_pl": "Kanonenboote"
+		"nom_pl": "Kanonenboote",
+		"def": "das Kanonenboot",
+		"def_acc": "das Kanonenboot"
 	},
-	"description": "Schwer gepanzertes Schiff mit einer Hoch-Kaliber-Kanone mit mittlerer Reichweite. \nExzellent beim Zerstören von anderen Schiffen und beim Bombardieren von Küstenzielen."
+	"description": "Schwer gepanzertes Schiff mit einer großkalibrigen Kanone mittlerer Reichweite. Hervorragend geeignet, um andere Schiffe zu zerstören und Ziele an der Küste zu beschießen."
 }

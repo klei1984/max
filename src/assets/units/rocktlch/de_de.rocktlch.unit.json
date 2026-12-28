@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Raketenwerfer",
 	"forms": {
-		"nom_pl": "Raketenwerfer"
+		"nom_pl": "Raketenwerfer",
+		"def": "der Raketenwerfer",
+		"def_acc": "den Raketenwerfer"
 	},
-	"description": "Leicht gepanzertes Fahrzeug, das Mittelstrecken-Raketen abfeuert, die alle Einheiten in Mitleidenschaft ziehen, die sich innerhalb von 2 Flächen um das Ziel herum befinden.    Gegen Gruppen feindlicher Einheiten am effektivsten."
+	"description": "Leicht gepanzertes Fahrzeug, das Raketen mittlerer Reichweite abfeuert. Sie treffen alle Einheiten im Umkreis von 2 Feldern um das Ziel. Am wirkungsvollsten gegen Gruppen feindlicher Einheiten."
 }

@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Brücke",
 	"forms": {
-		"nom_pl": "Brücken"
+		"nom_pl": "Brücken",
+		"def": "die Brücke",
+		"def_acc": "die Brücke"
 	},
-	"description": "Pontonbrücke zum Überqueren von Wasser.  Brücken, im Gegensatz zu Wasserplattformen, blockieren nicht die Bewegung der Schiffe."
+	"description": "Pontonbrücke zum Überqueren von Wasser. Anders als Wasserplattformen versperren Brücken den Schiffen nicht den Weg."
 }

@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "WTRPLTFM",
 	"gender": "feminine",
-	"name": "Wasser-Plattform",
+	"name": "Wasserplattform",
 	"forms": {
-		"nom_pl": "Wasser-Plattformen"
+		"nom_pl": "Wasserplattformen",
+		"def": "die Wasserplattform",
+		"def_acc": "die Wasserplattform"
 	},
-	"description": "Liefert eine Fläche auf dem Wasser, auf der andere Gebäude errichtet werden können.   Pionier-Fahrzeuge können Wasserplattformen sowohl über Ufer als auch über offenes Gewässer bauen. Wasserplattformen sind besonders wichtig auf Insel-Karten oder, wenn wertvolles Material unter dem Wasser ist."
+	"description": "Schafft eine Fläche auf dem Wasser, auf der andere Gebäude errichtet werden können. Pionierfahrzeuge können Wasserplattformen im Uferbereich wie auch auf offenem Wasser bauen. Besonders wichtig sind Wasserplattformen auf Inselkarten oder wenn ein wertvolles Vorkommen unter Wasser liegt."
 }

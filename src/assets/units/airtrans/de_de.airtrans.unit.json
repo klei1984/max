@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Transportflugzeug",
 	"forms": {
-		"nom_pl": "Transportflugzeuge"
+		"nom_pl": "Transportflugzeuge",
+		"def": "das Transportflugzeug",
+		"def_acc": "das Transportflugzeug"
 	},
-	"description": "Schweres Flugzeug, fähig, bis zu drei Bodeneinheiten zu transportieren."
+	"description": "Schweres Flugzeug, das bis zu drei Bodeneinheiten transportieren kann."
 }

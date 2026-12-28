@@ -6,10 +6,12 @@
 	"tag": "de_de",
 	"id": "LIGHTPLT",
 	"gender": "feminine",
-	"name": "Leicht-Fahrzeug-Fabrik",
+	"name": "Leichtfahrzeugfabrik",
 	"forms": {
-		"nom_pl": "Leicht-Fahrzeug-Fabriken"
+		"nom_pl": "Leichtfahrzeugfabriken",
+		"def": "die Leichtfahrzeugfabrik",
+		"def_acc": "die Leichtfahrzeugfabrik"
 	},
-	"description": "Baut Leicht-Fahrzeuge: Pionier-Fahrzeuge, LKWs, mobile Reparier-Einheiten, Späher, und mobile Anti-Luftwaffeneinheiten. Ein Leicht-Fahrzeug verbraucht drei Rohmaterialien pro Runde und benötigt Energie von einem Energie-Generator oder einer Energie-Station.",
-	"tutorial_description": "Klicken Sie auf die Leicht-Fahrzeug-Fabrik, um den Bau-Button aufzurufen.  Fabriken müssen an Energie und eine Rohstoffquelle angeschlossen sein (normalerweise ein Bergwerk), um operieren zu können."
+	"description": "Baut leichte Fahrzeuge: Pionierfahrzeuge, Lkws, Reparatureinheiten, Späher und Mobile Luftabwehr. Eine Leichtfahrzeugfabrik braucht zum Arbeiten drei Einheiten Rohstoff pro Runde sowie Energie von einem Energiegenerator oder einer Energiestation.",
+	"tutorial_description": "Klicken Sie auf die Leichtfahrzeugfabrik, um den Button „Bauen“ anzuzeigen. Um zu arbeiten, müssen Fabriken mit Energie und einer Rohstoffquelle (normalerweise einem Bergwerk) verbunden sein."
 }

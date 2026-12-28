@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Gold-Lkw",
 	"forms": {
-		"nom_pl": "Gold-Lkws"
+		"nom_pl": "Gold-Lkws",
+		"def": "der Gold-Lkw",
+		"def_acc": "den Gold-Lkw"
 	},
-	"description": "Einheit, um Golderz von einem Ort zum nächsten zu bewegen."
+	"description": "Einheit, die Golderz von einem Ort zum anderen bringt."
 }

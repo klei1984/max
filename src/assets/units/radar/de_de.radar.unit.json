@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Radar",
 	"forms": {
-		"nom_pl": "Radare"
+		"nom_pl": "Radare",
+		"def": "das Radar",
+		"def_acc": "das Radar"
 	},
-	"description": "Stationäres Radargerät mit großer Reichweite.  Einheiten mit größerer Reichweite wie Missilenwerfer und Artillerie können nicht auf etwas schießen, das sie nicht sehen können, daher ist es wichtig, einen Scanner oder ein Radar in der Nähe zu haben."
+	"description": "Stationäres Radar mit großer Reichweite. Einheiten mit größerer Reichweite wie Lenkraketenwerfer und Artillerie können nicht auf etwas schießen, das sie nicht sehen, daher ist es wichtig, einen Scanner oder ein Radar in der Nähe zu haben."
 }

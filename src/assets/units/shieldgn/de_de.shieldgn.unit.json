@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "SHIELDGN",
 	"gender": "neuter",
-	"name": "Einpolige-Teilchen-Bergwerk",
+	"name": "Monopol-Bergwerk",
 	"forms": {
-		"nom_pl": "Einpolige-Teilchen-Bergwerke"
+		"nom_pl": "Monopol-Bergwerke",
+		"def": "das Monopol-Bergwerk",
+		"def_acc": "das Monopol-Bergwerk"
 	},
-	"description": "Spezial-Bergwerk zum Abbau von einpoligen Teilchen."
+	"description": "Spezialisiertes Bergwerk zum Abbau magnetischer Monopole."
 }

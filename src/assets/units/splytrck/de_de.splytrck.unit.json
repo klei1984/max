@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Versorgungs-Lkw",
 	"forms": {
-		"nom_pl": "Versorgungs-Lkws"
+		"nom_pl": "Versorgungs-Lkws",
+		"def": "der Versorgungs-Lkw",
+		"def_acc": "den Versorgungs-Lkw"
 	},
-	"description": "Lkw zum Transport von Rohstoffen.  Nützlich, um Pionier-Fahrzeuge und Konstrukteure zu versorgen und um Kampfeinheiten wieder mit Munition aufzuladen."
+	"description": "Lkw für den Transport von Rohstoff. Nützlich, um Pionierfahrzeuge und Konstrukteure zu versorgen und Kampfeinheiten mit neuer Munition auszustatten."
 }

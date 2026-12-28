@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Bulldozer",
 	"forms": {
-		"nom_pl": "Bulldozer"
+		"nom_pl": "Bulldozer",
+		"def": "der Bulldozer",
+		"def_acc": "den Bulldozer"
 	},
-	"description": "Fahrzeug, um Geröll zu räumen und Gebäude zu zerstören. Bulldozer können Material aus Schutt herausfiltern."
+	"description": "Fahrzeug zum Räumen von Schutt und zum Abreißen von Gebäuden. Bulldozer können aus den Trümmern Rohstoff zurückgewinnen."
 }

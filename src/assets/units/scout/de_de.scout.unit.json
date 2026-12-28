@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Späher",
 	"forms": {
-		"nom_pl": "Späher"
+		"nom_pl": "Späher",
+		"def": "der Späher",
+		"def_acc": "den Späher"
 	},
-	"description": "Hoch-Geschwindigkeits-Späher-Fahrzeug, das feindliche Einheiten auskundschaftet und ausspäht. Kann Wasser ohne Brücke überqueren, ist jedoch schneller auf Land.\n\nSehr schnell und gute Scan-Reichweite, aber viel schwächer als die meisten Kampfeinheiten.",
-	"tutorial_description": "Ein Späher kann weit sehen und ist sehr schnell. Er hat auch eine kleine Waffe, um den Feind zu belästigen. Um den Späher zu bewegen, klicken Sie erst auf ihn, dann auf den Ort, an den Sie ihn bewegen wollen.  Um den Feind anzugreifen, nähern Sie sich ihm bis auf drei Flächen, dann klicken Sie auf ihn."
+	"description": "Sehr schnelles Spähfahrzeug zum Erkunden des Geländes und zum Aufspüren feindlicher Einheiten. Kann Wasser ohne Brücke überqueren, ist an Land aber schneller.\n\nSehr schnell und mit großer Scan-Reichweite, aber viel schwächer als die meisten Kampfeinheiten.",
+	"tutorial_description": "Ein Späher kann weit sehen und ist sehr schnell. Er hat auch eine kleine Kanone, um den Feind zu belästigen. Um den Späher zu bewegen, klicken Sie auf ihn und dann auf die Stelle, zu der er fahren soll. Um einen Feind anzugreifen, nähern Sie sich ihm bis auf 3 Felder und klicken Sie dann auf ihn."
 }

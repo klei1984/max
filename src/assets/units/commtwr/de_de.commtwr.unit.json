@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "COMMTWR",
 	"gender": "feminine",
-	"name": "Gold-Raffinerie",
+	"name": "Goldraffinerie",
 	"forms": {
-		"nom_pl": "Gold-Raffinerien"
+		"nom_pl": "Goldraffinerien",
+		"def": "die Goldraffinerie",
+		"def_acc": "die Goldraffinerie"
 	},
-	"description": "Raffinerie, um Gold in Punkte umzuwandeln.  Punkte werden benötigt, um Einheits-Aufrüstungen zu erwerben.   Um zu laufen, benötigt eine Goldraffinerie eine Energiequelle und eine Golderz-Quelle.  Ein Bergwerk kann Golderz produzieren, wenn eine seiner vier Flächen eine Fläche mit unterirdischem Gold bedeckt."
+	"description": "Raffinerie, die Gold in Credits umwandelt. Credits brauchen Sie, um Upgrades für Ihre Einheiten zu kaufen. Um zu arbeiten, benötigt eine Goldraffinerie Energie und Golderz. Ein Bergwerk kann Golderz fördern, wenn unter einem seiner vier Felder Gold liegt."
 }

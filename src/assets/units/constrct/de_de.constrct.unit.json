@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Konstrukteur",
 	"forms": {
-		"nom_pl": "Konstrukteure"
+		"nom_pl": "Konstrukteure",
+		"def": "der Konstrukteur",
+		"def_acc": "den Konstrukteur"
 	},
-	"description": "Großes Konstruktionsfahrzeug zum Errichten großer  Gebäude, wie Bergwerke und Fabriken.  Ein Konstrukteur verbraucht zwei Materialien pro Runde, wenn er arbeitet.",
-	"tutorial_description": "Konstrukteure bauen große Gebäude wie Fabriken.  Klicken Sie auf den Konstukteur, um ihn auszuwählen; klicken Sie ein zweites Mal, um den Bau-Button aufzurufen."
+	"description": "Großes Baufahrzeug zum Errichten großer Gebäude wie Bergwerke und Fabriken. Während er arbeitet, verbraucht ein Konstrukteur zwei Einheiten Rohstoff pro Runde.",
+	"tutorial_description": "Konstrukteure bauen große Gebäude wie Fabriken. Klicken Sie einmal auf den Konstrukteur, um ihn auszuwählen; klicken Sie ein zweites Mal, um den Button „Bauen“ anzuzeigen."
 }

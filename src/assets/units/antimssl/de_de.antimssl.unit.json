@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "ANTIMSSL",
 	"gender": "masculine",
-	"name": "Missilenwerfer",
+	"name": "Lenkraketenwerfer",
 	"forms": {
-		"nom_pl": "Missilenwerfer"
+		"nom_pl": "Lenkraketenwerfer",
+		"def": "der Lenkraketenwerfer",
+		"def_acc": "den Lenkraketenwerfer"
 	},
-	"description": "Langstrecken-Missilenwerfer auf einem festen Gestell. Exzellente Reichweite und Feuerkraft, aber nur wenig mehr Panzerung als bei der  mobilen Version. Am besten umgeben von Gefechtstürmen und Luftabwehr."
+	"description": "Lenkraketenwerfer mit großer Reichweite auf einer festen Lafette. Hervorragende Reichweite und Feuerkraft, aber nur wenig mehr Panzerung als die mobile Version. Am besten umgeben von Gefechtstürmen und Luftabwehr."
 }

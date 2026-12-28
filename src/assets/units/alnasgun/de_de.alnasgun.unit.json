@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Alien-Sturmgeschütz",
 	"forms": {
-		"nom_pl": "Alien-Sturmgeschütze"
+		"nom_pl": "Alien-Sturmgeschütze",
+		"def": "das Alien-Sturmgeschütz",
+		"def_acc": "das Alien-Sturmgeschütz"
 	},
-	"description": "Leistungsstarke Plasmawaffe, die auf ein schnelles, mittel-gepanzertes Gestell montiert ist.  Obwohl es nicht so verletzbar wie menschliche Sturmgeschütze ist, sollte das Alien-Sturmgeschütz dennoch Feindfeuer nach Möglichkeit vermeiden. Alle Alien-Einheiten reparieren sich selbst und verbessern ihre Fähigkeiten durch Erfahrung."
+	"description": "Starke Plasmawaffe auf einem schnellen, mittelschwer gepanzerten Fahrgestell. Das Alien-Sturmgeschütz ist zwar nicht so verwundbar wie die Sturmgeschütze der Menschen, sollte feindlichem Feuer aber trotzdem möglichst ausweichen. Alle Alien-Einheiten reparieren sich selbst und verbessern ihre Fähigkeiten durch Erfahrung."
 }

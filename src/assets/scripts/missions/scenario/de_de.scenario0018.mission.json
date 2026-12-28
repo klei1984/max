@@ -5,6 +5,6 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "scenario0018",
-	"title": "Deckung",
-	"description": "Ziel: Die feindlichen Forschungseinrichtungen zu zerstören.\n\nWelt: Versteckspiel\nClan: Von Griffin\n\nAnmerkungen: Unsere Information zeigt, daß eine mit der Concord verbundene Rebellenorganisation eine \nhochentwickelte Forschungseinrichtung in diesem Inselkomplex betreibt. Sie benutzen Elemente des Clans \nSieben Ritter zur Verteidigung. Zerstören Sie sie völlig.\n\n"
+	"title": "Verdeckte Operation",
+	"description": "Ziel: Die feindliche Forschungseinrichtung in 150 Runden zerstören\n\nPlanet: Versteckspiel\nClan: Von Griffin\n\nAnmerkungen: Nach unseren Informationen betreibt eine abtrünnige Vereinigung, die mit der Concord in Verbindung steht, auf dieser Inselgruppe eine hochentwickelte Forschungseinrichtung. Zu ihrer Verteidigung hat sie Teile des Clans Sieben Ritter angeheuert. Zerstören Sie die Einrichtung vollständig.\n\n"
 }

@@ -5,6 +5,6 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "training0014",
-	"title": "Laden",
-	"description": "Ziel: Alle Panzer in weniger als maximalen Runden mit Munition aufladen.\n\nAnmerkungen: Ihre Panzer 3, 6, und 7 haben keine volle Munition. Um die Panzer zu finden, klicken Sie \nauf die \"Namen\"- Anzeige auf der linken Leiste, was die ID-Nummern Ihrer Einheiten und ihre Namen \nanzeigen wird.\n\nSie können Sie entweder im Depot oder durch einen Versorgungs-Lkw aufladen. Wenn im Depot, wählen \nsie das Depot und wählen Sie den Befehl \"Aktivieren\". Wählen Sie dann \"Alle Aufladen\". Dann \"Alle \nAktivieren\", und sie sind zurück auf dem Feld.\n\nDer Versorgungs-Lkw wird alle nahegelegenen Einheiten aufladen, solange seine Ladung reicht. Beachten \nSie, daß Munitionskosten in Materialien berechnet werden.\n\n"
+	"title": "Nachladen",
+	"description": "Ziel: Alle Panzer nachladen, die weniger als die volle Munition haben\n\nIhre Panzer 3, 6 und 7 haben nicht ihre volle Munition. Um sie zu finden, klicken Sie links auf den Button „Namen“; dann erscheinen die Nummern und Namen aller Einheiten.\n\nSie können die Panzer im Depot oder mit dem Versorgungs-Lkw nachladen. Laden Sie die Panzer in das Depot. Wählen Sie das Depot aus und klicken Sie auf den Button „Aktivieren“. Dann sehen Sie das Innere des Depots. In diesem Menü können Sie die Panzer einzeln nachladen oder auf „Alle nachl.“ klicken. Klicken Sie dann auf „Alle aktiv.“, und sie sind wieder auf dem Feld.\n\nDer Versorgungs-Lkw versorgt jede angrenzende Einheit mit Munition, solange seine Ladung reicht. Im Depot wie beim Versorgungs-Lkw kostet die Munition für jede Einheit 1 Einheit Rohstoff.\n\n"
 }

@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Alien-Kanonenboot",
 	"forms": {
-		"nom_pl": "Alien-Kanonenboote"
+		"nom_pl": "Alien-Kanonenboote",
+		"def": "das Alien-Kanonenboot",
+		"def_acc": "das Alien-Kanonenboot"
 	},
-	"description": "Schwer gepanzertes und bewaffnetes Alien-Kriegsschiff Design: Wie ein menschliches Kanonenboot, ist das Alien-Kanonenboot herausragend beim Zerstören von anderen Schiffen und Landzielen nahe dem Ufer. Alle Alien-Einheiten reparieren sich selbst und verbessern ihre Fähigkeiten durch Erfahrung."
+	"description": "Schwer gepanzertes und bewaffnetes Kriegsschiff der Aliens. Wie das Kanonenboot der Menschen eignet sich das Alien-Kanonenboot hervorragend dazu, andere Schiffe und Landziele in Küstennähe zu zerstören. Alle Alien-Einheiten reparieren sich selbst und verbessern ihre Fähigkeiten durch Erfahrung."
 }

@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Alien-Angriffsflugzeug",
 	"forms": {
-		"nom_pl": "Alien-Angriffsflugzeuge"
+		"nom_pl": "Alien-Angriffsflugzeuge",
+		"def": "das Alien-Angriffsflugzeug",
+		"def_acc": "das Alien-Angriffsflugzeug"
 	},
-	"description": "Alien-Jäger-Bomber.  Obwohl das Alien-Angriffsflugzeug hauptsächlich für den Angriff von Bodenzielen entworfen wurde, kann es auch Missilen auf andere Flugzeuge feuern.  Obwohl leistungsstark ist das Alien-Angriffsflugzeug dennoch verletzbar durch Luftabwehrfeuer.  Wie andere Alien-Einheiten, können Alien-Angriffsflugzeuge sich selbst reparieren und verbessern ihre Fähigkeiten durch Erfahrung."
+	"description": "Jagdbomber der Aliens. Das Alien-Angriffsflugzeug ist vor allem für Angriffe auf Bodenziele gebaut, kann seine Raketen aber auch auf andere Flugzeuge abfeuern. Trotz seiner Stärke ist es durch Luftabwehrfeuer verwundbar. Wie andere Alien-Einheiten reparieren sich Alien-Angriffsflugzeuge selbst und verbessern ihre Fähigkeiten durch Erfahrung."
 }

@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Artillerie",
 	"forms": {
-		"nom_pl": "Artillerien"
+		"nom_pl": "Artilleriegeschütze",
+		"def": "die Artillerie",
+		"def_acc": "die Artillerie"
 	},
-	"description": "Starke stationäre Waffe.  Artillerie ist ein Kompromiß zwischen dem billigen, robusten Gefechtsturm und dem teuren  Langstrecken-Missilen-Turm."
+	"description": "Starkes stationäres Geschütz. Die Artillerie ist ein Kompromiss zwischen dem billigen, robusten Gefechtsturm und dem teuren Lenkraketenwerfer mit seiner großen Reichweite."
 }

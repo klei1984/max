@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Infiltrator",
 	"forms": {
-		"nom_pl": "Infiltratoren"
+		"nom_pl": "Infiltratoren",
+		"def": "der Infiltrator",
+		"def_acc": "den Infiltrator"
 	},
-	"description": "Kommando, das in der Kunst der lautlosen und elektronischen Kriegsführung trainiert ist.  Infiltratoren können feindliche Einheiten unschädlich machen oder gefangennehmen. \nInfiltratoren sind normalerweise unsichtbar, bis sie einen Fehler machen, wenn sie versuchen, feindliche Einheiten gefangenzunehmen, oder bis sie von Infanterie oder Infiltratoren gesichtet worden sind."
+	"description": "Kommandosoldat, ausgebildet in Tarnung und elektronischer Kriegführung. Infiltratoren können feindliche Einheiten lahmlegen oder erobern. Normalerweise sind Infiltratoren unsichtbar, bis ihnen beim Erobern einer feindlichen Einheit ein Fehler unterläuft oder bis Infanterie oder andere Infiltratoren sie entdecken."
 }

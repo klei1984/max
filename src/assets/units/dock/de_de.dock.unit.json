@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Dock",
 	"forms": {
-		"nom_pl": "Docks"
+		"nom_pl": "Docks",
+		"def": "das Dock",
+		"def_acc": "das Dock"
 	},
-	"description": "Ein Dock kann Schäden reparieren, Munition liefern und Schiffe mit der neuesten Technologie aufrüsten.  All diese Operationen erfordern Rohstoffe, daher sollte ein Depot an die Lagerreserven angeschlossen sein."
+	"description": "Ein Dock kann Schäden reparieren, Munition herstellen und Schiffe mit der neuesten Technologie ausrüsten. All das erfordert Rohstoff, daher sollten Docks mit gelagertem Rohstoff verbunden sein."
 }

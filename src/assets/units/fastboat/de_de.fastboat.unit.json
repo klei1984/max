@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Eskorte",
 	"forms": {
-		"nom_pl": "Eskorten"
+		"nom_pl": "Eskorten",
+		"def": "die Eskorte",
+		"def_acc": "die Eskorte"
 	},
-	"description": "Hochgeschwindigkeits-Schiff mit gutem Radar und Schnellschuß-Luftabwehr-Kanone.   Geleitschiffe sind die Augen einer Flotte und ihr Schutz vor Flugzeugen."
+	"description": "Schnellboot mit gutem Radar und einer schnellfeuernden Luftabwehrkanone. Eskorten sind die Augen einer Flotte und ihr Schutz vor Flugzeugen."
 }

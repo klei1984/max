@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Gepanzerter Personentransporter",
 	"forms": {
-		"nom_pl": "Gepanzerte Personentransporter"
+		"nom_pl": "Gepanzerte Personentransporter",
+		"def": "der Gepanzerte Personentransporter",
+		"def_acc": "den Gepanzerten Personentransporter"
 	},
-	"description": "Schnell, gepanzert, um Infanterie und Infiltratoren zu transportieren.  Das APC kann sich langsam sowohl unter Wasser als auch auf Land bewegen.  Nur feindliche Korvetten können ein sich unter Wasser bewegendes APC entdecken."
+	"description": "Schnelles, gepanzertes Fahrzeug für den Transport von Infanterie und Infiltratoren. Der Personentransporter kann nicht nur an Land, sondern auch langsam unter Wasser fahren. Nur feindliche Korvetten können ihn dort entdecken."
 }

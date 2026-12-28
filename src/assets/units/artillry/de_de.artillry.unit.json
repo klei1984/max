@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "Sturmgeschütz",
 	"forms": {
-		"nom_pl": "Sturmgeschütze"
+		"nom_pl": "Sturmgeschütze",
+		"def": "das Sturmgeschütz",
+		"def_acc": "das Sturmgeschütz"
 	},
-	"description": "Leicht gepanzertes Fahrzeug mit einer Waffe mit großer Reichweite, die hochexplosive Granaten feuert.  Schnell und effektiv im Angriff, aber recht verwundbar."
+	"description": "Leicht gepanzertes Fahrzeug mit einem weittragenden Geschütz für hochexplosive Granaten. Schnell und wirkungsvoll im Angriff, aber leicht verwundbar."
 }

@@ -6,9 +6,11 @@
 	"tag": "de_de",
 	"id": "TRAINHAL",
 	"gender": "feminine",
-	"name": "Trainings-Halle",
+	"name": "Trainingshalle",
 	"forms": {
-		"nom_pl": "Trainings-Hallen"
+		"nom_pl": "Trainingshallen",
+		"def": "die Trainingshalle",
+		"def_acc": "die Trainingshalle"
 	},
-	"description": "Trainiert Infiltratoren, die feindliche Einheiten außer Gefecht setzen oder gefangen nehmen können.  Nur Infanterie und andere Infiltratoren können Infiltratoren ausspähen. Eine Trainings-Halle benötigt Kolonisten einer Behausung und Energie, um operieren zu können."
+	"description": "Bildet Infiltratoren aus, die feindliche Einheiten lahmlegen oder erobern können, und Infanterie, die vor Infiltratoren schützt. Nur Infanterie und andere Infiltratoren können Infiltratoren entdecken. Um zu arbeiten, braucht eine Trainingshalle Energie und Kolonisten aus einer Behausung."
 }

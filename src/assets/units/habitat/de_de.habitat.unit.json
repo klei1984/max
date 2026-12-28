@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Behausung",
 	"forms": {
-		"nom_pl": "Behausungen"
+		"nom_pl": "Behausungen",
+		"def": "die Behausung",
+		"def_acc": "die Behausung"
 	},
-	"description": "Behausungen beherbergen Kolonisten.  Jede Behausung beherbergt genug Kolonisten, um drei Forschungszentren, Trainingshallen oder Öko-Sphären zu betreiben.  Die Kolonisten-Gebäude müssen an die Behausungen angeschlossen sein, bevor sie operieren können."
+	"description": "Behausungen beherbergen Kolonisten. In jeder Behausung leben genug Kolonisten, um drei Forschungszentren, Trainingshallen oder Ökosphären zu betreiben. Diese Gebäude müssen an die Behausung angeschlossen sein, bevor sie arbeiten können."
 }

@@ -8,7 +8,9 @@
 	"gender": "neuter",
 	"name": "U-Boot",
 	"forms": {
-		"nom_pl": "U-Boote"
+		"nom_pl": "U-Boote",
+		"def": "das U-Boot",
+		"def_acc": "das U-Boot"
 	},
-	"description": "Dicht unter der Wasseroberfläche lauernd, müssen sich U-Boote nah an den Feind heranschleichen, um ihre kraftvollen Torpedos abzufeuern.  U-Boote haben keinen aktiven Sonar, der ihre Position verraten könnte.  Nur Korvetten können ein U-Boot ausspähen, bevor es feuert.  Nur U-Boote, Korvetten und Bomber können sie angreifen."
+	"description": "Unter der Wasseroberfläche lauernd, müssen sich U-Boote dicht an den Feind heranschleichen, um ihre starken Torpedos abzufeuern. U-Boote benutzen kein aktives Sonar, denn es könnte ihre Position verraten. Nur Korvetten können ein U-Boot entdecken, bevor es feuert. Nur U-Boote, Korvetten und Bomber können es angreifen."
 }

@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Kaserne",
 	"forms": {
-		"nom_pl": "Kasernen"
+		"nom_pl": "Kasernen",
+		"def": "die Kaserne",
+		"def_acc": "die Kaserne"
 	},
-	"description": "In einer Kaserne befinden sich Infiltratoren und Infanterie Einheiten. In der Kaserne gibt es eine Werkstatt für Reparatur und Aufrüstung von Schutzanzügen, und für die Produktion von Munition.  Die Kaserne benötigt Rohstoffe zum Reparieren, Aufrüsten oder Aufladen, so daß sie an eine Lagereinheit oder an ein Bergwerk angeschlossen sein sollte."
+	"description": "Eine Kaserne beherbergt Infiltratoren und Infanterie. In ihr befindet sich eine Werkstatt, in der Kampfanzüge repariert und verbessert werden und Munition hergestellt wird. Die Kaserne braucht Rohstoff, um zu reparieren, aufzurüsten oder mit Munition zu versorgen, und sollte deshalb an eine Lagereinheit oder ein Bergwerk angeschlossen sein."
 }
