@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "SHIELDGN",
-	"gender": "neuter"
+	"name": "Monopole Mine",
+	"forms": {
+		"other": "Monopole Mines"
+	},
+	"description": "Specialized mining station for extracting magnetic monopoles."
 }

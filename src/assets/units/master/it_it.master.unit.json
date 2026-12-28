@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "MASTER",
-	"gender": "neuter"
+	"name": "Supercostruttore",
+	"forms": {
+		"pl": "Supercostruttori"
+	},
+	"description": "Veicolo specializzato che si trasforma in una nuova stazione mineraria."
 }

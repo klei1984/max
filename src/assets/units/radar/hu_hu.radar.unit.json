@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "RADAR",
+	"name": "Radar",
+	"description": "Helyhez kötött, nagy hatótávolságú radar. A nagyobb lőtávolságú egységek, például a rakétavető tornyok és a tüzérségi tornyok nem tüzelhetnek arra, amit nem látnak, ezért fontos, hogy legyen a közelben szkenner vagy radar."
+}

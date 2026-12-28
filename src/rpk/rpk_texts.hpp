@@ -41,7 +41,8 @@ struct TextObject {
 /* The objects of each type by their ids. The only object of a type has an empty id. */
 using TextObjects = std::map<std::string, std::map<std::string, TextObject>>;
 
-/* A text that a language lacks, and that no other variant of the language has to fall back to. */
+/* A text that a language lacks, and that no other variant of the language has to fall back to. The type is that of the
+ * object, or "gender" or "form" for what a noun of the language lacks. */
 struct MissingText {
     std::string tag;
     std::string type;
@@ -57,8 +58,8 @@ struct MissingText {
 /* One document of the data of objects of one type, keyed by their ids. */
 [[nodiscard]] Json MergeObjects(const std::map<std::string, TextObject>& objects);
 
-/* Checks the texts of every language against their data. The base language has to have every text, what the other
- * languages lack is listed. */
+/* Checks the texts of every language against their data, and its nouns against its grammar. The base language has to
+ * have every text, what the other languages lack is listed. */
 [[nodiscard]] bool CheckTexts(const TextObjects& objects, std::vector<MissingText>& missing, std::string& error);
 
 /* The languages with tag, name, fallback and completeness, in the order of LanguageTags. */

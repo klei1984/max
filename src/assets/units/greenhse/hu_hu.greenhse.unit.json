@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "GREENHSE",
+	"name": "Ökoszféra",
+	"description": "Kupolás épület, amely földszerű környezetet zár magába. Végső célod, hogy minél több ilyet építs telepeseidnek. Az ökoszféra minden körben, amikor üzemel, növeli kolóniád értékét. Ha megsemmisül, elveszíted mindazt, amivel az értékedet növelte. Az ökoszféra működéséhez egy lakóegység telepesei és energia szükségesek."
+}

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "SEAMINE",
-	"gender": "neuter"
+	"name": "Sea Mine",
+	"forms": {
+		"other": "Sea Mines"
+	},
+	"description": "Small, hard to detect explosive device.  Only surveyors, minelayers, and infiltrators can spot mines.  Once spotted, almost any damage will destroy it."
 }

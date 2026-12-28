@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "CORVETTE",
+	"name": "Corbeta",
+	"forms": {
+		"pl": "Corbetas"
+	},
+	"description": "Barcos de alta velocidad provistos de tubos de torpedos y sonar. Las corbetas pueden atacar a cualquier unidad naval, pero su fuerza reside en su capacidad paradetectar y atacar submarinos."
+}

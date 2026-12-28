@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "DEPOT",
+	"name": "Taller",
+	"forms": {
+		"pl": "Talleres"
+	},
+	"description": "Un taller puede reparar desperfectos, fabricar munición y reequipar las unidades terrestres con la última tecnología. Todas estas operaciones requieren materia prima, por lo que los talleres deben estar conectados a almacenes de material.",
+	"tutorial_description": "Los talleres llevan a cabo reparaciones y suministran munición. Para conducir una unidad al taller, haz clic en `Cargar' y luego en la unidad. Para echar un vistazo dentro del taller, haz clic en 'Activar'."
+}

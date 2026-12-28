@@ -23,9 +23,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0xe531",
-	"plural_name": "0xe103",
-	"description": "0xfa10",
 	"sound_effects": {
 		"building": {
 			"resource_id": "RESEAR10",

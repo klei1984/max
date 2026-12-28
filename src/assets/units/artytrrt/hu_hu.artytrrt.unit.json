@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "ARTYTRRT",
+	"name": "Tüzérségi torony",
+	"description": "Nagy erejű, helyhez kötött löveg. A tüzérségi torony középút az olcsó, szívós ágyútorony és a drága, nagy lőtávolságú rakétavető torony között."
+}

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "RADAR",
-	"gender": "neuter"
+	"name": "Radar",
+	"forms": {
+		"other": "Radars"
+	},
+	"description": "Stationary, long-range radar.  Longer-range units like missile launchers and artillery cannot fire on what they cannot see, so it's important to have a scanner or radar nearby."
 }

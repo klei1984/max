@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "HABITAT",
+	"name": "Hábitat",
+	"forms": {
+		"pl": "Hábitats"
+	},
+	"description": "Los hábitats alojan a los colonos. Cada hábitat da cobijo a los colonos suficientes para manejar tres centros de investigación, centros de entrenamiento, o ecosferas.  Las instalaciones de la colonia deben estar conectadas al hábitat antes de ponerse en funcionamiento."
+}

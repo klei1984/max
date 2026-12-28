@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "RADAR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Radar",
+	"forms": {
+		"pl": "Radar"
+	},
+	"description": "Radar stazionario a lungo raggio. Unità a più lungo raggio come i lanciamissili  e l'artiglieria non possono sparare  su ciò che non vedono, per questo è importante avere vicino uno scanner o un radar."
 }

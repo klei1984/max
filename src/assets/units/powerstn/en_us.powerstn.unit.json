@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "POWERSTN",
-	"gender": "neuter"
+	"name": "Power Station",
+	"forms": {
+		"other": "Power Stations"
+	},
+	"description": "A power station consumes six fuel each turn, and provides enough power for six factories or mining stations.\n"
 }

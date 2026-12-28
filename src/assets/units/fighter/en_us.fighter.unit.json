@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "FIGHTER",
-	"gender": "masculine"
+	"name": "Fighter",
+	"forms": {
+		"other": "Fighters"
+	},
+	"description": "Fast but fragile aircraft carrying a limited number of air-to-air missiles.  Fighters are the best way to drive enemy planes out of an area, and to defend a moving force.  Ground based anti aircraft is a better choice for defending a fixed area."
 }

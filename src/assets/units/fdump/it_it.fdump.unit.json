@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "FDUMP",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Serbatoio di Combustibile",
+	"forms": {
+		"pl": "Serbatoi di Combustibile"
+	},
+	"description": "Contiene riserve di combustibile. Le stazioni minerarie producono combustibile a ogni turno. Per risparmiare combustibile extra, occorre che la stazione mineraria sia collegata a un serbatoio di combustibile.",
+	"tutorial_description": "Contiene riserve di combustibile. Le stazioni minerarie producono combustibile a ogni turno. Per risparmiare combustibile extra, occorre che la stazione mineraria sia collegata a un serbatoio di combustibile."
 }

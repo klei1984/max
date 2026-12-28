@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "GREENHSE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Öko-Sphäre",
+	"forms": {
+		"nom_pl": "Öko-Sphären"
+	},
+	"description": "Gewölbtes Gebäude, das eine erdenähnliche Umgebung enthält.  Ihr ultimatives Ziel ist es, Ihre Kolonisten mit so vielen wie möglich hiervon zu versorgen.  Jede Runde, die eine Öko-Sphäre läuft, verbessert Ihre Kolonie-Ergebnis.    Wenn sie zerstört wird, verlieren Sie alle Verbesserungen, die die Öko-Sphäre an Ihrem Ergebnis bewirkt hat.  Öko-Sphären benötigen Kolonisten einer Behausung und Energie, um zu operieren."
 }

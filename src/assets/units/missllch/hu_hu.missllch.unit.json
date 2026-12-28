@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "MISSLLCH",
+	"name": "Lánctalpas rakétavető",
+	"description": "Rakétavető könnyen páncélozott alvázon. Ez a mozgó rakétavető valamivel kevésbé ellenálló, mint a helyhez kötött változat, és a megépítéséhez is több nyersanyag kell. Mozgékonysága azonban sokkal sokoldalúbbá teszi."
+}

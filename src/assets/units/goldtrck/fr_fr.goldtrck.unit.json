@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "GOLDTRCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Camion d'Or",
+	"forms": {
+		"pl": "Camions d'Or"
+	},
+	"description": "Unité pour transporter du minerai d'or d'un endroit à un autre"
 }

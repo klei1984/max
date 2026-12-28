@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "MINELAYR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Миноукладчик",
+	"forms": {
+		"nom_pl": "Миноукладчики"
+	},
+	"description": "Миноукладчики — особые машины, которые ставят, обнаруживают и снимают мины. Мины они изготовляют из сырья, имеющегося на борту. Позже они могут снять эти мины и снова превратить их в сырье. Снимать вражеские минные поля они не могут: такие мины приходится взрывать огнем пушек и реактивных минометов."
 }

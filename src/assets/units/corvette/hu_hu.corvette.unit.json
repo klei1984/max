@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "CORVETTE",
+	"name": "Korvett",
+	"description": "Nagy sebességű hajó torpedóvető csövekkel és szonárral. A korvettek bármely tengeri egységet megtámadhatnak, de igazi erősségük az, hogy észlelik és megtámadják a tengeralattjárókat."
+}

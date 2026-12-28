@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "POWERSTN",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Centrale d'energia",
+	"forms": {
+		"pl": "Centrali d'energia"
+	},
+	"description": "Un generatore d'energia consuma otto punti combustibile per turno, e fornisce energia sufficiente per sei fabbriche o stazioni minerarie.\n\nPer costruire le centrali d'energia occorre più tempo che per i generatori d'energia, ma queste sono più efficienti."
 }

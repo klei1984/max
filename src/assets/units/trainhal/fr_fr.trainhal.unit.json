@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "TRAINHAL",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Hall Entraînement",
+	"forms": {
+		"pl": "Halls Entraînement"
+	},
+	"description": "Assure la formation des infiltrateurs qui peuvent endommager ou capturer des unités ennemies et de l'infanterie de défense contre les infiltrateurs.  Seule l'infanterie et les infiltrateurs peuvent déceler des infiltrateurs.  Pour fonctionner un hall d'entraînement a besoin d'énergie et de colons venant d'un habitat."
 }

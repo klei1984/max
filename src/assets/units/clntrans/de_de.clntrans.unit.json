@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "CLNTRANS",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Gepanzerter Personentransporter",
+	"forms": {
+		"nom_pl": "Gepanzerte Personentransporter"
+	},
+	"description": "Schnell, gepanzert, um Infanterie und Infiltratoren zu transportieren.  Das APC kann sich langsam sowohl unter Wasser als auch auf Land bewegen.  Nur feindliche Korvetten können ein sich unter Wasser bewegendes APC entdecken."
 }

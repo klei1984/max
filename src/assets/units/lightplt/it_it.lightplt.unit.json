@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "LIGHTPLT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Fabbrica Veicoli Leggeri",
+	"forms": {
+		"pl": "Fabbriche Veicoli Leggeri"
+	},
+	"description": "Costruisce veicoli leggeri: ingegneri, autocarri, unità mobili per riparazioni, scout, e unità mobili antiaeree. Per funzionare, un veicolo leggero richiede tre materie prime a turno, e energia da un generatore o da una centrale d'energia.",
+	"tutorial_description": "Clicca sulla fabbrica di veicoli leggeri per evidenziare il bottone Costruisci.  Per funzionare, le fabbriche, devono essere collegate all'energia e a una fonte di materie prime (di solito una stazione mineraria)."
 }

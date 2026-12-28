@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "DEPOT",
-	"gender": "neuter"
+	"name": "Depot",
+	"forms": {
+		"other": "Depots"
+	},
+	"description": "A depot can repair damage, manufacture ammunition, and refit ground units with the newest technology.  All of these operations require raw materials, so depots should be connected to stored materials.",
+	"tutorial_description": "Depots perform repairs and supply ammunition. To drive a unit into the depot, click 'Load' and then click on the unit.  To look inside the depot, click 'Activate'."
 }

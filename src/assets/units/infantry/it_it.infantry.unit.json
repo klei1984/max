@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "INFANTRY",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Fante",
+	"forms": {
+		"pl": "Fanti"
+	},
+	"description": "Soldati umani muniti di armi leggere anticarro a spalla. Un fante può individuare gli infiltratori nemici."
 }

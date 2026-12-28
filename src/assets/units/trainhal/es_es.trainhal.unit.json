@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "TRAINHAL",
+	"name": "Centro de entrenamiento",
+	"forms": {
+		"pl": "Centros de entrenamiento"
+	},
+	"description": "Forman a los infiltrados en la técnica de incapacitar o capturar unidades enemigas, y a la infantería para hacer frente a los infiltrados enemigos.  Sólo la infantería y otros infiltrados pueden detectar a los infiltrados. Los centros de entrenamiento necesitan colonos de un hábitat y energía para funcionar."
+}

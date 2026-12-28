@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "SCANNER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Scanner",
+	"forms": {
+		"pl": "Scanner"
+	},
+	"description": "Piattaforma radar mobile.  Più lenta e costosa di un esploratore, ma con un raggio di individuazione più ampio.  Uno scanner è uno strumento eccellente per individuare obiettivi per le unità con portata molto ampia come i lanciamissili."
 }

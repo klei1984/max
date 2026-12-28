@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "BLOCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Bloc de Béton",
+	"forms": {
+		"pl": "Blocs de Béton"
+	},
+	"description": "Bloc renforcé et blindé pour bloquer les mouvements de l'ennemi."
 }

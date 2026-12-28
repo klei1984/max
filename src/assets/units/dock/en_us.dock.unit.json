@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "DOCK",
-	"gender": "neuter"
+	"name": "Dock",
+	"forms": {
+		"other": "Docks"
+	},
+	"description": "A dock can repair damage, manufacture ammunition, and refit ships with the newest technology.  All of these operations require raw materials, so docks should be connected to stored materials."
 }

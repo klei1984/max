@@ -24,9 +24,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x751e",
-	"plural_name": "0x331b",
-	"description": "0x784f",
 	"sound_effects": {
 		"building": {
 			"resource_id": "AUNIT10",

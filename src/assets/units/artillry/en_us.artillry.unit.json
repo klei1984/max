@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "ARTILLRY",
-	"gender": "masculine"
+	"name": "Assault Gun",
+	"forms": {
+		"other": "Assault Guns"
+	},
+	"description": "Lightly armored vehicle with a long range gun firing high-explosive shells.  Fast and effective on the attack, but fragile."
 }

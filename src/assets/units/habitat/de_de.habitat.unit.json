@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "HABITAT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Behausung",
+	"forms": {
+		"nom_pl": "Behausungen"
+	},
+	"description": "Behausungen beherbergen Kolonisten.  Jede Behausung beherbergt genug Kolonisten, um drei Forschungszentren, Trainingshallen oder Öko-Sphären zu betreiben.  Die Kolonisten-Gebäude müssen an die Behausungen angeschlossen sein, bevor sie operieren können."
 }

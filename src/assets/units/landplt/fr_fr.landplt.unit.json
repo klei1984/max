@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "LANDPLT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Usine de Véhicules lourds",
+	"forms": {
+		"pl": "Usines de Véhicules lourds"
+	},
+	"description": "Construit des constructeurs, des scanners mobiles, et des unités lourdes de combat: tanks, canons d'attaque, lance-roquettes, et porte-missiles. Une usine lourde a besoin de trois unités de minerai par tour pour fonctionner et de l'énergie d'un générateur ou d'une centrale.",
+	"tutorial_description": "Cliquez sur l'usine de véhicules lourds pour afficher le bouton Construction. Les usines ont besoin d'être connectées à l'énergie et à une source de minerais (le plus souvent une station minière) pour fonctionner."
 }

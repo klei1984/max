@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "GUNTURRT",
-	"gender": "neuter"
+	"name": "Gun Turret",
+	"forms": {
+		"other": "Gun Turrets"
+	},
+	"description": "Heavily armored stationary gun turret.  Gun turrets have good firepower, heavy armor, and moderate range.  Because they take little time to build, they are a good choice when you need defense in a hurry.",
+	"tutorial_description": "Gun turrets fire automatically on enemy units.  Of course they can't fire on what they can't see, so it's important to have a scout, scanner, or radar nearby."
 }

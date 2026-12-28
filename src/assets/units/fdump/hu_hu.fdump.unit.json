@@ -1,0 +1,11 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "FDUMP",
+	"name": "Üzemanyagtartály",
+	"description": "Üzemanyag-tartalékot tárol. A bányászállomások minden körben üzemanyagot termelnek. A fölösleges üzemanyag megőrzéséhez a bányászállomást össze kell kötni egy üzemanyagtartállyal.",
+	"tutorial_description": "Üzemanyag-tartalékot tárol. A bányászállomások minden körben üzemanyagot termelnek. A fölösleges üzemanyag megőrzéséhez a bányászállomást össze kell kötni egy üzemanyagtartállyal."
+}

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "LANDPAD",
-	"gender": "neuter"
+	"name": "Landing Pad",
+	"forms": {
+		"other": "Landing Pads"
+	},
+	"description": "Landing facility for planes.  Does not repair, resupply, or refuel planes.  To resupply a plane on a landing pad, use a nearby truck or storage unit."
 }

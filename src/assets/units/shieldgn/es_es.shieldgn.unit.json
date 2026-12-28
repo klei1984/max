@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "SHIELDGN",
+	"name": "Mina de monopolos",
+	"forms": {
+		"pl": "Minas de monopolos"
+	},
+	"description": "Estación minera especializada en la extracción de monopolos magnéticos."
+}

@@ -20,9 +20,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x5ea2",
-	"plural_name": "0x5a91",
-	"description": "0x4582",
 	"sound_effects": {
 		"building": {
 			"resource_id": "GOLDR10",

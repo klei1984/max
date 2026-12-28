@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "CNCT_4W",
-	"gender": "neuter"
+	"name": "Connector",
+	"forms": {
+		"other": "Connectors"
+	},
+	"description": "Buildings must be connected to share power, fuel, raw materials, and gold.  You can connect buildings by placing them next to each other, or by building connectors from one building to the other.",
+	"tutorial_description": "Buildings must be connected to share power, fuel, raw materials, and gold.  You can connect buildings by placing them next to each other, or by building connectors from one building to the other."
 }

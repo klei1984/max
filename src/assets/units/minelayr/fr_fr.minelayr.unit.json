@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "MINELAYR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Poseur de mines",
+	"forms": {
+		"pl": "Poseurs de mines"
+	},
+	"description": "Les poseurs de mines sont des véhicules de construction qui posent, détectent et retirent les exploitations minières. Les poseurs de mines  transforment les minerais embarqués en mines. Ils peuvent également retirer ces mines  par la suite et les reconvertir en minerais. Ils ne peuvent pas déminer les champs de mines ennemis. Ceux-ci doivent être mis à feu par l'artillerie et les roquettes."
 }

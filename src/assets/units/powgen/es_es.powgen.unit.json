@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "POWGEN",
+	"name": "Generador eléctrico",
+	"forms": {
+		"pl": "Generadores eléctricos"
+	},
+	"description": "Un generador eléctrico consume dos unidades de combustible en cada turno, y suministra la energía suficiente para una fábrica o estación minera.  El generador eléctrico debe estar conectado a la fuente de combustible (normalmente una estación minera) y a la instalación que necesite la energía.",
+	"tutorial_description": "Un generador eléctrico consume dos unidades de combustible en cada turno, y suministra la energía suficiente para una fábrica o estación minera.  El generador eléctrico debe estar conectado a la fuente de combustible (normalmente una estación minera) y a la instalación que necesite la energía."
+}

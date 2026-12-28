@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "CARGOSHP",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Cargo",
+	"forms": {
+		"pl": "Cargo"
+	},
+	"description": "Navires pour transporter le minerai. Utile pour réapprovisionner les engins du génie et les unités de combat avec de nouvelles munitions."
 }

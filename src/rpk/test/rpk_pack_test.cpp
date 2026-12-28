@@ -127,7 +127,7 @@ TEST_F(RpkPackFiles, PacksTheTextsByLanguage) {
     EXPECT_EQ(ToText(Rpk::UnpackPart(texts, "en_us")),
               R"({"language":{"messages":{"1a2b":"One","3c4d":"Two"}},)"
               R"("mission":{"custom":{"title":"Custom","intro":"Welcome"}},)"
-              R"("subtitle":{"intro":{"captions":["One","Two"]}},"unit":{"TANK":{"gender":"neuter"}}})");
+              R"("subtitle":{"intro":{"captions":["One","Two"]}},"unit":{"TANK":{"name":"Tank"}}})");
     EXPECT_EQ(result.missing_texts.size(), 3u);
 }
 

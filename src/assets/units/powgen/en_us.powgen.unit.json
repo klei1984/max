@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "POWGEN",
-	"gender": "neuter"
+	"name": "Power Generator",
+	"forms": {
+		"other": "Power Generators"
+	},
+	"description": "A power generator consumes two fuel each turn, and provides enough power for one mining station or factory.  The power generator must be connected to the fuel source (usually a mining station) and the building that needs the power.",
+	"tutorial_description": "A power generator consumes two fuel each turn, and provides enough power for one mining station or factory.  The power generator must be connected to the fuel source (usually a mining station) and the building that needs the power."
 }

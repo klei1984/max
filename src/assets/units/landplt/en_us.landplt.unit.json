@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "LANDPLT",
-	"gender": "neuter"
+	"name": "Heavy Vehicle Plant",
+	"forms": {
+		"other": "Heavy Vehicle Plants"
+	},
+	"description": "Builds constructors, mobile scanners, and the heavy fighting units: tanks, assault guns, rocket launchers, and missile crawlers.  A heavy factory needs three raw materials a turn to operate, and power from a power generator or power station.",
+	"tutorial_description": "Click on the heavy vehicle plant to show the Build button.  Factories need to be connected to power and a source of raw materials (usually a mining station) to operate."
 }

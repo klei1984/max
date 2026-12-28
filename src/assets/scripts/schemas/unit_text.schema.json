@@ -1,7 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"title": "Unit Texts",
-	"description": "The name of a unit type in one language",
+	"description": "The name and the description of a unit type in one language",
 	"type": "object",
 	"required": [
 		"$schema",
@@ -9,7 +9,8 @@
 		"copyright",
 		"license",
 		"tag",
-		"id"
+		"id",
+		"name"
 	],
 	"properties": {
 		"$schema": {
@@ -39,7 +40,33 @@
 				"feminine",
 				"neuter"
 			],
-			"description": "Grammatical gender of the unit's name"
+			"description": "Grammatical gender of the name, if the language has genders"
+		},
+		"name": {
+			"type": "string",
+			"description": "The name as a label shows it, empty if the unit has none"
+		},
+		"forms": {
+			"type": "object",
+			"description": "The name in each form that the grammar of the language declares. What no message names needs no forms.",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[a-z][a-z0-9_]*$"
+			},
+			"additionalProperties": {
+				"type": "string",
+				"minLength": 1
+			}
+		},
+		"description": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Shown by the menus that build and upgrade units"
+		},
+		"tutorial_description": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Shown when the player selects the unit in a training mission"
 		}
 	},
 	"additionalProperties": false

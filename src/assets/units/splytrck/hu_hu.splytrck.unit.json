@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "SPLYTRCK",
+	"name": "Ellátó teherautó",
+	"description": "Nyersanyagot szállító teherautó. Mérnökjárművek és építőjárművek utánpótlására, valamint harci egységek lőszerrel való ellátására használható."
+}

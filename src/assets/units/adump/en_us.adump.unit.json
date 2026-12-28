@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "ADUMP",
-	"gender": "neuter"
+	"name": "Storage Unit",
+	"forms": {
+		"other": "Storage Units"
+	},
+	"description": "Holds raw materials.  Mining stations produce raw materials every turn.  To save extra raw materials, a mining station must be connected to a storage unit.",
+	"tutorial_description": "Storage Units hold raw materials produced by any mining stations that are connected to them.  To fill an adjacent Engineer or Constructor, click the Xfer button and then click on the Engineer or Constructor."
 }

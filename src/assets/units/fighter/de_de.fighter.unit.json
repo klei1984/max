@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "FIGHTER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Jäger",
+	"forms": {
+		"nom_pl": "Jäger"
+	},
+	"description": "Schnelles aber empfindliches Flugzeug, das eine begrenzte Anzahl von Luft-Luft-Missilen  transportiert.  Jäger sind das beste Mittel, um feindliche Flugzeuge aus einem Gebiet zu vertreiben und, um eine sich bewegende Armee zu verteidigen.  Stationäre Luftabwehr ist die bessere Wahl, um ein bestimmtes Gebiet zu verteidigen."
 }

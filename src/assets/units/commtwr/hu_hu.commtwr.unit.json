@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "COMMTWR",
+	"name": "Aranyfinomító",
+	"description": "Finomító, amely az aranyércet hitelkeretre váltja át. A hitelkeretből az egységek fejlesztései vásárolhatók meg. Az aranyfinomító működéséhez energiaforrás és aranyércforrás szükséges. A bányászállomás akkor termel aranyércet, ha négy mezőjének egyike föld alatti aranyat rejtő mezőn áll."
+}

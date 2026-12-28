@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "ROCKTLCH",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Lance-roquettes",
+	"forms": {
+		"pl": "Lance-roquettes"
+	},
+	"description": "Véhicule à blindage léger tirant des roquettes à moyenne portée qui atteignent toutes les unités situées  à deux cases ou moins de la cible. Le plus efficace contre les groupes  d'unités ennemies."
 }

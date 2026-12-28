@@ -5,5 +5,8 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "RECCENTR",
-	"gender": "neuter"
+	"name": "Centre de Loisirs",
+	"forms": {
+		"pl": "Centres de Loisirs"
+	}
 }

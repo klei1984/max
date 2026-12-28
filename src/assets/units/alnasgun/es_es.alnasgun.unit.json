@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ALNASGUN",
+	"name": "Cañón de asalto alienígena",
+	"forms": {
+		"pl": "Cañones de asalto alienígenas"
+	},
+	"description": "Poderosa arma de plasma montada en un chasis rápido, medianamente blindado. No es tan frágil como la versión humana, pero es recomendable evitar el fuego enemigo en la medida de lo posible. Todas las unidades alienígenas se reparan solas, y mejoran su capacidad con la experiencia."
+}

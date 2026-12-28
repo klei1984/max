@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_RAW",
-	"singular_name": "0xfac3",
-	"plural_name": "0x5be1",
-	"description": "0x3876",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "BULL1",

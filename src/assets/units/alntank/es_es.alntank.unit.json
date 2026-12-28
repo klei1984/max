@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ALNTANK",
+	"name": "Tanque alienígena",
+	"forms": {
+		"pl": "Tanques alienígenas"
+	},
+	"description": "Tanques de diseño alienígena fuertemente blindados. Estos tanques se usan principalmente en el frente para ablandar el fuego enemigo. Todas las unidades alienígenas se reparan solas, y mejoran su capacidad con la experiencia."
+}

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "MINELAYR",
-	"gender": "masculine"
+	"name": "Mine Layer",
+	"forms": {
+		"other": "Mine Layers"
+	},
+	"description": "Minelayers are specialized construction vehicles which place, detect, and remove mines.  Minelayers convert onboard raw materials into mines.  They can also remove those mines later and convert them back into materials.  They cannot remove enemy minefields - those must be exploded with gunfire and rockets."
 }

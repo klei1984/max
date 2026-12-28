@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "CLNTRANS",
-	"gender": "neuter"
+	"name": "Personnel Carrier",
+	"forms": {
+		"other": "Personnel Carriers"
+	},
+	"description": "Fast armored to transport infantry and infiltrators.  The APC can move slowly underwater as well as on land.  Only enemy corvettes can detect an APC moving underwater."
 }

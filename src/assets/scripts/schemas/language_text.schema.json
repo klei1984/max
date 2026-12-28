@@ -1,7 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"title": "Messages",
-	"description": "The messages of the game in one language",
+	"description": "The messages of the game in one language, its grammar and the names of what is no unit",
 	"type": "object",
 	"required": [
 		"$schema",
@@ -11,6 +11,7 @@
 		"tag",
 		"name",
 		"complete",
+		"grammar",
 		"messages"
 	],
 	"properties": {
@@ -44,6 +45,165 @@
 		"complete": {
 			"type": "boolean",
 			"description": "The game offers only complete languages"
+		},
+		"grammar": {
+			"type": "object",
+			"description": "What the names of units and of other things have in the language",
+			"required": [
+				"genders",
+				"forms"
+			],
+			"properties": {
+				"genders": {
+					"type": "array",
+					"items": {
+						"enum": [
+							"masculine",
+							"feminine",
+							"neuter"
+						]
+					},
+					"uniqueItems": true,
+					"description": "Every name has one of them"
+				},
+				"forms": {
+					"type": "object",
+					"description": "The forms of names that messages use, each with its grammatical features",
+					"propertyNames": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9_]*$",
+						"not": {
+							"pattern": "^(gender|serial|mark|named|cap)$|_cap$"
+						}
+					},
+					"additionalProperties": {
+						"type": "object",
+						"properties": {
+							"case": {
+								"enum": [
+									"nominative",
+									"genitive",
+									"dative",
+									"accusative",
+									"instrumental",
+									"prepositional",
+									"vocative",
+									"locative",
+									"ablative",
+									"adessive",
+									"allative",
+									"causal",
+									"delative",
+									"elative",
+									"essive",
+									"illative",
+									"inessive",
+									"sublative",
+									"superessive",
+									"terminative",
+									"translative"
+								],
+								"description": "A case that CLDR lists for the language"
+							},
+							"number": {
+								"enum": [
+									"singular",
+									"plural"
+								]
+							},
+							"count": {
+								"enum": [
+									"zero",
+									"one",
+									"two",
+									"few",
+									"many",
+									"other"
+								],
+								"description": "The form after a number of this plural category"
+							},
+							"definiteness": {
+								"enum": [
+									"definite",
+									"indefinite"
+								],
+								"description": "The form with its article or suffix"
+							},
+							"preposition": {
+								"type": "string",
+								"minLength": 1,
+								"description": "The preposition that the article fuses with"
+							},
+							"article": {
+								"enum": [
+									"full",
+									"short"
+								],
+								"description": "The article of Bulgarian"
+							},
+							"part": {
+								"enum": [
+									"article"
+								],
+								"description": "The form is the article alone"
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				"soundDependentWords": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"minLength": 1
+					},
+					"uniqueItems": true,
+					"description": "Words whose form follows the sound of the next word. None stands before a typed name or a number."
+				}
+			},
+			"additionalProperties": false
+		},
+		"nouns": {
+			"type": "object",
+			"description": "Names of what is no unit, by IDs of their own",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[a-z][a-z0-9_]*$"
+			},
+			"additionalProperties": {
+				"type": "object",
+				"required": [
+					"name"
+				],
+				"properties": {
+					"gender": {
+						"enum": [
+							"masculine",
+							"feminine",
+							"neuter"
+						],
+						"description": "Grammatical gender of the name, if the language has genders"
+					},
+					"name": {
+						"type": "string",
+						"description": "The name as a label shows it",
+						"minLength": 1
+					},
+					"forms": {
+						"type": "object",
+						"description": "The name in each form that the grammar of the language declares. What no message names needs no forms.",
+						"propertyNames": {
+							"type": "string",
+							"pattern": "^[a-z][a-z0-9_]*$"
+						},
+						"additionalProperties": {
+							"type": "string",
+							"minLength": 1
+						}
+					}
+				},
+				"additionalProperties": false
+			}
 		},
 		"messages": {
 			"type": "object",

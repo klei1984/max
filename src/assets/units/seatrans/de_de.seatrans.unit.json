@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SEATRANS",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "See-Transporter",
+	"forms": {
+		"nom_pl": "See-Transporter"
+	},
+	"description": "Schwer gepanzertes Schiff mit Platz, um bis zu sechsLandeinheiten zu transportieren See-Transporter sind viel langsamer als Transportflugzeuge, aber sie überleben auch eher einen feindlichen Angriff."
 }

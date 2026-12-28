@@ -26,9 +26,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x6689",
-	"plural_name": "0x64b7",
-	"description": "0x96b3",
 	"sound_effects": {
 		"fire": {
 			"resource_id": "FARTY14",

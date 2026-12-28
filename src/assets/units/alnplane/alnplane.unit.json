@@ -27,9 +27,6 @@
 		"SURFACE_TYPE_AIR"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x1d38",
-	"plural_name": "0xa44c",
-	"description": "0x0f27",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "ALNPL1",

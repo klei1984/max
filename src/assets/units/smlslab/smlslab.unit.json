@@ -18,6 +18,5 @@
 	"land_type": [
 		"SURFACE_TYPE_LAND"
 	],
-	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x155f"
+	"cargo_type": "CARGO_TYPE_NONE"
 }

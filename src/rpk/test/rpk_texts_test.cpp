@@ -197,3 +197,100 @@ TEST_F(RpkTexts, PathsFitTheArchives) {
     ExpectError("units/Scout/scout.unit.json", R"({"$schema": "../../schemas/unit.schema.json", "id": "SCOUT"})",
                 "use lowercase ASCII");
 }
+
+/* English has a unit with a form and a description, German has genders and forms of its own. */
+class RpkNouns : public RpkTexts {
+protected:
+    void SetUp() override {
+        RpkTexts::SetUp();
+
+        dir.Write("assets/language/en_us.language.json",
+                  R"({"$schema": "../schemas/language_text.schema.json", "tag": "en_us", "name": "English",
+                      "complete": true, "grammar": {"genders": [], "forms": {"other": {"number": "plural"}}},
+                      "nouns": {"gold": {"name": "Gold"}}, "messages": {"1a2b": "One", "3c4d": "Two"}})");
+        WriteGerman(R"("nouns": {"gold": {"gender": "neuter", "name": "Gold"}}, )");
+        WriteUnit("en_us", R"("name": "Tank", "forms": {"other": "Tanks"}, "description": "A tank")");
+    }
+
+    void WriteGerman(const std::string& nouns) {
+        dir.Write("assets/language/de_de.language.json",
+                  R"({"$schema": "../schemas/language_text.schema.json", "tag": "de_de", "name": "Deutsch",
+                      "fallback": "en_us", "complete": false, "grammar": {"genders": ["masculine", "neuter"],
+                      "forms": {"nom_pl": {"number": "plural"}, "gen": {"case": "genitive"}}}, )" +
+                      nouns + R"("messages": {"1a2b": "Eins", "3c4d": "Zwei"}})");
+    }
+
+    void WriteUnit(const std::string& tag, const std::string& text) {
+        dir.Write("assets/units/tank/" + tag + ".tank.unit.json",
+                  R"({"$schema": "../../schemas/unit_text.schema.json", "tag": ")" + tag + R"(", "id": "TANK", )" +
+                      text + "}");
+    }
+
+    /* What German lacks but for the missions and subtitles, or the error. */
+    std::string ListGaps() {
+        std::string result = Check();
+
+        for (const auto& text : missing) {
+            if (result.empty() || result.front() == '-') {
+                if (text.tag == "de_de" && text.type != "mission" && text.type != "subtitle") {
+                    result += "- " + text.type + " " + text.item + " ";
+                }
+            }
+        }
+
+        return result;
+    }
+};
+
+TEST_F(RpkNouns, HaveTheGenderAndTheFormsOfTheirLanguage) {
+    WriteUnit("de_de", R"("gender": "masculine", "name": "Panzer", "forms": {"nom_pl": "Panzer", "gen": "Panzers"},
+                          "description": "Ein Panzer")");
+
+    EXPECT_EQ(ListGaps(), "");
+}
+
+TEST_F(RpkNouns, ListsWhatANounLacks) {
+    WriteUnit("de_de", R"("name": "Panzer", "forms": {"gen": "Panzers"})");
+
+    EXPECT_EQ(ListGaps(), "- unit TANK/description - gender TANK - form TANK/nom_pl ");
+    EXPECT_NE(Rpk::SummarizeMissingTexts(missing).front().find("1 units, 1 genders, 1 noun forms"), std::string::npos);
+}
+
+TEST_F(RpkNouns, ListsTheNounsOfALanguage) {
+    WriteUnit("de_de", R"("gender": "masculine", "name": "Panzer", "forms": {"nom_pl": "Panzer", "gen": "Panzers"},
+                          "description": "Ein Panzer")");
+    WriteGerman("");
+
+    EXPECT_EQ(ListGaps(), "- language nouns/gold ");
+
+    WriteGerman(R"("nouns": {"gold": {"name": "Gold"}}, )");
+
+    EXPECT_EQ(ListGaps(), "- gender gold ");
+}
+
+TEST_F(RpkNouns, NeedFormsOnlyWhereTheBaseLanguageHasThem) {
+    WriteUnit("en_us", R"("name": "Tank")");
+    WriteUnit("de_de", R"("gender": "masculine", "name": "Panzer")");
+
+    EXPECT_EQ(ListGaps(), "");
+}
+
+TEST_F(RpkNouns, HaveNothingThatTheirLanguageLacks) {
+    WriteUnit("de_de", R"("gender": "feminine", "name": "Panzer")");
+
+    EXPECT_EQ(ListGaps(), "the gender feminine of 'TANK' is none of de_de");
+
+    WriteUnit("de_de", R"("gender": "masculine", "name": "Panzer", "forms": {"dat": "Panzer"})");
+
+    EXPECT_EQ(ListGaps(), "the form dat of 'TANK' is none of de_de");
+
+    WriteUnit("de_de", R"("gender": "masculine", "name": "Panzer", "tutorial_description": "Ein Panzer")");
+
+    EXPECT_NE(ListGaps().find("'TANK/tutorial_description', which en_us lacks"), std::string::npos);
+}
+
+TEST_F(RpkNouns, OfTheBaseLanguageHaveEveryForm) {
+    WriteUnit("en_us", R"("name": "Tank", "forms": {}, "description": "A tank")");
+
+    EXPECT_EQ(ListGaps(), "en_us lacks the form 'TANK/other'");
+}

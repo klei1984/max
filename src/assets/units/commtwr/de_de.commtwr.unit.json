@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "COMMTWR",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Gold-Raffinerie",
+	"forms": {
+		"nom_pl": "Gold-Raffinerien"
+	},
+	"description": "Raffinerie, um Gold in Punkte umzuwandeln.  Punkte werden benötigt, um Einheits-Aufrüstungen zu erwerben.   Um zu laufen, benötigt eine Goldraffinerie eine Energiequelle und eine Golderz-Quelle.  Ein Bergwerk kann Golderz produzieren, wenn eine seiner vier Flächen eine Fläche mit unterirdischem Gold bedeckt."
 }

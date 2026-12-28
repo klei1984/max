@@ -22,10 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_FUEL",
-	"singular_name": "0x93dc",
-	"plural_name": "0x51d9",
-	"description": "0xe1a5",
-	"tutorial_description": "0x75d4",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "SFUEL15",

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "AIRPLT",
-	"gender": "neuter"
+	"name": "Air Units Plant",
+	"forms": {
+		"other": "Air Units Plants"
+	},
+	"description": "Builds fighters, ground attack planes, and air transports.  A heavy factory needs three raw materials a turn to operate, and power from a power generator or power station."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "SUBMARNE",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Sommergibile",
+	"forms": {
+		"pl": "Sommergibili"
+	},
+	"description": "Nascondendosi sotto la superficie, i sommergibili devono insinuarsi vicino al nemico per lanciare i loro potenti siluri.  I sommergibili non trasportano sonar attivi, che potrebbero rivelare la loro posizione.  Solo le corvette possono localizzare un sommergibile prima che spari.  I sommergibili, possono essere attaccati solo da corvette, e bombardieri terrestri."
 }

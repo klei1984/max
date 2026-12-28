@@ -22,10 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_GOLD",
-	"singular_name": "0x282f",
-	"plural_name": "0x4340",
-	"description": "0x760c",
-	"tutorial_description": "0x8672",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "SGOLD15",

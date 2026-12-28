@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "CARGOSHP",
-	"gender": "neuter"
+	"name": "Cargo Ship",
+	"forms": {
+		"other": "Cargo Ship"
+	},
+	"description": "Ships for hauling raw material.  Useful for resupplying engineers and sea combat units with new ammunition."
 }

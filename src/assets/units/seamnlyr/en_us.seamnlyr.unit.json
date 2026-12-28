@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "SEAMNLYR",
-	"gender": "neuter"
+	"name": "Sea Mine Layer",
+	"forms": {
+		"other": "Sea Mine Layers"
+	},
+	"description": "Seaborne version of the minelayer.  Like its land based counterpart, the sea minelayer can manufacture mines, detect them, and convert them back into raw material."
 }

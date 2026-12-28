@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "BRIDGE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Brücke",
+	"forms": {
+		"nom_pl": "Brücken"
+	},
+	"description": "Pontonbrücke zum Überqueren von Wasser.  Brücken, im Gegensatz zu Wasserplattformen, blockieren nicht die Bewegung der Schiffe."
 }

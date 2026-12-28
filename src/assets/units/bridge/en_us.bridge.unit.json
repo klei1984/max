@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "BRIDGE",
-	"gender": "neuter"
+	"name": "Bridge",
+	"forms": {
+		"other": "Bridges"
+	},
+	"description": "Pontoon bridge for crossing water.  Bridges, unlike water platforms, do not block the movement of ships."
 }

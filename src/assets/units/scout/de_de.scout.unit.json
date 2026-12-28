@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SCOUT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Späher",
+	"forms": {
+		"nom_pl": "Späher"
+	},
+	"description": "Hoch-Geschwindigkeits-Späher-Fahrzeug, das feindliche Einheiten auskundschaftet und ausspäht. Kann Wasser ohne Brücke überqueren, ist jedoch schneller auf Land.\n\nSehr schnell und gute Scan-Reichweite, aber viel schwächer als die meisten Kampfeinheiten.",
+	"tutorial_description": "Ein Späher kann weit sehen und ist sehr schnell. Er hat auch eine kleine Waffe, um den Feind zu belästigen. Um den Späher zu bewegen, klicken Sie erst auf ihn, dann auf den Ort, an den Sie ihn bewegen wollen.  Um den Feind anzugreifen, nähern Sie sich ihm bis auf drei Flächen, dann klicken Sie auf ihn."
 }

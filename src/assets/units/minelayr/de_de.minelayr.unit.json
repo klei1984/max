@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "MINELAYR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Minenleger",
+	"forms": {
+		"nom_pl": "Minenleger"
+	},
+	"description": "Minenleger sind spezialisierte Konstruktionsfahrzeuge, die Minen plazieren, ausspähen und entfernen können.  Minenleger können an Bord Rohstoffe in Minen verwandeln.  Sie können diese Minen später auch wieder entfernen und sie in Rohstoffe zurückverwandeln.  Sie können keine feindlichen Minenfelder entfernen - diese müssen mit Kanonen und Raketen zum Explodieren gebracht werden."
 }

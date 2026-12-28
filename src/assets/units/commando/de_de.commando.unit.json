@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "COMMANDO",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Infiltrator",
+	"forms": {
+		"nom_pl": "Infiltratoren"
+	},
+	"description": "Kommando, das in der Kunst der lautlosen und elektronischen Kriegsführung trainiert ist.  Infiltratoren können feindliche Einheiten unschädlich machen oder gefangennehmen. \nInfiltratoren sind normalerweise unsichtbar, bis sie einen Fehler machen, wenn sie versuchen, feindliche Einheiten gefangenzunehmen, oder bis sie von Infanterie oder Infiltratoren gesichtet worden sind."
 }

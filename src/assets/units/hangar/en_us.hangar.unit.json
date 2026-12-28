@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "HANGAR",
-	"gender": "neuter"
+	"name": "Hangar",
+	"forms": {
+		"other": "Hangars"
+	},
+	"description": "A hangar can repair damage, manufacture ammunition, and refit planes with the newest technology.  All of these operations require raw materials, so hangars should be connected to stored materials."
 }

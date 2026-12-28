@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ANTIMSSL",
+	"name": "Lanzamisiles",
+	"forms": {
+		"pl": "Lanzamisiles"
+	},
+	"description": "Lanzamisiles de largo alcance montado sobre una base fija. Excelentes alcance y potencia de fuego, pero blindaje ligeramente superior al de la versión móvil. Lo mejor es rodearlo de torretas de cañones y antiaéreos."
+}

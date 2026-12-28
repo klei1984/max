@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "BRIDGE",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Pont",
+	"forms": {
+		"pl": "Ponts"
+	},
+	"description": "Pont de bateaux pour franchir la mer. Contrairement aux plateformes, les ponts ne bloquent pas le mouvement des vaisseaux."
 }

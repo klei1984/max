@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SEAMNLYR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Seeminen-Leger",
+	"forms": {
+		"nom_pl": "Seeminen-Leger"
+	},
+	"description": "See-Version des Minenlegers.  Wie sein Gegenpart auf dem Land, kann der Seeminen-Leger Minen herstellen,  sie ausspähen, und sie in Rohstoffe zurückverwandeln."
 }

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "BOMBER",
-	"gender": "masculine"
+	"name": "Ground Attack Plane",
+	"forms": {
+		"other": "Ground Attack Planes"
+	},
+	"description": "A heavier plane carrying a full load of air to ground missiles.  Ground Attack Planes are expensive, but the advantages are worth the cost.  Their great speed lets them reach any trouble spot quickly, and once they arrive only fighters and anti aircraft can defend against them."
 }

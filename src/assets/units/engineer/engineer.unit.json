@@ -26,10 +26,6 @@
 		"SURFACE_TYPE_COAST"
 	],
 	"cargo_type": "CARGO_TYPE_RAW",
-	"singular_name": "0xd933",
-	"plural_name": "0x373a",
-	"description": "0x52b5",
-	"tutorial_description": "0x3fec",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "ENGIN1",

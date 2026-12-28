@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "BLOCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Blocco di Cemento",
+	"forms": {
+		"pl": "Blocchi di Cemento"
+	},
+	"description": "Blocco di cemento armato per ostacolare i movimenti del nemico."
 }

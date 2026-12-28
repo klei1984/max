@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "AWAC",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Самолет-разведчик",
+	"forms": {
+		"nom_pl": "Самолеты-разведчики"
+	},
+	"description": "Самолет дальнего обнаружения и управления. По сути, это летающий радар. Без него не обойтись, если нужно заметить вражеские зенитные комплексы раньше, чем ваши самолеты войдут в зону их огня."
 }

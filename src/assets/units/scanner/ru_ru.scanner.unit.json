@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "SCANNER",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Мобильная радарная установка",
+	"forms": {
+		"nom_pl": "Мобильные радарные установки"
+	},
+	"description": "Передвижной радар. Медленнее и дороже скаута, зато видит дальше. Мобильная радарная установка прекрасно обнаруживает цели для самых дальнобойных модулей, таких как ракетная установка."
 }

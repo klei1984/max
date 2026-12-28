@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "SEAMINE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Морская мина",
+	"forms": {
+		"nom_pl": "Морские мины"
+	},
+	"description": "Небольшое взрывное устройство, которое трудно обнаружить. Заметить мину могут только геологоразведчики, минные заградители и диверсанты. Обнаруженную мину уничтожает почти любое попадание."
 }

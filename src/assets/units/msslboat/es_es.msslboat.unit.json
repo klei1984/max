@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "MSSLBOAT",
+	"name": "Crucero de misiles",
+	"forms": {
+		"pl": "Cruceros de misiles"
+	},
+	"description": "Lanzamisiles montado sobre un buque. Su excelente alcance, su alto poder destructivo y su blindaje medio hacen de ésta una potente unidad."
+}

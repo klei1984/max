@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "POWERSTN",
+	"name": "Central eléctrica",
+	"forms": {
+		"pl": "Centrales eléctricas"
+	},
+	"description": "Una central eléctrica consume seis unidades de combustible en cada turno, y suministra la energía suficiente para el funcionamiento de seis fábricas o estaciones mineras.\n"
+}

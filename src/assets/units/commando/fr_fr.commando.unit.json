@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "COMMANDO",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Commando",
+	"forms": {
+		"pl": "Commandos"
+	},
+	"description": "Commando entraîné à l'art du camouflage et de la guerre électronique.  Les Commandos peuvent neutraliser ou capturer les unités ennemies.  Les Commandos sont normalement invisibles à moins qu'ils ne commettent une erreur en essayant de capturer les unités ennemies, ou qu'ils ne soient repérés par l'infanterie ou les commandos."
 }

@@ -22,9 +22,5 @@
 		"SURFACE_TYPE_WATER",
 		"SURFACE_TYPE_COAST"
 	],
-	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x8f0d",
-	"plural_name": "0xc3d2",
-	"description": "0xc971",
-	"tutorial_description": "0x9736"
+	"cargo_type": "CARGO_TYPE_NONE"
 }

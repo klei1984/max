@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "TRAINHAL",
+	"name": "Kiképzőcsarnok",
+	"description": "Beszivárgó egységeket képez ki, amelyek megbéníthatják vagy zsákmányul ejthetik az ellenséges egységeket, valamint gyalogságot a beszivárgó egységek elleni védelemre. A beszivárgó egységeket csak a gyalogság és más beszivárgó egységek észlelhetik. A kiképzőcsarnok működéséhez egy lakóegység telepesei és energia szükségesek."
+}

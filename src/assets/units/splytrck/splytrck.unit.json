@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_RAW",
-	"singular_name": "0x9dff",
-	"plural_name": "0xc597",
-	"description": "0xd932",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "MTRUK1",

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "ANTIMSSL",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Lance-Missiles",
+	"forms": {
+		"pl": "Lance-Missiles"
+	},
+	"description": "Lance-Missiles à longue portée sur bâti. Excellente portée et grande puissance de tir, mais blindage à peine plus important que la version mobile. Il vaut mieux les entourer de tourelles à canon et de D.C.A."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "FIGHTER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Caccia",
+	"forms": {
+		"pl": "Caccia"
+	},
+	"description": "Aereo per il trasporto di un numero limitato di missili aria-aria,veloce ma fragile.  I Caccia costituiscono il modo migliore per respingere gli aerei nemici, e difendere una forza in movimento. Per difendere un'areadelimitata è meglio ricorrere ai cannoni antiaerei."
 }

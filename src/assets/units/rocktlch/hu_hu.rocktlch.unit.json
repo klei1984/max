@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "ROCKTLCH",
+	"name": "Rakétavető",
+	"description": "Könnyen páncélozott jármű, amely közepes lőtávolságú rakétákat lő ki. Ezek a célpont 2 mezőnyi körzetében minden egységre hatnak. Ellenséges egységek csoportjai ellen a leghatásosabb."
+}

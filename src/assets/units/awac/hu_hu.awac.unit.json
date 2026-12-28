@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "AWAC",
+	"name": "Légtérellenőrző repülő",
+	"description": "Légtérellenőrző és irányító repülőgép. Lényegében repülő radarantenna: nélkülözhetetlen ahhoz, hogy felderítsd az ellenség légvédelmi ágyúit, mielőtt repülőgépeid a lőtávolságukon belülre érnének."
+}

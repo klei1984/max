@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "SUBMARNE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Подводная лодка",
+	"forms": {
+		"nom_pl": "Подводные лодки"
+	},
+	"description": "Скрываясь под водой, подводная лодка должна подкрасться к противнику вплотную, чтобы выпустить свои мощные торпеды. Активного гидролокатора, который мог бы выдать ее положение, на подводной лодке нет. До выстрела ее могут обнаружить только торпедные катера, а атаковать ее могут только подводные лодки, торпедные катера и штурмовики."
 }

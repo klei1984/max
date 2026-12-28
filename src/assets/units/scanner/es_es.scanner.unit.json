@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "SCANNER",
+	"name": "Escáner",
+	"forms": {
+		"pl": "Escáners"
+	},
+	"description": "Plataforma de radar móvil. Más lenta y cara que un explorador, pero con mayor alcance de búsqueda. Estos vehículos son excelentes a la hora de localizar objetivos para las unidades que trabajan a larga distancia, como los lanzamisiles móviles."
+}

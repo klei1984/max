@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "ALNASGUN",
+	"name": "Idegen rohamlöveg",
+	"description": "Nagy erejű plazmafegyver gyors, közepesen páncélozott alvázon. Az idegen rohamlöveg nem olyan sérülékeny, mint az emberek rohamlövegei, de ha csak lehet, kerülnie kell az ellenség tüzét. Minden idegen egység megjavítja önmagát, és a tapasztalattal egyre jobb képességekre tesz szert."
+}

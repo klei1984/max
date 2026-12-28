@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "LANDPLT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Fabbrica di Veicoli Pesanti",
+	"forms": {
+		"pl": "Fabbriche di Veicoli Pesanti"
+	},
+	"description": "Costruisce costruttori, scanner mobili, e le unità da combattimento pesanti: carri armati, cannoni d'assalto, lanciarazzi e lanciamissili mobili. Per funzionare, una fabbrica pesante richiede tre materie prime ad turno e energia da un generatore o da una centrale elettrica.",
+	"tutorial_description": "Clicca sulla fabbrica di veicoli pesanti per evidenziare il pusalnte Costruisci.  Per funzionare, le fabbriche richiedono di essere collegate all'energia e ad una fonte di materie prime (di solito una stazione mineraria)."
 }

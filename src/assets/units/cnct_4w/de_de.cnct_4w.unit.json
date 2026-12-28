@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "CNCT_4W",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Koppelung",
+	"forms": {
+		"nom_pl": "Koppelungen"
+	},
+	"description": "Gebäude müssen verbunden sein, um Energie, Treibstoff und Gold zu teilen.  Sie können Gebäude verbinden, indem Sie sie nebeneinander plazieren oder, indem Sie Koppelungen von einem Gebäude zum anderen bauen.",
+	"tutorial_description": "Gebäude müssen verbunden sein, um Energie, Treibstoff und Gold zu teilen.  Sie können Gebäude verbinden, indem Sie sie nebeneinander plazieren oder, indem Sie Koppelungen von einem Gebäude zum anderen bauen."
 }

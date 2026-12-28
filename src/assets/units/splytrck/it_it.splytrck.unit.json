@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "SPLYTRCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Autocarro Rifornimenti",
+	"forms": {
+		"pl": "Autocarri Rifornimenti"
+	},
+	"description": "Autocarro per trasportare materie prime. Utile per rifornire gli ingegneri e i costruttori, e per rifornire le unità da combattimento di munizioni."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SPLYTRCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Versorgungs-Lkw",
+	"forms": {
+		"nom_pl": "Versorgungs-Lkws"
+	},
+	"description": "Lkw zum Transport von Rohstoffen.  Nützlich, um Pionier-Fahrzeuge und Konstrukteure zu versorgen und um Kampfeinheiten wieder mit Munition aufzuladen."
 }

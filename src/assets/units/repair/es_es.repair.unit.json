@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "REPAIR",
+	"name": "Unidad de reparación",
+	"forms": {
+		"pl": "Unidades de reparación"
+	},
+	"description": "Vehículo ligero que puede reparar rápidamente unidades terrestres y edificaciones. Las reparaciones requieren material, y cuanto mayor sea el daño, más material se necesita. También se pueden reparar las unidades en hangares y cuarteles."
+}

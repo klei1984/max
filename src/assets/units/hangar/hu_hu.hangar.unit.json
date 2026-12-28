@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "HANGAR",
+	"name": "Hangár",
+	"description": "A hangár kijavítja a sérüléseket, lőszert gyárt, és a legújabb technikával szereli fel a repülőgépeket. Mindehhez nyersanyag szükséges, ezért a hangárokat össze kell kötni a nyersanyagkészlettel."
+}

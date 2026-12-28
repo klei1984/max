@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "GOLDTRCK",
+	"name": "Camión de oro",
+	"forms": {
+		"pl": "Camiones de oro"
+	},
+	"description": "Unidad para el transporte de oro de un lugar a otro."
+}

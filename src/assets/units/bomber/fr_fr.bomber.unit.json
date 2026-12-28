@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "BOMBER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Avion Attaque sol",
+	"forms": {
+		"pl": "Avions Attaque sol"
+	},
+	"description": "Appareil plus lourd qui transporte une batterie complète de missiles air-sol. Coûteux, mais possédant la vitesse et la capacité d'attaquer impunément tout, sauf les chasseurs ou la DCA. Cela en vaut la peine."
 }

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "SUBMARNE",
+	"name": "Submarino",
+	"forms": {
+		"pl": "Submarinos"
+	},
+	"description": "Escondidos bajo la superficie, los submarinos deben aproximarse furtivamente al enemigo para disparar sus potentes torpedos. Estos buques no llevan sonar activo, ya que podría revelar su posición. Sólo las corbetas pueden detectarlos antes de disparar. Los submarinos son vulnerables a corbetas, otros submarinos y aviones de ataque a tierra."
+}

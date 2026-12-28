@@ -20,9 +20,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_AIR",
-	"singular_name": "0xbe71",
-	"plural_name": "0xb393",
-	"description": "0x2627",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "LPAD15",

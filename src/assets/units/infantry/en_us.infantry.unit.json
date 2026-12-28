@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "INFANTRY",
-	"gender": "masculine"
+	"name": "Infantry",
+	"forms": {
+		"other": "Infantry"
+	},
+	"description": "Human soldiers equipped with light anti-tank shoulder weapons.  Infantry can spot enemy infiltrators."
 }

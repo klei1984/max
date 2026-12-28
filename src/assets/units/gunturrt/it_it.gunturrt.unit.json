@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "GUNTURRT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Torretta con Cannone",
+	"forms": {
+		"pl": "Torrette con Cannone"
+	},
+	"description": "Torretta corazzata stazionaria con armamento pesante. Le torrette con cannone hanno un buon potere di  fuoco, potente blindatura e modesto raggio d'azione. Di veloce costruzione,  rappresentano una buona scelta quando occorre provvedere in fretta alla difesa.",
+	"tutorial_description": "Le torrette con cannone sparano automaticamente sulle unità nemiche. Naturalmente non possono sparare su ciò che non vedono, per cui è importante disporre di uno scout, uno di scanner o di un radar."
 }

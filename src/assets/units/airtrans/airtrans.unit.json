@@ -25,9 +25,6 @@
 		"SURFACE_TYPE_AIR"
 	],
 	"cargo_type": "CARGO_TYPE_LAND",
-	"singular_name": "0x4195",
-	"plural_name": "0x883c",
-	"description": "0x60d7",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "ATRANS1",

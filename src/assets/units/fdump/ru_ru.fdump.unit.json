@@ -1,9 +1,15 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "FDUMP",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Топливный резервуар",
+	"forms": {
+		"nom_pl": "Топливные резервуары"
+	},
+	"description": "Хранилище топлива. Ресурсодобывающие станции добывают топливо каждый тур. Чтобы сохранить излишки топлива, станцию нужно соединить с топливным резервуаром.",
+	"tutorial_description": "Хранилище топлива. Ресурсодобывающие станции добывают топливо каждый тур. Чтобы сохранить излишки топлива, станцию нужно соединить с топливным резервуаром."
 }

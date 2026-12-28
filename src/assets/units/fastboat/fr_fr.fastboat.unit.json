@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "FASTBOAT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Escorteur",
+	"forms": {
+		"pl": "Escorteurs"
+	},
+	"description": "Bateau à vitesse rapide équipé d'un bon radar et de canon anti-aérien à tir rapide. Les escorteurs sont les yeux de la flotte et la protègent des avions."
 }

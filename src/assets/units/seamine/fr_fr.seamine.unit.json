@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SEAMINE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Mine Flottante",
+	"forms": {
+		"pl": "Mines Flottantes"
+	},
+	"description": "Système explosif petit et difficile à détecter. Seuls les sondeurs, les poseurs de mine  et les infiltrateurs peuvent déceler les mines. Une fois décelée, n'importe quel dégât la fera sauter."
 }

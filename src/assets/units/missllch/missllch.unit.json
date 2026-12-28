@@ -24,9 +24,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x3fa5",
-	"plural_name": "0xc263",
-	"description": "0x0aa6",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "MSLNC1",

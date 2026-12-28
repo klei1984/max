@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "AWAC",
+	"name": "AWAC",
+	"forms": {
+		"pl": "AWACs"
+	},
+	"description": "Sistema de alerta y control aerotransportado. Esencialmente un radar volante, el AWAC es fundamental para localizar a los antiaéreos enemigos antes de que tus aviones lleguen a su punto de mira."
+}

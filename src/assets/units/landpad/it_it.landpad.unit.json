@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "LANDPAD",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Pista d'Atterraggio",
+	"forms": {
+		"pl": "Piste d'Atterraggio"
+	},
+	"description": "Impianti di terra per aerei. Non riparano, né riforniscono di materiale o carburante gli aerei.  Per rifornire un aereo sulla pista, utilizza un vicino autocarro o un'unità magazzino."
 }

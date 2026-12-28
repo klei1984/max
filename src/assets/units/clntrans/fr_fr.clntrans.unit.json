@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "CLNTRANS",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Transport Troupes",
+	"forms": {
+		"pl": "Transports Troupes"
+	},
+	"description": "Blindés rapides pour transporter l'infanterie et les infiltrateurs.  L'APC peut se déplacer lentement sous l'eau ou sur le sol. Seules les  corvettes ennemies peuvent détecter un APC en déplacement sous l'eau."
 }

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "MSSLBOAT",
-	"gender": "neuter"
+	"name": "Missile Cruiser",
+	"forms": {
+		"other": "Missile Cruisers"
+	},
+	"description": "Ship mounted missile launcher.  Excellent range, high attack strength, and medium armor makes this a powerful unit."
 }

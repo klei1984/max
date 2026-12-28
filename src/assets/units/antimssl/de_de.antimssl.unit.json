@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ANTIMSSL",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Missilenwerfer",
+	"forms": {
+		"nom_pl": "Missilenwerfer"
+	},
+	"description": "Langstrecken-Missilenwerfer auf einem festen Gestell. Exzellente Reichweite und Feuerkraft, aber nur wenig mehr Panzerung als bei der  mobilen Version. Am besten umgeben von Gefechtstürmen und Luftabwehr."
 }

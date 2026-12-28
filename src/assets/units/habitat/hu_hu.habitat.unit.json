@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "HABITAT",
+	"name": "Lakóegység",
+	"description": "A lakóegységekben telepesek laknak. Egy lakóegységben annyi telepes él, amennyi három kutatóközpont, kiképzőcsarnok vagy ökoszféra működtetéséhez elegendő. A telepesek által működtetett épületek csak akkor üzemelnek, ha össze vannak kötve a lakóegységgel."
+}

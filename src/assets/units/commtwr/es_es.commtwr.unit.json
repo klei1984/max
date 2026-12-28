@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "COMMTWR",
+	"name": "Refinería de oro",
+	"forms": {
+		"pl": "Refinerías de oro"
+	},
+	"description": "Refinería para convertir oro en créditos. Se necesitan créditos para adquirir mejoras en las unidades. Para funcionar, una refinería de oro necesita una fuente de energía y otra de oro en bruto.  Una estación minera puede producir oro en bruto si una de sus cuatro casillas coincide con una en la que haya oro subterráneo."
+}

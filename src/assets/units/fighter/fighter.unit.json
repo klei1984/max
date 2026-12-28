@@ -27,9 +27,6 @@
 		"SURFACE_TYPE_AIR"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0xfe5b",
-	"plural_name": "0xc8fd",
-	"description": "0x71d6",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "FIGHT1",

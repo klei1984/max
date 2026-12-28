@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "POWERSTN",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Energie-Station",
+	"forms": {
+		"nom_pl": "Energie-Stationen"
+	},
+	"description": "Ein Energie-Generator verbraucht acht Treibstoffeinheitenin jeder Runde und liefert genug Energie für sechs Fabriken oder Bergwerke.\n\nEnergie-Stationen benötigen eine längere Bauzeit als Energie-Generatoren, aber sie sind auch effizienter"
 }

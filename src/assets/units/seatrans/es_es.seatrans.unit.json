@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "SEATRANS",
+	"name": "Transporte marítimo",
+	"forms": {
+		"pl": "Transportes marítimos"
+	},
+	"description": "Buque dotado de fuerte blindaje con espacio para seis unidades terrestres. Los transportes marítimos son mucho más lentos que los aéreos, pero también mucho más resistentes a los ataques enemigos."
+}

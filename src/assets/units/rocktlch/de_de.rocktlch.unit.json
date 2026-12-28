@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ROCKTLCH",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Raketenwerfer",
+	"forms": {
+		"nom_pl": "Raketenwerfer"
+	},
+	"description": "Leicht gepanzertes Fahrzeug, das Mittelstrecken-Raketen abfeuert, die alle Einheiten in Mitleidenschaft ziehen, die sich innerhalb von 2 Flächen um das Ziel herum befinden.    Gegen Gruppen feindlicher Einheiten am effektivsten."
 }

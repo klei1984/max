@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "MSSLBOAT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Croiseur lance-missiles",
+	"forms": {
+		"pl": "Croiseurs lance-missiles"
+	},
+	"description": "Lance-missiles monté sur un navire. Une excellente portée, une grande force d'attaque et un blindage moyen en font une unité puissante."
 }

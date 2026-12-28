@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "AWAC",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "AWAC",
+	"forms": {
+		"pl": "AWACs"
+	},
+	"description": "Appareil d'alerte et de contrôle. Fondamentalement, une antenne radar volante, un AWAC est essentiel pour repérer la DCA ennemie avant que vos avions ne soient pris dans le feu de l'ennemi."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "BOMBER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Bomber",
+	"forms": {
+		"nom_pl": "Bomber"
+	},
+	"description": "Ein schwereres Flugzeug, das eine volle Ladung Luft zu Boden-Missilen transportiert.  Teuer, aber die Geschwindigkeit und die Fähigkeit mit Genehmigung  alles außer Jäger und Luftabwehr anzugreifen ist's wert"
 }

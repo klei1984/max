@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "AIRTRANS",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Aereo da Trasporto",
+	"forms": {
+		"pl": "Aerei da Trasporto"
+	},
+	"description": "Aereo pesante capace di portare fino a tre unità di terra."
 }

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "CLNTRANS",
+	"name": "Transporte de tropas",
+	"forms": {
+		"pl": "Transportes de tropas"
+	},
+	"description": "Vehículo blindado rápido que se usa para transportar infantería e infiltrados. Los APC pueden moverse bajo el agua, pero más lentamente que en tierra. Solamente las corbetas enemigas pueden detectarlos cuando están bajo el agua."
+}

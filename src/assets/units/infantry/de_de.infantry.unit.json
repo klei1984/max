@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "INFANTRY",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Infanterie",
+	"forms": {
+		"nom_pl": "Infanterie"
+	},
+	"description": "Soldaten, die mit leichten Panzer-Abwehr-Waffen ausgestattet sind.  Infanterie kann feindliche Infiltratoren ausfindig machen."
 }

@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "TANK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Tank",
+	"forms": {
+		"pl": "Tanks"
+	},
+	"description": "Véhicule d'attaque à blindage lourd. A utiliser de préférence sur la ligne de front pour empêcher les unités ennemies d'atteindre les unités d'appui à blindage léger tels que les canons d'assaut et les lance-roquettes.",
+	"tutorial_description": "Les tanks sont grands et solides mais pas aussi rapides que les scouts. Comme la plupart des unités, les tanks peuvent soit se déplacer, soit tirer, mais pas toujours les deux à la fois. Si vous ne déplacez pas un tank, il peut tirer deux fois durant un tour. Si vous le déplacez sur une courte distance, il peut tirer une fois. Si vous le déplacez sur une longue distance, il ne peut pas tirer du tout."
 }

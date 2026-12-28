@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ARTILLRY",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Sturmgeschütz",
+	"forms": {
+		"nom_pl": "Sturmgeschütze"
+	},
+	"description": "Leicht gepanzertes Fahrzeug mit einer Waffe mit großer Reichweite, die hochexplosive Granaten feuert.  Schnell und effektiv im Angriff, aber recht verwundbar."
 }

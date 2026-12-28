@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "GOLDTRCK",
-	"gender": "neuter"
+	"name": "Gold Truck",
+	"forms": {
+		"other": "Gold Trucks"
+	},
+	"description": "Unit for moving gold ore from one location to another."
 }

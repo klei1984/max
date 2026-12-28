@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "ADUMP",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Unité de Stockage",
+	"forms": {
+		"pl": "Unités de Stockage"
+	},
+	"description": "Permet de stocker le minerai. Les stations minières produisent du minerai à chaque tour. Pour conserver le minerai en excédent, une station minière doit être reliée à une unité de stockage. Cliquer sur l'Engin du Génie ou le Constructeur.",
+	"tutorial_description": "Permet de stocker le minerai. Les stations minières produisent du minerai à chaque tour. Pour conserver le minerai en excédent, une station minière doit être reliée à une unité de stockage. Cliquer sur l'Engin du Génie ou le Constructeur."
 }

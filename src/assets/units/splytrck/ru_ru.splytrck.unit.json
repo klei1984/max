@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "SPLYTRCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Подвозчик боеприпасов",
+	"forms": {
+		"nom_pl": "Подвозчики боеприпасов"
+	},
+	"description": "Грузовик для перевозки сырья. Снабжает сырьем монтажные и строительные установки, а боевым модулям доставляет новые боеприпасы."
 }

@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "ANTIAIR",
-	"gender": "neuter"
+	"name": "Anti Aircraft",
+	"forms": {
+		"other": "Anti Aircraft"
+	},
+	"description": "Low caliber, high speed anti aircraft cannon.   Anti aircraft make short work of planes, but cannot attack ground units."
 }

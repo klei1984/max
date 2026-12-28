@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "JUGGRNT",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Alien-Kanonenboot",
+	"forms": {
+		"nom_pl": "Alien-Kanonenboote"
+	},
+	"description": "Schwer gepanzertes und bewaffnetes Alien-Kriegsschiff Design: Wie ein menschliches Kanonenboot, ist das Alien-Kanonenboot herausragend beim Zerstören von anderen Schiffen und Landzielen nahe dem Ufer. Alle Alien-Einheiten reparieren sich selbst und verbessern ihre Fähigkeiten durch Erfahrung."
 }

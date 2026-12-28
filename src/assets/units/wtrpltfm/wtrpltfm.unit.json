@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_COAST"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x9a30",
-	"plural_name": "0xcbf4",
-	"description": "0x75fb",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "WPLAT15",

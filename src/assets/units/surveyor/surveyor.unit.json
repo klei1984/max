@@ -25,10 +25,6 @@
 		"SURFACE_TYPE_COAST"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x5bc4",
-	"plural_name": "0x8def",
-	"description": "0xf3a3",
-	"tutorial_description": "0xd2c2",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "SURVY1",

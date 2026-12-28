@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "MASTER",
-	"gender": "neuter"
+	"name": "Master Builder",
+	"forms": {
+		"other": "Master Builders"
+	},
+	"description": "Specialized vehicle which transforms to become a new mining station."
 }

@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_LAND",
-	"singular_name": "0xc8d3",
-	"plural_name": "0x10c9",
-	"description": "0x5a81",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "BARRA15",

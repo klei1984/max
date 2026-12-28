@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ENGINEER",
+	"name": "Ingeniero",
+	"forms": {
+		"pl": "Ingenieros"
+	},
+	"description": "Pequeño vehículo que se encarga de la construcción de pequeñas edificaciones y armas fijas.",
+	"tutorial_description": "Una vez seleccionado al ingeniero, para presentar el botón Construir, haz clic de nuevo en el ingeniero. Haz clic en cualquier otra unidad para seleccionarla."
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "ROAD",
+	"name": "Út",
+	"description": "Az egységek az úttal fedett mezőkön kétszer olyan gyorsan haladnak."
+}

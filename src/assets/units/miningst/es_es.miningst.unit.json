@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "MININGST",
+	"name": "Estación minera",
+	"forms": {
+		"pl": "Estaciones mineras"
+	},
+	"description": "Extrae materia prima, combustible y oro del suelo en cada turno. Las edificaciones deben estar conectadas a una mina para usar los recursos que ésta produce. Si no hay instalaciones de almacenamiento, o depósitos de combustible u oro para almacenar el material sobrante, éste se perderá.",
+	"tutorial_description": "Una estación minera produce materia prima, combustible y oro en cada turno. Las edificaciones deberán estar conectadas a la mina para poder usar los recursos que ésta produzca."
+}

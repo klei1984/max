@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "MISSLLCH",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Mobiler Missilenwerfer",
+	"forms": {
+		"nom_pl": "Mobile Missilenwerfer"
+	},
+	"description": "Missilenwerfer auf einem leicht gepanzerten Fahrgestell.  Dieser mobile Werfer ist ein bißchen weniger robust als die stationäre Version und erfordert mehr Material beim Bau.  Allerdings macht ihn seine Bewegungsfähigkeit wesentlich flexibler."
 }

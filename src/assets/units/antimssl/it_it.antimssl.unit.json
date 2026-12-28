@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "ANTIMSSL",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Lanciamissili",
+	"forms": {
+		"pl": "Lanciamissili"
+	},
+	"description": "Lanciamissile a lungo raggio montato su base fissa. Portata e potenza di fuoco eccellenti, ma la blindatura è di poco superiore a quella della versione mobile. Meglio proteggerlo con torrette con cannone e cannoni antiaerei."
 }

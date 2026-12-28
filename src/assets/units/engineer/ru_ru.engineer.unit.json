@@ -1,9 +1,15 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "ENGINEER",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Монтажная установка",
+	"forms": {
+		"nom_pl": "Монтажные установки"
+	},
+	"description": "Небольшая машина для постройки малых сооружений и стационарных средств обороны.",
+	"tutorial_description": "Вы выбрали монтажную установку. Чтобы появилась кнопка «Строить», щелкните по этой установке еще раз. Чтобы выбрать любой другой модуль, щелкните по нему."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "BLOCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Betonklotz",
+	"forms": {
+		"nom_pl": "Betonklotz"
+	},
+	"description": "Gehärteter, gepanzerter Block zur Blockade feindlicher Bewegungen."
 }

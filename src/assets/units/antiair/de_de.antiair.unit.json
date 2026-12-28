@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ANTIAIR",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Luftabwehr",
+	"forms": {
+		"nom_pl": "Luftabwehr"
+	},
+	"description": "Klein-Kaliber-, Hochgeschwindigkeits-Luftabwehr. Luftabwehr machen kurzen Prozeß mit Flugzeugen, aber können Bodeneinheiten nicht angreifen."
 }

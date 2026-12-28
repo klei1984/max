@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "AIRTRANS",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Transport aérien",
+	"forms": {
+		"pl": "Transports aériens"
+	},
+	"description": "Appareil lourd capable de transporter jusqu'à trois unités au sol."
 }

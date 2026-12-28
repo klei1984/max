@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "ALNTANK",
-	"gender": "masculine"
+	"name": "Alien Tank",
+	"forms": {
+		"other": "Alien Tanks"
+	},
+	"description": "Heavily armored tank of alien design.  Alien tanks are best used at the front of an attack to soak up enemy fire.  All alien units repair themselves, and improve their abilities with experience."
 }

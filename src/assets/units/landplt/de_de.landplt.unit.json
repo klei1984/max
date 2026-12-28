@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "LANDPLT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Schwer-Fahrzeug-Fabrik",
+	"forms": {
+		"nom_pl": "Schwer-Fahrzeug-Fabriken"
+	},
+	"description": "Schwer-Fahrzeug-Fabriken, Baut Konstrukteure, mobile Scanner und die schweren Kampfeinheiten: Panzer, Sturmgeschütze, Raketenwerfer und mobilen Missilenwerfer Eine Schwer-Fahrzeug-Fabrik verbraucht drei Rohmaterialien pro Runde und benötigt Energie von einem Energie-Generator oder einer Energie-Station.",
+	"tutorial_description": "Klicken Sie auf die Schwer-Fahrzeug-Fabrik, um den Bau-Button aufzurufen.  Fabriken müssen an Energie und eine Rohstoffquelle (normalerweise ein Bergwerk) angeschlossen sein, um operieren zu können."
 }

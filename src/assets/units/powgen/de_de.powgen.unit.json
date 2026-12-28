@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "POWGEN",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Energie-Generator",
+	"forms": {
+		"nom_pl": "Energie-Generatoren"
+	},
+	"description": "Ein Energie-Generator verbraucht in jeder Runde  zwei Treibstoffeinheiten und liefert genug Energie für ein Bergwerk oder eine Fabrik.  Der Energie-Generator muß an die Treibstoffquelle (normalerweise ein Bergwerk) und an das Gebäude, das Energie benötigt, angeschlossen sein.",
+	"tutorial_description": "Ein Energie-Generator verbraucht in jeder Runde  zwei Treibstoffeinheiten und liefert genug Energie für ein Bergwerk oder eine Fabrik.  Der Energie-Generator muß an die Treibstoffquelle (normalerweise ein Bergwerk) und an das Gebäude, das Energie benötigt, angeschlossen sein."
 }

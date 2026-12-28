@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "DEPOT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Dépôt",
+	"forms": {
+		"pl": "Dépôts"
+	},
+	"description": "Un dépôt peut réparer des dégâts, fabriquer des munitions, et modifier les unités terrestres avec la toute dernière technologie. Toutes ces opérations nécessitent des matières premières. Les dépôts doivent donc être reliés aux matériaux stockés.",
+	"tutorial_description": "Les dépôts exécutent des réparations et fournissent des munitions. Pour diriger une unité vers le dépôt, cliquez sur 'Chargement' puis sur l'unité. Pour regarder à l'intérieur du dépôt, cliquer sur Activer."
 }

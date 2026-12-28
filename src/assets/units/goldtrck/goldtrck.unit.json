@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_GOLD",
-	"singular_name": "0xe4c1",
-	"plural_name": "0x23bb",
-	"description": "0x65cf",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "GTRUK1",

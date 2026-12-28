@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "RADAR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Radar",
+	"forms": {
+		"pl": "Radars"
+	},
+	"description": "Radar fixe à longue portée. Les unités à plus longue portée comme les lance-missiles et l'artillerie ne peuvent pas tirer sur ce qu'elles ne voient pas. Il est donc important d'avoir un scanner ou un radar à proximité."
 }

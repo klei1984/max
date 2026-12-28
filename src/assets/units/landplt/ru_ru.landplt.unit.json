@@ -1,9 +1,15 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "LANDPLT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Завод тяжелых вооружений",
+	"forms": {
+		"nom_pl": "Заводы тяжелых вооружений"
+	},
+	"description": "Выпускает строительные установки, мобильные радарные установки и тяжелую боевую технику: танки, штурмовые орудия, реактивные минометы и ракетные установки. Для работы заводу нужно три единицы сырья за тур и энергия от силового генератора или силовой станции.",
+	"tutorial_description": "Щелкните по заводу тяжелых вооружений, чтобы появилась кнопка «Строить». Для работы завод должен быть соединен с источником энергии и с источником сырья (обычно это ресурсодобывающая станция)."
 }

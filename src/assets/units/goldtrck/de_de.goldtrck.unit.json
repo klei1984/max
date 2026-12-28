@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "GOLDTRCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Gold-Lkw",
+	"forms": {
+		"nom_pl": "Gold-Lkws"
+	},
+	"description": "Einheit, um Golderz von einem Ort zum nächsten zu bewegen."
 }

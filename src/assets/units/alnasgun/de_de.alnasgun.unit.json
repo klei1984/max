@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ALNASGUN",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Alien-Sturmgeschütz",
+	"forms": {
+		"nom_pl": "Alien-Sturmgeschütze"
+	},
+	"description": "Leistungsstarke Plasmawaffe, die auf ein schnelles, mittel-gepanzertes Gestell montiert ist.  Obwohl es nicht so verletzbar wie menschliche Sturmgeschütze ist, sollte das Alien-Sturmgeschütz dennoch Feindfeuer nach Möglichkeit vermeiden. Alle Alien-Einheiten reparieren sich selbst und verbessern ihre Fähigkeiten durch Erfahrung."
 }

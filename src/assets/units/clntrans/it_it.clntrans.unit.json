@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "CLNTRANS",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Trasporto Truppe Corazzato",
+	"forms": {
+		"pl": "Trasporto Truppe Corazzati"
+	},
+	"description": "Veloce blindato per il trasporto di fanteria e infiltratori.  IlTTC si muove lentamente sott'acqua così' come sulla terra.  Solo le corvette nemiche possono individuare un TTC che si sposta sott'acqua."
 }

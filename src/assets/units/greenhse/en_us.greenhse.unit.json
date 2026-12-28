@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "GREENHSE",
-	"gender": "neuter"
+	"name": "Eco-sphere",
+	"forms": {
+		"other": "Eco-spheres"
+	},
+	"description": "Domed building containing an earthlike environment.  Your ultimate goal is to provide as many of these for your colonists as possible.  Every turn an ecosphere operates, it increases your colony rating.  If its destroyed, you lose all of the improvements the ecosphere made to your rating.  Ecospheres require colonists from a Habitat and power to operate."
 }

@@ -25,9 +25,6 @@
 		"SURFACE_TYPE_COAST"
 	],
 	"cargo_type": "CARGO_TYPE_LAND",
-	"singular_name": "0x66e9",
-	"plural_name": "0x93e1",
-	"description": "0xa28a",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "APC1",

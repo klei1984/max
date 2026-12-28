@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "TRAINHAL",
-	"gender": "neuter"
+	"name": "Training Hall",
+	"forms": {
+		"other": "Training Halls"
+	},
+	"description": "Trains infiltrators who can disable or capture enemy units, and infantry to guard against infiltrators.  Only infantry and other infiltrators can detect infiltrators.  A training hall requires colonists from a Habitat and power to operate."
 }

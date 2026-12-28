@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "CNCT_4W",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Connecteur",
+	"forms": {
+		"pl": "Connecteurs"
+	},
+	"description": "Les installations doivent être connectées pour échanger de l'énergie, du carburant, du minerai et de l'or. Vous pouvez connecter les installations en les plaçant les unes à côté des autres ou en construisant des connecteurs d'une installation à l'autre.",
+	"tutorial_description": "Les installations doivent être connectées pour échanger de l'énergie, du carburant, du minerai et de l'or. Vous pouvez connecter les installations en les plaçant les unes à côté des autres ou en construisant des connecteurs d'une installation à l'autre."
 }

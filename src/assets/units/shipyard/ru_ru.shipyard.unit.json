@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "SHIPYARD",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Судоверфь",
+	"forms": {
+		"nom_pl": "Судоверфи"
+	},
+	"description": "Судоверфь строит корабли, такие как подводные лодки, транспортные корабли и ракетные крейсера. Для работы ей нужно три единицы сырья за тур и энергия от силового генератора или силовой станции."
 }

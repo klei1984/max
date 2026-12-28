@@ -20,9 +20,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0xa22e",
-	"plural_name": "0x02e7",
-	"description": "0x4d4a",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "ROAD15",

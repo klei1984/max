@@ -24,9 +24,6 @@
 		"SURFACE_TYPE_WATER"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x4cc2",
-	"plural_name": "0x363b",
-	"description": "0x365d",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "ESCRT2",

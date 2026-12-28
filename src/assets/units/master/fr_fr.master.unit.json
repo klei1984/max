@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "MASTER",
-	"gender": "neuter"
+	"name": "Maître-Construct",
+	"forms": {
+		"pl": "Maîtres-Construct"
+	},
+	"description": "Véhicule spécialisé qui peut se transformer en nouvelle station minière."
 }

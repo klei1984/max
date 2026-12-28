@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ARTYTRRT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Artillerie",
+	"forms": {
+		"nom_pl": "Artillerien"
+	},
+	"description": "Starke stationäre Waffe.  Artillerie ist ein Kompromiß zwischen dem billigen, robusten Gefechtsturm und dem teuren  Langstrecken-Missilen-Turm."
 }

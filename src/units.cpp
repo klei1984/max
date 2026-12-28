@@ -94,7 +94,6 @@ static const std::unordered_map<std::string, Unit::SfxType> SfxTypeMap = {
 static uint32_t ParseFlags(const json& flags_array);
 static uint8_t ParseLandType(const json& land_type_array);
 static Unit::CargoType ParseCargoType(const std::string& cargo_type_str);
-static uint32_t ParseHexString(const std::string& hex_str);
 static ResourceID ParseResourceID(const std::string& resource_str);
 static std::unordered_map<Unit::SfxType, Unit::SoundEffectInfo> ParseSoundEffects(
     const json& sfx_types_data, const json& default_sound_effects_data, const json& unit_sound_effects_data);
@@ -146,26 +145,6 @@ Unit::CargoType ParseCargoType(const std::string& cargo_type_str) {
     SDL_Log("Units: Unknown cargo type '%s'.", cargo_type_str.c_str());
 
     return Unit::CargoType::CARGO_TYPE_NONE;
-}
-
-uint32_t ParseHexString(const std::string& hex_str) {
-    uint32_t result;
-
-    if (hex_str.empty() || hex_str == "0x0") {
-        result = 0;
-
-    } else {
-        try {
-            result = static_cast<uint32_t>(std::stoul(hex_str, nullptr, 16));
-
-        } catch (const std::exception& e) {
-            SDL_Log("Units: Failed to parse hex string '%s': %s.", hex_str.c_str(), e.what());
-
-            result = 0;
-        }
-    }
-
-    return result;
 }
 
 ResourceID ParseResourceID(const std::string& resource_str) {
@@ -267,17 +246,12 @@ Unit* CreateUnitFromJson(const std::string& unit_id, const json& sfx_types_data,
     ResourceID armory_portrait = ParseResourceID(unit_data.at("armory_portrait").get<std::string>());
     uint8_t land_type = ParseLandType(unit_data.at("land_type"));
     Unit::CargoType cargo_type = ParseCargoType(unit_data.at("cargo_type").get<std::string>());
-    uint32_t singular_name = ParseHexString(unit_data.value("singular_name", "0xffff"));
-    uint32_t plural_name = ParseHexString(unit_data.value("plural_name", "0xffff"));
-    uint32_t description = ParseHexString(unit_data.value("description", "0xffff"));
-    uint32_t tutorial_description = ParseHexString(unit_data.value("tutorial_description", "0xffff"));
     json unit_sound_effects = unit_data.value("sound_effects", json::object());
     std::unordered_map<Unit::SfxType, Unit::SoundEffectInfo> sound_effects =
         ParseSoundEffects(sfx_types_data, default_sound_effects_data, unit_sound_effects);
 
-    return new (std::nothrow)
-        Unit(unit_id, flags, sprite, shadow, data, flics_animation, portrait, icon, armory_portrait, land_type,
-             cargo_type, singular_name, plural_name, description, tutorial_description, std::move(sound_effects));
+    return new (std::nothrow) Unit(unit_id, flags, sprite, shadow, data, flics_animation, portrait, icon,
+                                   armory_portrait, land_type, cargo_type, std::move(sound_effects));
 }
 
 Units::Units() : m_units(std::make_unique<std::unordered_map<std::string, Unit*>>()) {}

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SUBMARNE",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Sous-marin",
+	"forms": {
+		"pl": "Sous-marins"
+	},
+	"description": "Cachés sous la surface, les sous-marins doivent se défiler près de l'ennemi pour lancer leurs puissantes torpilles. Les sous-marins ne peuvent utiliser le sonar car il risque de révéler leur position. Seules les corvettes peuvent détecter un sous-marin avant qu'il tire. Seuls les sous-marins, les corvettes et les bombardiers peuvent les attaquer."
 }

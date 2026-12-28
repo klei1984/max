@@ -24,10 +24,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0xc0b2",
-	"plural_name": "0xca60",
-	"description": "0xd58b",
-	"tutorial_description": "0x809e",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "TANK1",

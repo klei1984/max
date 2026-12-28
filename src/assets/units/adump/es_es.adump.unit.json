@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ADUMP",
+	"name": "Unidad de almacenamiento",
+	"forms": {
+		"pl": "Unidades de almacenamiento"
+	},
+	"description": "Permiten almacenar materia prima. Las estaciones mineras producen materia prima en cada turno. Para guardar los excedentes, estas estaciones deberán estar conectadas a unidades de almacenamiento.",
+	"tutorial_description": "En las unidades de almacenamiento se recoge la materia prima producida por las estaciones mineras conectadas a ellas. Para llenar un ingeniero o constructor adyacente, haz clic en el botón Xfer y luego hazotro clic en el ingeniero o constructor."
+}

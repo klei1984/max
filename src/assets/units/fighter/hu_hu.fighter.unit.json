@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "FIGHTER",
+	"name": "Vadászrepülő",
+	"description": "Gyors, de sérülékeny repülőgép, amely korlátozott számú levegő-levegő rakétát hordoz. A vadászrepülők a legalkalmasabbak arra, hogy elűzzék az ellenséges repülőgépeket egy területről, és megvédjék a mozgásban lévő erőket. Egy állandó terület védelmére jobb választás a földi légvédelmi ágyú."
+}

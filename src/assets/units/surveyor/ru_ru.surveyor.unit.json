@@ -1,9 +1,15 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "SURVEYOR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Геологоразведчик",
+	"forms": {
+		"nom_pl": "Геологоразведчики"
+	},
+	"description": "Легкая машина-амфибия со сложными датчиками для обнаружения полезных ископаемых и вражеских мин. В отличие от большинства амфибий, геологоразведчики движутся по воде так же быстро, как и по суше.",
+	"tutorial_description": "Геологоразведчики обнаруживают в недрах полезные ископаемые. Чтобы найти хорошее место для ресурсодобывающей станции, перемещайте геологоразведчик, пока не найдете клетку с белым значком сырья. На это может уйти несколько туров."
 }

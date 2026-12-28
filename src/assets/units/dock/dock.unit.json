@@ -21,9 +21,6 @@
 		"SURFACE_TYPE_WATER"
 	],
 	"cargo_type": "CARGO_TYPE_SEA",
-	"singular_name": "0x49c1",
-	"plural_name": "0x5d61",
-	"description": "0x1c3b",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "DOCK15",

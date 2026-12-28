@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_COAST"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x3892",
-	"plural_name": "0xd982",
-	"description": "0x0886",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "BRIDG15",

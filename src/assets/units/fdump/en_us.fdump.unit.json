@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "FDUMP",
-	"gender": "neuter"
+	"name": "Fuel Tank",
+	"forms": {
+		"other": "Fuel Tanks"
+	},
+	"description": "Holds fuel reserves.  Mining stations produce fuel every turn.  To save extra fuel, a mining station must be connected to a fuel tank.",
+	"tutorial_description": "Holds fuel reserves.  Mining stations produce fuel every turn.  To save extra fuel, a mining station must be connected to a fuel tank."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "ARTYTRRT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Artillerie",
+	"forms": {
+		"pl": "Artilleries"
+	},
+	"description": "Canon fixe très puissant. L'artillerie est un compromis entre la robuste tourelle à canons bon marché et la  tourelle à missiles longue-portée coûteuse."
 }

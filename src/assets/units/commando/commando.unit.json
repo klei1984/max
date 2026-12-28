@@ -23,9 +23,6 @@
 		"SURFACE_TYPE_COAST"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x38df",
-	"plural_name": "0x6b15",
-	"description": "0xcc81",
 	"sound_effects": {
 		"drive": {
 			"resource_id": "INFIL5",

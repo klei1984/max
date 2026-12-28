@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "BULLDOZR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Bulldozer",
+	"forms": {
+		"pl": "Bulldozers"
+	},
+	"description": "Véhicule pour enlever les décombres et démolir les installations. Les Bulldozers peuvent récupérer le minerai des débris."
 }

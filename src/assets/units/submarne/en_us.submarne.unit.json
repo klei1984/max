@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "SUBMARNE",
-	"gender": "neuter"
+	"name": "Submarine",
+	"forms": {
+		"other": "Submarines"
+	},
+	"description": "Lurking beneath the surface, submarines must sneak close to the enemy to fire their powerful torpedoes.  Submarines do not carry active sonar, which might reveal their positions.  Only corvettes can spot a submarine before it fires.  Only submarines, corvettes, and ground attack planes can attack them."
 }

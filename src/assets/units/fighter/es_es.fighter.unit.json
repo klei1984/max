@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "FIGHTER",
+	"name": "Caza",
+	"forms": {
+		"pl": "Cazas"
+	},
+	"description": "Avión rápido pero frágil. Puede transportar una carga limitada de misiles aire-aire. Los cazas son la mejor herramienta para alejar a los aviones enemigos de una zona y defender a las fuerzas propias cuando  están en movimiento. Para defender una zona fija es mejor recurrir a los antiaéreos.."
+}

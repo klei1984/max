@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "AIRPLT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Lufteinheiten-Fabrik",
+	"forms": {
+		"nom_pl": "Lufteinheiten-Fabriken"
+	},
+	"description": "Baut Jäger, Bomber und Lufttransportflugzeuge.  Eine Schwerfabrik verbraucht drei Rohstoffe pro Runde und benötigt Energie von einem Energie-Generator oder einer Energie-Station."
 }

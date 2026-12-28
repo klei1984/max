@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_WATER"
 	],
 	"cargo_type": "CARGO_TYPE_RAW",
-	"singular_name": "0xefbe",
-	"plural_name": "0xf511",
-	"description": "0x24e7",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "SMINE2",

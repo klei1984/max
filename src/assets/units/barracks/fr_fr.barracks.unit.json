@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "BARRACKS",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Caserne",
+	"forms": {
+		"pl": "Casernes"
+	},
+	"description": "Une caserne contient des infiltrateurs et des unités d'infanterie. A l'intérieur de la caserne il y a un atelier pour la réparation et le perfectionnement des équipements de combat et la fabrication des munitions. La caserne a besoin de minerai pour réparer, perfectionner, ou réapprovisionner, donc elle devrait être raccordée à une unité de stockage ou à une exploitation minière."
 }

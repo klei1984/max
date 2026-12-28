@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "BLOCK",
+	"name": "Bloque de hormigón",
+	"forms": {
+		"pl": "Bloques de hormigón"
+	},
+	"description": "Masa de hormigón reforzada y blindada para bloquear el movimiento enemigo."
+}

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "COMMANDO",
+	"name": "Infiltrado",
+	"forms": {
+		"pl": "Infiltrados"
+	},
+	"description": "Soldado de élite entrenado en las artes de la furtividad y la guerra electrónica. Los infiltrados pueden neutralizar y capturar unidades enemigas. Normalmente, los infiltrados son invisibles al enemigo hasta que cometen un error al intentar capturar unidades enemigas, o hasta que son localizados por la infantería o los infiltrados enemigos."
+}

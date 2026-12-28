@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "ADUMP",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Unità Magazzino",
+	"forms": {
+		"pl": "Unità Magazzino"
+	},
+	"description": "Contiene materie prime. Le stazioni minerarie producono materie a ogni turno. Per conservare più materie prime, una stazione mineraria deve essere collegata a un'unità magazzino.",
+	"tutorial_description": "Le Unità Magazzino contengono le materie prime prodotte a tutte le stazioni minerarie ad esse collegate.  Per riempire  un Ingegnere o un Costruttore adiacente, clicca il bottone Trasf. e poi clicca su Ingegnere o Costruttore."
 }

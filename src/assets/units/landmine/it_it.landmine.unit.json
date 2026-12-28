@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "LANDMINE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Mina Terrestre",
+	"forms": {
+		"pl": "Mine Terrestri"
+	},
+	"description": "Piccolo dispositivo esplosivo difficile da individuare.  Solamente i ricognitori, i posamine e gli infiltratori possono localizzare le mine.  Una volta localizzate ogni minimo urto le distruggerà."
 }

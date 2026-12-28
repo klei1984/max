@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "RESEARCH",
+	"name": "Kutatóközpont",
+	"description": "A kutatóközpontok egységeid tökéletesítésének módjait keresik. A finomított arannyal vásárolt fejlesztésekkel ellentétben a kutatás időbe telik, és csak kis javulást hoz. Viszont nem egyetlen típusra, hanem minden egységedre kihat, és aranyérc sem kell hozzá. A kutatóközpont működéséhez egy lakóegység telepesei és energia szükségesek."
+}

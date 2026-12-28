@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "CORVETTE",
-	"gender": "neuter"
+	"name": "Corvette",
+	"forms": {
+		"other": "Corvettes"
+	},
+	"description": "High speed boat with torpedo tubes and sonar.  Corvettes can attack any sea unit, but their real strength is their ability to spot and attack submarines."
 }

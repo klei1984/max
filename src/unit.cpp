@@ -30,8 +30,7 @@
 
 Unit::Unit(const std::string& id, uint32_t flags, ResourceID sprite, ResourceID shadow, ResourceID data,
            ResourceID flics_animation, ResourceID portrait, ResourceID icon, ResourceID armory_portrait,
-           uint8_t land_type, CargoType cargo_type, uint32_t singular_name, uint32_t plural_name, uint32_t description,
-           uint32_t tutorial_description, std::unordered_map<SfxType, SoundEffectInfo>&& sound_effects)
+           uint8_t land_type, CargoType cargo_type, std::unordered_map<SfxType, SoundEffectInfo>&& sound_effects)
     : m_id(id),
       m_flags(flags),
       m_sprite(sprite),
@@ -43,10 +42,6 @@ Unit::Unit(const std::string& id, uint32_t flags, ResourceID sprite, ResourceID 
       m_armory_portrait(armory_portrait),
       m_land_type(land_type),
       m_cargo_type(cargo_type),
-      m_singular_name(singular_name),
-      m_plural_name(plural_name),
-      m_description(description),
-      m_tutorial_description(tutorial_description),
       m_sprite_data(nullptr),
       m_shadow_data(nullptr),
       m_frame_info([data, flags]() {
@@ -106,8 +101,14 @@ uint8_t Unit::GetLandType() const { return m_land_type; }
 
 Unit::CargoType Unit::GetCargoType() const { return m_cargo_type; }
 
+/* A text of the unit in the language of the game.
+ */
+const std::string& Unit::GetText(const std::string& item) const {
+    return ResourceManager_GetLanguages().GetText("unit/" + m_id + "/" + item);
+}
+
 Unit::Gender Unit::GetGender() const {
-    const std::string& gender = ResourceManager_GetLanguages().GetText("unit/" + m_id + "/gender");
+    const std::string& gender = GetText("gender");
     Gender result{GENDER_NEUTER};
 
     if (gender == "masculine") {
@@ -120,15 +121,13 @@ Unit::Gender Unit::GetGender() const {
     return result;
 }
 
-std::string_view Unit::GetSingularName() const { return ResourceManager_GetLanguageEntry(m_singular_name); }
+std::string_view Unit::GetSingularName() const { return GetText("name"); }
 
-std::string_view Unit::GetPluralName() const { return ResourceManager_GetLanguageEntry(m_plural_name); }
+std::string_view Unit::GetPluralName() const { return ResourceManager_GetLanguages().GetPlural("unit/" + m_id); }
 
-std::string_view Unit::GetDescription() const { return ResourceManager_GetLanguageEntry(m_description); }
+std::string_view Unit::GetDescription() const { return GetText("description"); }
 
-std::string_view Unit::GetTutorialDescription() const {
-    return ResourceManager_GetLanguageEntry(m_tutorial_description);
-}
+std::string_view Unit::GetTutorialDescription() const { return GetText("tutorial_description"); }
 
 uint8_t* Unit::GetSpriteData() const { return m_sprite_data; }
 

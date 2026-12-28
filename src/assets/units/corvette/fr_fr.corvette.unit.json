@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "CORVETTE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Corvette",
+	"forms": {
+		"pl": "Corvettes"
+	},
+	"description": "Bateau à vitesse rapide avec lance-torpilles et sonar. Les corvettes  peuvent attaquer n'importe qu'elle unité marine mais leur force réelle réside dans leur capacité à repérer et à attaquer les sous-marins."
 }

@@ -21,9 +21,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x65a8",
-	"plural_name": "0x703f",
-	"description": "0xc75e",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "BLOCK15",

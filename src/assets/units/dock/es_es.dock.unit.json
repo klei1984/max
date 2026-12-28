@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "DOCK",
+	"name": "Puerto",
+	"forms": {
+		"pl": "Puertos"
+	},
+	"description": "Los puertos reparan desperfectos, fabrican munición y dotan a los buques     de la tecnología más reciente. Todas estas  operaciones requieren materia prima, por lo que los puertos deben estar conectados a almacenes de material."
+}

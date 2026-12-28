@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ALNTANK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Alien-Panzer",
+	"forms": {
+		"nom_pl": "Alien-Panzer"
+	},
+	"description": "Schwer gepanzerter Panzer im Alien-Design.  Alien-Panzer werden am besten an der Front eines Angiffs eingesetzt, um feindliche Feuer abzufangen.  Alle Alien-Einheiten reparieren sich selbst, und verbessern ihre Fähigkeiten durch Erfahrung."
 }

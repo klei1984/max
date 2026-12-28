@@ -23,14 +23,20 @@
 
 #include <ft2build.h>
 #include <gtest/gtest.h>
+#include <unicode/messagepattern.h>
+#include <unicode/plurrule.h>
 #include <unicode/uchar.h>
 #include <unicode/ulocdata.h>
+#include <unicode/ures.h>
 #include <unicode/uset.h>
 #include <unicode/utf8.h>
 #include FT_FREETYPE_H
 
+#include <algorithm>
 #include <cstdio>
 #include <iterator>
+#include <map>
+#include <memory>
 #include <set>
 
 #include "message.hpp"
@@ -41,6 +47,7 @@
 #include "test_main.hpp"
 
 using LanguageTestLetters = std::set<UChar32>;
+using LanguageTestNames = std::map<std::string, std::set<std::string>>;
 
 static Rpk::Part LanguageTest_MakePart(const std::string& name, const std::string& text) {
     return {name, std::vector<uint8_t>(text.begin(), text.end())};
@@ -55,13 +62,23 @@ static std::vector<uint8_t> LanguageTest_MakeResource() {
             {"tag": "de_de", "name": "Deutsch", "fallback": "en_us", "complete": true},
             {"tag": "sr_latn_rs", "name": "Srpski", "fallback": "en_us", "complete": true}])json"),
         LanguageTest_MakePart("en_us", R"({
-            "language": {"messages": {"0001": "One", "0002": "Two", "0003": "Three", "0004": ""}},
+            "language": {"messages": {"0001": "One", "0002": "Two", "0003": "Three", "0004": ""},
+                         "grammar": {"genders": [], "forms": {"other": {"number": "plural"}}}},
             "clan": {"Clan A": {"name": "The Chosen", "description": "Description"}},
-            "subtitle": {"intro": {"captions": ["First", "Second"]}}})"),
+            "subtitle": {"intro": {"captions": ["First", "Second"]}},
+            "unit": {"SCOUT": {"name": "Scout", "forms": {"other": "Scouts"}},
+                     "TANK": {"name": "Tank", "forms": {"other": "Tanks"}},
+                     "WALDO": {"name": "Waldo"}}})"),
         LanguageTest_MakePart("es_es", R"({
-            "language": {"messages": {"0001": "Uno", "0002": "Dos", "0003": ""}},
-            "clan": {"Clan A": {"name": "Los Elegidos", "description": ""}}})"),
-        LanguageTest_MakePart("es_419", R"({"language": {"messages": {"0001": "Un"}}})"),
+            "language": {"messages": {"0001": "Uno", "0002": "Dos", "0003": ""},
+                         "grammar": {"genders": [], "forms": {"def_pl": {"number": "plural", "definiteness": "definite"},
+                                                              "pl": {"number": "plural"}, "sg": {}}}},
+            "clan": {"Clan A": {"name": "Los Elegidos", "description": ""}},
+            "unit": {"TANK": {"name": "Tanque", "forms": {"def_pl": "Los tanques", "pl": "Tanques"}}}})"),
+        LanguageTest_MakePart("es_419", R"({
+            "language": {"messages": {"0001": "Un"},
+                         "grammar": {"genders": [], "forms": {"gen_pl": {"case": "genitive", "number": "plural"}}}},
+            "unit": {"TANK": {"name": "Carro", "forms": {"gen_pl": "De carros"}}}})"),
     };
     std::vector<uint8_t> resource;
     std::string error;
@@ -104,10 +121,22 @@ TEST_F(LanguageTest, TextsFallBack) {
 TEST_F(LanguageTest, NamesWhatNoLanguageHas) {
     ASSERT_TRUE(languages.SetLanguage("es_es", resource));
     EXPECT_EQ(languages.GetMessage(0x0004), "");
-    EXPECT_EQ(languages.GetMessage(0xffff), "");
     EXPECT_EQ(languages.GetMessage(0x12ab), "<missing string 12ab>");
     EXPECT_EQ(languages.GetText("clan/Clan B/name"), "");
     EXPECT_EQ(languages.FindLanguage("clan/Clan B/name"), nullptr);
+}
+
+/* The plural comes from the language that names the thing, and a language without a plural shows the name. */
+TEST_F(LanguageTest, NounsHaveThePluralOfTheirLanguage) {
+    ASSERT_TRUE(languages.SetLanguage("es_es", resource));
+    EXPECT_EQ(languages.GetPlural("unit/TANK"), "Tanques");
+    EXPECT_EQ(languages.GetPlural("unit/SCOUT"), "Scouts");
+    EXPECT_EQ(languages.GetPlural("unit/WALDO"), "Waldo");
+    EXPECT_EQ(languages.GetPlural("unit/LASER"), "");
+
+    ASSERT_TRUE(languages.SetLanguage("es_419", resource));
+    EXPECT_EQ(languages.GetPlural("unit/TANK"), "Carro");
+    EXPECT_EQ(languages.GetPlural("unit/SCOUT"), "Scouts");
 }
 
 TEST_F(LanguageTest, CaptionsBelongToOneLanguage) {
@@ -395,6 +424,21 @@ static Message LanguageTest_MakeMessage(const std::string& key, const Rpk::Json&
     return message;
 }
 
+/* Compares every text below a node with the one that the game finds at its place. */
+static void LanguageTest_ExpectTexts(const Rpk::Json& node, const std::string& place, const Languages& languages) {
+    for (const auto& item : node.items()) {
+        const std::string item_place = place.empty() ? item.key() : place + "/" + item.key();
+
+        if (item.value().is_structured()) {
+            LanguageTest_ExpectTexts(item.value(), item_place, languages);
+
+        } else if (item.value().is_string() && !item.value().get<std::string>().empty()) {
+            EXPECT_EQ(languages.GetText(item_place), item.value().get<std::string>())
+                << languages.GetLanguage() << " " << item_place;
+        }
+    }
+}
+
 /* What PATCHES.RES holds is what the source files say, or what the fallbacks say where a file has no text. A message
  * without arguments has no quotes, so its text is its pattern. */
 TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
@@ -408,7 +452,7 @@ TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
 
     for (const std::string& tag : GetTags(false)) {
         const auto& messages = objects.at("language").at("").texts.at(tag)->at("messages");
-        const auto& mission = objects.at("mission").at("campaign0001").texts.at(tag);
+        Rpk::Json texts = Rpk::MergeTexts(objects, tag);
 
         ASSERT_TRUE(languages.SetLanguage(tag, resource)) << tag;
 
@@ -421,7 +465,9 @@ TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
             }
         }
 
-        EXPECT_EQ(languages.GetText("mission/campaign0001/intro"), mission->at("intro").get<std::string>()) << tag;
+        texts.at("language").erase("messages");
+
+        LanguageTest_ExpectTexts(texts, "", languages);
     }
 }
 
@@ -452,6 +498,169 @@ TEST_F(LanguageFilesTest, EveryMessageFormats) {
     }
 
     languages.ReleaseFormatter();
+
+    EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
+}
+
+/* The names in a pattern, each with the cases that the pattern tells apart by it. */
+static LanguageTestNames LanguageTest_ListNames(const std::string& text) {
+    UErrorCode status = U_ZERO_ERROR;
+    const icu::MessagePattern pattern(icu::UnicodeString::fromUTF8(text), nullptr, status);
+    std::vector<std::string> open;
+    LanguageTestNames names;
+
+    EXPECT_TRUE(U_SUCCESS(status)) << text;
+
+    for (int32_t i = 0; i < pattern.countParts(); ++i) {
+        const icu::MessagePattern::Part& part = pattern.getPart(i);
+        std::string value;
+
+        pattern.getSubstring(part).toUTF8String(value);
+
+        if (part.getType() == UMSGPAT_PART_TYPE_ARG_START) {
+            open.emplace_back();
+
+        } else if (part.getType() == UMSGPAT_PART_TYPE_ARG_NAME) {
+            open.back() = value;
+            names[value];
+
+        } else if (part.getType() == UMSGPAT_PART_TYPE_ARG_SELECTOR) {
+            names[open.back()].insert(value);
+
+        } else if (part.getType() == UMSGPAT_PART_TYPE_ARG_LIMIT) {
+            open.pop_back();
+        }
+    }
+
+    return names;
+}
+
+TEST(LanguageNamesTest, StandInAPatternWithTheirCases) {
+    EXPECT_EQ(
+        LanguageTest_ListNames("{unit_gender, select, feminine {a {place}} other {b}} {count, plural, =1 {c} "
+                               "other {# {unit_gen_cap}}}"),
+        (LanguageTestNames{
+            {"unit_gender", {"feminine", "other"}}, {"place", {}}, {"count", {"=1", "other"}}, {"unit_gen_cap", {}}}));
+}
+
+/* What a name in a pattern shows of its argument, empty for the argument itself. */
+static std::string LanguageTest_GetSuffix(const std::string& name) {
+    const std::string base = name.ends_with("_cap") ? name.substr(0, name.size() - 4) : name;
+    const size_t position = base.find('_');
+
+    return (position != std::string::npos) ? base.substr(position + 1) : std::string();
+}
+
+TEST(LanguageNamesTest, EndInWhatTheyShow) {
+    EXPECT_EQ(LanguageTest_GetSuffix("unit"), "");
+    EXPECT_EQ(LanguageTest_GetSuffix("unit_cap"), "");
+    EXPECT_EQ(LanguageTest_GetSuffix("unit_gender"), "gender");
+    EXPECT_EQ(LanguageTest_GetSuffix("unit_count_few_cap"), "count_few");
+}
+
+/* A message chooses its words by the genders of its language, and names things in the forms that the language declares.
+ * Any other form would show the name as it is. */
+TEST_F(LanguageFilesTest, MessagesKnowTheGrammarOfTheirLanguage) {
+    static const std::set<std::string> Nouns = {"noun", "unit", "team"};
+    static const std::set<std::string> Fields = {"", "gender", "serial", "mark", "named"};
+    const auto& arguments = objects.at("language").at("").data->at("arguments");
+
+    for (const auto& [tag, content] : objects.at("language").at("").texts) {
+        const auto& genders = content->at("grammar").at("genders");
+        const auto& forms = content->at("grammar").at("forms");
+
+        for (const auto& item : content->at("messages").items()) {
+            for (const auto& [name, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
+                const std::string suffix = LanguageTest_GetSuffix(name);
+
+                for (const std::string& gender : cases) {
+                    EXPECT_TRUE(suffix != "gender" || gender == "other" ||
+                                std::find(genders.begin(), genders.end(), gender) != genders.end())
+                        << tag << " " << item.key() << ": " << gender;
+                }
+
+                EXPECT_TRUE(!Nouns.contains(arguments.at(item.key()).value(name.substr(0, name.find('_')), "")) ||
+                            Fields.contains(suffix) || forms.contains(suffix))
+                    << tag << " " << item.key() << ": " << name;
+            }
+        }
+    }
+}
+
+/* The values that CLDR lists for a grammatical feature of the nouns of a language. */
+static std::set<std::string> LanguageTest_GetFeature(const std::string& tag, const std::string& feature) {
+    UErrorCode status = U_ZERO_ERROR;
+    UResourceBundle* const bundle = ures_openDirect(nullptr, "grammaticalFeatures", &status);
+    std::set<std::string> values;
+
+    for (const std::string& key :
+         std::vector<std::string>{"grammaticalData", "features", Language_GetSubtag(tag), "nominal", feature, "_"}) {
+        ures_getByKey(bundle, key.c_str(), bundle, &status);
+    }
+
+    for (int32_t i = 0; U_SUCCESS(status) && i < ures_getSize(bundle); ++i) {
+        int32_t length = 0;
+        const UChar* const text = ures_getStringByIndex(bundle, i, &length, &status);
+        std::string value;
+
+        icu::UnicodeString(text, length).toUTF8String(value);
+        values.insert(value);
+    }
+
+    ures_close(bundle);
+
+    return values;
+}
+
+/* The categories that a language sorts counts into. */
+static std::set<std::string> LanguageTest_GetPluralCategories(const std::string& tag) {
+    UErrorCode status = U_ZERO_ERROR;
+    const std::unique_ptr<icu::PluralRules> rules(icu::PluralRules::forLocale(icu::Locale(tag.c_str()), status));
+    const std::unique_ptr<icu::StringEnumeration> keywords(rules->getKeywords(status));
+    std::set<std::string> categories;
+
+    for (const icu::UnicodeString* keyword = keywords->snext(status); keyword; keyword = keywords->snext(status)) {
+        std::string category;
+
+        keyword->toUTF8String(category);
+        categories.insert(category);
+    }
+
+    EXPECT_TRUE(U_SUCCESS(status)) << tag << ": " << u_errorName(status);
+
+    return categories;
+}
+
+/* CLDR knows the cases and categories of each form, and a message or the plural of the game shows the form. */
+TEST_F(LanguageFilesTest, FormsSuitTheirLanguage) {
+    const std::vector<uint8_t> resource = LanguageTest_ReadTexts();
+
+    for (const auto& [tag, content] : objects.at("language").at("").texts) {
+        Language language(tag);
+
+        ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
+        ASSERT_TRUE(language.Load(resource)) << tag;
+
+        const std::set<std::string> grammatical_cases = LanguageTest_GetFeature(tag, "case");
+        const std::set<std::string> categories = LanguageTest_GetPluralCategories(tag);
+        std::set<std::string> shown = {language.GetPluralForm()};
+
+        for (const auto& item : content->at("messages").items()) {
+            for (const auto& [name, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
+                shown.insert(LanguageTest_GetSuffix(name));
+            }
+        }
+
+        for (const auto& form : content->at("grammar").at("forms").items()) {
+            const std::string grammatical_case = form.value().value("case", "");
+            const std::string category = form.value().value("count", "");
+
+            EXPECT_TRUE(grammatical_case.empty() || grammatical_cases.contains(grammatical_case))
+                << tag << " " << form.key();
+            EXPECT_TRUE(category.empty() || categories.contains(category)) << tag << " " << form.key();
+            EXPECT_TRUE(shown.contains(form.key())) << tag << " " << form.key() << " is in no message";
+        }
+    }
 
     EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
 }

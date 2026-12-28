@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "HABITAT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Habitat",
+	"forms": {
+		"pl": "Habitat"
+	},
+	"description": "Gli Habitat ospitano coloni.  Ogni Habitat ospita abbastanza coloni da dare lavoro a tre centri di ricerca, sale di addestramento, o ecosfere.  Le costruzioni dei coloni devono essere collegate all'habitat prima di poter operare."
 }

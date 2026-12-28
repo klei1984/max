@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "BARRACKS",
+	"name": "Cuartel",
+	"forms": {
+		"pl": "Cuarteles"
+	},
+	"description": "Los cuarteles alojan infiltrados y unidades de infantería.  Dentro de los cuarteles hay un taller mecánico para reparar y mejorar los equipos de combate y para fabricar munición. Los cuarteles necesitan materia prima para todas estas tareas, así que deberán estar conectados a unidades de almacenamiento o estaciones mineras."
+}

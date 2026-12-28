@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SPLYTRCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Camion Appros",
+	"forms": {
+		"pl": "Camions Appros"
+	},
+	"description": "Camion pour transporter le minerai. Utile pour réapprovisionner les Engins du Génie et  les constructeurs, et pour approvisionner les unités de combat avec de nouvelles munitions."
 }

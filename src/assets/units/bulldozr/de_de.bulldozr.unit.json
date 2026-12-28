@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "BULLDOZR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Bulldozer",
+	"forms": {
+		"nom_pl": "Bulldozer"
+	},
+	"description": "Fahrzeug, um Geröll zu räumen und Gebäude zu zerstören. Bulldozer können Material aus Schutt herausfiltern."
 }

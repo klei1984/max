@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "SEATRANS",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Nave da Trasporto",
+	"forms": {
+		"pl": "Navi da Trasporto"
+	},
+	"description": "Nave con una blindatura pesante e spazio per trasportare fino a sei unità di superficie.  I trasporti navali sono molto più lenti di quelli aerei, ma hanno più possibilità di resistere ad un attacco nemico."
 }

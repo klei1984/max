@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "AIRPLT",
+	"name": "Planta de unidades aéreas",
+	"forms": {
+		"pl": "Plantas de unidades aéreas"
+	},
+	"description": "Construye cazas, aviones de ataque a tierra y transportes aéreos. Estas plantas necesitan para funcionar tres unidades de materia prima por turno  y energía procedente de un generador eléctrico o una central eléctrica."
+}

@@ -20,7 +20,6 @@
 		"SURFACE_TYPE_ALL"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x4e33",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "EMPTYLND",

@@ -24,9 +24,6 @@
 		"SURFACE_TYPE_WATER"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x4ae7",
-	"plural_name": "0x9cbf",
-	"description": "0xfe06",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "GUNBT2",

@@ -114,23 +114,6 @@
 				"CARGO_TYPE_AIR"
 			]
 		},
-		"singular_name": {
-			"type": "string",
-			"pattern": "^0x[0-9a-f]{4}$",
-			"description": "Key of the message with the name"
-		},
-		"plural_name": {
-			"type": "string",
-			"pattern": "^0x[0-9a-f]{4}$"
-		},
-		"description": {
-			"type": "string",
-			"pattern": "^0x[0-9a-f]{4}$"
-		},
-		"tutorial_description": {
-			"type": "string",
-			"pattern": "^0x[0-9a-f]{4}$"
-		},
 		"sound_effects": {
 			"type": "object",
 			"description": "The sounds that differ from the default ones",

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "AWAC",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "AWAC",
+	"forms": {
+		"pl": "AWAC"
+	},
+	"description": "Sta per aereo per il Controllo e l'Allarme Aereo.  Fondamentalmente un radar volante, un AWAC è   essenziale per localizzare i cannoni antieaerei nemici prima  che i tuoi aerei finiscano nel suo raggio d'azione."
 }

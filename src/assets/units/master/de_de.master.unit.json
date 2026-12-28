@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "MASTER",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Meister-Konstrukteur",
+	"forms": {
+		"nom_pl": "Meister-Konstrukteure"
+	},
+	"description": "Spezialisiertes Fahrzeug, das sich in ein neues Bergwerk umwandelt."
 }

@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "TANK",
+	"name": "Tanque",
+	"forms": {
+		"pl": "Tanques"
+	},
+	"description": "Vehículo de combate fuertemente blindado. Es conveniente utilizarlo en la línea del frente para evitar que las unidades enemigas alcancen a las unidades de apoyo de blindaje ligero, tales como cañones de asalto y lanzacohetes.",
+	"tutorial_description": "Los tanques son grandes y resistentes, pero no tan rápidos como los exploradores. Como la mayoría de las unidades, los tanques pueden optarpor moverse o hacer fuego, pero no siempre las dos cosas a la vez. Si no mueves el tanque, podrá disparar dos veces por turno. Si haces que recorra una distancia corta, podrá  disparar una vez. Si haces que recorra una distancia grande, no podrá hacer ningún disparo."
+}

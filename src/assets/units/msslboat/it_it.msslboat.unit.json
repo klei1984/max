@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "MSSLBOAT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Lanciamissili Navale",
+	"forms": {
+		"pl": "Lanciamissili Navali"
+	},
+	"description": "Lanciamissili montato su nave. Eccellente portata, notevole potenza d'attacco, e media corazzatura ne fanno un'unità potente."
 }

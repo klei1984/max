@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "SPLYTRCK",
+	"name": "Camión de suministro",
+	"forms": {
+		"pl": "Camiones de suministro"
+	},
+	"description": "Camión para el transporte de materia prima. Util para el reabastecimiento de ingenieros y constructores y para el suministro de nueva munición parta las unidades de combate."
+}

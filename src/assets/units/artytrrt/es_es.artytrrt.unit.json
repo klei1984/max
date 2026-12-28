@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ARTYTRRT",
+	"name": "Artillería",
+	"forms": {
+		"pl": "Artillería"
+	},
+	"description": "Arma fija de alta potencia.  La artillería es un término medio entre la económica torreta de cañones y las costosas torretas de misiles de largo alcance."
+}

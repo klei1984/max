@@ -1,0 +1,11 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "SCOUT",
+	"name": "Felderítő",
+	"description": "Nagy sebességű felderítő jármű a terep felfedezésére és az ellenséges egységek megfigyelésére. Híd nélkül is átkel a vízen, de a szárazföldön gyorsabb.\n\nNagyon gyors, és jó a látótávolsága, de sokkal gyengébb a legtöbb harci egységnél.",
+	"tutorial_description": "A felderítő messzire ellát, és nagyon gyors. Kis ágyúja is van az ellenség zaklatására. Ha mozgatni akarod, kattints rá, majd arra a helyre, ahová küldeni szeretnéd. Ha meg akarsz támadni egy ellenséget, közelítsd meg 3 mezőnyire, majd kattints az ellenségre."
+}

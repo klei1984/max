@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "MISSLLCH",
+	"name": "Portamisiles",
+	"forms": {
+		"pl": "Portamisiles"
+	},
+	"description": "Lanzamisiles montado en un chasis ligeramente blindado. Esta plataforma móvil es un poco menos resistente que la versión estática y requiere más material para ser construida. Sin embargo, su capacidad para moverse la hace mucho más flexible."
+}

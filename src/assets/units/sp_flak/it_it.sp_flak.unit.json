@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "SP_FLAK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Antiaereo Mobile",
+	"forms": {
+		"pl": "Antiaerei Mobili"
+	},
+	"description": "Veicolo veloce e leggero con un cannone a tiro rapido per colpire gli aerei nemici.  I cannoni antiaerei mobili sono solitamente unità difensive, poiche' non sono veloci come gli aerei, e non possono spostarsi mentre sparano.  Utilizzali per proteggere una zona dopo che i tuoi caccia hanno avranno respinto i bombardieri terrestri nemici."
 }

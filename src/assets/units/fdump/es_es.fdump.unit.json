@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "FDUMP",
+	"name": "Depósito de combustible",
+	"forms": {
+		"pl": "Depósitos de combustible"
+	},
+	"description": "Almacena las reservas de combustible. Las estaciones mineras producen combustible en cada turno. Para guardar los excedentes, estas estaciones deben estar conectadas a un depósito de combustible.",
+	"tutorial_description": "Almacena las reservas de combustible. Las estaciones mineras producen combustible en cada turno. Para guardar los excedentes, estas estaciones deben estar conectadas a un depósito de combustible."
+}

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "ANTIAIR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Antiaereo",
+	"forms": {
+		"pl": "Antiaerei"
+	},
+	"description": "Cannone antiaereo ad alta velocità, di piccolo calibro. Gli antiaerei fanno un ottimo lavoro contro gli aerei, ma non possono attaccare le unità di terra."
 }

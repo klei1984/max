@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "WTRPLTFM",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Надводная платформа",
+	"forms": {
+		"nom_pl": "Надводные платформы"
+	},
+	"description": "Образует над водой поверхность, на которой можно возводить другие сооружения. Монтажные установки строят надводные платформы не только в открытой воде, но и на побережье. Особенно важны они на картах с островами и там, где ценные месторождения лежат под водой."
 }

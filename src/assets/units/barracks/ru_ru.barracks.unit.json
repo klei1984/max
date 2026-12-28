@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "BARRACKS",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Казарма",
+	"forms": {
+		"nom_pl": "Казармы"
+	},
+	"description": "В казарме размещаются диверсанты и пехотинцы. В ней есть мастерская, где ремонтируют и совершенствуют силовые скафандры и изготовляют боеприпасы. Для ремонта, модернизации и пополнения боезапаса казарме нужно сырье, поэтому ее следует соединить с сырьевым бункером или ресурсодобывающей станцией."
 }

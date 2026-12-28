@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "MASTER",
+	"name": "Autoinstalador",
+	"forms": {
+		"pl": "Autoinstaladores"
+	},
+	"description": "Vehículo especializado que se autotransforma en una nueva estación minera."
+}

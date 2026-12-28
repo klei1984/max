@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "AWAC",
-	"gender": "neuter"
+	"name": "AWAC",
+	"forms": {
+		"other": "AWACs"
+	},
+	"description": "Airborne Warning And Control plane.  Basically a flying radar dish, an AWAC is essential to spot enemy anti aircraft before your planes fly into firing range."
 }

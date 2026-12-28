@@ -137,10 +137,6 @@ private:
     const ResourceID m_armory_portrait;
     const uint8_t m_land_type;
     const CargoType m_cargo_type;
-    const uint32_t m_singular_name;
-    const uint32_t m_plural_name;
-    const uint32_t m_description;
-    const uint32_t m_tutorial_description;
     const FrameInfo m_frame_info;
     const std::unordered_map<SfxType, SoundEffectInfo> m_sound_effects;
 
@@ -148,11 +144,12 @@ private:
     uint8_t* m_sprite_data;
     uint8_t* m_shadow_data;
 
+    [[nodiscard]] const std::string& GetText(const std::string& item) const;
+
 public:
     Unit(const std::string& id, uint32_t flags, ResourceID sprite, ResourceID shadow, ResourceID data,
          ResourceID flics_animation, ResourceID portrait, ResourceID icon, ResourceID armory_portrait,
-         uint8_t land_type, CargoType cargo_type, uint32_t singular_name, uint32_t plural_name, uint32_t description,
-         uint32_t tutorial_description, std::unordered_map<SfxType, SoundEffectInfo>&& sound_effects);
+         uint8_t land_type, CargoType cargo_type, std::unordered_map<SfxType, SoundEffectInfo>&& sound_effects);
 
     ~Unit();
 

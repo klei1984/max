@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "RESEARCH",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Forschungszentrum",
+	"forms": {
+		"nom_pl": "Forschungszentren"
+	},
+	"description": "Forschungszentren erforschen, wie Sie Ihre Einheiten verbessern können. Im Unterschied zu Upgrades, die mit raffiniertem Gold erworben werden, benötigt Forschung Zeit, und die Verbesserungen sind klein.  Allerdings betrifft Forschung alle Ihrer Einheiten statt nur eine Art und benötigt keine Golderz-Quelle. Ein Forschungszentrum benötigt Kolonisten einer Behausung, um zu operieren, sowie Energie."
 }

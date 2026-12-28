@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "BATTLSHP",
-	"gender": "neuter"
+	"name": "Gunboat",
+	"forms": {
+		"other": "Gunboat"
+	},
+	"description": "Heavily armored ship with a high caliber, medium range cannon.  Excellent at destroying other ships and bombarding shore targets."
 }

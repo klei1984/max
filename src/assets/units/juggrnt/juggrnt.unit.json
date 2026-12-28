@@ -24,9 +24,6 @@
 		"SURFACE_TYPE_WATER"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x1801",
-	"plural_name": "0x48c0",
-	"description": "0x9f7c",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "JUGGR1",

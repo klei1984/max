@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "FASTBOAT",
-	"gender": "neuter"
+	"name": "Escort",
+	"forms": {
+		"other": "Escorts"
+	},
+	"description": "High speed boat with good radar and rapid fire anti aircraft cannon.  Escorts are the eyes of a fleet, and a fleet's protection from planes."
 }

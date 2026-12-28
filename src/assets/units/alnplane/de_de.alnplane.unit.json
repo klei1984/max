@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ALNPLANE",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Alien-Angriffsflugzeug",
+	"forms": {
+		"nom_pl": "Alien-Angriffsflugzeuge"
+	},
+	"description": "Alien-Jäger-Bomber.  Obwohl das Alien-Angriffsflugzeug hauptsächlich für den Angriff von Bodenzielen entworfen wurde, kann es auch Missilen auf andere Flugzeuge feuern.  Obwohl leistungsstark ist das Alien-Angriffsflugzeug dennoch verletzbar durch Luftabwehrfeuer.  Wie andere Alien-Einheiten, können Alien-Angriffsflugzeuge sich selbst reparieren und verbessern ihre Fähigkeiten durch Erfahrung."
 }

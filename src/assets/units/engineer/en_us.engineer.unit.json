@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "ENGINEER",
-	"gender": "neuter"
+	"name": "Engineer",
+	"forms": {
+		"other": "Engineers"
+	},
+	"description": "Small construction vehicle for creating small buildings and stationary weapons.",
+	"tutorial_description": "You have an engineer selected.  To show the build button, click again on the engineer.  Click on any other unit to select that unit."
 }

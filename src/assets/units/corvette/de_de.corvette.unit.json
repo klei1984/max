@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "CORVETTE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Korvette",
+	"forms": {
+		"nom_pl": "Korvetten"
+	},
+	"description": "Hoch-Geschwindigkeits-Schiff mit Torpedos und Echolot.  Korvetten können jede Marineeinheit angreifen, aber ihre wirkliche Stärke ist die Fähigkeit, U-Boote zu sichten und  anzugreifen."
 }

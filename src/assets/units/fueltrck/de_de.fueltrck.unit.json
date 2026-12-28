@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "FUELTRCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Treibstoff-Lkw",
+	"forms": {
+		"nom_pl": "Treibstoff-Lkws"
+	},
+	"description": "Lkw, um Treibstoff zu transportieren."
 }

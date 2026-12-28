@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "LANDPAD",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Landefläche",
+	"forms": {
+		"nom_pl": "Landeflächen"
+	},
+	"description": "Landemöglichkeit für Flugzeuge.  Kann Flugzeuge weder reparieren, noch aufladen oder auftanken.  Um ein Flugzeug auf einer Landefläche wieder aufzuladen, benutzen Sie nahegelegenen LKW oder Lagereinheit."
 }

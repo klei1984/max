@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "MISSLLCH",
-	"gender": "masculine"
+	"name": "Missile Crawler",
+	"forms": {
+		"other": "Missile Crawlers"
+	},
+	"description": "Missile launcher on a lightly armored chassis.  This mobile launcher is slightly less sturdy than the stationary version, and requires more material to build.  However, the ability to move makes it much more flexible."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "BRIDGE",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Ponte",
+	"forms": {
+		"pl": "Ponti"
+	},
+	"description": "Ponte di barche per attraversare i corsi d'acqua.  I Ponti, diversamente dalle Piattaforme Galleggianti non ostacolano i movimenti delle navi."
 }

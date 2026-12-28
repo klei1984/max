@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "BARRACKS",
+	"name": "Laktanya",
+	"description": "A laktanya beszivárgó és gyalogsági egységeket fogad be. Gépműhelyében a motoros páncélruhákat javítják és fejlesztik, valamint lőszert gyártanak. A javításhoz, a fejlesztéshez és a feltöltéshez nyersanyag kell, ezért a laktanyát össze kell kötni egy raktáregységgel vagy bányászállomással."
+}

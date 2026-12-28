@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "WTRPLTFM",
+	"name": "Plataforma de agua",
+	"forms": {
+		"pl": "Plataformas de agua"
+	},
+	"description": "Proporciona una superficie sobre el agua en la que construyen otras instalaciones. Los ingenieros pueden construyen estas plataformas tanto en las orillas como en mar abierto. Las plataformas de agua son particularmente importantes en los archipiélagos, o cuando existe un importante deposito mineral bajo el agua."
+}

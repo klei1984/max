@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "ARTYTRRT",
-	"gender": "neuter"
+	"name": "Artillery",
+	"forms": {
+		"other": "Artillery"
+	},
+	"description": "High powered stationary gun.  Artillery is a compromise between the cheap, rugged gun turret and the expensive, long-range missile turret."
 }

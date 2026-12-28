@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "BLOCK",
-	"gender": "neuter"
+	"name": "Concrete Block",
+	"forms": {
+		"other": "Concrete Blocks"
+	},
+	"description": "Hardened, armored block for blocking enemy movement."
 }

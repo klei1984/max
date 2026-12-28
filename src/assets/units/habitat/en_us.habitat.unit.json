@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "HABITAT",
-	"gender": "neuter"
+	"name": "Habitat",
+	"forms": {
+		"other": "Habitats"
+	},
+	"description": "Habitats house colonists.  Each habitat houses enough colonists to operate three research centers, training halls, or eco-spheres.  The colonist buildings must be connected to the habitat before they can operate."
 }

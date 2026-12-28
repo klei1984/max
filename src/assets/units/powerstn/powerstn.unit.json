@@ -23,9 +23,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0x1c9b",
-	"plural_name": "0x1522",
-	"description": "0x1a05",
 	"sound_effects": {
 		"building": {
 			"resource_id": "POWST10",

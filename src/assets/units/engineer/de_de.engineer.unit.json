@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ENGINEER",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Pionier-Fahrzeug",
+	"forms": {
+		"nom_pl": "Pionier-Fahrzeuge"
+	},
+	"description": "Kleines Konstruktionsfahrzeug, das kleine Gebäude und stationäre Waffen baut.",
+	"tutorial_description": "Sie haben ein Pionier-Fahrzeug ausgewählt.  Um den Bau-Button anzuzeigen, klicken Sie erneut auf das Pionier-Fahrzeug .  Klicken Sie auf jede andere Einheit, um diese Einheit auszuwählen."
 }

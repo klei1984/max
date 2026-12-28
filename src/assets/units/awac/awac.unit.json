@@ -26,9 +26,6 @@
 		"SURFACE_TYPE_AIR"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0xd91c",
-	"plural_name": "0x4044",
-	"description": "0x9b5d",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "AWAC1",

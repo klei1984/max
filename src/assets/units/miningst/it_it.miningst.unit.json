@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "MININGST",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Stazione Mineraria",
+	"forms": {
+		"pl": "Stazioni Minerarie"
+	},
+	"description": "Estrae a ogni turno materie prime, combustibile e oro dal sottosuolo.  Per usare i prodotti di una miniera, gli edifici devono essere collegati alla miniera per utilizzare i prodotti. Se non ci sono magazzini, serbatoi per combustibile, o caveau per l'immagazzinamento, materie prime, combustibile e oro in eccesso andranno persi.",
+	"tutorial_description": "Una stazione mineraria produce a ogni turno materie prime, combustibile e oro.   Per usare i prodotti di una miniera, gli edifici devono esserecollegati alla minierastessa."
 }

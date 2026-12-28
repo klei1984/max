@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "FDUMP",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Cuve de Carburant",
+	"forms": {
+		"pl": "Cuves de Carburant"
+	},
+	"description": "Contient les réserves de carburant. Les stations minières produisent du carburant à chaque tour. Pour conserver le carburant en excédent, une station minière doit être reliée à une cuve de carburant.",
+	"tutorial_description": "Contient les réserves de carburant. Les stations minières produisent du carburant à chaque tour. Pour conserver le carburant en excédent, une station minière doit être reliée à une cuve de carburant."
 }

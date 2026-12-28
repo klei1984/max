@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "LANDPLT",
+	"name": "Fábrica de vehículos pesados",
+	"forms": {
+		"pl": "Fábricas de vehículos pesados"
+	},
+	"description": "Elabora constructores, escáners móviles y las unidades pesadas de combate: tanques, cañones de asalto, lanzacohetes y lanzamisiles. Una fábrica pesada necesita para funcionar tres unidades de materia prima por turno, y energía procedente de un generador eléctrico o una central eléctrica.",
+	"tutorial_description": "Haz clic en la fábrica de vehículos pesados para que aparezca el botón Construir. Las fábricas tienen que estar conectadas a fuentes   de electricidad y materia prima (normalmente estaciones mineras) para funcionar."
+}

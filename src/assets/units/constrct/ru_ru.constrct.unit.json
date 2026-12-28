@@ -1,9 +1,15 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "CONSTRCT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Строительная установка",
+	"forms": {
+		"nom_pl": "Строительные установки"
+	},
+	"description": "Большая машина для постройки крупных сооружений, таких как ресурсодобывающие станции и заводы. Во время работы строительная установка расходует две единицы сырья за тур.",
+	"tutorial_description": "Строительные установки возводят большие сооружения, например заводы. Щелкните по строительной установке один раз, чтобы выбрать ее, и еще раз, чтобы появилась кнопка «Строить»."
 }

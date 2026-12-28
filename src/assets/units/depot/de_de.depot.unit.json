@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "DEPOT",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Depot",
+	"forms": {
+		"nom_pl": "Depots"
+	},
+	"description": "Ein Depot kann Schäden reparieren, Munition herstellen und Bodeneinheiten mit den neuesten Technologien aufrüsten.  All diese Operationen erfordern Rohstoffe, so daß ein Depot an die Lagerreserven angeschlossen sein sollte.",
+	"tutorial_description": "Depots führen Reparaturen durch und liefern Munition. Um eine Einheit ins Depot zu fahren, klicken Sie auf 'Laden' und danach auf die Einheit.  Um in das Depot zu schauen, klicken Sie auf 'Aktiv.'"
 }

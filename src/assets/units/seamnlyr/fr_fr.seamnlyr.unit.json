@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SEAMNLYR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Navire Poseur Mines",
+	"forms": {
+		"pl": "Navires Poseurs Mines"
+	},
+	"description": "Version navale du poseur de mines. Comme son homologue terrestre, le poseur de mine maritime peut fabriquer des mines, les détecter et les reconvertir en minerai."
 }

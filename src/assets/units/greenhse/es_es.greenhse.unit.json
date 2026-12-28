@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "GREENHSE",
+	"name": "Ecosfera",
+	"forms": {
+		"pl": "Ecosferas"
+	},
+	"description": "Edificios abovedados que contienen un entorno similar al terrestre.   Tu objetivo principal consiste en suministrar a los colonos tantas ecosferas como te sea posible. En cada turno en que funciona la ecosfera, se incrementa la puntuación de la colonia. Si es destruida, perderás todas las contribuciones que la ecosfera haya hecho a tu puntuación. Las ecosferas necesitan colonos de un hábitat y energía para funcionar."
+}

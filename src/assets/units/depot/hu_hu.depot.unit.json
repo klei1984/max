@@ -1,0 +1,11 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "DEPOT",
+	"name": "Depó",
+	"description": "A depó kijavítja a sérüléseket, lőszert gyárt, és a legújabb technikával szereli fel a földi egységeket. Mindehhez nyersanyag szükséges, ezért a depókat össze kell kötni a nyersanyagkészlettel.",
+	"tutorial_description": "A depók javítást végeznek, és lőszerrel látják el az egységeket. Ha be akarsz állítani egy egységet a depóba, kattints a „Berakás” gombra, majd az egységre. Ha be akarsz nézni a depóba, kattints az „Aktiválás” gombra."
+}

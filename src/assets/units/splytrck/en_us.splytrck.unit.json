@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "SPLYTRCK",
-	"gender": "neuter"
+	"name": "Supply Truck",
+	"forms": {
+		"other": "Supply Trucks"
+	},
+	"description": "Truck for hauling raw material.  Useful for resupplying engineers and constructors, and for supplying combat units with new ammunition."
 }

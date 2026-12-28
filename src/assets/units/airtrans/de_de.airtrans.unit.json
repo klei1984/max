@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "AIRTRANS",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Transportflugzeug",
+	"forms": {
+		"nom_pl": "Transportflugzeuge"
+	},
+	"description": "Schweres Flugzeug, fähig, bis zu drei Bodeneinheiten zu transportieren."
 }

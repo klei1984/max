@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "GOLDSM",
-	"gender": "neuter"
+	"name": "Gold Vault",
+	"forms": {
+		"other": "Gold Vaults"
+	},
+	"description": "Holds unrefined gold ore.  Mining stations produce gold every turn, if they have gold ore underneath them.  To store the ore, a mining station must be connected to a gold vault.",
+	"tutorial_description": "Holds unrefined gold ore.  Mining stations produce gold every turn, if they have gold ore underneath them.  To store the ore, a mining station must be connected to a gold vault."
 }

@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SHIELDGN",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Einpolige-Teilchen-Bergwerk",
+	"forms": {
+		"nom_pl": "Einpolige-Teilchen-Bergwerke"
+	},
+	"description": "Spezial-Bergwerk zum Abbau von einpoligen Teilchen."
 }

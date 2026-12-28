@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SHIELDGN",
-	"gender": "neuter"
+	"name": "Mine Monopole",
+	"forms": {
+		"pl": "Mines Monopoles"
+	},
+	"description": "Station minière spécialisée dans l'extraction de monopoles magnétiques."
 }

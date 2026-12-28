@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SHIPYARD",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Schiffswerft",
+	"forms": {
+		"nom_pl": "Schiffswerften"
+	},
+	"description": "Schiffswerften bauen Schiffe, wie U-Boote, See-Transporter, und Missilenschiffe.  Eine Schiffswerft benötigt drei Rohmaterialien in jeder Runde, um zu operieren, sowie Energie von einem Energie-Generator oder einer Energie-Station."
 }

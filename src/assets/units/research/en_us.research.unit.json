@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "RESEARCH",
-	"gender": "neuter"
+	"name": "Research Center",
+	"forms": {
+		"other": "Research Centers"
+	},
+	"description": "Research centers investigate ways to improve your units.  Unlike upgrades purchased with refined gold, research takes time, and the improvements are small.  However, research affects all of your units instead of just one type, and doesn't require a source of gold ore.  A research center requires colonists from a Habitat to operate, and power."
 }

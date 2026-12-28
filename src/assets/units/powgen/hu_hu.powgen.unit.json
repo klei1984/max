@@ -1,0 +1,11 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "POWGEN",
+	"name": "Generátor",
+	"description": "A generátor körönként két egység üzemanyagot fogyaszt, és egy bányászállomás vagy gyár számára termel elegendő energiát. A generátort össze kell kötni az üzemanyagforrással (rendszerint egy bányászállomással) és az energiát igénylő épülettel.",
+	"tutorial_description": "A generátor körönként két egység üzemanyagot fogyaszt, és egy bányászállomás vagy gyár számára termel elegendő energiát. A generátort össze kell kötni az üzemanyagforrással (rendszerint egy bányászállomással) és az energiát igénylő épülettel."
+}

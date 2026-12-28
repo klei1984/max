@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "TANK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Carro Armato",
+	"forms": {
+		"pl": "Cari Armati"
+	},
+	"description": "Veicolo corazzato da combattimento. Utilissimo in prima linea per impedire che le unità nemiche raggiungano le unità di supporto semiblindate come cannoni d'assalto e lanciarazzi.",
+	"tutorial_description": "Come la maggior parte delle unità, i carri armati possono muoversi o sparare, ma non fare entrambe le cose. Se non viene spostato, il carro può sparare due volte per turno. Se è spostato di poco, può sparare una volta a turno. Se lo spostamento è notevole, non può sparare affatto."
 }

@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "CNCT_4W",
+	"name": "Conector",
+	"forms": {
+		"pl": "Conectores"
+	},
+	"description": "Las edificaciones deben estar conectadas para compartir energía, combustible, materia prima y oro.  Esto se puede llevar a cabo colocando las edificaciones juntas o construyendo conectores entre una y otra.",
+	"tutorial_description": "Las edificaciones deben estar conectadas para compartir energía, combustible, materia prima y oro.  Esto se puede llevar a cabo colocando las edificaciones juntas o construyendo conectores entre una y otra."
+}

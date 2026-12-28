@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "ROAD",
-	"gender": "neuter"
+	"name": "Road",
+	"forms": {
+		"other": "Roads"
+	},
+	"description": "Units move twice as fast over road squares."
 }

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "LANDMINE",
+	"name": "Mina terrestre",
+	"forms": {
+		"pl": "Minas terrestres"
+	},
+	"description": "Dispositivo explosivo pequeño y difícil de detectar. Sólo los rastreadores, los colocadores de minas y los infiltrados pueden descubrirlas. Una vez localizadas, son muy fáciles de destruir."
+}

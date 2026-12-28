@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "COMMTWR",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Raffineria d'Oro",
+	"forms": {
+		"pl": "Raffinerie d'Oro"
+	},
+	"description": "Le raffinerie convertono l'oro in crediti.  I crediti sono necessari per acquistare le aggiunte per le unità.  Per funzionare, una raffineria d'oro necessita di una fonte di energia e di oro grezzo.  Una stazione mineraria può produrre oro grezzo se sotto uno dei suoi quattro quadrati se ne trova uno con dell'oro."
 }

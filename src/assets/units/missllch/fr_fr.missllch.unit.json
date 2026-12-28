@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "MISSLLCH",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Porte-missiles",
+	"forms": {
+		"pl": "Porte-missiles"
+	},
+	"description": "Lance-missile avec chassis à blindage léger. Ce lanceur mobile est légèrement moins robuste que la version fixe, et exige plus de matériaux pour sa construction. Cependant, sa capacité à se déplacer le rend plus souple."
 }

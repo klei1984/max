@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "AIRTRANS",
-	"gender": "neuter"
+	"name": "Air Transport",
+	"forms": {
+		"other": "Air Transports"
+	},
+	"description": "Heavy aircraft capable of holding up to three ground units."
 }

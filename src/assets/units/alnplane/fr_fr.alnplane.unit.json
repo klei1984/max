@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "ALNPLANE",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Avion d'Attaque Alien",
+	"forms": {
+		"pl": "Avions d'Attaque Alien"
+	},
+	"description": "Chasseur-bombardier alien. Bien que l'avion d'attaque alienait été créé à l'origine pour attaquer des cibles au sol, il peutaussi envoyer des missiles sur d'autres avions. Bien que puissant, l'aviond'attaque alien reste vulnérable à la D.C.A. Comme les autres unités alien, les avions d'attaque alien se réparent eux-mêmes et améliorentleurs capacités avec l'expérience."
 }

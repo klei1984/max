@@ -32,13 +32,22 @@ static constexpr size_t MaxPathSize = 63;
 
 struct TextType {
     const char* type;
-    const char* items;
     bool has_names;
 };
 
 static constexpr TextType TextTypes[] = {
-    {"language", "messages", false}, {"help", "help texts", false}, {"subtitle", "subtitles", true},
-    {"unit", "units", true},         {"clan", "clans", true},       {"mission", "missions", true},
+    {"language", false}, {"help", false}, {"subtitle", true}, {"unit", true}, {"clan", true}, {"mission", true},
+};
+
+/* What a language can lack, and how a summary calls it. */
+struct ItemType {
+    const char* type;
+    const char* items;
+};
+
+static constexpr ItemType ItemTypes[] = {
+    {"language", "messages"}, {"help", "help texts"}, {"subtitle", "subtitles"}, {"unit", "units"},
+    {"gender", "genders"},    {"form", "noun forms"}, {"clan", "clans"},         {"mission", "missions"},
 };
 
 /* What describes a file and not its object. */
@@ -279,6 +288,58 @@ static std::set<std::string> ListItems(const std::string& type, const std::strin
     return items;
 }
 
+/* The items that an object may have without a sign of them in its data. The base language shows which ones it has. */
+static std::set<std::string> ListBaseItems(const std::string& type, const std::string& id, const Json& text) {
+    std::set<std::string> items;
+
+    if (type == "unit") {
+        for (const char* const key : {"description", "tutorial_description"}) {
+            if (text.contains(key)) {
+                items.insert(id + "/" + key);
+            }
+        }
+
+    } else if (type == "language" && text.contains("nouns")) {
+        for (const auto& item : text.at("nouns").items()) {
+            items.insert("nouns/" + item.key());
+        }
+    }
+
+    return items;
+}
+
+/* The items of an object that neither the language nor another variant of it has a text for. */
+static std::set<std::string> ListMissingItems(const std::string& type, const std::string& id, const TextObject& object,
+                                              const std::vector<std::string>& variants) {
+    std::set<std::string> items = ListItems(type, id, *object.data);
+    const auto base = object.texts.find(BaseLanguage);
+
+    if (base != object.texts.end()) {
+        items.merge(ListBaseItems(type, id, *base->second));
+    }
+
+    for (const std::string& variant : variants) {
+        const auto text = object.texts.find(variant);
+
+        if (text != object.texts.end()) {
+            for (const std::string& item : ListItems(type, id, *text->second)) {
+                items.erase(item);
+            }
+
+            for (const std::string& item : ListBaseItems(type, id, *text->second)) {
+                items.erase(item);
+            }
+        }
+    }
+
+    /* Without a text file every item of the object is missing, one line says it. */
+    if (items.contains(id)) {
+        items = {id};
+    }
+
+    return items;
+}
+
 /* True if a text file has anything to translate. */
 static bool HasWords(const Json& node) {
     if (node.is_string()) {
@@ -366,11 +427,24 @@ static bool CheckCaptions(const Json& data, const std::string& tag, const Json& 
 
 static bool CheckObject(const std::string& type, const std::string& id, const TextObject& object, std::string& error) {
     const std::set<std::string> items = ListItems(type, id, *object.data);
+    const auto base = object.texts.find(BaseLanguage);
+    std::set<std::string> base_items;
+
+    if (base != object.texts.end()) {
+        base_items = ListBaseItems(type, id, *base->second);
+    }
 
     for (const auto& [tag, text] : object.texts) {
         for (const std::string& item : ListItems(type, id, *text)) {
             if (!items.contains(item)) {
                 error = tag + " has a text for '" + item + "', which the data lacks";
+                return false;
+            }
+        }
+
+        for (const std::string& item : ListBaseItems(type, id, *text)) {
+            if (!base_items.contains(item)) {
+                error = tag + " has a text for '" + item + "', which " + BaseLanguage + " lacks";
                 return false;
             }
         }
@@ -382,6 +456,69 @@ static bool CheckObject(const std::string& type, const std::string& id, const Te
     }
 
     return type != "language" || CheckCatalog(*object.data, error);
+}
+
+/* A noun has only the gender and the forms that the grammar of its language declares. What it lacks of them is listed,
+ * but the forms only if the base language has some for it, as no message names the other nouns. */
+static bool CheckNoun(const std::string& tag, const Json& grammar, const std::string& id, const Json& noun,
+                      const Json& base_noun, std::vector<MissingText>& missing, std::string& error) {
+    const Json genders = grammar.value("genders", Json::array());
+    const Json forms = grammar.value("forms", Json::object());
+    const Json noun_forms = noun.value("forms", Json::object());
+
+    if (noun.contains("gender") && std::find(genders.begin(), genders.end(), noun.at("gender")) == genders.end()) {
+        error = "the gender " + noun.at("gender").get<std::string>() + " of '" + id + "' is none of " + tag;
+        return false;
+    }
+
+    for (const auto& item : noun_forms.items()) {
+        if (!forms.contains(item.key())) {
+            error = "the form " + item.key() + " of '" + id + "' is none of " + tag;
+            return false;
+        }
+    }
+
+    if (!genders.empty() && !noun.contains("gender")) {
+        missing.push_back({tag, "gender", id});
+    }
+
+    for (const auto& item : forms.items()) {
+        if (base_noun.contains("forms") && !noun_forms.contains(item.key())) {
+            missing.push_back({tag, "form", id + "/" + item.key()});
+        }
+    }
+
+    return true;
+}
+
+/* Checks the nouns of a language: the units, and the other things that its messages name. */
+static bool CheckNouns(const TextObjects& objects, const std::string& tag, std::vector<MissingText>& missing,
+                       std::string& error) {
+    const TextObject& messages = objects.at("language").begin()->second;
+    const Json grammar = messages.texts.at(tag)->value("grammar", Json::object());
+    const Json nouns = messages.texts.at(tag)->value("nouns", Json::object());
+    const auto units = objects.find("unit");
+
+    for (const auto& item : nouns.items()) {
+        const Json& base_noun = messages.texts.at(BaseLanguage)->at("nouns").at(item.key());
+
+        if (!CheckNoun(tag, grammar, item.key(), item.value(), base_noun, missing, error)) {
+            return false;
+        }
+    }
+
+    if (units != objects.end()) {
+        for (const auto& [id, object] : units->second) {
+            const auto text = object.texts.find(tag);
+
+            if (text != object.texts.end() &&
+                !CheckNoun(tag, grammar, id, *text->second, *object.texts.at(BaseLanguage), missing, error)) {
+                return false;
+            }
+        }
+    }
+
+    return true;
 }
 
 bool CheckTexts(const TextObjects& objects, std::vector<MissingText>& missing, std::string& error) {
@@ -425,22 +562,7 @@ bool CheckTexts(const TextObjects& objects, std::vector<MissingText>& missing, s
 
         for (const auto& [type, siblings] : objects) {
             for (const auto& [id, object] : siblings) {
-                std::set<std::string> items = ListItems(type, id, *object.data);
-
-                for (const std::string& variant : variants) {
-                    const auto text = object.texts.find(variant);
-
-                    if (text != object.texts.end()) {
-                        for (const std::string& item : ListItems(type, id, *text->second)) {
-                            items.erase(item);
-                        }
-                    }
-                }
-
-                /* Without a text file every item of the object is missing, one line says it. */
-                if (items.contains(id)) {
-                    items = {id};
-                }
+                const std::set<std::string> items = ListMissingItems(type, id, object, variants);
 
                 if (tag == std::string(BaseLanguage) && !items.empty()) {
                     error = object.path.generic_string() + ": " + tag + " lacks the text of '" + *items.begin() + "'";
@@ -453,6 +575,15 @@ bool CheckTexts(const TextObjects& objects, std::vector<MissingText>& missing, s
                     }
                 }
             }
+        }
+
+        if (!CheckNouns(objects, tag, missing, error)) {
+            return false;
+        }
+
+        if (tag == std::string(BaseLanguage) && !missing.empty()) {
+            error = std::string(tag) + " lacks the " + missing.front().type + " '" + missing.front().item + "'";
+            return false;
         }
     }
 
@@ -516,16 +647,16 @@ std::vector<std::string> SummarizeMissingTexts(const std::vector<MissingText>& m
     for (const char* const tag : LanguageTags) {
         std::string line;
 
-        for (const TextType& text_type : TextTypes) {
+        for (const ItemType& item_type : ItemTypes) {
             size_t count = 0;
 
             for (const MissingText& text : missing) {
-                count += (text.tag == tag && text.type == text_type.type) ? 1 : 0;
+                count += (text.tag == tag && text.type == item_type.type) ? 1 : 0;
             }
 
             if (count > 0) {
                 line += (line.empty() ? std::string(tag) + " lacks " : ", ") + std::to_string(count) + " " +
-                        text_type.items;
+                        item_type.items;
             }
         }
 

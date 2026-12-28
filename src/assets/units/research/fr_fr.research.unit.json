@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "RESEARCH",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Centre Recherche",
+	"forms": {
+		"pl": "Centres Recherche"
+	},
+	"description": "Les centres de recherche étudient les moyens d'améliorer vos   unités. Contrairement aux mises à jour qui s'achètent avec de l'or raffiné, la recherche prend du temps, et les améliorations sont petites. Cependant, la recherche affecte toutes vos unités et non pas un seul type, et n'exige pas de source de minerai d'or. Un centre de recherche exige pour fonctionner de l'énergie et des colons venant d'un habitat"
 }

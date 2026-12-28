@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "SUBMARNE",
+	"name": "Tengeralattjáró",
+	"description": "A felszín alatt rejtőző tengeralattjáróknak az ellenség közelébe kell lopózniuk, hogy kilőhessék nagy erejű torpedóikat. Nincs aktív szonárjuk, mert az elárulhatná a helyzetüket. Amíg nem tüzelnek, csak a korvettek észlelhetik őket. Csak tengeralattjárók, korvettek és vadászbombázók támadhatják meg őket."
+}

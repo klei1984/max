@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "BOMBER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Bombardiere Terrestre",
+	"forms": {
+		"pl": "Bombardieri Terrestri"
+	},
+	"description": "Un aereo più pesante che trasporta un pieno carico di missili aria-terra.  Costoso, ma la velocità e l'abilità nell'attaccare senza essere raggiunto  se non da caccia e cannoni antiaerei lo rende valido."
 }

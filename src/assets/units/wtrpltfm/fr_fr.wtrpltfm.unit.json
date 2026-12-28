@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "WTRPLTFM",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Plateau d'Eau",
+	"forms": {
+		"pl": "Plateaux d'Eau"
+	},
+	"description": "Procure une surface au dessus de l'eau sur laquelle construire d'autres bâtiments.  Les engins du génie peuvent construire des plateformes  aquatiques sur la plage ou en pleine mer. Les plateformes sont particulièrement importantes dans les archipels ou lorsqu'un dépôt de minerai de valeur se trouve sous l'eau."
 }

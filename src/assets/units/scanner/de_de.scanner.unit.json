@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SCANNER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Scanner",
+	"forms": {
+		"nom_pl": "Scanner"
+	},
+	"description": "Mobile Radar-Plattform.  Langsamer und teurer als ein Späher, aber mit einer besseren Scan-Reichweite.  Ein Scanner ist ein  exzellentes Mittel, um Ziele für Einheiten mit sehr großer Reichweite wie mobile Missilenwerfer auszuspähen."
 }

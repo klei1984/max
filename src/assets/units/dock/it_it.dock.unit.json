@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "DOCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Molo",
+	"forms": {
+		"pl": "Moli"
+	},
+	"description": "Un molo può riparare danni, fabbricare munizioni, e rammodernare le navi con la tecnologia più recente. Tutte queste operazioni richiedono materie prime, perciò gli arsenali devono essere collegati ai materiali immagazzinati."
 }

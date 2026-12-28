@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "BARRACKS",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Kaserne",
+	"forms": {
+		"nom_pl": "Kasernen"
+	},
+	"description": "In einer Kaserne befinden sich Infiltratoren und Infanterie Einheiten. In der Kaserne gibt es eine Werkstatt für Reparatur und Aufrüstung von Schutzanzügen, und für die Produktion von Munition.  Die Kaserne benötigt Rohstoffe zum Reparieren, Aufrüsten oder Aufladen, so daß sie an eine Lagereinheit oder an ein Bergwerk angeschlossen sein sollte."
 }

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "LANDPAD",
+	"name": "Zona de aterrizaje",
+	"forms": {
+		"pl": "Zonas de aterrizaje"
+	},
+	"description": "Instalación para el aterrizaje de los aviones. En ella no se pueden realizar las tareas de reparación, reaprovisionamiento o reabastecimiento de combustible.  Para reaprovisionar un avión en una zona de aterrizaje, usa un camión cercano o una unidad de almacenamiento."
+}

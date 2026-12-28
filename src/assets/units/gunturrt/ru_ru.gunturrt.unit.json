@@ -1,9 +1,15 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "GUNTURRT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Пушечная башня",
+	"forms": {
+		"nom_pl": "Пушечные башни"
+	},
+	"description": "Стационарная башня с пушкой. У пушечных башен хорошая огневая мощь, толстая броня и средняя дальность стрельбы. Строятся они быстро, поэтому хороши, когда нужно срочно наладить оборону.",
+	"tutorial_description": "Пушечные башни автоматически стреляют по вражеским модулям. Разумеется, они не могут стрелять по тому, чего не видят, поэтому важно, чтобы рядом был скаут, мобильная радарная установка или радар."
 }

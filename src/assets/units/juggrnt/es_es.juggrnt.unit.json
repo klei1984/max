@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "JUGGRNT",
+	"name": "Cañonera alienígena",
+	"forms": {
+		"pl": "Cañoneras alienígenas"
+	},
+	"description": "Buque de guerra de diseño alienígena dotado de un fuerte blindaje y extenso armamento. Al igual que el modelo humano, sobresale en la destrucción de otros barcos y objetivos terrestres costeros. Todas lasunidades alienígenas se reparan solas, y mejoran su capacidad con la experiencia."
+}

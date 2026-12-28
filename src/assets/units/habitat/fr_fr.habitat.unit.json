@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "HABITAT",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Habitation",
+	"forms": {
+		"pl": "Habitations"
+	},
+	"description": "Les habitats abritent des colons. Chaque habitat loge des colons pour faire fonctionner trois centres de recherche, des halls d'entraînement, ou des éco-sphères. Les bâtiments des colons doivent être raccordés à l'habitat pour pouvoir fonctionner."
 }

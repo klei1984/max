@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "LANDMINE",
-	"gender": "neuter"
+	"name": "Land Mine",
+	"forms": {
+		"other": "Land Mines"
+	},
+	"description": "Small, hard to detect explosive device.  Only surveyors, minelayers, and infiltrators can spot mines.  Once spotted, almost any damage will destroy it."
 }

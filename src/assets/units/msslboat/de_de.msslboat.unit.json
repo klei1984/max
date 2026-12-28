@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "MSSLBOAT",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Missilenschiff",
+	"forms": {
+		"nom_pl": "Missilenschiffe"
+	},
+	"description": "Auf einem Schiff montierter Missilenwerfer.  Exzellente Reichweite, große Angriffsstärke und mittlere Panzerung machen dies zu einer kraftvollen Einheit."
 }

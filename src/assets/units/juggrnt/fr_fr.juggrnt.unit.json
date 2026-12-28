@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "JUGGRNT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Vedette Alien",
+	"forms": {
+		"pl": "Vedettes Alien"
+	},
+	"description": "Navire de guerre à blindage et à armement lourdsde conception alien. Comme la vedette humaine, la vedette alien excelle dansla destruction d'autres navires et de cibles côtières. Toutes les unitésaliens se réparent elles-mêmes et améliorent leur capacité avec l'expérience."
 }

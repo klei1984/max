@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_RAW",
-	"singular_name": "0xf152",
-	"plural_name": "0x156b",
-	"description": "0x8fdf",
 	"sound_effects": {
 		"idle": {
 			"resource_id": "REPAIR1",

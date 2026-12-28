@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "BATTLSHP",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Kanonenboot",
+	"forms": {
+		"nom_pl": "Kanonenboote"
+	},
+	"description": "Schwer gepanzertes Schiff mit einer Hoch-Kaliber-Kanone mit mittlerer Reichweite. \nExzellent beim Zerstören von anderen Schiffen und beim Bombardieren von Küstenzielen."
 }

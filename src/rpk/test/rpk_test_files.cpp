@@ -79,7 +79,7 @@ static constexpr TestFile Assets[] = {
      R"({"$schema": "../../schemas/unit.schema.json", "author": "A", "id": "TANK", "speed": 4})"},
     {"units/tank/en_us.tank.unit.json",
      R"({"$schema": "../../schemas/unit_text.schema.json", "author": "A", "tag": "en_us", "id": "TANK",
-         "gender": "neuter"})"},
+         "name": "Tank"})"},
     {"missions/custom.mission.json",
      R"({"$schema": "../schemas/mission.schema.json", "id": "custom", "intro": {}, "winloss_conditions": "SC_L0001"})"},
     {"missions/en_us.custom.mission.json",

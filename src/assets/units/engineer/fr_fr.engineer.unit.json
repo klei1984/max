@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "ENGINEER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Engin du Génie",
+	"forms": {
+		"pl": "Engins du Génie"
+	},
+	"description": "Petit véhicule de construction pour créer de petites installations et des armes fixes.",
+	"tutorial_description": "Vous avez sélectionné un engin du génie. Pour afficher le bouton Construction, cliquez à nouveau sur l'engin du génie. Cliquez sur n'importe qu'elle autre unité pour sélectionner cette unité."
 }

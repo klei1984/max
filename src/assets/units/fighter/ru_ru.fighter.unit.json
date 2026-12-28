@@ -1,9 +1,14 @@
 {
 	"$schema": "../../scripts/schemas/unit_text.schema.json",
-	"author": "Interplay Productions",
-	"copyright": "(c) 1996 Interplay Productions",
-	"license": "All rights reserved",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
 	"tag": "ru_ru",
 	"id": "FIGHTER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Истребитель",
+	"forms": {
+		"nom_pl": "Истребители"
+	},
+	"description": "Быстрый, но уязвимый самолет с небольшим запасом ракет «воздух — воздух». Истребители — лучшее средство, чтобы очистить район от вражеских самолетов и прикрыть движущиеся войска. Для защиты неподвижного участка лучше подходят наземные зенитные комплексы."
 }

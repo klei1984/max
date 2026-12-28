@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "RECCENTR",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Erholungs-Zentrum",
+	"forms": {
+		"nom_pl": "Erholungs-Zentren"
+	}
 }

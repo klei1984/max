@@ -1,0 +1,14 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "CONSTRCT",
+	"name": "Constructor",
+	"forms": {
+		"pl": "Constructores"
+	},
+	"description": "Gran vehículo de construcción para edificar grandes instalaciones, como minas y fábricas. Los constructores consumen dos unidades de materia prima por turno para funcionar.",
+	"tutorial_description": "Los constructores edifican grandes instalaciones, como fábricas.  Haz clic una vez en el constructor para seleccionarlo y luego haz clic por segunda vez para que aparezca el botón Construir."
+}

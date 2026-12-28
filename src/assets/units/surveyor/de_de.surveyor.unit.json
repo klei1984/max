@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "SURVEYOR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Gutachter",
+	"forms": {
+		"nom_pl": "Gutachter"
+	},
+	"description": "Leichtes, amphibisches Fahrzeug mit sehr feinen Sensoren zum Auffinden von Untergrund Mineralien und feindlichen Minen.  Im Gegensatz zu den meisten amphibischen Einheiten sind Gutachter auf Wasser fast genauso schnell wie auf Land.",
+	"tutorial_description": "Gutachter spüren Mineralien unter der Erde auf. Um einen geeigneten Standort für ein Bergwerk zu finden, bewegen Sie ihren Gutachter umher, bis Sie eine Fläche mit einem weißen 'Rohstoff'-Symbol finden.  Dies kann durchaus mehrere Runden dauern."
 }

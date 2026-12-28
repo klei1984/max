@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "INFANTRY",
+	"name": "Infantería",
+	"forms": {
+		"pl": "Infantería"
+	},
+	"description": "Soldados humanos equipados con armas ligeras antitanque. La infantería puede detectar a los comandos enemigos."
+}

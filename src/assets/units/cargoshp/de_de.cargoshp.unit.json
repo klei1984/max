@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "CARGOSHP",
-	"gender": "neuter"
+	"gender": "neuter",
+	"name": "Frachtschiff",
+	"forms": {
+		"nom_pl": "Frachtschiff"
+	},
+	"description": "Schiffe für den Transport von Rohstoffen.   Nützlich, um Pionier-Fahrzeuge und See-Kampfeinheiten wieder mit Munition aufzuladen."
 }

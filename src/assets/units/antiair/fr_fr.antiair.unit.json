@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "ANTIAIR",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "D.C.A.",
+	"forms": {
+		"pl": "D.C.A."
+	},
+	"description": "Canon anti-aérien de faible calibre et à haute cadence de tir. La D.C.A. ne fait qu'une bouchée des avions, mais ne peut pas attaquer les unités terrestres."
 }

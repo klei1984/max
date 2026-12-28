@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_AIR",
-	"singular_name": "0x66ad",
-	"plural_name": "0x43a4",
-	"description": "0x42ec",
 	"sound_effects": {
 		"hit": {
 			"resource_id": "HANGR15",

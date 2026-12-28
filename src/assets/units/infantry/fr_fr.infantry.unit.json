@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "INFANTRY",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Fantassin",
+	"forms": {
+		"pl": "Fantassins"
+	},
+	"description": "Soldats humains équipés d'engins légers contre les tanks.  Les fantassins peuvent repérer les commandos ennemis."
 }

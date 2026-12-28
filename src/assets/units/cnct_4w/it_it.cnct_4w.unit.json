@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "CNCT_4W",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Connettore",
+	"forms": {
+		"pl": "Connettori"
+	},
+	"description": "Gli edifici devono essere collegati per condividere energia, combustibile,  materie prime e oro. Si possono collegare gli edifici mettendoli l'uno Vicino all'altro, o costruendo connettori che vanno da un edificio all'altro.",
+	"tutorial_description": "Gli edifici devono essere collegati per condividere energia, combustibile,  materie prime e oro. Si possono collegare gli edifici mettendoli l'uno Vicino all'altro, o costruendo connettori che vanno da un edificio all'altro."
 }

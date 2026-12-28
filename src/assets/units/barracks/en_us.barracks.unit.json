@@ -5,5 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "BARRACKS",
-	"gender": "neuter"
+	"name": "Barracks",
+	"forms": {
+		"other": "Barracks"
+	},
+	"description": "A barracks holds infiltrators and infantry units.  Inside the barracks is a machine shop for repairing and improving powered suits, and for manufacturing ammunition.  The barracks needs raw materials to repair, upgrade, or resupply, so it should be connected to a storage unit or a mining station."
 }

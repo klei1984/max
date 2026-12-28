@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "de_de",
 	"id": "ROAD",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Straße",
+	"forms": {
+		"nom_pl": "Straßen"
+	},
+	"description": "Einheiten bewegen sich mit zweifacher Geschwindigkeit über Straßenflächen."
 }

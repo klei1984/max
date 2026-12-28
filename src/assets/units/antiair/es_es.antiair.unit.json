@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ANTIAIR",
+	"name": "Antiaéreo",
+	"forms": {
+		"pl": "Antiaéreo"
+	},
+	"description": "Cañón antiaéreo de alta cadencia de fuego y bajo calibre.  A los antiaéreos se les dan bien los aviones, pero no pueden atacar unidades terrestres."
+}

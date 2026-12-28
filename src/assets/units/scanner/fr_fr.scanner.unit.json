@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SCANNER",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Scanner",
+	"forms": {
+		"pl": "Scanners"
+	},
+	"description": "Plate-forme radar mobile. Plus lente et plus coûteuse qu'un scouts, mais avec une meilleure portée radar. Un scanner est un excellent moyen de détecter des cibles pour les unités à très longue portée comme les lance-missiles."
 }

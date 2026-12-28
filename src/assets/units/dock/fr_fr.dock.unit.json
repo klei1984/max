@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "DOCK",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Dock",
+	"forms": {
+		"pl": "Docks"
+	},
+	"description": "Un dock peut réparer des dégâts, fabriquer des munitions, et modifier les bateaux avec la toute dernière technologie. Toutes ces opérations nécessitent des matières premières. Les dépôts doivent donc être reliés aux matériaux stockés."
 }

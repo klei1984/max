@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "HANGAR",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Hangar",
+	"forms": {
+		"pl": "Hangars"
+	},
+	"description": "Un hangar peut réparer des dégâts, fabriquer des munitions, et modifier les avions avec la toute dernière technologie. Toutes ces opérations nécessitent des matières premières. Les dépôts doivent donc être reliés aux matériaux stockés."
 }

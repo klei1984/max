@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "ROCKTLCH",
+	"name": "Lanzacohetes",
+	"forms": {
+		"pl": "Lanzacohetes"
+	},
+	"description": "Vehículo de blindaje ligero que dispara cohetes de medio alcance capaces de dañar a todas las unidades que se encuentren a 2 casillas del objetivo. Muy efectivo contra grupos de unidades enemigas."
+}

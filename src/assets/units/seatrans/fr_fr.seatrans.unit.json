@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SEATRANS",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Transport. Marin",
+	"forms": {
+		"pl": "Transporteurs Marins"
+	},
+	"description": "Vaisseaux lourdement blindés possédant la capacité pour transporter jusqu'à six unités terrestres. Les transports maritimes sont beaucoup plus lents que les transports aériens, mais aussi beaucoup plus capables de survivre à une attaque ennemie."
 }

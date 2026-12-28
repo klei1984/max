@@ -1,0 +1,10 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "MINELAYR",
+	"name": "Aknász",
+	"description": "Az aknászok aknákat telepítő, észlelő és felszedő, különleges munkagépek. A rajtuk lévő nyersanyagot aknákká alakítják. Később fel is szedhetik ezeket az aknákat, és visszaalakíthatják őket nyersanyaggá. Az ellenség aknamezőit nem tudják felszedni – azokat ágyútűzzel és rakétákkal kell felrobbantani."
+}

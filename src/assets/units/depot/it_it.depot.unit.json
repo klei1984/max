@@ -5,5 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "DEPOT",
-	"gender": "masculine"
+	"gender": "masculine",
+	"name": "Arsenale",
+	"forms": {
+		"pl": "Arsenali"
+	},
+	"description": "Un arsenale può riparare i danni, fabbricare munizioni, e modernizzare le unità di terra con la tecnologia più recente. Tutte queste operazioni richiedono materie prime, perciò gli arsenali devono essere collegati ai  materiali immagazzinati.",
+	"tutorial_description": "Gli arsenali effettuano riparazioni e forniscono munizioni. Per portare un'unità in un arsenale, clicca 'Carica' e poi clicca sull'unità. Per guardare all'interno dell'arsenale, clicca 'Attiva'."
 }

@@ -1,0 +1,11 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "M.A.X. Port Team",
+	"copyright": "(c) 2026 M.A.X. Port Team",
+	"license": "MIT",
+	"tag": "hu_hu",
+	"id": "CNCT_4W",
+	"name": "Összekötő",
+	"description": "Az épületeket össze kell kötni, hogy megosszák egymással az energiát, az üzemanyagot, a nyersanyagot és az aranyat. Az épületek összekapcsolódnak, ha egymás mellé kerülnek, vagy ha összekötőket építesz az egyik épülettől a másikig.",
+	"tutorial_description": "Az épületeket össze kell kötni, hogy megosszák egymással az energiát, az üzemanyagot, a nyersanyagot és az aranyat. Az épületek összekapcsolódnak, ha egymás mellé kerülnek, vagy ha összekötőket építesz az egyik épülettől a másikig."
+}

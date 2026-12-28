@@ -27,9 +27,6 @@
 		"SURFACE_TYPE_LAND"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0xf5c8",
-	"plural_name": "0x24cb",
-	"description": "0xd8d2",
 	"sound_effects": {
 		"fire": {
 			"resource_id": "FROCK14",

@@ -22,9 +22,6 @@
 		"SURFACE_TYPE_WATER"
 	],
 	"cargo_type": "CARGO_TYPE_NONE",
-	"singular_name": "0xa309",
-	"plural_name": "0xe7f8",
-	"description": "0x470d",
 	"sound_effects": {
 		"expload": {
 			"resource_id": "CMINE16",

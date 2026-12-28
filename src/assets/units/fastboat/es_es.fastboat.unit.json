@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "es_es",
+	"id": "FASTBOAT",
+	"name": "Escolta",
+	"forms": {
+		"pl": "Escoltas"
+	},
+	"description": "Barcos de alta velocidad dotados de un buen radar y fuego rápido antiaéreo. Las escoltas son los ojos de la flota, y su protección contra los aviones."
+}

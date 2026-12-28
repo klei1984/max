@@ -5,5 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "GREENHSE",
-	"gender": "feminine"
+	"gender": "feminine",
+	"name": "Ecosfera",
+	"forms": {
+		"pl": "Ecosfere"
+	},
+	"description": "Edifici a cupola contenenti un ambiente di tipo terrestre.  Il tuo obiettivo è di offrirne il maggior numero possibile ai tuoi coloni. Per ogni turno in cui opera un'ecosfera, aumenta il punteggio dei tuoi coloni Se l'ecosfera viene distrutta, perderai tutti gli incrementi che essa ha apportato al tuo punteggio. Per funzionare le Ecosfere richiedono coloni di un Habitat e energia."
 }
