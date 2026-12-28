@@ -843,6 +843,53 @@ TEST_F(MessagesTest, LogsAFaultOnce) {
     EXPECT_EQ(languages.Format(no_noun), "Enemy LASER in radar range.");
 }
 
+/* A letter is one unit wide. */
+static int32_t MessagesTest_GetWidth(const char* const text) { return static_cast<int32_t>(SDL_utf8strlen(text)); }
+
+/* A number in the most exact form that fits, or else in the narrowest one. A field too narrow for every form of the
+ * language gets a short form of the fallback. */
+TEST_F(MessagesTest, NumbersFitTheirField) {
+    static const struct {
+        const char* tag;
+        int64_t number;
+        int32_t width;
+        const char* text;
+    } Numbers[] = {{"en_us", 0, 1, "0"},
+                   {"en_us", 999, 1, "999"},
+                   {"en_us", 1000, 5, "1,000"},
+                   {"en_us", 1000, 4, "1K"},
+                   {"en_us", 1234, 5, "1,234"},
+                   {"en_us", 1234, 4, "1.2K"},
+                   {"en_us", 1234, 3, "1K"},
+                   {"en_us", 1234, 1, "1K"},
+                   {"en_us", 1750, 2, "2K"},
+                   {"en_us", 12345, 5, "12K"},
+                   {"en_us", 123456, 7, "123,456"},
+                   {"en_us", 123456, 6, "123K"},
+                   {"en_us", 1234567, 8, "1.2M"},
+                   {"en_us", 1234567, 2, "1M"},
+                   {"en_us", -1234, 5, "-1.2K"},
+                   {"de_de", 1234, 5, "1.234"},
+                   {"de_de", 1234, 4, "1234"},
+                   {"de_de", 1234, 3, "1K"},
+                   {"de_de", 1234567, 8, "1,2\302\240Mio."},
+                   {"de_de", 1234567, 6, "1\302\240Mio."},
+                   {"de_de", 1234567, 5, "1.2M"},
+                   {"ru_ru", 1234, 5, "1\302\240234"},
+                   {"ru_ru", 1234, 4, "1.2K"},
+                   {"ru_ru", 123456, 3, "123K"},
+                   {"hu_hu", 1234, 4, "1234"},
+                   {"hu_hu", 1234, 3, "1\302\240E"},
+                   {"hu_hu", 1234, 1, "1K"}};
+
+    for (const auto& number : Numbers) {
+        SetLanguage(number.tag);
+
+        EXPECT_EQ(languages.FormatNumber(number.number, number.width, MessagesTest_GetWidth), number.text)
+            << number.tag << " " << number.number << " " << number.width;
+    }
+}
+
 /* All numbers are grouped by the rules of the language, whether or not ICU formats the rest of the message. */
 TEST(MessagesIcuTest, NumbersLookAsTheLanguageWritesThem) {
     static constexpr int64_t Numbers[] = {0, 1, 10, 999, 1000, 9999, 10000, 1234567, -1, -1000, INT64_MAX, INT64_MIN};

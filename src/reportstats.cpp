@@ -24,6 +24,7 @@
 #include "cargo.hpp"
 #include "game_manager.hpp"
 #include "gfx.hpp"
+#include "language.hpp"
 #include "text.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
@@ -328,33 +329,10 @@ void ReportStats_DrawListItem(uint8_t* buffer, int32_t width, ResourceID unit_ty
 }
 
 void ReportStats_DrawNumber(uint8_t* buffer, int64_t number, int32_t width, int32_t full, int32_t color) {
-    constexpr int64_t kilo{1000LL};
-    constexpr int64_t mega{1000000LL};
-    char text_buffer[20];
+    const std::string text = ResourceManager_GetLanguages().FormatNumber(number, width, Text_GetWidth);
+    const int32_t length = std::min(Text_GetWidth(text.c_str()), width);
 
-    if (number > mega) {
-        snprintf(text_buffer, sizeof(text_buffer), "%.1fM", static_cast<double>(number) / mega);
-
-    } else if (number > kilo) {
-        snprintf(text_buffer, sizeof(text_buffer), "%.1fk", static_cast<double>(number) / kilo);
-
-    } else {
-        snprintf(text_buffer, sizeof(text_buffer), "%lld", static_cast<long long>(number));
-    }
-
-    ReportStats_DrawText(buffer, text_buffer, width, full, color);
-}
-
-void ReportStats_DrawText(uint8_t* buffer, char* text, int32_t width, int32_t full, int32_t color) {
-    int32_t length;
-
-    length = Text_GetWidth(text);
-
-    if (length > width) {
-        length = width;
-    }
-
-    Text_Blit(&buffer[-length], text, width, full, color);
+    Text_Blit(&buffer[-length], text.c_str(), width, full, color);
 }
 
 void ReportStats_DrawCommonUnit(UnitInfo* unit, WinID id, Rect* bounds) {

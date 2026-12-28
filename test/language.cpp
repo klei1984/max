@@ -21,6 +21,7 @@
 
 #include "language.hpp"
 
+#include <SDL3/SDL.h>
 #include <ft2build.h>
 #include <gtest/gtest.h>
 #include <unicode/messagepattern.h>
@@ -486,6 +487,55 @@ TEST_F(LanguageFilesTest, EveryMessageFormats) {
     languages.ReleaseFormatter();
 
     EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
+}
+
+/* A letter is one unit wide. */
+static int32_t LanguageTest_GetWidth(const char* const text) { return static_cast<int32_t>(SDL_utf8strlen(text)); }
+
+/* The fonts draw numbers in every form that a field can get. */
+TEST_F(LanguageFilesTest, FontsDrawNumbers) {
+    static constexpr int64_t Numbers[] = {-1234, 1234, 123456, 1234567, 1234567890};
+    static constexpr int32_t WidthMax{16};
+    const std::vector<uint8_t> resource = LanguageTest_ReadTexts();
+    LanguageTestLetters letters;
+    Languages languages;
+    FT_Library library;
+
+    ASSERT_TRUE(languages.LoadIndex(resource));
+
+    for (const std::string& tag : GetTags(false)) {
+        languages.ReleaseFormatter();
+
+        ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
+        ASSERT_TRUE(languages.SetLanguage(tag, resource)) << tag;
+
+        for (const int64_t number : Numbers) {
+            for (int32_t width = 1; width <= WidthMax; ++width) {
+                LanguageTest_AddLetters(languages.FormatNumber(number, width, LanguageTest_GetWidth), letters);
+            }
+        }
+    }
+
+    languages.ReleaseFormatter();
+
+    EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
+
+    ASSERT_EQ(FT_Init_FreeType(&library), 0);
+
+    for (const char* const font : {"FONT1", "FONT2", "FONT5"}) {
+        const std::string path = std::string(MAX_TESTS_GENERATED) + "/" + font + ".ttf";
+        FT_Face face;
+
+        ASSERT_EQ(FT_New_Face(library, path.c_str(), 0, &face), 0) << path;
+
+        for (const UChar32 letter : letters) {
+            EXPECT_NE(FT_Get_Char_Index(face, letter), 0u) << font << " lacks " << std::hex << letter;
+        }
+
+        FT_Done_Face(face);
+    }
+
+    FT_Done_FreeType(library);
 }
 
 /* The teams as the game names them if nobody typed a name for them, the last one a computer's. */

@@ -33,9 +33,9 @@ void ReportStats_DrawListItemIcon(uint8_t* buffer, int32_t width, ResourceID uni
 void ReportStats_DrawListItem(uint8_t* buffer, int32_t width, ResourceID unit_type, int32_t ulx, int32_t uly,
                               int32_t full, int32_t color);
 
+/* Draws a number that ends at the buffer, cut at the width of its field if even its shortest form is wider.
+ */
 void ReportStats_DrawNumber(uint8_t* buffer, int64_t number, int32_t width, int32_t full, int32_t color);
-
-void ReportStats_DrawText(uint8_t* buffer, char* text, int32_t width, int32_t full, int32_t color);
 
 void ReportStats_DrawRow(const char* text, WinID id, Rect* bounds, ResourceID icon_normal, ResourceID icon_empty,
                          int32_t current_value, int32_t base_value, int32_t factor, bool drawline);

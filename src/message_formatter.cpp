@@ -43,6 +43,8 @@ static constexpr std::u16string_view MessageFormatter_TextMark{u"Text"};
 static void MessageFormatter_Check(const UErrorCode status);
 static icu::UnicodeString MessageFormatter_PlaceTexts(const icu::MessagePattern& parts);
 static std::string MessageFormatter_ToUtf8(const icu::UnicodeString& text);
+static std::string MessageFormatter_FormatInteger(const icu::number::LocalizedNumberFormatter& format,
+                                                  const int64_t number);
 static std::string MessageFormatter_GetRomanNumeral(uint16_t number);
 
 /* Throws an error if ICU reports one.
@@ -99,6 +101,15 @@ std::string MessageFormatter_ToUtf8(const icu::UnicodeString& text) {
     return result;
 }
 
+std::string MessageFormatter_FormatInteger(const icu::number::LocalizedNumberFormatter& format, const int64_t number) {
+    UErrorCode status{U_ZERO_ERROR};
+    const std::string result = MessageFormatter_ToUtf8(format.formatInt(number, status).toString(status));
+
+    MessageFormatter_Check(status);
+
+    return result;
+}
+
 std::string MessageFormatter_GetRomanNumeral(uint16_t number) {
     static constexpr struct {
         uint16_t value;
@@ -122,7 +133,9 @@ MessageFormatter::MessageFormatter(const std::vector<const Language*>& languages
     : m_language(*languages[index]),
       m_get_team(get_team),
       m_locale(m_language.GetTag().c_str()),
-      m_number_format(icu::number::NumberFormatter::withLocale(m_locale)) {
+      m_number_format(icu::number::NumberFormatter::withLocale(m_locale)),
+      m_compact_format(m_number_format.notation(icu::number::Notation::compactShort())),
+      m_rounded_format(m_compact_format.precision(icu::number::Precision::integer())) {
     if (index + 1 < languages.size()) {
         m_fallback = std::make_unique<MessageFormatter>(languages, get_team, index + 1);
     }
@@ -588,17 +601,27 @@ MessageFormatter::Value MessageFormatter::GetValue(const Name& name, const Messa
 /* The number as the language writes it. No language groups or changes the digits below 1,000.
  */
 std::string MessageFormatter::FormatNumber(const int64_t number) const {
-    std::string result;
+    return (number >= 0 && number < 1000) ? std::to_string(number)
+                                          : MessageFormatter_FormatInteger(m_number_format, number);
+}
 
-    if (number >= 0 && number < 1000) {
-        result = std::to_string(number);
+std::string MessageFormatter::FormatNumber(const int64_t number, const int32_t width,
+                                           const text_width_func get_width) const {
+    std::string result = FormatNumber(number);
+    int32_t result_width = get_width(result.c_str());
 
-    } else {
-        UErrorCode status{U_ZERO_ERROR};
+    for (const MessageFormatter* formatter = this; formatter; formatter = formatter->m_fallback.get()) {
+        for (const auto* const format : {&formatter->m_compact_format, &formatter->m_rounded_format}) {
+            if (result_width > width) {
+                const std::string text = MessageFormatter_FormatInteger(*format, number);
+                const int32_t text_width = get_width(text.c_str());
 
-        result = MessageFormatter_ToUtf8(m_number_format.formatInt(number, status).toString(status));
-
-        MessageFormatter_Check(status);
+                if (text_width < result_width) {
+                    result = text;
+                    result_width = text_width;
+                }
+            }
+        }
     }
 
     return result;

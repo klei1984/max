@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "message.hpp"
+#include "text.h"
 
 class MessageFormatter;
 
@@ -117,6 +118,10 @@ public:
     /* A message in the active language, or in the first of its fallbacks that has a pattern for it.
      */
     [[nodiscard]] std::string Format(const Message& message);
+
+    /* A number for a field, in the most exact form that fits, or else in the narrowest one.
+     */
+    [[nodiscard]] std::string FormatNumber(const int64_t number, const int32_t width, const text_width_func get_width);
 
     /* Empty if no language has the text.
      */

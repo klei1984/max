@@ -39,6 +39,7 @@
 
 #include "language.hpp"
 #include "message.hpp"
+#include "text.h"
 
 /* Turns messages into text by the patterns, nouns and rules of one language. A message without a pattern in the
  * language goes to the formatter of the fallback, which shows all of it in its own language.
@@ -85,6 +86,8 @@ class MessageFormatter {
     std::unique_ptr<MessageFormatter> m_fallback;
     std::unordered_map<uint32_t, Pattern> m_patterns;
     const icu::number::LocalizedNumberFormatter m_number_format;
+    const icu::number::LocalizedNumberFormatter m_compact_format;
+    const icu::number::LocalizedNumberFormatter m_rounded_format;
     std::unique_ptr<icu::RuleBasedNumberFormat> m_rule_format;
     std::unique_ptr<icu::ListFormatter> m_list_formatter;
     std::set<std::string> m_faults;
@@ -122,6 +125,12 @@ public:
     /* A message that cannot be formatted names its key, and the log tells the reason once.
      */
     [[nodiscard]] std::string Format(const Message& message);
+
+    /* A number for a field: the first of "1,234", "1.2K" and "1K" that fits, or else the narrowest of them. The short
+     * forms of the fallbacks follow those of the language.
+     */
+    [[nodiscard]] std::string FormatNumber(const int64_t number, const int32_t width,
+                                           const text_width_func get_width) const;
 };
 
 #endif /* MESSAGE_FORMATTER_HPP */

@@ -272,6 +272,10 @@ std::string Languages::Format(const Message& message) {
     return FindMessage(message.GetKey()) ? GetFormatter().Format(message) : GetMissingMessage(message.GetKey());
 }
 
+std::string Languages::FormatNumber(const int64_t number, const int32_t width, const text_width_func get_width) {
+    return GetFormatter().FormatNumber(number, width, get_width);
+}
+
 const std::string& Languages::GetMissingMessage(const uint32_t key) {
     auto [it, inserted] = m_missing.try_emplace(key);
 
