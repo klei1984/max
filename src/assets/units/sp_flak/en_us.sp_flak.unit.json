@@ -5,9 +5,9 @@
 	"license": "All rights reserved",
 	"tag": "en_us",
 	"id": "SP_FLAK",
-	"name": "Mobile Anti Aircraft",
+	"name": "Mobile Anti-Aircraft",
 	"forms": {
-		"other": "Mobile Anti Aircraft"
+		"other": "Mobile Anti-Aircraft"
 	},
-	"description": "Light, fast vehicle with a rapid fire cannon for shooting down enemy planes.  Mobile anti aircraft are generally defensive units, because they aren't as fast as planes, and can't move while firing.  Use them to protect an area once your fighters have chased away enemy ground attack planes."
+	"description": "Light, fast vehicle with a rapid-fire cannon for shooting down enemy planes. Mobile anti-aircraft are generally defensive units, because they aren’t as fast as planes and can’t move while firing. Use them to protect an area once your fighters have chased away enemy ground attack planes."
 }

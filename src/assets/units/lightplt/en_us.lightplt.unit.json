@@ -9,6 +9,6 @@
 	"forms": {
 		"other": "Light Vehicle Plants"
 	},
-	"description": "Builds light vehicles: engineers, trucks, mobile repair units, scouts, and mobile anti aircraft units.  A light vehicle plant requires three raw materials a turn to operate, and power from a power generator or power station.",
-	"tutorial_description": "Click on the light vehicle plant to show the Build button.  Factories need to be connected to power and a source of raw materials (usually a mining station) to operate."
+	"description": "Builds light vehicles: engineers, trucks, mobile repair units, scouts, and mobile anti-aircraft units. A light vehicle plant requires three raw materials a turn to operate, and power from a power generator or power station.",
+	"tutorial_description": "Click on the light vehicle plant to show the Build button. Factories need to be connected to power and a source of raw materials (usually a mining station) to operate."
 }

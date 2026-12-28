@@ -9,6 +9,6 @@
 	"forms": {
 		"other": "Scouts"
 	},
-	"description": "High speed scouting vehicle for exploration and spotting enemy units.  Can cross water without a bridge, but is faster on land.\n\nVery fast and good scan range, but much weaker than most combat units.",
-	"tutorial_description": "A Scout can see a long way, and is very fast. It also has a small gun for harassing the enemy.  To move the Scout, click on it, and then click where you want to move.  To attack an enemy, move within 3 squares, and then click on the enemy."
+	"description": "High-speed scouting vehicle for exploration and spotting enemy units. Can cross water without a bridge, but is faster on land.\n\nVery fast, with good scan range, but much weaker than most combat units.",
+	"tutorial_description": "A Scout can see a long way and is very fast. It also has a small gun for harassing the enemy. To move the Scout, click on it, and then click where you want to move. To attack an enemy, move within 3 squares, and then click on the enemy."
 }

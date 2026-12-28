@@ -9,6 +9,6 @@
 	"forms": {
 		"other": "Constructors"
 	},
-	"description": "Large construction vehicle for creating large buildings, such as mines and factories.  A constructor consumes two material per turn while operating.",
-	"tutorial_description": "Constructors build large buildings like factories.  Click once on the constructor to select it, click a second time to show the Build button."
+	"description": "Large construction vehicle for creating large buildings, such as mines and factories. A constructor consumes two raw materials per turn while operating.",
+	"tutorial_description": "Constructors build large buildings like factories. Click once on the constructor to select it; click a second time to show the Build button."
 }

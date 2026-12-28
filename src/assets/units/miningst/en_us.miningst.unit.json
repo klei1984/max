@@ -9,6 +9,6 @@
 	"forms": {
 		"other": "Mining Stations"
 	},
-	"description": "Extracts raw materials, fuel, and gold from the ground every turn.  Buildings must be connected to a mine to use the resources a mine produces.  If there are no storage buildings, fuel tanks, or gold vaults to store extra material, fuel, or gold, it will be lost.",
-	"tutorial_description": "A mining station produces raw materials, fuel, and gold every turn.  Buildings must be connected to the mine to use the resources the mine produces."
+	"description": "Extracts raw materials, fuel, and gold from the ground every turn. Buildings must be connected to a mine to use the resources a mine produces. If there are no storage buildings, fuel tanks, or gold vaults to store extra material, fuel, or gold, it will be lost.",
+	"tutorial_description": "A mining station produces raw materials, fuel, and gold every turn. Buildings must be connected to the mine to use the resources the mine produces."
 }

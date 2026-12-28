@@ -9,5 +9,5 @@
 	"forms": {
 		"other": "Sea Mine Layers"
 	},
-	"description": "Seaborne version of the minelayer.  Like its land based counterpart, the sea minelayer can manufacture mines, detect them, and convert them back into raw material."
+	"description": "Seaborne version of the mine layer. Like its land-based counterpart, the sea mine layer can manufacture mines, detect them, and convert them back into raw material."
 }

@@ -7,7 +7,7 @@
 	"id": "CARGOSHP",
 	"name": "Cargo Ship",
 	"forms": {
-		"other": "Cargo Ship"
+		"other": "Cargo Ships"
 	},
-	"description": "Ships for hauling raw material.  Useful for resupplying engineers and sea combat units with new ammunition."
+	"description": "Ships for hauling raw material. Useful for resupplying engineers and sea combat units with new ammunition."
 }

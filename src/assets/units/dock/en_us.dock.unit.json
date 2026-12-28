@@ -9,5 +9,5 @@
 	"forms": {
 		"other": "Docks"
 	},
-	"description": "A dock can repair damage, manufacture ammunition, and refit ships with the newest technology.  All of these operations require raw materials, so docks should be connected to stored materials."
+	"description": "A dock can repair damage, manufacture ammunition, and refit ships with the newest technology. All of these operations require raw materials, so docks should be connected to stored materials."
 }

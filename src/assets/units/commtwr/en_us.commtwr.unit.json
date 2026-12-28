@@ -9,5 +9,5 @@
 	"forms": {
 		"other": "Gold Refineries"
 	},
-	"description": "Refinery for converting gold into credits.  Credits are required to purchase unit improvements.  To run, a gold refinery needs a source of power and a source of gold ore.  A mining station can produce gold ore if one of its four squares covers a square with underground gold."
+	"description": "Refinery for converting gold into credits. Credits are required to purchase unit improvements. To run, a gold refinery needs a source of power and a source of gold ore. A mining station can produce gold ore if one of its four squares covers a square with underground gold."
 }

@@ -9,5 +9,5 @@
 	"forms": {
 		"other": "Air Units Plants"
 	},
-	"description": "Builds fighters, ground attack planes, and air transports.  A heavy factory needs three raw materials a turn to operate, and power from a power generator or power station."
+	"description": "Builds fighters, ground attack planes, and air transports. An air units plant needs three raw materials a turn to operate, and power from a power generator or power station."
 }

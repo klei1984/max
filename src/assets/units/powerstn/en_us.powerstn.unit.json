@@ -9,5 +9,5 @@
 	"forms": {
 		"other": "Power Stations"
 	},
-	"description": "A power station consumes six fuel each turn, and provides enough power for six factories or mining stations.\n"
+	"description": "A power station consumes six fuel each turn and provides enough power for six factories or mining stations."
 }

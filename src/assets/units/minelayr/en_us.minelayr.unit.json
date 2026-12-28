@@ -9,5 +9,5 @@
 	"forms": {
 		"other": "Mine Layers"
 	},
-	"description": "Minelayers are specialized construction vehicles which place, detect, and remove mines.  Minelayers convert onboard raw materials into mines.  They can also remove those mines later and convert them back into materials.  They cannot remove enemy minefields - those must be exploded with gunfire and rockets."
+	"description": "Mine layers are specialized construction vehicles which place, detect, and remove mines. Mine layers convert onboard raw materials into mines. They can also remove those mines later and convert them back into materials. They cannot remove enemy minefields—those must be exploded with gunfire and rockets."
 }

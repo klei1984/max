@@ -9,6 +9,6 @@
 	"forms": {
 		"other": "Surveyors"
 	},
-	"description": "Light, amphibious vehicle with sophisticated sensors for detecting underground minerals and enemy mines.  Unlike most amphibious units, surveyors are just as fast on water as on land.",
-	"tutorial_description": "Surveyors spot minerals under the ground. To find a good spot for a mining station, move the surveyor around until you find a square with a white 'Raw Materials' symbol.  This may take several turns."
+	"description": "Light, amphibious vehicle with sophisticated sensors for detecting underground minerals and enemy mines. Unlike most amphibious units, surveyors are just as fast on water as on land.",
+	"tutorial_description": "Surveyors spot minerals under the ground. To find a good spot for a mining station, move the surveyor around until you find a square with a white “Raw Materials” symbol. This may take several turns."
 }

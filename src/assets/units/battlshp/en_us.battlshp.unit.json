@@ -7,7 +7,7 @@
 	"id": "BATTLSHP",
 	"name": "Gunboat",
 	"forms": {
-		"other": "Gunboat"
+		"other": "Gunboats"
 	},
-	"description": "Heavily armored ship with a high caliber, medium range cannon.  Excellent at destroying other ships and bombarding shore targets."
+	"description": "Heavily armored ship with a high-caliber, medium-range cannon. Excellent at destroying other ships and bombarding shore targets."
 }

@@ -9,6 +9,6 @@
 	"forms": {
 		"other": "Tanks"
 	},
-	"description": "Heavily armored fighting vehicle.  Best used in the front line to prevent enemy units from reaching lightly-armored support units such as assault guns and rocket launchers.",
-	"tutorial_description": "Tanks are big and tough, but not as fast as scouts.  Like most units, tanks can either move or fire, but not always both.  If you don't move a tank, it can fire twice each turn.  If you move it a short way, it can fire once.  If you move it a long way, it can't fire at all."
+	"description": "Heavily armored fighting vehicle. Best used in the front line to prevent enemy units from reaching lightly armored support units such as assault guns and rocket launchers.",
+	"tutorial_description": "Tanks are big and tough, but not as fast as scouts. Like most units, tanks can either move or fire, but not always both. If you don’t move a tank, it can fire twice each turn. If you move it a short way, it can fire once. If you move it a long way, it can’t fire at all."
 }
