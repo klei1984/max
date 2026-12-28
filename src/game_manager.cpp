@@ -41,6 +41,7 @@
 #include "hash.hpp"
 #include "headless.hpp"
 #include "helpmenu.hpp"
+#include "language.hpp"
 #include "menu.hpp"
 #include "menulandingsequence.hpp"
 #include "message_manager.hpp"
@@ -355,6 +356,7 @@ static void GameManager_ProcessInput();
 static bool GameManager_CargoSelection(uint16_t team);
 static void GameManager_UpdateTurnTimer(bool mode, int32_t turn_time);
 static void GameManager_DrawDisplayPanel(int32_t control_id, const char* text, int32_t color, int32_t ulx = 0);
+static void GameManager_DrawUnitDescription(UnitInfo* unit);
 static void GameManager_ProgressBuildState(uint16_t team);
 static void GameManager_UpdateGuiControl(uint16_t team);
 static uint16_t GameManager_GetCrc16(uint16_t data, uint16_t crc_checksum);
@@ -401,6 +403,7 @@ static void GameManager_MenuClickPauseFlicButton();
 static void GameManager_MenuClickFindButton();
 static void GameManager_MenuClickScanButton(bool rest_state);
 static void GameManager_MenuClickChatGoalButton();
+static void GameManager_UpdateLanguage();
 static void GameManager_MenuClickPreferencesButton();
 static void GameManager_MenuClickFileButton(bool is_saving_allowed);
 static void GameManager_MenuClickGridButton(bool rest_state);
@@ -643,26 +646,6 @@ bool GameManager_TeamTurnFinish(uint32_t turn_counter_session_start, uint16_t te
 void GameManager_GameLoop(int32_t game_state) {
     uint32_t turn_counter_session_start;
     uint16_t team_winner;
-
-    {
-        GameManager_MenuItems[0].label = _(abc7);
-        GameManager_MenuItems[1].label = _(6696);
-        GameManager_MenuItems[5].label = _(7391);
-        GameManager_MenuItems[6].label = _(e2e9);
-        GameManager_MenuItems[7].label = _(1ff5);
-        GameManager_MenuItems[9].label = _(dacc);
-        GameManager_MenuItems[10].label = _(460b);
-        GameManager_MenuItems[11].label = _(211b);
-        GameManager_MenuItems[12].label = _(920e);
-        GameManager_MenuItems[13].label = _(88c4);
-        GameManager_MenuItems[14].label = _(5995);
-        GameManager_MenuItems[15].label = _(7429);
-        GameManager_MenuItems[16].label = _(5de7);
-        GameManager_MenuItems[17].label = _(ea1c);
-        GameManager_MenuItems[18].label = _(0d7d);
-        GameManager_MenuItems[19].label = _(c3b2);
-        GameManager_MenuItems[23].label = _(6af6);
-    }
 
     const auto mission_category = ResourceManager_GetMissionManager()->GetMission()->GetCategory();
 
@@ -2331,6 +2314,20 @@ void GameManager_DrawDisplayPanel(int32_t control_id, const char* text, int32_t 
     }
 }
 
+/* Shows the name of a unit in the panel for the unit under the cursor, or nothing if there is none.
+ */
+void GameManager_DrawUnitDescription(UnitInfo* unit) {
+    char text[100];
+
+    text[0] = '\0';
+
+    if (unit) {
+        unit->GetDisplayName(text, sizeof(text));
+    }
+
+    GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_UNIT_DESCRIPTION, text, 0xA2);
+}
+
 void GameManager_UpdateGuiControl(uint16_t team) {
     WindowInfo* window;
 
@@ -3933,7 +3930,26 @@ void GameManager_MenuClickChatGoalButton() {
     }
 }
 
+/* Shows what keeps its text on the screen in the language that the game has changed to. The panel of the selected unit
+ * follows when the main menu is enabled again.
+ */
+void GameManager_UpdateLanguage() {
+    GameManager_MenuInitButtons(true);
+    GameManager_DrawUnitDescription(GameManager_UnitUnderMouseCursor.Get());
+    MessageManager_UpdateMessageBox();
+
+    if (GameManager_PopupButtons.popup_count) {
+        GameManager_DeinitPopupButtons(false);
+        GameManager_InitPopupButtons(GameManager_SelectedUnit.Get());
+    }
+
+    GameManager_UpdateDrawBounds();
+    win_draw(WindowManager_GetWindow(WINDOW_MAIN_WINDOW)->id);
+}
+
 void GameManager_MenuClickPreferencesButton() {
+    const std::string language = ResourceManager_GetLanguages().GetLanguage();
+
     GameManager_MenuItems[MENU_GUI_ITEM_PREFS_BUTTON].button->SetRestState(false);
 
     GameManager_DisableMainMenu();
@@ -3973,6 +3989,10 @@ void GameManager_MenuClickPreferencesButton() {
             ResourceManager_GetSettings()->GetNumericValue(menu_team_player_setting[team]);
     }
 
+    if (language != ResourceManager_GetLanguages().GetLanguage()) {
+        GameManager_UpdateLanguage();
+    }
+
     GameManager_EnableMainMenu(&*GameManager_SelectedUnit);
 }
 
@@ -4006,11 +4026,28 @@ void GameManager_MenuClickGridButton(bool rest_state) {
 }
 
 void GameManager_MenuClickEndTurnButton(bool rest_state) {
-    GameManager_MenuItems[MENU_GUI_ITEM_ENDTURN_BUTTON].button->CopyDown(
-        static_cast<ResourceID>(GameManager_ActiveTurnTeam + R_ENDT_D));
-    GameManager_MenuItems[MENU_GUI_ITEM_ENDTURN_BUTTON].button->Disable();
-    GameManager_MenuItems[MENU_GUI_ITEM_ENDTURN_BUTTON].button->Enable();
-    GameManager_MenuItems[MENU_GUI_ITEM_ENDTURN_BUTTON].button->SetRestState(!rest_state);
+    Button* const button = GameManager_MenuItems[MENU_GUI_ITEM_ENDTURN_BUTTON].button;
+    const int32_t color = (GameManager_ActiveTurnTeam == PLAYER_TEAM_GRAY) ? 0xFF : GameManager_ActiveTurnTeam + 1;
+    const int32_t font = Text_GetFont();
+    const Rect bounds = button->GetBounds();
+    WindowInfo window;
+
+    button->CopyDown(static_cast<ResourceID>(GameManager_ActiveTurnTeam + R_ENDT_D));
+
+    /* The caption goes on a copy, as the picture itself serves every language. */
+    button->Allocate();
+
+    window.buffer = button->GetDownData();
+    window.width = bounds.lrx - bounds.ulx;
+
+    Text_SetFont(GNW_TEXT_FONT_5);
+    Text_TextBox(&window, _(aeb0), 0, 0, window.width, bounds.lry - bounds.uly, true, true,
+                 FontColor(color, color, 0x3F));
+    Text_SetFont(font);
+
+    button->Disable();
+    button->Enable();
+    button->SetRestState(!rest_state);
 }
 
 void GameManager_MenuClickSurveyButton(bool rest_state) {
@@ -4251,15 +4288,7 @@ uint8_t GameManager_GetWindowCursor(int32_t grid_x, int32_t grid_y) {
     }
 
     if (GameManager_UnitUnderMouseCursor != unit_under_cursor) {
-        char text[100];
-
-        text[0] = '\0';
-
-        if (unit_under_cursor) {
-            unit_under_cursor->GetDisplayName(text, sizeof(text));
-        }
-
-        GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_UNIT_DESCRIPTION, text, 0xA2);
+        GameManager_DrawUnitDescription(unit_under_cursor);
 
         GameManager_UnitUnderMouseCursor = unit_under_cursor;
     }
@@ -7835,6 +7864,23 @@ void GameManager_MenuInitButtons(bool mode) {
 
     window = WindowManager_GetWindow(WINDOW_CORNER_FLIC);
 
+    GameManager_MenuItems[MENU_GUI_ITEM_FILES_BUTTON].label = _(abc7);
+    GameManager_MenuItems[MENU_GUI_ITEM_PREFS_BUTTON].label = _(6696);
+    GameManager_MenuItems[MENU_GUI_ITEM_PREV_BUTTON].label = _(7391);
+    GameManager_MenuItems[MENU_GUI_ITEM_DONE_BUTTON].label = _(e2e9);
+    GameManager_MenuItems[MENU_GUI_ITEM_NEXT_BUTTON].label = _(1ff5);
+    GameManager_MenuItems[MENU_GUI_ITEM_REPORTS_BUTTON].label = _(dacc);
+    GameManager_MenuItems[MENU_GUI_ITEM_SURVEY_BUTTON].label = _(211b);
+    GameManager_MenuItems[MENU_GUI_ITEM_STATUS_BUTTON].label = _(920e);
+    GameManager_MenuItems[MENU_GUI_ITEM_COLORS_BUTTON].label = _(88c4);
+    GameManager_MenuItems[MENU_GUI_ITEM_HITS_BUTTON].label = _(5995);
+    GameManager_MenuItems[MENU_GUI_ITEM_AMMO_BUTTON].label = _(7429);
+    GameManager_MenuItems[MENU_GUI_ITEM_RANGE_BUTTON].label = _(5de7);
+    GameManager_MenuItems[MENU_GUI_ITEM_SCAN_BUTTON].label = _(ea1c);
+    GameManager_MenuItems[MENU_GUI_ITEM_GRID_BUTTON].label = _(0d7d);
+    GameManager_MenuItems[MENU_GUI_ITEM_NAMES_BUTTON].label = _(c3b2);
+    GameManager_MenuItems[MENU_GUI_ITEM_ENDTURN_BUTTON].label = _(6af6);
+
     if (mission_description.empty() || Remote_IsNetworkGame) {
         GameManager_MenuItems[MENU_GUI_ITEM_CHAT_BUTTON].gfx = CHAT_OFF;
         GameManager_MenuItems[MENU_GUI_ITEM_CHAT_BUTTON].label = _(ea1a);
@@ -7897,33 +7943,6 @@ void GameManager_MenuInitButtons(bool mode) {
 
             GameManager_MenuItems[i].button->Enable();
         }
-    }
-
-    Text_SetFont(GNW_TEXT_FONT_5);
-
-    for (int32_t i = PLAYER_TEAM_RED; i < PLAYER_TEAM_MAX - 1; ++i) {
-        struct ImageSimpleHeader* image;
-        WindowInfo wininfo;
-        int32_t color;
-
-        image = reinterpret_cast<struct ImageSimpleHeader*>(
-            ResourceManager_LoadResource(static_cast<ResourceID>(R_ENDT_D + i)));
-
-        wininfo.id = window->id;
-        wininfo.buffer = &image->transparent_color;
-        wininfo.window.ulx = 0;
-        wininfo.window.uly = 0;
-        wininfo.window.lrx = image->width;
-        wininfo.window.lry = image->height;
-        wininfo.width = image->width;
-
-        if (i == PLAYER_TEAM_GRAY) {
-            color = 0xFF;
-        } else {
-            color = i + 1;
-        }
-
-        Text_TextBox(&wininfo, _(aeb0), 0, 0, image->width, image->height, true, true, FontColor(color, color, 0x3F));
     }
 }
 

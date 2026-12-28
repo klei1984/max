@@ -59,6 +59,11 @@ void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle st
                                 bool center_align_text = false, bool save_to_log = false);
 void MessageManager_DrawMessageBox();
 void MessageManager_ClearMessageBox();
+
+/* Shows the message in the box again, in the language that the game has changed to.
+ */
+void MessageManager_UpdateMessageBox();
+
 void MessageManager_LoadMessageLogs(SmartFileReader& file);
 void MessageManager_SaveMessageLogs(SmartFileWriter& file);
 void MessageManager_ClearMessageLogs();

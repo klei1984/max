@@ -28,6 +28,7 @@
 #include "cursor.hpp"
 #include "game_manager.hpp"
 #include "helpmenu.hpp"
+#include "language.hpp"
 #include "menu.hpp"
 #include "remote.hpp"
 #include "resource_manager.hpp"
@@ -269,6 +270,45 @@ void OptionsMenu::InitLabelControl(int32_t id, int32_t ulx, int32_t uly) {
     Text_TextBox(&window, text.c_str(), ulx, uly, window.width, 20, false, true, font_color);
 }
 
+/* A button that shows the next language, with the name of the language beside it. The state of the control is the place
+ * of the language in the list.
+ */
+void OptionsMenu::InitLanguageControl(int32_t id, int32_t ulx, int32_t uly) {
+    const std::vector<LanguageInfo>& languages = ResourceManager_GetLanguages().GetIndex();
+    Button* button;
+
+    for (size_t i = 0; i < languages.size(); ++i) {
+        if (languages[i].tag == ResourceManager_GetLanguages().GetLanguage()) {
+            options_menu_buttons[id].rest_state = i;
+        }
+    }
+
+    button = new (std::nothrow) Button(BLDDWN_U, BLDDWN_D, ulx, uly);
+    button->Copy(window.id);
+    button->SetRValue(1002 + id);
+    button->SetPValue(GNW_INPUT_PRESS + 1002 + id);
+    button->SetSfx(MBUTT0);
+    button->RegisterButton(window.id);
+
+    options_menu_buttons[id].button = button;
+
+    /* The control in the next row starts right below. */
+    options_menu_buttons[id].image = new (std::nothrow) Image(ulx + 25, uly - 2, 155, 23);
+    options_menu_buttons[id].image->Copy(&window);
+
+    DrawLanguage(id);
+}
+
+void OptionsMenu::DrawLanguage(int32_t id) {
+    const Image* const image = options_menu_buttons[id].image;
+    const LanguageInfo& language = ResourceManager_GetLanguages().GetIndex()[options_menu_buttons[id].rest_state];
+    const std::string text = Text_Format(Message(0x8c45).AddText("language", language.name));
+
+    image->Write(&window);
+
+    Text_TextBox(&window, text.c_str(), image->GetULX(), image->GetULY(), image->GetWidth(), 24, false, true);
+}
+
 void OptionsMenu::DrawSlider(int32_t id, int32_t value) {
     OptionsButton* button;
     struct ImageSimpleHeader* slider_slit_image;
@@ -445,7 +485,8 @@ void OptionsMenu::Init() {
             }
 
             if (options_menu_buttons[i].type != OPTIONS_TYPE_SECTION) {
-                if (options_menu_buttons[i].type != OPTIONS_TYPE_EDIT_STR) {
+                if (options_menu_buttons[i].type != OPTIONS_TYPE_EDIT_STR &&
+                    options_menu_buttons[i].type != OPTIONS_TYPE_LANGUAGE) {
                     options_menu_buttons[i].rest_state = ResourceManager_GetSettings()->GetNumericValue(setting_key);
                     options_menu_buttons[i].last_rest_state = options_menu_buttons[i].rest_state;
                 }
@@ -465,6 +506,9 @@ void OptionsMenu::Init() {
                     case OPTIONS_TYPE_LABEL: {
                         InitLabelControl(i, window_ulx, window_uly);
                         window_uly -= 20 - (Text_GetHeight() + 3);
+                    } break;
+                    case OPTIONS_TYPE_LANGUAGE: {
+                        InitLanguageControl(i, window_ulx, window_uly);
                     } break;
                 }
 
@@ -584,6 +628,17 @@ int32_t OptionsMenu::ProcessKeyPress(int32_t key) {
                         }
 
                     } break;
+
+                    /* The setting is left alone if the player keeps the language, as it may follow the system. */
+                    case OPTIONS_TYPE_LANGUAGE: {
+                        Languages& languages = ResourceManager_GetLanguages();
+                        const std::string& tag = languages.GetIndex()[options_menu_buttons[i].rest_state].tag;
+
+                        if (tag != languages.GetLanguage() && ResourceManager_SetLanguage(tag)) {
+                            ResourceManager_GetSettings()->SetStringValue(setting_key, tag);
+                        }
+
+                    } break;
                 }
             }
 
@@ -680,6 +735,15 @@ int32_t OptionsMenu::ProcessKeyPress(int32_t key) {
                             control_id = key;
                             UpdateSlider(control_id);
                             is_slider_active = true;
+
+                        } else if (options_menu_buttons[key].type == OPTIONS_TYPE_LANGUAGE) {
+                            const int32_t language_count = ResourceManager_GetLanguages().GetIndex().size();
+
+                            options_menu_buttons[key].rest_state =
+                                (options_menu_buttons[key].rest_state + 1) % language_count;
+
+                            DrawLanguage(key);
+                            win_draw_rect(window.id, &window.window);
 
                         } else {
                             control_id = key;

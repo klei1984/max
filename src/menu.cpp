@@ -35,6 +35,7 @@
 #include "gameconfigmenu.hpp"
 #include "gamesetupmenu.hpp"
 #include "gfx.hpp"
+#include "language.hpp"
 #include "missionmanager.hpp"
 #include "movie.hpp"
 #include "okcancelmenu.hpp"
@@ -1946,15 +1947,12 @@ int32_t menu_choose_player_menu_loop(bool is_single_player) {
 }
 
 int32_t GameSetupMenu_Menu(const MissionCategory mission_category, bool flag1, const bool is_single_player) {
-    GameSetupMenu game_setup_menu;
     SaveFileInfo save_file_info;
     bool palette_from_image;
     bool event_release;
     int32_t result;
 
     palette_from_image = false;
-    game_setup_menu.SetMissionCategory(mission_category);
-    game_setup_menu.SetSinglePlayerMode(is_single_player);
 
     if (mission_category == MISSION_CATEGORY_CAMPAIGN) {
         int32_t mission_count = ResourceManager_GetMissionManager()->GetMissions(MISSION_CATEGORY_CAMPAIGN).size();
@@ -1974,6 +1972,11 @@ int32_t GameSetupMenu_Menu(const MissionCategory mission_category, bool flag1, c
     }
 
     for (;;) {
+        GameSetupMenu game_setup_menu;
+
+        game_setup_menu.SetMissionCategory(mission_category);
+        game_setup_menu.SetSinglePlayerMode(is_single_player);
+
         event_release = false;
         game_setup_menu.Init(palette_from_image);
 
@@ -2169,18 +2172,18 @@ int32_t menu_new_game_menu_loop() {
     window = WindowManager_GetWindow(WINDOW_MAIN_WINDOW);
     key = 0;
 
-    struct MenuButton new_game_menu_buttons[] = {
-        MENU_BUTTON_DEF(true, 385, 175, _(182b), GNW_KB_KEY_SHIFT_T, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 210, _(02c9), GNW_KB_KEY_SHIFT_S, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 245, _(3d29), GNW_KB_KEY_SHIFT_U, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 280, _(884f), GNW_KB_KEY_SHIFT_M, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 315, _(878a), GNW_KB_KEY_SHIFT_A, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 350, _(3838), GNW_KB_KEY_SHIFT_I, MBUTT0),
-        MENU_BUTTON_DEF(false, 435, 420, _(7eec), GNW_KB_KEY_SHIFT_C, NCANC0),
-        MENU_BUTTON_DEF(false, 16, 182, nullptr, GNW_KB_KEY_UP, KCARG0),
-    };
-
     while (key != GNW_KB_KEY_CTRL_ESCAPE && key != 9000) {
+        struct MenuButton new_game_menu_buttons[] = {
+            MENU_BUTTON_DEF(true, 385, 175, _(182b), GNW_KB_KEY_SHIFT_T, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 210, _(02c9), GNW_KB_KEY_SHIFT_S, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 245, _(3d29), GNW_KB_KEY_SHIFT_U, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 280, _(884f), GNW_KB_KEY_SHIFT_M, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 315, _(878a), GNW_KB_KEY_SHIFT_A, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 350, _(3838), GNW_KB_KEY_SHIFT_I, MBUTT0),
+            MENU_BUTTON_DEF(false, 435, 420, _(7eec), GNW_KB_KEY_SHIFT_C, NCANC0),
+            MENU_BUTTON_DEF(false, 16, 182, nullptr, GNW_KB_KEY_UP, KCARG0),
+        };
+
         event_release = false;
 
         mouse_hide();
@@ -2360,17 +2363,17 @@ int32_t menu_multiplayer_menu_loop() {
     palette_from_image = 0;
     key = 0;
 
-    struct MenuButton network_game_menu_buttons[] = {
-        MENU_BUTTON_DEF(true, 385, 175, _(c7a9), GNW_KB_KEY_SHIFT_H, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 210, _(7064), GNW_KB_KEY_SHIFT_J, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 280, _(f731), GNW_KB_KEY_SHIFT_O, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 315, _(bf00), GNW_KB_KEY_SHIFT_T, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 350, _(847e), GNW_KB_KEY_SHIFT_L, MBUTT0),
-        MENU_BUTTON_DEF(false, 435, 420, _(e13e), GNW_KB_KEY_SHIFT_C, NCANC0),
-        MENU_BUTTON_DEF(false, 16, 182, nullptr, GNW_KB_KEY_UP, KCARG0),
-    };
-
     while (key != GNW_KB_KEY_CTRL_ESCAPE && key != 9000) {
+        struct MenuButton network_game_menu_buttons[] = {
+            MENU_BUTTON_DEF(true, 385, 175, _(c7a9), GNW_KB_KEY_SHIFT_H, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 210, _(7064), GNW_KB_KEY_SHIFT_J, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 280, _(f731), GNW_KB_KEY_SHIFT_O, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 315, _(bf00), GNW_KB_KEY_SHIFT_T, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 350, _(847e), GNW_KB_KEY_SHIFT_L, MBUTT0),
+            MENU_BUTTON_DEF(false, 435, 420, _(e13e), GNW_KB_KEY_SHIFT_C, NCANC0),
+            MENU_BUTTON_DEF(false, 16, 182, nullptr, GNW_KB_KEY_UP, KCARG0),
+        };
+
         event_release = false;
 
         mouse_hide();
@@ -2522,18 +2525,18 @@ void main_menu() {
     ini_setting_victory_type = ResourceManager_GetSettings()->GetNumericValue("victory_type");
     ini_setting_victory_limit = ResourceManager_GetSettings()->GetNumericValue("victory_limit");
 
-    struct MenuButton main_menu_buttons[] = {
-        MENU_BUTTON_DEF(true, 385, 175, _(28f9), GNW_KB_KEY_SHIFT_N, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 210, _(dc41), GNW_KB_KEY_SHIFT_L, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 245, _(8339), GNW_KB_KEY_SHIFT_M, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 280, _(7013), GNW_KB_KEY_SHIFT_S, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 315, _(b605), GNW_KB_KEY_SHIFT_I, MBUTT0),
-        MENU_BUTTON_DEF(true, 385, 350, _(2a6b), GNW_KB_KEY_SHIFT_C, MBUTT0),
-        MENU_BUTTON_DEF(false, 435, 420, _(d17d), GNW_KB_KEY_SHIFT_E, NDONE0),
-        MENU_BUTTON_DEF(false, 16, 182, nullptr, GNW_KB_KEY_UP, KCARG0),
-    };
-
     for (;;) {
+        struct MenuButton main_menu_buttons[] = {
+            MENU_BUTTON_DEF(true, 385, 175, _(28f9), GNW_KB_KEY_SHIFT_N, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 210, _(dc41), GNW_KB_KEY_SHIFT_L, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 245, _(8339), GNW_KB_KEY_SHIFT_M, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 280, _(7013), GNW_KB_KEY_SHIFT_S, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 315, _(b605), GNW_KB_KEY_SHIFT_I, MBUTT0),
+            MENU_BUTTON_DEF(true, 385, 350, _(2a6b), GNW_KB_KEY_SHIFT_C, MBUTT0),
+            MENU_BUTTON_DEF(false, 435, 420, _(d17d), GNW_KB_KEY_SHIFT_E, NDONE0),
+            MENU_BUTTON_DEF(false, 16, 182, nullptr, GNW_KB_KEY_UP, KCARG0),
+        };
+
         last_mouse_x = 0;
         last_mouse_y = 0;
         event_release = false;
@@ -2622,10 +2625,18 @@ void main_menu() {
                     } break;
 
                     case GNW_KB_KEY_SHIFT_S: {
+                        const std::string language = ResourceManager_GetLanguages().GetLanguage();
+
                         menu_disable_menu_buttons();
                         menu_setup_window();
                         menu_enable_menu_buttons();
                         time_stamp = timer_get();
+
+                        if (language != ResourceManager_GetLanguages().GetLanguage()) {
+                            menu_delete_menu_buttons();
+                            exit_loop = true;
+                        }
+
                     } break;
 
                     case GNW_KB_KEY_UP: {

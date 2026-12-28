@@ -37,9 +37,10 @@ enum OptionsType {
     OPTIONS_TYPE_EDIT_STR,
     OPTIONS_TYPE_CHECKBOX,
     OPTIONS_TYPE_LABEL,
+    OPTIONS_TYPE_LANGUAGE,
 };
 
-#define OPTIONS_BUTTON_COUNT 36
+#define OPTIONS_BUTTON_COUNT 37
 #define OPTIONS_PLAY_MODE_ITEM_COUNT 2
 #define OPTIONS_OPPONENT_ITEM_COUNT 6
 
@@ -78,6 +79,7 @@ class OptionsMenu : public Window {
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_SLIDER, _(a006), "movie_level", 25, 0, 100),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(a007), "disable_movie", 210, 0, 1),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(64fb), "auto_save", 25, 0, 1),
+        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LANGUAGE, nullptr, "language", 210, 0, 0),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_STR, _(a001), "host_address", 25, 0, 0),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_INT, _(a002), "host_port", 25, 1024, 65535),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_STR, _(f11f), "player_name", 25, 0, 0),
@@ -129,6 +131,8 @@ class OptionsMenu : public Window {
     void InitEditControl(int32_t id, int32_t ulx, int32_t uly);
     void InitCheckboxControl(int32_t id, int32_t ulx, int32_t uly);
     void InitLabelControl(int32_t id, int32_t ulx, int32_t uly);
+    void InitLanguageControl(int32_t id, int32_t ulx, int32_t uly);
+    void DrawLanguage(int32_t id);
     void DrawSlider(int32_t id, int32_t value);
     void UpdateSlider(int32_t id);
     void SetVolume(int32_t id, int32_t audio_type, int32_t value);

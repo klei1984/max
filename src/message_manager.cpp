@@ -40,6 +40,9 @@ static_assert(sizeof(bool) == 1, "It is expected that bool is exactly 1 byte int
 #define MESSAGE_MANAGER_MAX_COUNT 50
 #define MESSAGE_MANAGER_BOX_MARGIN 10
 
+/* The message in the box, and its text split into rows. */
+static Message MessageManager_Message("");
+static MessageBoxStyle MessageManager_MessageStyle;
 static std::vector<std::string> MessageManager_MessageRows;
 int16_t MessageManager_MessageBox_Width;
 int16_t MessageManager_MessageBox_Height;
@@ -139,6 +142,9 @@ void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle st
                 MessageManager_AddMessage(message, I_CMPLX);
             }
 
+            MessageManager_Message = message;
+            MessageManager_MessageStyle = style;
+
             Text_SetFont(GNW_TEXT_FONT_5);
             window_main_map = WindowManager_GetWindow(WINDOW_MAIN_MAP);
 
@@ -209,6 +215,12 @@ void MessageManager_ClearMessageBox() {
     window->window.lry = -1;
 
     MessageManager_MessageBox_IsActive = false;
+}
+
+void MessageManager_UpdateMessageBox() {
+    if (MessageManager_MessageBox_IsActive) {
+        MessageManager_DrawMessage(MessageManager_Message, MessageManager_MessageStyle, MESSAGE_BOX_MODELESS);
+    }
 }
 
 void MessageManager_LoadMessageLogs(SmartFileReader& file) {

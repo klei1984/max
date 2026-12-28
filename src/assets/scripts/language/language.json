@@ -313,7 +313,6 @@
 		"e2e9": {},
 		"1ff5": {},
 		"dacc": {},
-		"460b": {},
 		"211b": {},
 		"920e": {},
 		"88c4": {},
@@ -723,6 +722,9 @@
 		"a006": {},
 		"a007": {},
 		"64fb": {},
+		"8c45": {
+			"language": "text"
+		},
 		"5940": {},
 		"f11f": {},
 		"a001": {},
@@ -1428,6 +1430,9 @@
 		},
 		"263f": {
 			"note": "The title in the lists of saved games of a save that the game wrote by itself. turn: the turn in which it did so."
+		},
+		"8c45": {
+			"note": "The button in the options window that changes the language of the game. language: the name of a language as its speakers write it."
 		}
 	},
 	"retired": [
@@ -1527,6 +1532,7 @@
 		"4582",
 		"45c2",
 		"45e4",
+		"460b",
 		"461c",
 		"470d",
 		"48bb",

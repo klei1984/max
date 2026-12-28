@@ -2707,6 +2707,14 @@
 					"ly": 200
 				}
 			},
+			"LANGUAGE": {
+				"coordinates": {
+					"ux": 406,
+					"uy": 180,
+					"lx": 584,
+					"ly": 200
+				}
+			},
 			"PLAYER_NAME": {
 				"coordinates": {
 					"ux": 225,
@@ -2916,6 +2924,14 @@
 					"ux": 225,
 					"uy": 180,
 					"lx": 406,
+					"ly": 200
+				}
+			},
+			"LANGUAGE": {
+				"coordinates": {
+					"ux": 406,
+					"uy": 180,
+					"lx": 584,
 					"ly": 200
 				}
 			},
