@@ -30,7 +30,7 @@
 
 #define NETWORK_MENU_PLANET_ITEM_COUNT 24
 #define NETWORK_MENU_ITEM_COUNT 24
-#define NETWORK_MENU_CONFIG_COUNT 4
+#define NETWORK_MENU_LEVEL_COUNT 3
 #define NETWORK_MENU_TITLE_COUNT 14
 #define NETWORK_MENU_IMAGE_COUNT 14
 #define NETWORK_MAX_HOSTS_PER_PAGE 8
@@ -97,12 +97,10 @@ class NetworkMenu {
         MENU_CONTROL_DEF(514, 438, 0, 0, MNUBTN6U, _(e4bb), GNW_KB_KEY_RETURN, &NetworkMenu::EventStart, NDONE0),
     };
 
-    struct MenuTitleItem network_config_menu_items[NETWORK_MENU_CONFIG_COUNT] = {
-        MENU_TITLE_ITEM_DEF(229, 385, 409, 397, _(48bd)),
-        MENU_TITLE_ITEM_DEF(351, 292, 413, 304, _(dca9)),
-        MENU_TITLE_ITEM_DEF(351, 327, 413, 339, _(eac9)),
-        MENU_TITLE_ITEM_DEF(351, 362, 413, 374, _(0c4a)),
-    };
+    const char* raw_resource_levels[NETWORK_MENU_LEVEL_COUNT] = {_(94df), _(8e58), _(dca9)};
+    const char* fuel_resource_levels[NETWORK_MENU_LEVEL_COUNT] = {_(8c28), _(ccfe), _(eac9)};
+    const char* gold_resource_levels[NETWORK_MENU_LEVEL_COUNT] = {_(ec35), _(9c1d), _(0c4a)};
+    const char* alien_derelict_levels[NETWORK_MENU_LEVEL_COUNT] = {_(2484), _(291d), _(3099)};
 
     void ButtonInit(int32_t index);
     void DeleteButtons();

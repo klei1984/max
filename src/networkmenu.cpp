@@ -1072,19 +1072,19 @@ void NetworkMenu::DrawTextWindow() {
     DrawTextLine(line_index, text, height, false);
     ++line_index;
 
-    sprintf(text, _(d895), network_config_menu_items[ini_raw_resource].title.c_str());
+    sprintf(text, _(d895), raw_resource_levels[ini_raw_resource]);
     DrawTextLine(line_index, text, height, false);
     ++line_index;
 
-    sprintf(text, _(85cd), network_config_menu_items[ini_fuel_resource].title.c_str());
+    sprintf(text, _(85cd), fuel_resource_levels[ini_fuel_resource]);
     DrawTextLine(line_index, text, height, false);
     ++line_index;
 
-    sprintf(text, _(d46a), network_config_menu_items[ini_gold_resource].title.c_str());
+    sprintf(text, _(d46a), gold_resource_levels[ini_gold_resource]);
     DrawTextLine(line_index, text, height, false);
     ++line_index;
 
-    sprintf(text, _(dd95), network_config_menu_items[ini_alien_derelicts].title.c_str());
+    sprintf(text, _(dd95), alien_derelict_levels[ini_alien_derelicts]);
     DrawTextLine(line_index, text, height, false);
     ++line_index;
 
