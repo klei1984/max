@@ -36,6 +36,7 @@
 #include "resource_manager.hpp"
 #include "settings.hpp"
 #include "smartfile.hpp"
+#include "text.hpp"
 #include "units_manager.hpp"
 #include "world.hpp"
 
@@ -241,6 +242,8 @@ bool SaveLoad_GetSaveFileInfoV71(SmartFileReader& file, struct SaveFileInfo& sav
     uint32_t save_file_category;
     std::vector<uint8_t> binary_script;
     std::string save_name;
+    uint32_t is_auto_save{0};
+    uint32_t save_turn{0};
     std::string world;
     std::string team_names[PLAYER_TEAM_MAX];
     uint32_t team_type[PLAYER_TEAM_MAX];
@@ -262,6 +265,13 @@ bool SaveLoad_GetSaveFileInfoV71(SmartFileReader& file, struct SaveFileInfo& sav
 
         file.Read(binary_script);
         file.Read(save_name);
+        file.Read(is_auto_save);
+
+        if (is_auto_save > 1) {
+            throw std::runtime_error(std::format("Invalid automatic save flag: {}", is_auto_save));
+        }
+
+        file.Read(save_turn);
         file.Read(world);
 
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
@@ -299,7 +309,7 @@ bool SaveLoad_GetSaveFileInfoV71(SmartFileReader& file, struct SaveFileInfo& sav
         save_file_info.version = version;
         save_file_info.script = binary_script;
         save_file_info.save_file_category = save_file_category;
-        save_file_info.save_name = save_name;
+        save_file_info.save_name = is_auto_save ? Text_Format(Message(0x263f).AddIndex("turn", save_turn)) : save_name;
         save_file_info.world = world;
 
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
@@ -426,7 +436,8 @@ bool SaveLoad_LoadSlotMission(const MissionCategory save_file_category, const in
     return result;
 }
 
-bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save_name, const uint32_t rng_seed) {
+bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save_name, const bool is_auto_save,
+                   const uint32_t rng_seed) {
     bool result{false};
     const auto mission = ResourceManager_GetMissionManager().get()->GetMission();
     const auto mission_category = mission->GetCategory();
@@ -464,6 +475,15 @@ bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save
             std::string local_save_name = save_name;
 
             error |= !file.Write(local_save_name);
+        }
+
+        // whether the game saved itself, and in which turn
+        {
+            uint32_t auto_save = is_auto_save;
+            uint32_t save_turn = GameManager_TurnCounter;
+
+            error |= !file.Write(auto_save);
+            error |= !file.Write(save_turn);
         }
 
         // world hash
@@ -1127,6 +1147,8 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory file_ki
     uint32_t save_file_category;
     std::vector<uint8_t> binary_script;
     std::string save_name;
+    uint32_t is_auto_save;
+    uint32_t save_turn;
     std::string world;
     std::string team_names[PLAYER_TEAM_MAX];
     uint32_t team_types[PLAYER_TEAM_MAX];
@@ -1144,6 +1166,8 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory file_ki
     file.Read(save_file_category);
     file.Read(binary_script);
     file.Read(save_name);
+    file.Read(is_auto_save);
+    file.Read(save_turn);
     file.Read(world);
 
     for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {

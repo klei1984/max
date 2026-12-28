@@ -260,7 +260,9 @@
 			"team": "team"
 		},
 		"df36": {},
-		"263f": {},
+		"263f": {
+			"turn": "index"
+		},
 		"0d6b": {},
 		"758a": {},
 		"c977": {},
@@ -1423,6 +1425,9 @@
 		},
 		"d699": {
 			"note": "The name of a team by its color alone: in a table, and between < and > for a free seat in the lobby of a network game."
+		},
+		"263f": {
+			"note": "The title in the lists of saved games of a save that the game wrote by itself. turn: the turn in which it did so."
 		}
 	},
 	"retired": [

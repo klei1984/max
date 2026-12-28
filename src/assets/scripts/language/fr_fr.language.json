@@ -229,7 +229,7 @@
 		"dfe1": "Choisissez un emplacement de départ.",
 		"c2eb": "{team_color}\n:Début du tour.",
 		"df36": "Fichier Auto-sauvegardé introuvable. Impossible de continuer ce jeu.",
-		"263f": "Auto-Enregistré %i",
+		"263f": "Auto-Enregistré {turn}",
 		"0d6b": "Démarrage de la phase d'annonce...",
 		"758a": "Attente de Fin de Tour dans le réseau",
 		"c977": "Attente de Fin de Tour de L'Ordinateur.",

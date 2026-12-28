@@ -33,7 +33,7 @@ struct SaveFileInfo {
     std::vector<uint8_t> script;
     std::string mission;
     std::string world;
-    std::string save_name;
+    std::string save_name;  // the title as the lists of saves show it
     std::string file_name;
     std::string team_names[PLAYER_TEAM_MAX];
     uint32_t version;
@@ -51,7 +51,8 @@ bool SaveLoad_GetSaveFileInfo(const MissionCategory mission_category, const int3
 bool SaveLoad_GetSaveFileInfo(const std::filesystem::path& filepath, struct SaveFileInfo& save_file_info,
                               const bool load_options = false);
 [[nodiscard]] bool SaveLoad_IsSaveFileFormatSupported(const uint32_t format_version);
-bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save_name, const uint32_t rng_seed);
+bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save_name, const bool is_auto_save,
+                   const uint32_t rng_seed);
 bool SaveLoad_Load(const std::filesystem::path& filepath, const MissionCategory mission_category, bool ini_load_mode,
                    bool is_remote_game);
 std::string SaveLoad_GetSaveFileName(const MissionCategory mission_category, const uint32_t save_slot);

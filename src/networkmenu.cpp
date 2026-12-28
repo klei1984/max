@@ -830,6 +830,8 @@ int32_t NetworkMenu::SetupScenario(int32_t mode) {
         }
 
         if (mission_category == MISSION_CATEGORY_MULTI) {
+            // the host sends the title in its own language
+            SDL_utf8strlcpy(world_name, save_file_info.save_name.c_str(), sizeof(world_name));
             NetSync(save_file_info);
 
         } else {

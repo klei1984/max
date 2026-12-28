@@ -2581,12 +2581,9 @@ void GameManager_UpdateGui(uint16_t team, int32_t game_state, bool enable_autosa
     if (GameManager_CheckDesync()) {
         if (enable_autosave && mission_category != MISSION_CATEGORY_DEMO &&
             ResourceManager_GetSettings()->GetNumericValue("auto_save")) {
-            SmartString save_name;
             const auto file_name = SaveLoad_GetSaveFileName(SaveLoad_GetSaveFileCategory(mission_category), 10);
 
-            save_name.Sprintf(30, _(263f), GameManager_TurnCounter);
-
-            SaveLoadMenu_Save(file_name.c_str(), save_name.GetCStr(), false, true);
+            SaveLoadMenu_Save(file_name.c_str(), "", false, true);
 
             GameManager_AutoSaveWritten = true;
         }

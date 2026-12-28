@@ -229,7 +229,7 @@
 		"dfe1": "Elige un lugar para comenzar.",
 		"c2eb": "{team_color}:\nComienzo del turno.",
 		"df36": "No se encuentra el archivo de autoguardado. Imposible continuar con esta partida.",
-		"263f": "Turno autoguardado %i",
+		"263f": "Turno autoguardado {turn}",
 		"0d6b": "Comienzo de la fase de anuncio...",
 		"758a": "En espera del fin de turno de la unidad remota.",
 		"c977": "En espera del fin de turno del ordenador.",

@@ -528,9 +528,10 @@ int32_t SaveLoadMenu_MenuLoop(const MissionCategory mission_category, const bool
     return result;
 }
 
-/* Writes the game to a save file. A build site selection under way ends first, as a save holds no player's input.
+/* Writes the game to a save file. A build site selection under way ends first, as a save holds no player's input. An
+ * automatic save has no title, and the ones before it are kept as backups.
  */
-void SaveLoadMenu_Save(const char* file_name, const char* save_name, bool play_voice, bool backup) {
+void SaveLoadMenu_Save(const char* file_name, const char* save_name, bool play_voice, bool is_auto_save) {
     SmartString filename{file_name};
     std::filesystem::path filepath;
     char team_types[PLAYER_TEAM_MAX - 1];
@@ -540,7 +541,7 @@ void SaveLoadMenu_Save(const char* file_name, const char* save_name, bool play_v
 
     filepath = (ResourceManager_FilePathGamePref / filename.GetCStr()).lexically_normal();
 
-    if (backup) {
+    if (is_auto_save) {
         SaveLoadMenu_CreateBackup(filepath.string().c_str());
     }
 
@@ -561,7 +562,7 @@ void SaveLoadMenu_Save(const char* file_name, const char* save_name, bool play_v
         rng_seed += file_name[i];
     }
 
-    if (SaveLoad_Save(filepath, save_name, rng_seed)) {
+    if (SaveLoad_Save(filepath, save_name, is_auto_save, rng_seed)) {
         if (play_voice) {
             ResourceManager_GetSoundManager().PlayVoice(V_M013, V_F013);
         }

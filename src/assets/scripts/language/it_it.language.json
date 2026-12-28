@@ -229,7 +229,7 @@
 		"dfe1": "Scegli la posizione di partenza.",
 		"c2eb": "{team_color}:Inizia turno.",
 		"df36": "File autosalvato non trovato. Impossibile proseguire con questo gioco.",
-		"263f": "Turno autosalvato %i",
+		"263f": "Turno autosalvato {turn}",
 		"0d6b": "Inizio fase annuncio...",
 		"758a": "In attesa del Turno Finale remoto",
 		"c977": "In attesa che il computer termini il turno",

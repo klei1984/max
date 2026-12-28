@@ -222,7 +222,7 @@
 		"dfe1": "Válassz kiindulási helyet.",
 		"c2eb": "{team_color}:\nKezdődik a köröd.",
 		"df36": "Az automatikus mentés fájlja nem található. Ez a játék nem folytatható.",
-		"263f": "Autom. mentés: %i. kör",
+		"263f": "Autom. mentés: {turn}. kör",
 		"0d6b": "Kezdődik a bejelentések szakasza...",
 		"758a": "Várakozás a távoli játékosok körének végére.",
 		"c977": "Várakozás a számítógép körének végére.",

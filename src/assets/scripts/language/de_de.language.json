@@ -231,7 +231,7 @@
 		"dfe1": "Startpunkt wählen.",
 		"c2eb": "{team_color}:\nStarte Runde.",
 		"df36": "Auto-Speichern-Datei nicht gefunden, unmöglich mit diesem Spiel fortzufahren.",
-		"263f": "Auto. Runde %i",
+		"263f": "Auto. Runde {turn}",
 		"0d6b": "Beginne die Ankündigungphase_",
 		"758a": "Warte auf Runden-Ende",
 		"c977": "Warte, bis der Computer die Runde beendet hat.",
