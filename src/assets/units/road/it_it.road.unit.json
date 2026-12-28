@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Strada",
 	"forms": {
-		"pl": "Strade"
+		"pl": "Strade",
+		"def": "la Strada"
 	},
-	"description": "Le unità viaggiano a velocità doppia sui quadrati della strada."
+	"description": "Sui quadrati con una strada le unità si muovono a velocità doppia."
 }

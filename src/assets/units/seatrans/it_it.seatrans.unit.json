@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Nave da Trasporto",
 	"forms": {
-		"pl": "Navi da Trasporto"
+		"pl": "Navi da Trasporto",
+		"def": "la Nave da Trasporto"
 	},
-	"description": "Nave con una blindatura pesante e spazio per trasportare fino a sei unità di superficie.  I trasporti navali sono molto più lenti di quelli aerei, ma hanno più possibilità di resistere ad un attacco nemico."
+	"description": "Nave pesantemente corazzata con spazio per un massimo di sei unità terrestri. Le navi da trasporto sono molto più lente degli aerei da trasporto, ma hanno anche molte più probabilità di sopravvivere a un attacco nemico."
 }

@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Ecosfera",
 	"forms": {
-		"pl": "Ecosfere"
+		"pl": "Ecosfere",
+		"def": "l’Ecosfera"
 	},
-	"description": "Edifici a cupola contenenti un ambiente di tipo terrestre.  Il tuo obiettivo è di offrirne il maggior numero possibile ai tuoi coloni. Per ogni turno in cui opera un'ecosfera, aumenta il punteggio dei tuoi coloni Se l'ecosfera viene distrutta, perderai tutti gli incrementi che essa ha apportato al tuo punteggio. Per funzionare le Ecosfere richiedono coloni di un Habitat e energia."
+	"description": "Edificio a cupola che racchiude un ambiente simile a quello terrestre. Il tuo obiettivo finale è darne il maggior numero possibile ai tuoi coloni. Per ogni turno in cui un’ecosfera funziona, il punteggio della tua colonia aumenta. Se viene distrutta, perdi tutti i punti che ti ha fatto guadagnare. Per funzionare, le ecosfere richiedono energia e i coloni di un habitat."
 }

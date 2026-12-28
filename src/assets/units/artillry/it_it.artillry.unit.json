@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "ARTILLRY",
 	"gender": "masculine",
-	"name": "Cannone d'Assalto",
+	"name": "Cannone d’Assalto",
 	"forms": {
-		"pl": "Cannoni d'Assalto"
+		"pl": "Cannoni d’Assalto",
+		"def": "il Cannone d’Assalto"
 	},
-	"description": "Veicolo semiblindato con cannone a lungo raggio che spara granate ad alto potenziale. Rapido ed efficace nell'attacco, ma fragile."
+	"description": "Veicolo leggermente corazzato con un cannone a lungo raggio che spara granate ad alto potenziale. Rapido ed efficace nell’attacco, ma fragile."
 }

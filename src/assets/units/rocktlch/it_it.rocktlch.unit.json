@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "ROCKTLCH",
 	"gender": "masculine",
-	"name": "Lanciarazzo",
+	"name": "Lanciarazzi",
 	"forms": {
-		"pl": "Lanciarazzi"
+		"pl": "Lanciarazzi",
+		"def": "il Lanciarazzi"
 	},
-	"description": "Veicolo semiblindato che spara razzi a medio raggio che danneggiano tutte le unità entro 2 quadrati dal bersaglio. Efficacissimo contro gruppi di unità nemiche."
+	"description": "Veicolo leggermente corazzato che spara razzi a medio raggio. Un razzo danneggia tutte le unità entro 2 quadrati dal bersaglio. Efficacissimo contro gruppi di unità nemiche."
 }

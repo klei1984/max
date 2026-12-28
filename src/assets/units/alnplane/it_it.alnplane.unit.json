@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "ALNPLANE",
 	"gender": "masculine",
-	"name": "Bombardiere alieno",
+	"name": "Bombardiere Alieno",
 	"forms": {
-		"pl": "Bombardieri alieni"
+		"pl": "Bombardieri Alieni",
+		"def": "il Bombardiere Alieno"
 	},
-	"description": "Cacciabombardiere alieno. Durante l'attacco alienol'aereo è progettato soprattutto per attaccare gli obiettivi di terra, ma può anchesparare i suoi missili contro altri aerei. Nonostante la sua potenza il bombardiere alieno è vulnerabile al fuoco della contraerea.  Come altre unità aliene, i bombardieri si riparano da soli e affinano le loro capacità con l'esperienza."
+	"description": "Cacciabombardiere alieno. Il bombardiere alieno è progettato soprattutto per attaccare obiettivi a terra, ma può anche lanciare i suoi missili contro altri aerei. Nonostante la sua potenza, è vulnerabile al fuoco antiaereo. Come le altre unità aliene, i bombardieri alieni si riparano da soli e migliorano le loro capacità con l’esperienza."
 }

@@ -5,9 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "MASTER",
+	"gender": "masculine",
 	"name": "Supercostruttore",
 	"forms": {
-		"pl": "Supercostruttori"
+		"pl": "Supercostruttori",
+		"def": "il Supercostruttore"
 	},
 	"description": "Veicolo specializzato che si trasforma in una nuova stazione mineraria."
 }

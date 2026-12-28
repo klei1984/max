@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Vedetta",
 	"forms": {
-		"pl": "Vedette"
+		"pl": "Vedette",
+		"def": "la Vedetta"
 	},
-	"description": "Imbarcazione velocissima munita di radar e di un cannone antiaereo a fuoco rapido. Le vedette sono gli occhi di una flotta e la proteggono dagli aerei."
+	"description": "Imbarcazione velocissima munita di un buon radar e di un cannone antiaereo a tiro rapido. Le vedette sono gli occhi di una flotta e la sua protezione dagli aerei."
 }

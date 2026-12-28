@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Corvetta",
 	"forms": {
-		"pl": "Corvette"
+		"pl": "Corvette",
+		"def": "la Corvetta"
 	},
-	"description": "Imbarcazione velocissima munita di lanciasiluri e sonar. Le corvette possono attaccare qualsiasi unità marina, ma la loro vera forza sta nella capacità di individuare e attaccare i sommergibili."
+	"description": "Imbarcazione velocissima munita di lanciasiluri e sonar. Le corvette possono attaccare qualsiasi unità navale, ma la loro vera forza sta nella capacità di individuare e attaccare i sommergibili."
 }

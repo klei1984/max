@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Blocco di Cemento",
 	"forms": {
-		"pl": "Blocchi di Cemento"
+		"pl": "Blocchi di Cemento",
+		"def": "il Blocco di Cemento"
 	},
 	"description": "Blocco di cemento armato per ostacolare i movimenti del nemico."
 }

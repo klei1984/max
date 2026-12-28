@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "ALNASGUN",
 	"gender": "masculine",
-	"name": "Cannone d'assalto alieno",
+	"name": "Cannone d’Assalto Alieno",
 	"forms": {
-		"pl": "Cannoni d'assalto alieni"
+		"pl": "Cannoni d’Assalto Alieni",
+		"def": "il Cannone d’Assalto Alieno"
 	},
-	"description": "Potenti armi al plasma montati su châssisveloce di media blindatura. Pur non essendo così fragile come i cannoni d'assalto umani il cannone d'assalto alieno dovrebbe cercare di evitare appena possibile il fuoco nemico. Tutte le unità aliene si riparano da sole e affinano le loro capacità con l'esperienza."
+	"description": "Potente arma al plasma montata su un telaio veloce con una corazza media. Pur non essendo fragile come i cannoni d’assalto umani, il cannone d’assalto alieno dovrebbe evitare il più possibile il fuoco nemico. Tutte le unità aliene si riparano da sole e migliorano le loro capacità con l’esperienza."
 }

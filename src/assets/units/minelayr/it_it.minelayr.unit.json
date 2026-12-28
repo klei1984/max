@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Posamine",
 	"forms": {
-		"pl": "Posamine"
+		"pl": "Posamine",
+		"def": "il Posamine"
 	},
-	"description": "I posamine sono veicoli specializzati che piazzano, individuano e rimuovono le mine.  I Posamine convertono le materie prime in mine durante il trasporto.  Possono anche rimuovere le mine in un secondo tempo e trasformarle nuovamente in materie prime.  Non possono rimuovere i campi minati nemici che devono essere fatti brillare con fucili e razzi."
+	"description": "I posamine sono veicoli da costruzione specializzati che posano, individuano e rimuovono le mine. Trasformano in mine le materie prime che hanno a bordo. In seguito possono anche rimuovere quelle mine e trasformarle di nuovo in materie prime. Non possono rimuovere i campi minati nemici: questi vanno fatti esplodere con cannoni e razzi."
 }

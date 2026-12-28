@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Unità Riparazioni",
 	"forms": {
-		"pl": "Unità Riparazioni"
+		"pl": "Unità Riparazioni",
+		"def": "l’Unità Riparazioni"
 	},
-	"description": "Veicolo leggero in grado di riparare rapidamente le unità di terra e gli edifici.  Le riparazioni richiedono materiali.  Maggiore è  il danno e più materiali sono richiesti.  Depositi, moli, hangar, e caserme sono ugualmente in grado di riparare le unità."
+	"description": "Veicolo leggero in grado di riparare rapidamente le unità terrestri e gli edifici. Le riparazioni richiedono materie prime: maggiore è il danno, più materie prime occorrono. Anche gli arsenali, i moli, gli hangar e le caserme possono riparare le unità."
 }

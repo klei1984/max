@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "POWERSTN",
 	"gender": "feminine",
-	"name": "Centrale d'energia",
+	"name": "Centrale Elettrica",
 	"forms": {
-		"pl": "Centrali d'energia"
+		"pl": "Centrali Elettriche",
+		"def": "la Centrale Elettrica"
 	},
-	"description": "Un generatore d'energia consuma otto punti combustibile per turno, e fornisce energia sufficiente per sei fabbriche o stazioni minerarie.\n\nPer costruire le centrali d'energia occorre più tempo che per i generatori d'energia, ma queste sono più efficienti."
+	"description": "Una centrale elettrica consuma sei unità di combustibile per turno e fornisce energia sufficiente per sei fabbriche o stazioni minerarie."
 }

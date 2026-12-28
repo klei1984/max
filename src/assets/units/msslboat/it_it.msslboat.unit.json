@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Lanciamissili Navale",
 	"forms": {
-		"pl": "Lanciamissili Navali"
+		"pl": "Lanciamissili Navali",
+		"def": "il Lanciamissili Navale"
 	},
-	"description": "Lanciamissili montato su nave. Eccellente portata, notevole potenza d'attacco, e media corazzatura ne fanno un'unità potente."
+	"description": "Lanciamissili montato su nave. Raggio eccellente, notevole potenza d’attacco e corazza media ne fanno un’unità potente."
 }

@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Infiltratore",
 	"forms": {
-		"pl": "Infiltratori"
+		"pl": "Infiltratori",
+		"def": "l’Infiltratore"
 	},
-	"description": "Commando addestrato nella guerriglia mobile e elettronica. Gli infiltratori possono disattivare o catturare unità nemiche. Gli infiltratori sono normalmente invisibili finché non commettono un errore cercando di catturare unità nemiche o vengono individuati da fanti o da infiltratori."
+	"description": "Commando addestrato nell’arte dell’infiltrazione e nella guerra elettronica. Gli infiltratori possono disattivare o catturare le unità nemiche. Di norma sono invisibili finché non commettono un errore cercando di catturare un’unità nemica o finché non vengono individuati da fanti o da altri infiltratori."
 }

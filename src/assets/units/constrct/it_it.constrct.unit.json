@@ -8,8 +8,9 @@
 	"gender": "masculine",
 	"name": "Costruttore",
 	"forms": {
-		"pl": "Costruttori"
+		"pl": "Costruttori",
+		"def": "il Costruttore"
 	},
-	"description": "Grande veicolo da costruzione per creare grandi edifici, come fabbriche o miniere.  Un costruttore consuma due unità di materiale per turno mentre è  operativo.",
-	"tutorial_description": "I costruttori servono a fabbricare grandi costruzioni come le fabbriche.  Clicca una volta sul costruttore per selezionarlo, poi una seconda volta per evidenziare il bottone Costruisci."
+	"description": "Grande veicolo da costruzione per creare grandi edifici, come miniere e fabbriche. Quando è all’opera, un costruttore consuma due unità di materie prime per turno.",
+	"tutorial_description": "I costruttori creano grandi edifici come le fabbriche. Clicca una volta sul costruttore per selezionarlo; clicca una seconda volta per far comparire il bottone “Costruisci”."
 }

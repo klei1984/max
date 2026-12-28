@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Mina Marina",
 	"forms": {
-		"pl": "Mine Marine"
+		"pl": "Mine Marine",
+		"def": "la Mina Marina"
 	},
-	"description": "Piccolo dispositivo esplosivo difficile da individuare.  Solamente i ricognitori, i posamine e gli infiltratori possono localizzare le mine.  Una volta localizzate ogni minimo urto le distruggerà."
+	"description": "Piccolo ordigno esplosivo difficile da individuare. Solo i ricognitori, i posamine e gli infiltratori possono individuare le mine. Una volta individuata una mina, quasi ogni danno basta a distruggerla."
 }

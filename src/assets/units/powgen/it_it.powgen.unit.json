@@ -6,10 +6,11 @@
 	"tag": "it_it",
 	"id": "POWGEN",
 	"gender": "masculine",
-	"name": "Generatore d'energia",
+	"name": "Generatore d’Energia",
 	"forms": {
-		"pl": "Generatori d'energia"
+		"pl": "Generatori d’Energia",
+		"def": "il Generatore d’Energia"
 	},
-	"description": "Un generatore d'energia consuma due punti combustibile per ogni turno, e fornisce abbastanza energia per una stazione mineraria o fabbrica.  Il generatore d'energia deve essere collegato alla fonte di combustibile (di solito una stazione mineraria) e all'edificio a cui necessita la corrente.",
-	"tutorial_description": "Un generatore d'energia consuma due punti combustibile per ogni turno, e fornisce abbastanza energia per una stazione mineraria o fabbrica.  Il generatore d'energia deve essere collegato alla fonte di combustibile (di solito una stazione mineraria) e all'edificio a cui necessita la corrente."
+	"description": "Un generatore d’energia consuma due unità di combustibile per turno e fornisce energia sufficiente per una stazione mineraria o una fabbrica. Il generatore d’energia deve essere collegato alla fonte di combustibile (di solito una stazione mineraria) e all’edificio che ha bisogno di energia.",
+	"tutorial_description": "Un generatore d’energia consuma due unità di combustibile per turno e fornisce energia sufficiente per una stazione mineraria o una fabbrica. Il generatore d’energia deve essere collegato alla fonte di combustibile (di solito una stazione mineraria) e all’edificio che ha bisogno di energia."
 }

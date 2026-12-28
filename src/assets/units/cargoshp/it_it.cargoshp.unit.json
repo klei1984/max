@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Cargo",
 	"forms": {
-		"pl": "Cargo"
+		"pl": "Cargo",
+		"def": "il Cargo"
 	},
-	"description": "Nave per il trasporto di materie prime. Utile per rifornire di nuove munizioni gli ingegneri e le unità marine da combattimento."
+	"description": "Nave per il trasporto di materie prime. Utile per rifornire gli ingegneri e per fornire nuove munizioni alle unità navali da combattimento."
 }

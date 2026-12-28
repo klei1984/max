@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Cantiere Navale",
 	"forms": {
-		"pl": "Cantieri Navali"
+		"pl": "Cantieri Navali",
+		"def": "il Cantiere Navale"
 	},
-	"description": "Gli arsenali costruiscono navi, come i sommergibili, navi da trasporto e lancia missili.  Un Cantiere Navale richiede tre unità di materiale per operare, e di energia da un generatore o da una centrale elettrica."
+	"description": "I cantieri navali costruiscono navi, come sommergibili, navi da trasporto e lanciamissili navali. Per funzionare, un cantiere navale richiede tre unità di materie prime per turno, ed energia da un generatore d’energia o da una centrale elettrica."
 }

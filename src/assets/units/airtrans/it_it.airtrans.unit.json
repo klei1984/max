@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Aereo da Trasporto",
 	"forms": {
-		"pl": "Aerei da Trasporto"
+		"pl": "Aerei da Trasporto",
+		"def": "l’Aereo da Trasporto"
 	},
-	"description": "Aereo pesante capace di portare fino a tre unità di terra."
+	"description": "Aereo pesante capace di portare fino a tre unità terrestri."
 }

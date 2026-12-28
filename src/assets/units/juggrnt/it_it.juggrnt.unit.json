@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "JUGGRNT",
 	"gender": "feminine",
-	"name": "Cannoniera aliena",
+	"name": "Cannoniera Aliena",
 	"forms": {
-		"pl": "Cannoniere aliene"
+		"pl": "Cannoniere Aliene",
+		"def": "la Cannoniera Aliena"
 	},
-	"description": "Corazzata ad armamento pesante di concezione aliena.  Come le cannoniere umane, anche quelle aliene eccellono nella distruzione di altre navi e obiettivi di terra vicini alla costa. Tutte le unità aliene si riparano da sole e affinano le loro capacità con l'esperienza."
+	"description": "Nave da guerra di concezione aliena, pesantemente corazzata e armata. Come le cannoniere umane, anche quelle aliene eccellono nel distruggere altre navi e obiettivi a terra vicini alla costa. Tutte le unità aliene si riparano da sole e migliorano le loro capacità con l’esperienza."
 }

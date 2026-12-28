@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Bulldozer",
 	"forms": {
-		"pl": "Bulldozer"
+		"pl": "Bulldozer",
+		"def": "il Bulldozer"
 	},
-	"description": "Veicolo per sgomberare macerie e demolire edifici I bulldozer possono recuperare materiali dalle macerie.."
+	"description": "Veicolo per sgomberare le macerie e demolire gli edifici. I bulldozer possono recuperare materie prime dalle macerie."
 }

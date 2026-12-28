@@ -8,8 +8,9 @@
 	"gender": "masculine",
 	"name": "Connettore",
 	"forms": {
-		"pl": "Connettori"
+		"pl": "Connettori",
+		"def": "il Connettore"
 	},
-	"description": "Gli edifici devono essere collegati per condividere energia, combustibile,  materie prime e oro. Si possono collegare gli edifici mettendoli l'uno Vicino all'altro, o costruendo connettori che vanno da un edificio all'altro.",
-	"tutorial_description": "Gli edifici devono essere collegati per condividere energia, combustibile,  materie prime e oro. Si possono collegare gli edifici mettendoli l'uno Vicino all'altro, o costruendo connettori che vanno da un edificio all'altro."
+	"description": "Gli edifici devono essere collegati per condividere energia, combustibile, materie prime e oro. Puoi collegare gli edifici mettendoli l’uno accanto all’altro o costruendo dei connettori da un edificio all’altro.",
+	"tutorial_description": "Gli edifici devono essere collegati per condividere energia, combustibile, materie prime e oro. Puoi collegare gli edifici mettendoli l’uno accanto all’altro o costruendo dei connettori da un edificio all’altro."
 }

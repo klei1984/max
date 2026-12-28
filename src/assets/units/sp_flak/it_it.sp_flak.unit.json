@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Antiaereo Mobile",
 	"forms": {
-		"pl": "Antiaerei Mobili"
+		"pl": "Antiaerei Mobili",
+		"def": "l’Antiaereo Mobile"
 	},
-	"description": "Veicolo veloce e leggero con un cannone a tiro rapido per colpire gli aerei nemici.  I cannoni antiaerei mobili sono solitamente unità difensive, poiche' non sono veloci come gli aerei, e non possono spostarsi mentre sparano.  Utilizzali per proteggere una zona dopo che i tuoi caccia hanno avranno respinto i bombardieri terrestri nemici."
+	"description": "Veicolo leggero e veloce con un cannone a tiro rapido per abbattere gli aerei nemici. Gli antiaerei mobili sono in genere unità difensive, perché non sono veloci come gli aerei e non possono muoversi mentre sparano. Usali per proteggere una zona dopo che i tuoi caccia hanno messo in fuga i bombardieri nemici."
 }

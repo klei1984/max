@@ -8,8 +8,9 @@
 	"gender": "masculine",
 	"name": "Carro Armato",
 	"forms": {
-		"pl": "Cari Armati"
+		"pl": "Carri Armati",
+		"def": "il Carro Armato"
 	},
-	"description": "Veicolo corazzato da combattimento. Utilissimo in prima linea per impedire che le unità nemiche raggiungano le unità di supporto semiblindate come cannoni d'assalto e lanciarazzi.",
-	"tutorial_description": "Come la maggior parte delle unità, i carri armati possono muoversi o sparare, ma non fare entrambe le cose. Se non viene spostato, il carro può sparare due volte per turno. Se è spostato di poco, può sparare una volta a turno. Se lo spostamento è notevole, non può sparare affatto."
+	"description": "Veicolo da combattimento pesantemente corazzato. Utilissimo in prima linea per impedire alle unità nemiche di raggiungere le unità di supporto leggermente corazzate, come i cannoni d’assalto e i lanciarazzi.",
+	"tutorial_description": "I carri armati sono grandi e resistenti, ma non veloci come gli scout. Come la maggior parte delle unità, i carri armati possono muoversi o sparare, ma non sempre entrambe le cose. Se non muovi un carro armato, può sparare due volte per turno. Se lo muovi di poco, può sparare una volta. Se lo muovi di molto, non può sparare affatto."
 }

@@ -5,10 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "ARTYTRRT",
-	"gender": "masculine",
+	"gender": "feminine",
 	"name": "Artiglieria",
 	"forms": {
-		"pl": "Artiglierie"
+		"pl": "Artiglierie",
+		"def": "l’Artiglieria"
 	},
-	"description": "Cannone stazionario ad alto potenziale. L'artiglieria rappresenta un compromesso tra la spartana torretta e la costosa torretta di missili a lungo raggio."
+	"description": "Potente cannone stazionario. L’artiglieria è un compromesso tra l’economica e robusta torretta con cannone e il costoso lanciamissili a lungo raggio."
 }

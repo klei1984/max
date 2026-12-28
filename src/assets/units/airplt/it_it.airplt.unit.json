@@ -5,10 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "AIRPLT",
-	"gender": "masculine",
+	"gender": "feminine",
 	"name": "Fabbrica di Unità Aeree",
 	"forms": {
-		"pl": "Fabbriche di Unità Aeree"
+		"pl": "Fabbriche di Unità Aeree",
+		"def": "la Fabbrica di Unità Aeree"
 	},
-	"description": "Costruisce caccia, bombardieri e aerei da trasporto.  Per funzionare, una fabbrica di unità aeree richiede tre materie prime a turno e energia da un generatore o da una centrale elettrica."
+	"description": "Produce caccia, bombardieri e aerei da trasporto. Per funzionare, una fabbrica di unità aeree richiede tre unità di materie prime per turno, ed energia da un generatore d’energia o da una centrale elettrica."
 }

@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "MISSLLCH",
 	"gender": "masculine",
-	"name": "Lanciamissile Mobile",
+	"name": "Lanciamissili Mobile",
 	"forms": {
-		"pl": "Lanciamissili Mobili"
+		"pl": "Lanciamissili Mobili",
+		"def": "il Lanciamissili Mobile"
 	},
-	"description": "Lanciamissile su una base semiblindata. Questo lanciamissile mobile è leggermente meno robusto della versione fissa e la sua costruzione richiede maggiori materiali. La sua capacità di movimento lo rende però molto più flessibile."
+	"description": "Lanciamissili su un telaio leggermente corazzato. Questo lanciamissili mobile è un po’ meno robusto della versione stazionaria e la sua costruzione richiede più materie prime. La capacità di muoversi lo rende però molto più flessibile."
 }

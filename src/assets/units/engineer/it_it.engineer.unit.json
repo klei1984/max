@@ -8,8 +8,9 @@
 	"gender": "masculine",
 	"name": "Ingegnere",
 	"forms": {
-		"pl": "Ingegneri"
+		"pl": "Ingegneri",
+		"def": "l’Ingegnere"
 	},
 	"description": "Piccolo veicolo da costruzione per creare piccoli edifici e armi stazionarie.",
-	"tutorial_description": "Hai selezionato un ingegnere. Per evidenziare il bottone Costruisci, clicca di nuovo sull'ingegnere. Clicca su qualsiasi altra unità per selezionarla."
+	"tutorial_description": "Hai selezionato un ingegnere. Per far comparire il bottone “Costruisci”, clicca di nuovo sull’ingegnere. Per selezionare un’altra unità, clicca su di essa."
 }

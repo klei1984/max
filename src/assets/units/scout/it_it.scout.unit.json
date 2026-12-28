@@ -8,8 +8,9 @@
 	"gender": "masculine",
 	"name": "Scout",
 	"forms": {
-		"pl": "Scout"
+		"pl": "Scout",
+		"def": "lo Scout"
 	},
-	"description": "Veicolo ad alta velocità per esplorazioni e per  individuare unità nemiche. Può attraversare i corsi d'acqua senza un ponte, ma è più veloce sulla terra.\n\nMolto veloce e con buona portata d'individuazione, ma molto più debole della maggior parte delle altre unità di combattimento.",
-	"tutorial_description": "Uno scout può vedere a lunga distanza ed è molto veloce.  E munito anche di un cannoncino per disturbare il nemico. Per spostare lo scout , clicca su di esso, poi clicca nel punto in cui vuoi spostarti. Per attaccare un nemico, spostati entro 3 quadrati, poi clicca su di esso."
+	"description": "Veicolo ad alta velocità per esplorare e per individuare le unità nemiche. Può attraversare i corsi d’acqua senza un ponte, ma è più veloce sulla terraferma.\n\nMolto veloce e con un buon raggio di scansione, ma molto più debole della maggior parte delle unità da combattimento.",
+	"tutorial_description": "Uno Scout vede lontano ed è molto veloce. È munito anche di un piccolo cannone per disturbare il nemico. Per muovere lo Scout, clicca su di esso e poi sul punto in cui vuoi mandarlo. Per attaccare un nemico, avvicinati fino a 3 quadrati di distanza e poi clicca sul nemico."
 }

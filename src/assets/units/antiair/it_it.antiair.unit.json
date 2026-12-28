@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Antiaereo",
 	"forms": {
-		"pl": "Antiaerei"
+		"pl": "Antiaerei",
+		"def": "l’Antiaereo"
 	},
-	"description": "Cannone antiaereo ad alta velocità, di piccolo calibro. Gli antiaerei fanno un ottimo lavoro contro gli aerei, ma non possono attaccare le unità di terra."
+	"description": "Cannone antiaereo di piccolo calibro a tiro rapido. Gli antiaerei si sbarazzano in fretta degli aerei, ma non possono attaccare le unità terrestri."
 }

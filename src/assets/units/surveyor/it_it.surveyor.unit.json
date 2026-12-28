@@ -8,8 +8,9 @@
 	"gender": "masculine",
 	"name": "Ricognitore",
 	"forms": {
-		"pl": "Ricognitori"
+		"pl": "Ricognitori",
+		"def": "il Ricognitore"
 	},
-	"description": "Veicolo anfibio leggero con sofisticati sensori per individuare minerali nel sottosuolo e mine nemiche.  A differenza della maggioranza delle unità anfibie, i ricognitori sono altrettanto veloci sull'acqua che sulla terra.",
-	"tutorial_description": "I Ricognitori individuano minerali sottoterra. Per trovare un punto per una stazione mineraria, sposta attorno il ricognitore finché non troverai un quadrato con un simbolo bianco di 'Materie Prime'. Per riuscirci potrebbero occorrere anche diversi turni."
+	"description": "Veicolo anfibio leggero con sofisticati sensori per individuare i minerali nel sottosuolo e le mine nemiche. A differenza della maggior parte delle unità anfibie, i ricognitori sono veloci sull’acqua quanto sulla terraferma.",
+	"tutorial_description": "I ricognitori individuano i minerali nel sottosuolo. Per trovare un buon posto per una stazione mineraria, sposta il ricognitore finché non trovi un quadrato con il simbolo bianco “Materie Prime”. Potrebbero volerci diversi turni."
 }

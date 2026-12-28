@@ -8,8 +8,9 @@
 	"gender": "masculine",
 	"name": "Serbatoio di Combustibile",
 	"forms": {
-		"pl": "Serbatoi di Combustibile"
+		"pl": "Serbatoi di Combustibile",
+		"def": "il Serbatoio di Combustibile"
 	},
-	"description": "Contiene riserve di combustibile. Le stazioni minerarie producono combustibile a ogni turno. Per risparmiare combustibile extra, occorre che la stazione mineraria sia collegata a un serbatoio di combustibile.",
-	"tutorial_description": "Contiene riserve di combustibile. Le stazioni minerarie producono combustibile a ogni turno. Per risparmiare combustibile extra, occorre che la stazione mineraria sia collegata a un serbatoio di combustibile."
+	"description": "Contiene le riserve di combustibile. Le stazioni minerarie producono combustibile a ogni turno. Per conservare il combustibile in eccesso, una stazione mineraria deve essere collegata a un serbatoio di combustibile.",
+	"tutorial_description": "Contiene le riserve di combustibile. Le stazioni minerarie producono combustibile a ogni turno. Per conservare il combustibile in eccesso, una stazione mineraria deve essere collegata a un serbatoio di combustibile."
 }

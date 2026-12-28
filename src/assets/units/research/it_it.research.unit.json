@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Centro Ricerche",
 	"forms": {
-		"pl": "Centri Ricerche"
+		"pl": "Centri Ricerche",
+		"def": "il Centro Ricerche"
 	},
-	"description": "I Centri di Ricerca indagano sui modi per migliorare le tue unità.  Diversamente dagli aggiomamenti acquistati con l'oro, la ricerca richiede tempo e i miglioramenti sono modesti.  Comunque i suoi esiti influiscono su tutte le tue unità piuttosto che su un solo tipo, e non richiedono una fonte di oro grezzo.  Per funzionare un Centro di Ricerca richiede coloni di un Habitat ed energia."
+	"description": "I centri ricerche studiano come migliorare le tue unità. A differenza degli aggiornamenti acquistati con l’oro raffinato, la ricerca richiede tempo e i miglioramenti sono modesti. La ricerca vale però per tutte le tue unità e non per un solo tipo, e non richiede una fonte di oro grezzo. Per funzionare, un centro ricerche richiede energia e i coloni di un habitat."
 }

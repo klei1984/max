@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Scanner",
 	"forms": {
-		"pl": "Scanner"
+		"pl": "Scanner",
+		"def": "lo Scanner"
 	},
-	"description": "Piattaforma radar mobile.  Più lenta e costosa di un esploratore, ma con un raggio di individuazione più ampio.  Uno scanner è uno strumento eccellente per individuare obiettivi per le unità con portata molto ampia come i lanciamissili."
+	"description": "Piattaforma radar mobile. Più lenta e costosa di uno scout, ma con un raggio di scansione più ampio. Uno scanner è ottimo per individuare bersagli per le unità a lunghissimo raggio come i lanciamissili mobili."
 }

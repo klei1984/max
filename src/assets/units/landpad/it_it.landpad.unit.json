@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "LANDPAD",
 	"gender": "feminine",
-	"name": "Pista d'Atterraggio",
+	"name": "Pista d’Atterraggio",
 	"forms": {
-		"pl": "Piste d'Atterraggio"
+		"pl": "Piste d’Atterraggio",
+		"def": "la Pista d’Atterraggio"
 	},
-	"description": "Impianti di terra per aerei. Non riparano, né riforniscono di materiale o carburante gli aerei.  Per rifornire un aereo sulla pista, utilizza un vicino autocarro o un'unità magazzino."
+	"description": "Impianto d’atterraggio per aerei. Non ripara gli aerei e non li rifornisce di munizioni o combustibile. Per rifornire di munizioni un aereo su una pista d’atterraggio, usa un autocarro o un’unità magazzino nelle vicinanze."
 }

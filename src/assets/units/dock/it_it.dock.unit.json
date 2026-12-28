@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Molo",
 	"forms": {
-		"pl": "Moli"
+		"pl": "Moli",
+		"def": "il Molo"
 	},
-	"description": "Un molo può riparare danni, fabbricare munizioni, e rammodernare le navi con la tecnologia più recente. Tutte queste operazioni richiedono materie prime, perciò gli arsenali devono essere collegati ai materiali immagazzinati."
+	"description": "Un molo può riparare i danni, fabbricare munizioni e modernizzare le navi con la tecnologia più recente. Tutte queste operazioni richiedono materie prime, perciò i moli dovrebbero essere collegati a una riserva di materie prime."
 }

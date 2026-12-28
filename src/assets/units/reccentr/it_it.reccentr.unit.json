@@ -5,8 +5,10 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "RECCENTR",
-	"name": "Centro Ricreazione",
+	"gender": "masculine",
+	"name": "Centro Ricreativo",
 	"forms": {
-		"pl": "Centri Ricreazione"
+		"pl": "Centri Ricreativi",
+		"def": "il Centro Ricreativo"
 	}
 }

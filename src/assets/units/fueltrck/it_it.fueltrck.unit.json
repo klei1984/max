@@ -5,10 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "FUELTRCK",
-	"gender": "masculine",
+	"gender": "feminine",
 	"name": "Autocisterna",
 	"forms": {
-		"pl": "Autocisterne"
+		"pl": "Autocisterne",
+		"def": "l’Autocisterna"
 	},
-	"description": "Automezzi per spostare combustibile."
+	"description": "Autocarro per il trasporto di combustibile."
 }

@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Caserma",
 	"forms": {
-		"pl": "Caserme"
+		"pl": "Caserme",
+		"def": "la Caserma"
 	},
-	"description": "Una caserma contiene infiltratori e unità di fanteria.  Dentro la caserma si trova un'officina per la riparazione e il miglioramento di tute energizzate, e per la fabbricazione di munizioni.  Le caserme abbisognano di materia prima per riparare, aggiomare, o rifornire quindi dovrebbero essere collegate a un magazzino o a una stazione mineraria."
+	"description": "Una caserma ospita infiltratori e fanti. Al suo interno c’è un’officina per riparare e migliorare le tute potenziate e per fabbricare munizioni. La caserma ha bisogno di materie prime per riparare, aggiornare e rifornire di munizioni, quindi dovrebbe essere collegata a un’unità magazzino o a una stazione mineraria."
 }

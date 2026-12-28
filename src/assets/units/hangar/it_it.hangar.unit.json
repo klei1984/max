@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Hangar",
 	"forms": {
-		"pl": "Hangar"
+		"pl": "Hangar",
+		"def": "l’Hangar"
 	},
-	"description": "Un hangar può riparare i danni, fabbricare munizioni, e riammodernare gli aerei con la tecnologia più recente. Tutte queste operazioni richiedono materie prime, perciò gli arsenali devono essere collegati ai materiali immagazzinati."
+	"description": "Un hangar può riparare i danni, fabbricare munizioni e modernizzare gli aerei con la tecnologia più recente. Tutte queste operazioni richiedono materie prime, perciò gli hangar dovrebbero essere collegati a una riserva di materie prime."
 }

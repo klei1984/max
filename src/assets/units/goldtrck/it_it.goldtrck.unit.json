@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "GOLDTRCK",
 	"gender": "masculine",
-	"name": "Autocarro per l'Oro",
+	"name": "Autocarro per l’Oro",
 	"forms": {
-		"pl": "Autocarri per l'Oro"
+		"pl": "Autocarri per l’Oro",
+		"def": "l’Autocarro per l’Oro"
 	},
-	"description": "Unità per trasportare l'oro da un luogo all'altro."
+	"description": "Unità per trasportare l’oro grezzo da un luogo all’altro."
 }

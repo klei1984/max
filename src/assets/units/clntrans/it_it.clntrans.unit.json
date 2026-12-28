@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Trasporto Truppe Corazzato",
 	"forms": {
-		"pl": "Trasporto Truppe Corazzati"
+		"pl": "Trasporti Truppe Corazzati",
+		"def": "il Trasporto Truppe Corazzato"
 	},
-	"description": "Veloce blindato per il trasporto di fanteria e infiltratori.  IlTTC si muove lentamente sott'acqua così' come sulla terra.  Solo le corvette nemiche possono individuare un TTC che si sposta sott'acqua."
+	"description": "Veloce veicolo corazzato per il trasporto di fanti e infiltratori. Oltre che a terra può muoversi, lentamente, anche sott’acqua. Solo le corvette nemiche possono individuare un trasporto truppe che si sposta sott’acqua."
 }

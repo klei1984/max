@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "TRAINHAL",
 	"gender": "feminine",
-	"name": "Sala d'Addestramento",
+	"name": "Sala d’Addestramento",
 	"forms": {
-		"pl": "Sale d'Addestramento"
+		"pl": "Sale d’Addestramento",
+		"def": "la Sala d’Addestramento"
 	},
-	"description": "Addestra gli infiltratori che possono disattivare o catturare le unità nemiche, e la fanteria per proteggerti dagli infiltratori.  Solo la fanteria e altri infiltratori possono individuare gli infiltratori. Per funzionare una Sala di Addestramento richiede coloni di un Habitat e energia."
+	"description": "Addestra infiltratori, che possono disattivare o catturare le unità nemiche, e fanti, che proteggono dagli infiltratori. Solo i fanti e altri infiltratori possono individuare gli infiltratori. Per funzionare, una sala d’addestramento richiede energia e i coloni di un habitat."
 }

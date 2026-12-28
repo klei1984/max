@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Cannoniera",
 	"forms": {
-		"pl": "Cannoniere"
+		"pl": "Cannoniere",
+		"def": "la Cannoniera"
 	},
-	"description": "Nave corazzata munita di cannone di grande calibro e di media portata. Eccellente per distruggere le altre navi e bombardare bersagli a riva."
+	"description": "Nave pesantemente corazzata con un cannone di grosso calibro a medio raggio. Eccellente per distruggere altre navi e bombardare obiettivi sulla costa."
 }

@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Ponte",
 	"forms": {
-		"pl": "Ponti"
+		"pl": "Ponti",
+		"def": "il Ponte"
 	},
-	"description": "Ponte di barche per attraversare i corsi d'acqua.  I Ponti, diversamente dalle Piattaforme Galleggianti non ostacolano i movimenti delle navi."
+	"description": "Ponte di barche per attraversare i corsi d’acqua. A differenza delle piattaforme galleggianti, i ponti non ostacolano i movimenti delle navi."
 }

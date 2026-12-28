@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Posamine Navale",
 	"forms": {
-		"pl": "Posamine Navale"
+		"pl": "Posamine Navali",
+		"def": "il Posamine Navale"
 	},
-	"description": "Versione navale del posamine.  Come il suo corrispettivo terrestre, il posamine navale può costruire le mine, individuarle, e trasformarle nuovamente in materia prima."
+	"description": "Versione navale del posamine. Come il suo equivalente terrestre, il posamine navale può fabbricare le mine, individuarle e trasformarle di nuovo in materie prime."
 }

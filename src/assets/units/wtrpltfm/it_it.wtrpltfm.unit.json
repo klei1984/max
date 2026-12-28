@@ -8,7 +8,8 @@
 	"gender": "feminine",
 	"name": "Piattaforma Galleggiante",
 	"forms": {
-		"pl": "Piattaforme Galleggiante"
+		"pl": "Piattaforme Galleggianti",
+		"def": "la Piattaforma Galleggiante"
 	},
-	"description": "Offre una superficie sopra le acque sulla quale costruire altri edifici.  Gli Ingegneri possono costruire Piattaforme Galleggianti vicino alle coste così come in mare aperto.  Le Piattaforme Acquatiche sono particolarmente importanti sulle mappe delle isole  o quando un'importante deposito di materiale si trova sott'acqua."
+	"description": "Offre una superficie sull’acqua su cui costruire altri edifici. Gli ingegneri possono costruire piattaforme galleggianti sulla costa come in mare aperto. Le piattaforme galleggianti sono particolarmente importanti sulle mappe con isole o quando un ricco giacimento si trova sott’acqua."
 }

@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Sommergibile",
 	"forms": {
-		"pl": "Sommergibili"
+		"pl": "Sommergibili",
+		"def": "il Sommergibile"
 	},
-	"description": "Nascondendosi sotto la superficie, i sommergibili devono insinuarsi vicino al nemico per lanciare i loro potenti siluri.  I sommergibili non trasportano sonar attivi, che potrebbero rivelare la loro posizione.  Solo le corvette possono localizzare un sommergibile prima che spari.  I sommergibili, possono essere attaccati solo da corvette, e bombardieri terrestri."
+	"description": "In agguato sotto la superficie, i sommergibili devono avvicinarsi di nascosto al nemico per lanciare i loro potenti siluri. Non sono muniti di sonar attivo, che potrebbe rivelare la loro posizione. Solo le corvette possono individuare un sommergibile prima che spari. Solo sommergibili, corvette e bombardieri possono attaccarli."
 }

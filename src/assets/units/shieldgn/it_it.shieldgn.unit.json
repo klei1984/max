@@ -5,9 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "it_it",
 	"id": "SHIELDGN",
-	"name": "Miniera di monopoli",
+	"gender": "feminine",
+	"name": "Miniera di Monopoli",
 	"forms": {
-		"pl": "Miniere di monopoli"
+		"pl": "Miniere di Monopoli",
+		"def": "la Miniera di Monopoli"
 	},
-	"description": "Stazione mineraria specializzata nell'estrazione di monopoli magnetici."
+	"description": "Stazione mineraria specializzata nell’estrazione di monopoli magnetici."
 }

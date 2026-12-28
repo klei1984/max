@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Autocarro Rifornimenti",
 	"forms": {
-		"pl": "Autocarri Rifornimenti"
+		"pl": "Autocarri Rifornimenti",
+		"def": "l’Autocarro Rifornimenti"
 	},
-	"description": "Autocarro per trasportare materie prime. Utile per rifornire gli ingegneri e i costruttori, e per rifornire le unità da combattimento di munizioni."
+	"description": "Autocarro per il trasporto di materie prime. Utile per rifornire gli ingegneri e i costruttori e per fornire nuove munizioni alle unità da combattimento."
 }

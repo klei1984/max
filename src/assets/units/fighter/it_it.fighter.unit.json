@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Caccia",
 	"forms": {
-		"pl": "Caccia"
+		"pl": "Caccia",
+		"def": "il Caccia"
 	},
-	"description": "Aereo per il trasporto di un numero limitato di missili aria-aria,veloce ma fragile.  I Caccia costituiscono il modo migliore per respingere gli aerei nemici, e difendere una forza in movimento. Per difendere un'areadelimitata è meglio ricorrere ai cannoni antiaerei."
+	"description": "Aereo veloce ma fragile con un numero limitato di missili aria-aria. I caccia sono il mezzo migliore per scacciare gli aerei nemici da una zona e per difendere una forza in movimento. Per difendere una zona fissa è meglio ricorrere agli antiaerei di terra."
 }

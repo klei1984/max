@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Lanciamissili",
 	"forms": {
-		"pl": "Lanciamissili"
+		"pl": "Lanciamissili",
+		"def": "il Lanciamissili"
 	},
-	"description": "Lanciamissile a lungo raggio montato su base fissa. Portata e potenza di fuoco eccellenti, ma la blindatura è di poco superiore a quella della versione mobile. Meglio proteggerlo con torrette con cannone e cannoni antiaerei."
+	"description": "Lanciamissili a lungo raggio montato su base fissa. Raggio e potenza di fuoco eccellenti, ma la corazza è di poco superiore a quella della versione mobile. È meglio circondarlo di torrette con cannone e di antiaerei."
 }

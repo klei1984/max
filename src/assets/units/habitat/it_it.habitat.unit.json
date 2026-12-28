@@ -8,7 +8,8 @@
 	"gender": "masculine",
 	"name": "Habitat",
 	"forms": {
-		"pl": "Habitat"
+		"pl": "Habitat",
+		"def": "l’Habitat"
 	},
-	"description": "Gli Habitat ospitano coloni.  Ogni Habitat ospita abbastanza coloni da dare lavoro a tre centri di ricerca, sale di addestramento, o ecosfere.  Le costruzioni dei coloni devono essere collegate all'habitat prima di poter operare."
+	"description": "Gli habitat ospitano i coloni. Ogni habitat ospita abbastanza coloni da far funzionare tre centri ricerche, sale d’addestramento o ecosfere. Questi edifici devono essere collegati all’habitat prima di poter entrare in funzione."
 }

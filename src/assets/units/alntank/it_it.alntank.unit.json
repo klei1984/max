@@ -6,9 +6,10 @@
 	"tag": "it_it",
 	"id": "ALNTANK",
 	"gender": "masculine",
-	"name": "Carro armato alieno",
+	"name": "Carro Armato Alieno",
 	"forms": {
-		"pl": "Carri armati alieni"
+		"pl": "Carri Armati Alieni",
+		"def": "il Carro Armato Alieno"
 	},
-	"description": "Blindato ad armamento pesante di concezione aliena. I carri armati alieni sono utilizzati al meglio in prima linea per assorbire il fuoco nemico durante un attacco. Tutte le unità aliene si riparano da sole e affinano le loro capacità con l'esperienza."
+	"description": "Carro armato pesantemente corazzato di concezione aliena. I carri armati alieni danno il meglio in testa a un attacco, dove assorbono il fuoco nemico. Tutte le unità aliene si riparano da sole e migliorano le loro capacità con l’esperienza."
 }
