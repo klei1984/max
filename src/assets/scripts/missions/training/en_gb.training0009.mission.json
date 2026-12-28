@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "training0009",
+	"title": "Upgrade Your Tanks",
+	"description": "Objective: Have at least one Mark II Tank.\n\nNote that your complex now has a refinery. It is built by the constructor. It refines 5 units of gold per turn, effectively increasing your credit for upgrades by that much. Click on the refinery and you’ll see buttons appear. Click on “Buy Upg” to bring up the upgrade purchase screen. Your credit should show 0 at this time. End the turn and look again. You should now see 5 gold credits. Select Tank in the units window. See which attributes can be upgraded for 5 or fewer credits, as the two small arrows placed next to each attribute indicate. Choose one and click “Done”.\n\nNow, you can either wait for a new tank to be built (make sure that’s what your heavy vehicle plant is doing), or build a depot in which you can apply upgrades to your existing tanks on the field.\n\n"
+}

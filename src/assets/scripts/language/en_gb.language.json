@@ -1,0 +1,62 @@
+{
+	"$schema": "../schemas/language_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"name": "English (UK)",
+	"fallback": "en_us",
+	"complete": true,
+	"grammar": {
+		"genders": [],
+		"forms": {
+			"other": {
+				"number": "plural"
+			}
+		}
+	},
+	"nouns": {
+		"armor": {
+			"name": "Armour"
+		},
+		"gray_team": {
+			"name": "Grey Team"
+		}
+	},
+	"messages": {
+		"2ab8": "{color, select, red {Red Computer Turn.} green {Green Computer Turn.} blue {Blue Computer Turn.} other {Grey Computer Turn.}}",
+		"6bc6": "\nScreen initialisation failed.\n\n",
+		"f47b": "Cheat!",
+		"abd7": "Cheat! Prepare to pay the price.",
+		"88c4": "Colours",
+		"1469": "Refuelling",
+		"ceb6": "Enter: End Turn\n\nF: Find Selected Unit. Currently selected unit will be centred on screen.\n\n-,+: Zoom Out, In\n\nG: Turns on Grid Display\n\nF1: Centres on Tagged Unit\n\nArrow Keys: Scroll the map\n\nALT-P: Pauses the game\n\nALT-F: Opens the Load/Save Game Menu\n\nALT-L: Quick-loads a game\n\nALT-S: Quick-saves a game\n\nALT-X: Exits the game to the Main Menu\n\nALT-F5, ALT-F6, ALT-F7, ALT-F8: Save the current window position\n\nF5, F6, F7, F8: Jump to a previously saved window position\n\n?: Initiates HELP mode. The cursor changes to a question mark; clicking on screen items will display help text.\n\nALT-C: Saves a screenshot of the game in PCX format.\n\nShift: Hold the Shift key while selecting units to create groups.\n\nShift-Done: Holding the Shift key while clicking on the Done button will start in motion all units that are waiting to move along a path.\n\nHot keys for unit commands:\n\nPress 1 for these functions:\n...Activate\n...Allocate\n...Auto-Survey\n...Build\n...Buy Upgrade\n...Disable\n...Place Mines\n...Reload\n...Repair\n...Research\n\nPress 2 for these functions:\n...Load\n...Start\n...Steal\n\nPress 3 for these functions:\n...Attack\n...Transfer\n\nPress 4 for the Manual function.\n\nPress 5 for these functions:\n...Enter\n...Upgrade\n\nPress 6 for the Upgrade All function.\n\nPress 7 for the Stop function.\n\nPress 8 for the Sentry function.\n\nPress 9 for the Done function.\n\nPress 0 for the Remove function.\n",
+		"7f53": "No clan chosen – computer will choose a clan at random.",
+		"d81e": "{value, number, ::sign-always}\u00a0armour",
+		"c336": "This area is likely to need a full deployment of land, sea and air forces. A force starting on the same landmass as another might abandon its base camp and strike out for another landmass to start again.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: Games in this area are likely to be long.",
+		"cb1d": "The nature of this landmass makes construction of water platforms mandatory for a successful colonisation. The chance of a pre-emptive strike by an opponent is high, though not as high as from other single-land areas.\nNumber of Participants: Two to three participants is preferable.\nGame Time: Games in this area should be of medium to long length.",
+		"5195": "A starting position on one of the outlying islands almost ensures a long time for build-up before contact is made with an enemy.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: A long game unless the participants are all started in close proximity on the main continent.",
+		"323e": "Only these few islands peek up from the omnipresent muddy seas of this world. The islands are sufficiently scattered that sea and air elements are necessary for any successful endeavour.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: This is likely to be a long campaign.",
+		"57a1": "Named for the heart-shaped great lake in the centre of the landmass, this world can be won by land and air forces alone, but the use of sea forces in the central lake could be crucial.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: This is likely to be a long campaign.",
+		"6da3": "The name of this world refers to the three lakes encompassed by the otherwise solid landmass of the world. There is a chance that a production-first strategy can fall foul of a pre-emptive strike by another participant.\nNumber of Participants: Two to three participants is preferable.\nGame Time: Probably short.",
+		"cffe": "Like any other world where all the land is connected, this can be very risky for a high-production strategy. However, its size does give some protection against a pre-emptive strike by another participant.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: Medium to long unless participants’ landing points are close.",
+		"7842": "The sea passage that separates the two main landmasses makes naval action likely here. Those who wish to follow a production strategy might land on the island to the north-east.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: This is likely to be a long game.",
+		"dfdd": "The central island of this planet makes a natural battleground for all participants, whether they start there or not. Start on one of the corner lands to gain a reasonable amount of time for a strategic build-up.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: Games on this world are likely to be very long.",
+		"6517": "This world gets its name from the land bottleneck controllable by sea forces and the sea bottleneck controllable by land forces. Both are in the centre of the map. Extensive use of all forces is likely in this location.\nNumber of Participants: Two to four can be easily accommodated.\nGame Time: Most games on this world are likely to be very long.",
+		"00d3": "Unable to continue with next turn – remote players are no longer synchronised.\n\nPress Restart to load from last auto-saved file.\nPress Quit to exit this game.",
+		"75a0": "Grey Team",
+		"9138": "ENet worker thread initialisation error.",
+		"98b3": "ENet initialisation error.",
+		"4053": "Unable to initialise network transport layer.",
+		"a592": "Armour",
+		"61ef": "Wrong save version – can’t load.",
+		"2954": "Scenario {number}",
+		"49d1": "Armour",
+		"438a": "Failed to initialise SDL library.",
+		"3889": "Cannot create saved game backup: “{error}”.",
+		"37d9": "Failed to initialise audio library.",
+		"6a9c": "Failed to initialise font library.",
+		"e81f": "1. Unless you’re playing a short game, one of the first things you’ll need to build is a second Mining Station. This will help feed materials to your hungry engineers and constructors.\n\n\n2. Scouts can be surprisingly nasty early in the game. They can dart in, pick away at a constructor or engineer, and still be able to run back to safety before their movement is exhausted.\n\n\n3. Every complex has a weak spot. Use stealth units like infiltrators and submarines to secretly find places where your enemy hasn’t built gun turrets and anti-aircraft, and strike there first.\n\n\n4. Connect your gun turrets and other fixed defences to your complex. If they’re connected, they’ll reload automatically and be repaired when damaged.\n\n\n5. Spread at least some of your mines out over a large area. Your enemy will move just as slowly if he thinks he’s likely to run into a mine as he would if he knew he would run into a mine.\n\n\n6. As your complex grows, you can use a mine layer to pick up previously laid mines and move them out to the new perimeter of your complex.\n\n\n7. Rocket launchers are by far the best way to clear enemy minefields, because they affect a 13-square area. This also makes them useful in ferreting out enemy infiltrators.\n\n\n8. Aircraft have a hard time with anti-aircraft. If you must attack with just planes, consider sacrificing empty air transports by moving them in first to draw fire. When the anti-aircraft has been exhausted for that turn, use your Ground Attack Planes to take out the enemy defences.\n\n\n9. Mobile anti-aircraft are powerful once in place, but it’s hard to attack with them. That is because, if moved, they lose the ability to fire for that turn, and the target can then attack or escape unhindered. Use Fighters if you must attack your enemy’s air force.\n\n\n10. Bombarding your enemy’s complex from the water can be an excellent tactic, especially if your enemy is not prepared. Ships are generally tougher and faster than land units.\n\n\n11. Infiltrators can be devastating if they catch you unprepared. Infantry units on Sentry duty in and around your complex can help avoid much grief.\n\n\n12. Use Air Transports to land Missile Crawlers or Anti-Aircraft in strategic spots for hit-and-run attacks. After they fire their shots, load the missile crawlers or anti-aircraft back into the transport and retreat to safety.\n\n\n13. Study your Upgrade options carefully. Sometimes an inexpensive upgrade may provide a remarkable edge.\n\n\n14. Always try to keep a reserve of refined gold (credits) for emergency upgrades.\n\n\n15. When you spot an enemy unit, always remember to look at its statistics by right-clicking on the unit to display its attributes. It is very important to know the current strength and capabilities of your opposition.\n\n\n16. If there is a spot over water where you wish you had a Radar or a Missile Crawler, remember that your Engineers can build islands out of water platforms on which you may then build any other structure or defence.\n\n\n17. In battle, select your targets with care. Often, eliminating a Scanner, Radar or Repair Unit may have a more devastating effect on your enemy than the loss of fighting units. Your enemy can’t shoot at things he can’t see.\n\n\n18. Be aware that if you don’t have a shipyard by the time your opponent has built submarines, he can make it very difficult for you to build your own sea units. One hit from these unseen opponents will severely damage a constructor and destroy an engineer outright.\n\n\n19. Any complex without anti-air defences, especially in the early stages of custom games, is likely to suffer a quick defeat.\n\n\n20. When you are about to start a new head-to-head game, study the map carefully and decide on what your overall strategy is going to be before making your clan and initial landing force selections.\n\n\n21. When you want to resupply a unit (transfer raw materials to it), it does NOT need to be right next to a mining station or storage unit. The unit only needs to be next to ANY structure that is ultimately connected to a mining station or storage unit.\n\n\n22. Power Stations are twice as efficient as Power Generators. Power Stations convert 1 unit of fuel into 1 unit of power, whereas Power Generators consume 2 fuel to generate 1 power.\n\n\n23. When attacking an enemy complex, look for weak connecting spots that, if destroyed, will make multiple structures become detached from their power and/or material sources at once. You may be able to halt operation of numerous plants by simply destroying one or two connectors.\n\n\n24. Do not assume a game is won or lost without considering this: When an Eco-Sphere is destroyed, all points it accumulated during its existence are also removed from the current points total.\n\n\n25. Disable an enemy unit before attempting to capture it. This will reduce the possibility of detection tremendously.\n\n\n26. Always prefer to capture enemy units that are away from the pack. When a captured unit changes colour, it will come under immediate attack by its ex-teammates.\n\n\n27. When a research assignment is completed, the resulting upgrade needs to be applied to any unit or units you wish to benefit. This is done in the same manner as upgrading existing units after an upgrade purchase.\n\n\n",
+		"f7a2": "Verifying game synchronisation...\n\nPress Cancel to abort the audit and leave the game."
+	}
+}

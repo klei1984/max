@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "MINELAYR",
+	"name": "Mine Layer",
+	"forms": {
+		"other": "Mine Layers"
+	},
+	"description": "Mine layers are specialised construction vehicles which place, detect and remove mines. Mine layers convert onboard raw materials into mines. They can also remove those mines later and convert them back into materials. They cannot remove enemy minefields – those must be exploded with gunfire and rockets."
+}

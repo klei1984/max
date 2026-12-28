@@ -1,0 +1,11 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "campaign0001",
+	"title": "Islands in the Sun",
+	"description": "Objective: In this first mission, the target research station must be intact and the target eco-spheres destroyed in 30 turns\n\nPlanet: Islandia\nClan: Von Griffin\n\nNotes: The Seven Knights have found some alien artefacts that they are studying at a facility on Islandia. You must take over the planet so that the information can be obtained by the Council. This can be done by destroying their eco-spheres and capturing the research lab intact.\n\n",
+	"intro": "We are the Secret Council of Freedom, an organisation of M.A.X. Commanders who are devoted to making a place for mankind as an equal member of the Concord. As the members of the Concord have grown more decadent, they have left more analytical and decision-making positions in human hands. At last we are in a position to act. Unfortunately, only four Clans have thrown their support to our efforts: Crimson Path, Musashi, Sacred Eight and Von Griffin. The other four Clans prefer to continue to submit themselves to the whims of our Concord masters.\n\nAs long as the Concord has the ability to destroy the Great Ships that contain the majority of our population and all of our main manufacturing facilities, they have hostages that we cannot endanger. For centuries we have sought some way to safeguard the Great Ships. At last we think we have the way to at least give them a fighting chance.\n\nThe Council has received secret survey reports that there is knowledge of ancient artefacts unknown to the Concord on various planets that are up for dispute. Taking over this knowledge will give us an edge that will allow us to protect the Great Ships and negotiate with the Concord from a position of strength.\n\n"
+}

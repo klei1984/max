@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "ANTIAIR",
+	"name": "Anti-Aircraft",
+	"forms": {
+		"other": "Anti-Aircraft"
+	},
+	"description": "Low-calibre, high-speed anti-aircraft cannon. Anti-aircraft make short work of planes, but cannot attack ground units."
+}

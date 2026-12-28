@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "JUGGRNT",
+	"name": "Alien Gunboat",
+	"forms": {
+		"other": "Alien Gunboats"
+	},
+	"description": "Heavily armoured and armed warship of alien design. Like the human gunboat, the alien gunboat excels at destroying other ships and land targets near the shore. All alien units repair themselves and improve their abilities with experience."
+}

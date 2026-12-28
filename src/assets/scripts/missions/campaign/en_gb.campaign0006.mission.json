@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "campaign0006",
+	"title": "Repel Boarders",
+	"description": "Objective: Destroy the invaders in 100 turns\n\nPlanet: New Luzon\nClan: Von Griffin\n\nNotes: Ayer’s Hand troops have just landed on the mainland. Our information is that this is just a regular colonisation operation. They don’t seem to realise that we are here for any other purpose. They must be driven off the planet.\n\n"
+}

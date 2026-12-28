@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "RESEARCH",
+	"name": "Research Centre",
+	"forms": {
+		"other": "Research Centres"
+	},
+	"description": "Research centres investigate ways to improve your units. Unlike upgrades purchased with refined gold, research takes time, and the improvements are small. However, research affects all of your units instead of just one type, and doesn’t require a source of gold ore. A research centre requires colonists from a habitat and power to operate."
+}

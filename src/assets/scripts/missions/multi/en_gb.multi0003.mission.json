@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "multi0003",
+	"title": "Scenario 3",
+	"description": "Objective: Have the most points by turn 75\n\nPlanet: The Cooler\n\nAll teams play the Musashi Clan\n\n"
+}

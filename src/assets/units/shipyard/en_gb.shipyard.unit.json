@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "SHIPYARD",
+	"name": "Shipyard",
+	"forms": {
+		"other": "Shipyards"
+	},
+	"description": "Shipyards manufacture ships, such as submarines, sea transports and missile cruisers. A shipyard requires three raw materials a turn to operate, and power from a power generator or power station."
+}

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "ROCKTLCH",
+	"name": "Rocket Launcher",
+	"forms": {
+		"other": "Rocket Launchers"
+	},
+	"description": "Lightly armoured vehicle firing medium-range rockets which affect all units within 2 squares of the target. Most effective against groups of enemy units."
+}

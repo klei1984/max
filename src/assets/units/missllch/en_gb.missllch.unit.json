@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "MISSLLCH",
+	"name": "Missile Crawler",
+	"forms": {
+		"other": "Missile Crawlers"
+	},
+	"description": "Missile launcher on a lightly armoured chassis. This mobile launcher is slightly less sturdy than the stationary version and requires more material to build. However, the ability to move makes it much more flexible."
+}

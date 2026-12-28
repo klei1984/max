@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "campaign0007",
+	"title": "Bastion of Rebellion",
+	"description": "Objective: Defence of the planet against an extensive invasion. Have the highest eco-sphere rating by turn 100.\n\nPlanet: New Luzon\nClan: Crimson Path\n\nNotes: Our Von Griffin compatriots were savagely reduced defending the planet against Ayer’s Hand. We must take over from them and defend New Luzon against the incoming Chosen clansmen. Be very careful; we think they have been given Concord-level weapons to use.\n\n"
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../schemas/mission_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "campaign0008",
+	"title": "Bright Hope",
+	"description": "Objective: Capture at least four alien units and preserve them until turn 100. All R&D labs must also remain intact.\n\nPlanet: Valentine’s Planet\nClan: Musashi\n\nNotes: The Concord definitely knows there is something wrong on this planet, but we cannot move the labs without losing all of our work. An invasion force of predominantly alien fighting units has landed. They are closing in on our facilities from all sides. Our force is desperately outnumbered and outgunned. A slight edge may lie in the sizeable refined gold credit and in the training halls we possess. Our cause relies on you to successfully defend our labs and to capture some of the alien units for our scientists to examine.\n\n"
+}

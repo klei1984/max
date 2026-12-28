@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "SEAMNLYR",
+	"name": "Sea Mine Layer",
+	"forms": {
+		"other": "Sea Mine Layers"
+	},
+	"description": "Seaborne version of the mine layer. Like its land-based counterpart, the sea mine layer can manufacture mines, detect them and convert them back into raw material."
+}

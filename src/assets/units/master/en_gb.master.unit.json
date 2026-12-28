@@ -1,0 +1,13 @@
+{
+	"$schema": "../../scripts/schemas/unit_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"id": "MASTER",
+	"name": "Master Builder",
+	"forms": {
+		"other": "Master Builders"
+	},
+	"description": "Specialised vehicle which transforms to become a new mining station."
+}

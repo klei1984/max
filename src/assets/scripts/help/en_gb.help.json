@@ -1,0 +1,94 @@
+{
+	"$schema": "../schemas/help_text.schema.json",
+	"author": "Interplay Productions",
+	"copyright": "(c) 1996 Interplay Productions",
+	"license": "All rights reserved",
+	"tag": "en_gb",
+	"help": {
+		"NEW_GAME_SETUP": {
+			"TEAM_LABEL": "Up to four Teams can play: one human vs as many as three computer opponents. To play another human on the same computer, go back to the Main Menu and select Multiplayer, then select Hot Seat Game.",
+			"NONE_LABEL": "Select a box in this column for No Player in this team.",
+			"OPTION_BUTTON": "Opens the Options Menu and allows you to set up various game settings, such as Victory Conditions, Starting Credit and Map Resource Distribution."
+		},
+		"CLAN_SETUP": {
+			"CLAN_LABEL": "This is the Clan Select Screen. Clicking on a Clan Icon Button will display information about that particular clan. Each Clan provides different upgrades applied to various units in the game. A Clan should be selected based upon your strategy, the planet and any mission requirements (in scenarios or campaign games)."
+		},
+		"PLANET_SETUP": {
+			"MAP_WINDOWS": "These windows display the maps of different worlds. Click on the map you wish to select, then click “Done”."
+		},
+		"STATS_SETUP": {
+			"VENT": "This vent is crucial to the safe operation of your computer. To ensure proper airflow, please keep this area unobstructed."
+		},
+		"CARGO_SETUP": {
+			"CARGO_UP_DOWN_BUTTONS": "Use these buttons to add Raw Materials to vehicles with a cargo bay, such as constructors, engineers and repair units."
+		},
+		"GAME_SCREEN_SETUP": {
+			"CENTER_BUTTON": "Clicking the “Centre” button centres the currently selected unit on the screen.",
+			"REPORTS_BUTTON": "Click to open the Reports Menu. Various reports detail your units, the casualties, the score and the messages.",
+			"COLORS_BUTTON": "Toggling the “Colours” button displays an outline around every unit in the colour of the team that owns it. Useful during battle to easily differentiate between friendly and enemy vehicles.",
+			"AMMO_BUTTON": "The “Ammo” display shows the unit’s remaining ammo. When a unit has run out of ammo, it may be resupplied by transferring materials from a supply truck, or by loading the vehicle into a depot, hangar or dock."
+		},
+		"ALLOCATE_SETUP": {
+			"ALLOCATE_LABEL": "This is the Allocation Window for your Mining Stations, indicating the amount of Materials, Fuel and Gold being produced, used and added to your storage reserves each turn.",
+			"RAW_USE_LABEL": "This field shows the current amount of Raw Materials your complex is using each turn. The first number shows the amount of Materials being used by your complex each turn. The number in brackets indicates the amount added to or removed from your storage reserves.",
+			"FUEL_USE_LABEL": "This field shows the current amount of Fuel your complex is using each turn. The first number shows the amount of Fuel being used by your complex each turn. The number in brackets indicates the amount added to or removed from your storage reserves.",
+			"GOLD_USE_LABEL": "This field shows the current amount of Gold your complex is using each turn. The first number shows the amount of Gold being used by your complex each turn. The number in brackets indicates the amount added to or removed from your storage reserves."
+		},
+		"CHAT_MENU_SETUP": {
+			"PLAYER_BUTTONS": "Click on the coloured buttons that represent the team or teams you wish your chat message to be sent to."
+		},
+		"HOT_SEAT_SETUP": {
+			"NONE_LABEL": "Select a box in this column for No Player in this team.",
+			"OPTION_BUTTON": "Opens the Options Menu and allows you to set up various game settings, such as Victory Conditions, Starting Credit and Map Resource Distribution."
+		},
+		"OPTIONS_SETUP": {
+			"RESOURCE_LEVELS": "The Resource Panel allows you to select the overall amount of Raw Materials, Fuel and Gold that will be available on the planet.\n\nAlien Derelicts: Alien Units are sometimes found on the planet and can be optionally added to Custom Games. When first encountered, Alien units do not belong to any team and must be captured by an Infiltrator before they can be used. Note that computer opponents will also attempt to use any Alien Units they find if the Computer Opponent difficulty level is set to Expert or higher. If set below Expert, the computer will attempt to destroy any alien vehicles it encounters."
+		},
+		"RESEARCH_SETUP": {
+			"TITLE_BAR": "This is the Research Centre. Here, you may specify which Topics you wish to investigate. Each Centre may research one topic at a time; however, you may build multiple Research Centres and research several areas simultaneously. Alternatively, you may assign several research centres to work on the same topic to speed development. Unlike Upgrades, which affect one type of unit at a time, technology gained by research can affect the attributes of many or all of your units at the same time.",
+			"LABS_LABEL": "This column displays the number of Labs (Research Centres) performing research in a given area. You may change research topics for any Lab by clicking the scroll bars to increase or decrease the number of Research Centres investigating a Topic.",
+			"NUM_ATTACK": "This window displays the number of Research Centres currently investigating ATTACK. “Attack” is the overall power of each shot fired by a unit.",
+			"NUM_SHOTS": "This window displays the number of Research Centres currently investigating SHOTS. “Shots” is the number of shots a unit can fire per turn.",
+			"NUM_AMMO": "This window displays the number of Research Centres currently investigating RANGE. “Range” is the distance at which a unit’s weapon can hit a target.",
+			"NUM_ARMOR": "This window displays the number of Research Centres currently investigating ARMOUR. “Armour” relates to the strength and quality of the unit’s armour plating.",
+			"NUM_HITS": "This window displays the number of Research Centres currently investigating HITS. “Hits” is the amount of damage a unit can endure (not including armour) before it is destroyed.",
+			"NUM_MOVEMENT": "This window displays the number of Research Centres currently investigating SPEED. “Speed” relates to the distance a vehicle can travel in one turn.",
+			"NUM_SCAN": "This window displays the number of Research Centres currently investigating SCAN. “Scan” is the distance a unit can see.",
+			"NUM_PRICE": "This window displays the number of Research Centres currently investigating COST. “Cost” is the relative amount of Materials and the amount of Time (Turns) it takes to build units.",
+			"ARROWS_ATTACK": "Use this scroll bar to control the number of Research Centres investigating ATTACK. “Attack” is the overall power of each shot fired by a unit.",
+			"ARROWS_SHOTS": "Use this scroll bar to control the number of Research Centres investigating SHOTS. “Shots” is the number of shots a unit is capable of firing each turn.",
+			"ARROWS_AMMO": "Use this scroll bar to control the number of Research Centres investigating RANGE. “Range” is the distance at which a unit’s weapon can hit a target.",
+			"ARROWS_ARMOR": "Use this scroll bar to control the number of Research Centres investigating ARMOUR. “Armour” relates to the strength and quality of the unit’s armour plating.",
+			"ARROWS_HITS": "Use this scroll bar to control the number of Research Centres investigating HITS.",
+			"ARROWS_MOVEMENT": "Use this scroll bar to control the number of Research Centres investigating SPEED.",
+			"ARROWS_SCAN": "Use this scroll bar to control the number of Research Centres investigating SCAN.",
+			"ARROWS_PRICE": "Use this scroll bar to control the number of Research Centres investigating COST.",
+			"TOPICS_LABEL": "These are the Topics available for Research. You may designate any number of Research Centres to investigate in any area. Multiple Research Centres assigned the same Topic will increase performance.",
+			"TOPICS_ICONS": "These Icons represent the available Topics of Research. Assign Research Centres to a Topic by clicking in the appropriate row. The displays at the right indicate the percentage of upgrades possible and the amount of time (Turns) the research will require.",
+			"ARMOR_PERCENT": "This window displays the percentage by which ARMOUR will be increased when research is complete. “Armour” relates to the strength and quality of the unit’s armour plating or shields.",
+			"ATTACK_TURNS": "This window displays the number of turns required to research ATTACK. To perform research at a faster rate, assign multiple Research Centres to the same topic.",
+			"SHOTS_TURNS": "This window displays the number of turns required to research SHOTS. To perform research at a faster rate, assign multiple Research Centres to the same topic.",
+			"AMMO_TURNS": "This window displays the number of turns required to research RANGE. To perform research at a faster rate, assign multiple Research Centres to the same topic.",
+			"ARMOR_TURNS": "This window displays the number of turns required to research ARMOUR. To perform research at a faster rate, assign multiple Research Centres to the same topic.",
+			"HITS_TURNS": "This window displays the number of turns required to research HITS. To perform research at a faster rate, assign multiple Research Centres to the same topic.",
+			"MOVEMENT_TURNS": "This window displays the number of turns required to research SPEED. To perform research at a faster rate, assign multiple Research Centres to the same topic.",
+			"SCAN_TURNS": "This window displays the number of turns required to research SCAN. To perform research at a faster rate, assign multiple Research Centres to the same topic.",
+			"PRICE_TURNS": "This window displays the number of turns required to research COST. To perform research at a faster rate, assign multiple Research Centres to the same topic."
+		},
+		"HANGAR_SETUP": {
+			"UNIT_WINDOW_1": "This window displays the plane that is currently occupying this hangar bay. Planes may be reloaded, repaired and upgraded by clicking on the appropriate button below. To remove a plane from the Hangar, click Activate.",
+			"UNIT_WINDOW_2": "These windows display the planes currently occupying this Hangar. Planes may be reloaded, repaired and upgraded by clicking on the appropriate button below. To remove a plane from the Hangar, click Activate.",
+			"UNIT_WINDOW_3": "These windows display the planes currently occupying this Hangar. Planes may be reloaded, repaired and upgraded by clicking on the appropriate button below. To remove a plane from the Hangar, click Activate.",
+			"UNIT_WINDOW_4": "These windows display the planes currently occupying this Hangar. Planes may be reloaded, repaired and upgraded by clicking on the appropriate button below. To remove a plane from the Hangar, click Activate.",
+			"UNIT_STATS_1": "These windows display stats on damage and ammo, as well as the version (Mk) number for each unit.",
+			"UNIT_STATS_2": "These windows display stats on damage and ammo, as well as the version (Mk) number for each unit.",
+			"UNIT_STATS_3": "These windows display stats on damage and ammo, as well as the version (Mk) number for each unit.",
+			"UNIT_STATS_4": "These windows display stats on damage and ammo, as well as the version (Mk) number for each unit.",
+			"MATERIALS": "This bar displays the total reserves of Raw Materials available in the complex. Hangars must be connected to a source of Raw Materials to perform Reloads, Repairs and Upgrades."
+		},
+		"REPORTS_SETUP": {
+			"UNITS_BUTTON": "Clicking the UNITS button will open the Units Report, which displays information on the Statistics, Location and Status for every unit under your command.",
+			"SCORE_BUTTON": "Clicking the Score button presents a graph depicting each team’s score. The numbers going up the left side of the graph represent points. The horizontal row of numbers at the bottom represents the number of turns. The dark grey bar depicts the current turn. The graph also projects scores 10 turns into the future."
+		}
+	}
+}
