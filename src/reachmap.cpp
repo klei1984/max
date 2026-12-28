@@ -96,7 +96,7 @@ ReachMap::ReachMap(uint16_t team, ResourceID unit_type) : team(team), unit_type(
         }
 
         AILOG(log, "Reach map: {} {} of team {} reach {} of {} open cells.", unit_count,
-              ResourceManager_GetUnit(unit_type).GetPluralName().data(), team, reached_cells, open_cells);
+              ResourceManager_GetUnit(unit_type).GetId(), team, reached_cells, open_cells);
     }
 #endif /* !defined(NDEBUG) */
 }

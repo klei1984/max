@@ -599,9 +599,8 @@ bool AiAttack_FindAttackSupport(const SpottedUnit& target, SmartList<UnitInfo>* 
                         (AiPlayer_Teams[team].GetDamagePotential(it->Get(), position, caution_level) < (*it).hits)) {
                         if (!AiAttack_ProcessAttack(it->Get(), target)) {
                             AILOG(log, "Support by {} id {} at [{},{}] on {} id {} at [{},{}] was not ordered.",
-                                  ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(), (*it).GetId(),
-                                  (*it).grid_x + 1, (*it).grid_y + 1,
-                                  ResourceManager_GetUnit(target_type).GetSingularName().data(), target.GetUnitId(),
+                                  ResourceManager_GetUnit((*it).GetUnitType()).GetId(), (*it).GetId(), (*it).grid_x + 1,
+                                  (*it).grid_y + 1, ResourceManager_GetUnit(target_type).GetId(), target.GetUnitId(),
                                   target.GetLastPositionX() + 1, target.GetLastPositionY() + 1);
                         }
 
@@ -885,9 +884,8 @@ bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode) {
 
                             } else if (spotted_unit->IsVisible() && spotted_unit->GetVisibleUnit()->AreTherePins()) {
                                 AILOG(log, "Attack by {} id {} at [{},{}] waits, {} id {} at [{},{}] has {} pins.",
-                                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(),
-                                      unit->GetId(), unit->grid_x + 1, unit->grid_y + 1,
-                                      ResourceManager_GetUnit(target_type).GetSingularName().data(),
+                                      ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->GetId(),
+                                      unit->grid_x + 1, unit->grid_y + 1, ResourceManager_GetUnit(target_type).GetId(),
                                       spotted_unit->GetUnitId(), spotted_unit->GetLastPositionX() + 1,
                                       spotted_unit->GetLastPositionY() + 1, spotted_unit->GetVisibleUnit()->pin_count);
 
@@ -925,9 +923,9 @@ bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode) {
                                             AILOG(log,
                                                   "Attack by {} id {} at [{},{}] on {} id {} at [{},{}] "
                                                   "waits for support.",
-                                                  ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(),
-                                                  unit->GetId(), unit->grid_x + 1, unit->grid_y + 1,
-                                                  ResourceManager_GetUnit(target_type).GetSingularName().data(),
+                                                  ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->GetId(),
+                                                  unit->grid_x + 1, unit->grid_y + 1,
+                                                  ResourceManager_GetUnit(target_type).GetId(),
                                                   spotted_unit->GetUnitId(), spotted_unit->GetLastPositionX() + 1,
                                                   spotted_unit->GetLastPositionY() + 1);
 
@@ -955,11 +953,10 @@ bool AiAttack_EvaluateAttack(UnitInfo* unit, bool mode) {
                                     AILOG(log,
                                           "Attack by {} id {} at [{},{}] on {} id {} at [{},{}] was not ordered, "
                                           "range {}, target {} sight.",
-                                          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(),
-                                          unit->GetId(), unit->grid_x + 1, unit->grid_y + 1,
-                                          ResourceManager_GetUnit(target_type).GetSingularName().data(),
-                                          spotted_unit->GetUnitId(), spotted_unit->GetLastPositionX() + 1,
-                                          spotted_unit->GetLastPositionY() + 1,
+                                          ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->GetId(),
+                                          unit->grid_x + 1, unit->grid_y + 1,
+                                          ResourceManager_GetUnit(target_type).GetId(), spotted_unit->GetUnitId(),
+                                          spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1,
                                           unit->GetBaseValues()->GetAttribute(ATTRIB_RANGE),
                                           spotted_unit->IsVisible() ? "in" : "out of");
                                 }

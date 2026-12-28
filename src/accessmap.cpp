@@ -420,7 +420,7 @@ void AccessMap::ProcessSurface(UnitInfo* unit) {
 }
 
 void AccessMap::Init(UnitInfo* unit, uint8_t flags, int32_t caution_level, bool stop_cells_only) {
-    AILOG(log, "Mark cost map for {}.", ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+    AILOG(log, "Mark cost map for {}.", ResourceManager_GetUnit(unit->GetUnitType()).GetId());
 
     if (unit->flags & MOBILE_AIR_UNIT) {
         Fill(4);

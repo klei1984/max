@@ -126,7 +126,7 @@ bool TaskExplore::IsUnitUsable(UnitInfo& unit) {
     if (obtain_requests[unit.GetUnitType()]) {
         int32_t unit_count = 0;
 
-        AILOG(log, "Can explore task use {}?", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Can explore task use {}?", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
             if ((*it).GetUnitType() == unit.GetUnitType()) {
@@ -134,8 +134,7 @@ bool TaskExplore::IsUnitUsable(UnitInfo& unit) {
             }
         }
 
-        AILOG_LOG(log, "Task has {} {}", unit_count,
-                  ResourceManager_GetUnit(unit.GetUnitType()).GetPluralName().data());
+        AILOG_LOG(log, "Task has {} {}", unit_count, ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         if (unit.GetUnitType() == SCOUT || unit.GetUnitType() == FASTBOAT) {
             result = unit_count < 3;

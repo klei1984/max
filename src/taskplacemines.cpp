@@ -51,8 +51,8 @@ void TaskPlaceMines::MoveFinished(UnitInfo& unit, char result) {
         auto info_map = AiPlayer_Teams[m_team].GetInfoMap();
 
         AILOG(log, "Place mines: {} at [{},{}] found no way to [{},{}], the cell leaves the plan.",
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1, unit.grid_y + 1,
-              site.x + 1, site.y + 1);
+              ResourceManager_GetUnit(unit.GetUnitType()).GetId(), unit.grid_x + 1, unit.grid_y + 1, site.x + 1,
+              site.y + 1);
 
         if (info_map) {
             info_map[site.x][site.y] &= ~INFO_MAP_MINE_FIELD;
@@ -103,8 +103,8 @@ bool TaskPlaceMines::FindSite(UnitInfo& unit, uint8_t** info_map, Point& site) {
     int32_t dropped_cells = 0;
     bool result = false;
 
-    AILOG(log, "Place mines: {} at [{},{}] looks for a cell.",
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1, unit.grid_y + 1);
+    AILOG(log, "Place mines: {} at [{},{}] looks for a cell.", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+          unit.grid_x + 1, unit.grid_y + 1);
 
     if (map.Search(Point(unit.grid_x, unit.grid_y))) {
         for (int32_t x = 0; x < ResourceManager_MapSize.x; ++x) {

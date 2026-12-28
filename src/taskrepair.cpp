@@ -49,8 +49,7 @@ void TaskRepair::ChooseOperator() {
     if (target_unit != nullptr) {
         operator_unit = nullptr;
 
-        AILOG(log, "Choose unit to repair {}.",
-              ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Choose unit to repair {}.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId());
 
         unit = SelectRepairShop();
 
@@ -74,7 +73,7 @@ void TaskRepair::ChooseOperator() {
         }
 
         if (operator_unit != nullptr) {
-            AILOG_LOG(log, "Found {}.", ResourceManager_GetUnit(operator_unit->GetUnitType()).GetSingularName().data());
+            AILOG_LOG(log, "Found {}.", ResourceManager_GetUnit(operator_unit->GetUnitType()).GetId());
 
             operator_unit->AddTask(this);
         }
@@ -87,7 +86,7 @@ void TaskRepair::DoRepairs() {
         if (GameManager_PlayMode != PLAY_MODE_UNKNOWN) {
             if (GameManager_IsActiveTurn(m_team)) {
                 AILOG(log, "Repair/reload {}: perform repair.",
-                      ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data());
+                      ResourceManager_GetUnit(target_unit->GetUnitType()).GetId());
 
                 if (operator_unit->flags & STATIONARY) {
                     Cargo materials;
@@ -102,7 +101,7 @@ void TaskRepair::DoRepairs() {
 
                     } else {
                         AILOG_LOG(log, "{} has no material.",
-                                  ResourceManager_GetUnit(operator_unit->GetUnitType()).GetSingularName().data());
+                                  ResourceManager_GetUnit(operator_unit->GetUnitType()).GetId());
                     }
 
                 } else if (operator_unit->storage > 0) {
@@ -258,7 +257,7 @@ bool TaskRepair::IsUnitTransferable(UnitInfo& unit) { return target_unit != unit
 
 std::string TaskRepair::WriteStatusLog() const {
     if (target_unit != nullptr) {
-        return std::format("Repair {}", ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data());
+        return std::format("Repair {}", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId());
 
     } else {
         return "Finished repair task.";
@@ -294,8 +293,7 @@ bool TaskRepair::Execute(UnitInfo& unit) {
     bool result;
 
     if (target_unit == unit && target_unit->GetTask() == this) {
-        AILOG(log, "Repair/reload {} move unit.",
-              ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Repair/reload {} move unit.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId());
 
         if (IsInPerfectCondition()) {
             SmartPointer<Task> task;
@@ -343,9 +341,8 @@ bool TaskRepair::Execute(UnitInfo& unit) {
             } else {
                 if (target_unit->GetOrderState() == ORDER_STATE_STORE) {
                     if (GameManager_IsActiveTurn(m_team)) {
-                        AILOG_LOG(log, "{} is inside {}.",
-                                  ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data(),
-                                  ResourceManager_GetUnit(operator_unit->GetUnitType()).GetSingularName().data());
+                        AILOG_LOG(log, "{} is inside {}.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId(),
+                                  ResourceManager_GetUnit(operator_unit->GetUnitType()).GetId());
 
                         DoRepairs();
                     }
@@ -357,7 +354,7 @@ bool TaskRepair::Execute(UnitInfo& unit) {
                         operator_unit->GetTask() != this) {
                         if (Task_IsAdjacent(&*operator_unit, target_unit->grid_x, target_unit->grid_y)) {
                             AILOG_LOG(log, "Adjacent to {}.",
-                                      ResourceManager_GetUnit(operator_unit->GetUnitType()).GetSingularName().data());
+                                      ResourceManager_GetUnit(operator_unit->GetUnitType()).GetId());
 
                             if (GameManager_PlayMode != PLAY_MODE_UNKNOWN && GameManager_IsActiveTurn(m_team)) {
                                 if (operator_unit->flags & STATIONARY) {
@@ -450,8 +447,8 @@ void TaskRepair::RemoveSelf() {
 }
 
 void TaskRepair::RemoveUnit(UnitInfo& unit) {
-    AILOG(log, "Repair {}: remove {}.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data(),
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Repair {}: remove {}.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId(),
+          ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (target_unit == unit) {
         SmartPointer<Task> task(this);
@@ -555,7 +552,6 @@ void TaskRepair::IssueOrder() {
                                  {.parent = &*target_unit});
 
     } else {
-        AILOG_LOG(log, "{} is no valid partner.",
-                  ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data());
+        AILOG_LOG(log, "{} is no valid partner.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId());
     }
 }

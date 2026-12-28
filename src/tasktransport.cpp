@@ -247,7 +247,7 @@ bool TaskTransport::ChooseNewTask() {
 
         if (task_move) {
             AILOG_LOG(log, "Transport: moving to drop off {}.",
-                      ResourceManager_GetUnit(task_move->GetPassenger()->GetUnitType()).GetSingularName().data());
+                      ResourceManager_GetUnit(task_move->GetPassenger()->GetUnitType()).GetId());
 
             result = true;
 
@@ -291,8 +291,7 @@ bool TaskTransport::IsClient(TaskMove* move) {
 }
 
 void TaskTransport::AddClient(TaskMove* move) {
-    AILOG(log, "Transport: Add Client {}.",
-          ResourceManager_GetUnit(move->GetPassenger()->GetUnitType()).GetSingularName().data());
+    AILOG(log, "Transport: Add Client {}.", ResourceManager_GetUnit(move->GetPassenger()->GetUnitType()).GetId());
 
     move_tasks.PushBack(*move);
     move->GetPassenger()->AddDelayedTask(this);
@@ -329,7 +328,7 @@ void TaskTransport::RemoveClient(TaskMove* move) {
 void TaskTransport::WithdrawClient(TaskMove* move) {
     if (IsClient(move)) {
         AILOG(log, "Transport: withdraw client {}.",
-              ResourceManager_GetUnit(move->GetPassenger()->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(move->GetPassenger()->GetUnitType()).GetId());
 
         if (task_move.Get() == move) {
             waypoint = move->GetTransporterWaypoint();
@@ -397,9 +396,8 @@ void TaskTransport::MoveFinishedCallback2(Task* task, UnitInfo* unit, char resul
         TaskTransport* transport = dynamic_cast<TaskTransport*>(task);
 
         if (transport->task_move->GetPassenger()) {
-            AILOG(
-                log, "Transport: dump client {}.",
-                ResourceManager_GetUnit(transport->task_move->GetPassenger()->GetUnitType()).GetSingularName().data());
+            AILOG(log, "Transport: dump client {}.",
+                  ResourceManager_GetUnit(transport->task_move->GetPassenger()->GetUnitType()).GetId());
 
             SmartPointer<Task> dump =
                 new (std::nothrow) TaskDump(transport, &*transport->task_move, &*transport->unit_transporter);
@@ -422,23 +420,18 @@ std::string TaskTransport::WriteStatusLog() const {
 
     if (unit_transporter || !task_obtain_units) {
         if (task_move && task_move->GetPassenger()) {
-            if (task_move->GetPassenger()->GetOrder() == ORDER_IDLE) {
+            const UnitInfo* const passenger = task_move->GetPassenger();
+            const std::string& type = ResourceManager_GetUnit(passenger->GetUnitType()).GetId();
+
+            if (passenger->GetOrder() == ORDER_IDLE) {
                 if (unit_transporter && unit_transporter->storage > 0) {
-                    char unit_name[40];
-
-                    task_move->GetPassenger()->GetDisplayName(unit_name, sizeof(unit_name));
-
-                    result = std::format("Transport units: drop off {} at [{},{}]", unit_name,
+                    result = std::format("Transport units: drop off {} {} at [{},{}]", type, passenger->unit_id,
                                          task_move->GetDestination().x + 1, task_move->GetDestination().y + 1);
                 }
 
             } else {
-                char unit_name[40];
-
-                task_move->GetPassenger()->GetDisplayName(unit_name, sizeof(unit_name));
-
-                result = std::format("Transport units: pick up {} at [{},{}]", unit_name,
-                                     task_move->GetPassenger()->grid_x + 1, task_move->GetPassenger()->grid_y + 1);
+                result = std::format("Transport units: pick up {} {} at [{},{}]", type, passenger->unit_id,
+                                     passenger->grid_x + 1, passenger->grid_y + 1);
             }
 
         } else {
@@ -446,8 +439,8 @@ std::string TaskTransport::WriteStatusLog() const {
         }
 
     } else {
-        result = std::format("Transport units: Waiting for {}.",
-                             ResourceManager_GetUnit(transporter_unit_type).GetSingularName().data());
+        result =
+            std::format("Transport units: Waiting for {}.", ResourceManager_GetUnit(transporter_unit_type).GetId());
     }
 
     return result;
@@ -502,7 +495,7 @@ bool TaskTransport::IsUrgent() {
 }
 
 void TaskTransport::AddUnit(UnitInfo& unit) {
-    AILOG(log, "Transport: Add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Transport: Add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (!unit_transporter && unit.GetUnitType() == transporter_unit_type) {
         unit_transporter = unit;
@@ -556,8 +549,7 @@ void TaskTransport::ChildComplete(Task* task) {
 
         if (&*task_move == task) {
             if (unit_transporter) {
-                AILOG_LOG(log, "client {}",
-                          ResourceManager_GetUnit(task_move->GetPassenger()->GetUnitType()).GetSingularName().data());
+                AILOG_LOG(log, "client {}", ResourceManager_GetUnit(task_move->GetPassenger()->GetUnitType()).GetId());
 
                 Task_RemoveMovementTasks(&*unit_transporter);
                 Task_RemindMoveFinished(&*unit_transporter, true);
@@ -707,7 +699,7 @@ void TaskTransport::RemoveSelf() {
 
 void TaskTransport::RemoveUnit(UnitInfo& unit) {
     if (unit_transporter == &unit) {
-        AILOG(log, "Transport: Remove {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Transport: Remove {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         for (auto it = move_tasks.Begin(), it_end = move_tasks.End(); it != it_end; ++it) {
             RemoveClient(it->Get());
@@ -721,7 +713,7 @@ void TaskTransport::RemoveUnit(UnitInfo& unit) {
 
 void TaskTransport::EventUnitLoaded(UnitInfo& unit1, UnitInfo& unit2) {
     if (unit_transporter == &unit1) {
-        AILOG(log, "Transport: {} Loaded.", ResourceManager_GetUnit(unit2.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Transport: {} Loaded.", ResourceManager_GetUnit(unit2.GetUnitType()).GetId());
 
         for (auto it = move_tasks.Begin(), it_end = move_tasks.End(); it != it_end; ++it) {
             if ((*it).GetPassenger() == &unit2) {
@@ -736,7 +728,7 @@ void TaskTransport::EventUnitLoaded(UnitInfo& unit1, UnitInfo& unit2) {
 }
 
 void TaskTransport::EventUnitUnloaded(UnitInfo& unit1, UnitInfo& unit2) {
-    AILOG(log, "Transport: {} Unloaded.", ResourceManager_GetUnit(unit2.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Transport: {} Unloaded.", ResourceManager_GetUnit(unit2.GetUnitType()).GetId());
 
     TaskTransport_EndRide(unit1, unit2);
 }
@@ -846,8 +838,7 @@ void TaskTransport_EndRide(UnitInfo& transporter, UnitInfo& client) {
 
 void TaskTransport_FinishTransport(Task* const task, UnitInfo* const transporter, UnitInfo* const client, Point site) {
     if (GameManager_IsActiveTurn(task->GetTeam())) {
-        AILOG(log, "TaskAssistMove: Unload {}.",
-              ResourceManager_GetUnit(client->GetUnitType()).GetSingularName().data());
+        AILOG(log, "TaskAssistMove: Unload {}.", ResourceManager_GetUnit(client->GetUnitType()).GetId());
 
         auto unit_in_the_way = Access_GetTeamUnit(site.x, site.y, task->GetTeam(), MOBILE_SEA_UNIT | MOBILE_LAND_UNIT);
 
@@ -901,8 +892,8 @@ bool TaskTransport::LoadUnit(UnitInfo* unit) {
     bool result;
 
     if (unit_transporter && unit_transporter->IsReadyForOrders(this) && GameManager_IsActiveTurn(m_team)) {
-        AILOG(log, "Transport: Load {} on {}.", ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(),
-              ResourceManager_GetUnit(unit_transporter->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Transport: Load {} on {}.", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+              ResourceManager_GetUnit(unit_transporter->GetUnitType()).GetId());
 
         if (UnitsManager_IsWaitingPassenger(&*unit_transporter, unit) && GameManager_IsActiveTurn(m_team)) {
             int32_t distance = Access_GetApproximateDistance(unit, &*unit_transporter);

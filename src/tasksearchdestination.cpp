@@ -320,9 +320,8 @@ void TaskSearchDestination::SearchTrySite() {
                 SmartPointer<UnitInfo> backup = unit;
                 unit = it->Get();
 
-                AILOG_LOG(log, "Swapping for {} at [{},{}]",
-                          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
-                          unit->grid_y + 1);
+                AILOG_LOG(log, "Swapping for {} at [{},{}]", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+                          unit->grid_x + 1, unit->grid_y + 1);
 
                 unit->RemoveTasks();
                 search_task->AddUnit(*unit);
@@ -363,9 +362,8 @@ void TaskSearchDestination::ResumeSearch() {
 
     if (unit) {
         if (unit->IsReadyForOrders(this) && unit->speed > 0) {
-            AILOG_LOG(log, "Client unit: {} at [{},{}]",
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
-                      unit->grid_y + 1);
+            AILOG_LOG(log, "Client unit: {} at [{},{}]", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+                      unit->grid_x + 1, unit->grid_y + 1);
 
             if (!is_doomed) {
                 if (Task_RetreatFromDanger(this, &*unit, CAUTION_LEVEL_AVOID_ALL_DAMAGE)) {

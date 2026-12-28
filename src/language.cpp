@@ -36,7 +36,6 @@ using json = nlohmann::json;
 
 static void Language_AddTexts(const json& node, const std::string& place,
                               std::unordered_map<std::string, std::string>& texts);
-static std::string Language_FindPluralForm(const json& forms);
 
 /* Adds every text below a node.
  */
@@ -52,26 +51,6 @@ void Language_AddTexts(const json& node, const std::string& place,
             Language_AddTexts(value, value_place, texts);
         }
     }
-}
-
-/* The form of a noun that is its plural and nothing else, in the nominative if the language has cases.
- */
-std::string Language_FindPluralForm(const json& forms) {
-    std::string result;
-
-    for (const auto& [form, features] : forms.items()) {
-        json plural = {{"number", "plural"}};
-
-        if (features.contains("case")) {
-            plural["case"] = "nominative";
-        }
-
-        if (features == plural) {
-            result = form;
-        }
-    }
-
-    return result;
 }
 
 std::string Language_GetSubtag(const std::string& tag) { return tag.substr(0, tag.find('_')); }
@@ -95,9 +74,6 @@ bool Language::Load(const std::vector<uint8_t>& resource) {
 
         language.erase("messages");
 
-        m_plural_form =
-            Language_FindPluralForm(language.value("grammar", json::object()).value("forms", json::object()));
-
         const json number_rules = language.value("numberRules", json::object());
 
         for (const auto& [name, rules] : number_rules.items()) {
@@ -118,8 +94,6 @@ bool Language::Load(const std::vector<uint8_t>& resource) {
 }
 
 const std::string& Language::GetTag() const { return m_tag; }
-
-const std::string& Language::GetPluralForm() const { return m_plural_form; }
 
 const std::string& Language::GetNumberRules() const { return m_number_rules; }
 
@@ -316,20 +290,6 @@ const std::string& Languages::GetText(const std::string& place) const {
     const Language* const language = FindLanguage(place);
 
     return language ? *language->FindText(place) : m_empty;
-}
-
-const std::string& Languages::GetPlural(const std::string& noun) const {
-    const std::string name = noun + "/name";
-    const Language* const language = FindLanguage(name);
-    const std::string* result{&m_empty};
-
-    if (language) {
-        const std::string* const plural = language->FindText(noun + "/forms/" + language->GetPluralForm());
-
-        result = plural ? plural : language->FindText(name);
-    }
-
-    return *result;
 }
 
 const Language* Languages::FindLanguage(const std::string& place) const {

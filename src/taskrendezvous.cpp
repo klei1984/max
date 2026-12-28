@@ -139,9 +139,9 @@ std::string TaskRendezvous::WriteStatusLog() const {
         return "Completed rendezvous task.";
     } else {
         std::string result = "Bring ";
-        result += ResourceManager_GetUnit(unit2->GetUnitType()).GetSingularName().data();
+        result += ResourceManager_GetUnit(unit2->GetUnitType()).GetId();
         result += " and ";
-        result += ResourceManager_GetUnit(unit1->GetUnitType()).GetSingularName().data();
+        result += ResourceManager_GetUnit(unit1->GetUnitType()).GetId();
         result += " together.";
         return result;
     }

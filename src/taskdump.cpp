@@ -88,8 +88,7 @@ void TaskDump::Search() {
     int32_t direction = 0;
     bool keep_searching = false;
 
-    AILOG(log, "Dump {}: search for position.",
-          ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data());
+    AILOG(log, "Dump {}: search for position.", ResourceManager_GetUnit(passenger->GetUnitType()).GetId());
 
     rect_init(&bounds, 0, 0, ResourceManager_MapSize.x, ResourceManager_MapSize.y);
 
@@ -149,7 +148,7 @@ std::string TaskDump::WriteStatusLog() const {
         return "Dump unit task, null move.";
     } else if (task_move->GetPassenger()) {
         return std::string("Find a place to unload ") +
-               ResourceManager_GetUnit(task_move->GetPassenger()->GetUnitType()).GetSingularName().data();
+               ResourceManager_GetUnit(task_move->GetPassenger()->GetUnitType()).GetId();
     } else {
         return "Dump unit task, null unit.";
     }

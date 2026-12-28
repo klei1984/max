@@ -179,7 +179,7 @@ std::string TaskMove::WriteStatusLog() const {
             } else {
                 return std::format("Move to [{},{}] via [{},{}] using {}", passenger_destination.x + 1,
                                    passenger_destination.y + 1, waypoint.x + 1, waypoint.y + 1,
-                                   ResourceManager_GetUnit(transporter_unit_type).GetSingularName().data());
+                                   ResourceManager_GetUnit(transporter_unit_type).GetId());
             }
 
         } else if (transporter_unit_type == INVALID_ID) {
@@ -187,7 +187,7 @@ std::string TaskMove::WriteStatusLog() const {
 
         } else {
             return std::format("Move to [{},{}] using {}", passenger_destination.x + 1, passenger_destination.y + 1,
-                               ResourceManager_GetUnit(transporter_unit_type).GetSingularName().data());
+                               ResourceManager_GetUnit(transporter_unit_type).GetId());
         }
 
     } else {
@@ -225,7 +225,7 @@ void TaskMove::Dump(Point site) {
 }
 
 void TaskMove::AddUnit(UnitInfo& unit) {
-    AILOG(log, "Move: add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Move: add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (passenger == &unit && unit.GetTask() == this) {
         Task_RemindMoveFinished(&*passenger, true);
@@ -247,7 +247,7 @@ void TaskMove::Init() {
 
 void TaskMove::BeginTurn() {
     if (passenger) {
-        AILOG(log, "Move {}: Begin Turn", ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Move {}: Begin Turn", ResourceManager_GetUnit(passenger->GetUnitType()).GetId());
 
         if (passenger->GetOrder() == ORDER_IDLE && passenger->GetOrderState() == ORDER_STATE_PREPARE_STORE &&
             (passenger_destination.x < 0 || passenger_destination.y < 0)) {
@@ -294,9 +294,8 @@ bool TaskMove::Execute(UnitInfo& unit) {
     bool result;
 
     if (passenger == &unit) {
-        AILOG(log, "Move finished for {} id {} at [{},{}].",
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.GetId(), unit.grid_x + 1,
-              unit.grid_y + 1);
+        AILOG(log, "Move finished for {} id {} at [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+              unit.GetId(), unit.grid_x + 1, unit.grid_y + 1);
 
         if (unit.IsReadyForOrders(this)) {
             if (UnitsManager_TeamInfo[passenger->team].team_type == TEAM_TYPE_COMPUTER) {
@@ -406,8 +405,7 @@ void TaskMove::RemoveSelf() {
         passenger->RemoveTask(this);
 
         AILOG(log, "Move (RemoveSelf): Remove {} at [{},{}].",
-              ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(), passenger->grid_x + 1,
-              passenger->grid_y + 1);
+              ResourceManager_GetUnit(passenger->GetUnitType()).GetId(), passenger->grid_x + 1, passenger->grid_y + 1);
 
         passenger = nullptr;
     }
@@ -420,8 +418,8 @@ void TaskMove::RemoveSelf() {
 
 void TaskMove::RemoveUnit(UnitInfo& unit) {
     if (passenger == &unit) {
-        AILOG(log, "Move (RemoveUnit): Remove {} at [{},{}].",
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1, unit.grid_y + 1);
+        AILOG(log, "Move (RemoveUnit): Remove {} at [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+              unit.grid_x + 1, unit.grid_y + 1);
 
         Finished(TASKMOVE_RESULT_CANCELLED);
     }
@@ -469,7 +467,7 @@ void TaskMove::AttemptTransport() {
 }
 
 void TaskMove::AttemptTransportType(ResourceID unit_type) {
-    AILOG(log, "Attempt {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Attempt {}.", ResourceManager_GetUnit(unit_type).GetId());
 
     PathRequest* request =
         new (std::nothrow) TaskPathRequest(&*passenger, AccessModifier_NoModifiers, destination_waypoint);
@@ -494,8 +492,7 @@ void TaskMove::FindWaypointUsingTransport() {
         destination_waypoint = passenger_destination;
 
         AILOG(log, "Drop off site for {} id {} is the transporter's cell [{},{}].",
-              ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(), passenger->GetId(),
-              site.x + 1, site.y + 1);
+              ResourceManager_GetUnit(passenger->GetUnitType()).GetId(), passenger->GetId(), site.x + 1, site.y + 1);
 
         return;
     }
@@ -504,9 +501,8 @@ void TaskMove::FindWaypointUsingTransport() {
         passenger_destination = site;
         destination_waypoint = site;
 
-        AILOG(log, "Drop off site for {} id {} is [{},{}].",
-              ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(), passenger->GetId(),
-              site.x + 1, site.y + 1);
+        AILOG(log, "Drop off site for {} id {} is [{},{}].", ResourceManager_GetUnit(passenger->GetUnitType()).GetId(),
+              passenger->GetId(), site.x + 1, site.y + 1);
     }
 }
 
@@ -575,7 +571,7 @@ bool TaskMove::ChangeDropOff() {
 }
 
 void TaskMove::Search(bool mode) {
-    AILOG(log, "Move {}: find path.", ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data());
+    AILOG(log, "Move {}: find path.", ResourceManager_GetUnit(passenger->GetUnitType()).GetId());
 
     Point line_distance(destination_waypoint.x - passenger->grid_x, destination_waypoint.y - passenger->grid_y);
 
@@ -625,11 +621,11 @@ void TaskMove::Finished(int32_t result) {
     if (passenger) {
         const char* result_codes[] = {"success", "already in range", "blocked", "cancelled"};
 
-        AILOG(log, "Move {}: finished ({})", ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(),
+        AILOG(log, "Move {}: finished ({})", ResourceManager_GetUnit(passenger->GetUnitType()).GetId(),
               result_codes[result]);
 
         AILOG_LOG(log, "Move (Finished): Remove {} at [{},{}].",
-                  ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(), passenger->grid_x + 1,
+                  ResourceManager_GetUnit(passenger->GetUnitType()).GetId(), passenger->grid_x + 1,
                   passenger->grid_y + 1);
 
         passenger->RemoveTask(this, false);
@@ -843,9 +839,8 @@ void TaskMove::BlockedPathResultCallback(Task* task, PathRequest* path_request, 
                 unit = Access_GetTeamUnit(site.x, site.y, move->m_team, unit_flags);
 
                 if (unit) {
-                    AILOG_LOG(log, "Blocked by {} at [{},{}].",
-                              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), site.x + 1,
-                              site.y + 1);
+                    AILOG_LOG(log, "Blocked by {} at [{},{}].", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+                              site.x + 1, site.y + 1);
 
                     flag = true;
 
@@ -1125,10 +1120,9 @@ void TaskMove::TranscribeTransportPath(Point site, GroundPath* path) {
                 AILOG_LOG(log,
                           "Drop off site for {} id {} is [{},{}], boarding at [{},{}], destination [{},{}], {} cells "
                           "after the drop off it cannot enter.",
-                          ResourceManager_GetUnit(passenger->GetUnitType()).GetSingularName().data(),
-                          passenger->GetId(), passenger_destination.x + 1, passenger_destination.y + 1,
-                          transport_waypoint.x + 1, transport_waypoint.y + 1, cell.x + 1, cell.y + 1,
-                          blocked_after_drop_off);
+                          ResourceManager_GetUnit(passenger->GetUnitType()).GetId(), passenger->GetId(),
+                          passenger_destination.x + 1, passenger_destination.y + 1, transport_waypoint.x + 1,
+                          transport_waypoint.y + 1, cell.x + 1, cell.y + 1, blocked_after_drop_off);
             }
 #endif /* !defined(NDEBUG) */
 
@@ -1262,9 +1256,8 @@ void TaskMove::MoveAirUnit() {
                                 AILOG_LOG(log,
                                           "Blocked by {} id {} at [{},{}], order {}/{}, speed {}, destination [{},{}], "
                                           "task '{}'",
-                                          ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(),
-                                          (*it).GetId(), (*it).grid_x + 1, (*it).grid_y + 1,
-                                          OrderLog_GetOrderName((*it).GetOrder()),
+                                          ResourceManager_GetUnit((*it).GetUnitType()).GetId(), (*it).GetId(),
+                                          (*it).grid_x + 1, (*it).grid_y + 1, OrderLog_GetOrderName((*it).GetOrder()),
                                           OrderLog_GetStateName((*it).GetOrderState()), (*it).speed,
                                           (*it).move_to_grid_x + 1, (*it).move_to_grid_y + 1,
                                           (*it).GetTask() ? (*it).GetTask()->WriteStatusLog() : std::string("none"));
@@ -1315,8 +1308,8 @@ void TaskMove::MoveAirUnit() {
                             (*it).move_to_grid_y == passenger_waypoint.y) {
                             AILOG_LOG(log, "[{},{}] is a destination for {} id {} at [{},{}].",
                                       passenger_waypoint.x + 1, passenger_waypoint.y + 1,
-                                      ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(),
-                                      (*it).GetId(), (*it).grid_x + 1, (*it).grid_y + 1);
+                                      ResourceManager_GetUnit((*it).GetUnitType()).GetId(), (*it).GetId(),
+                                      (*it).grid_x + 1, (*it).grid_y + 1);
 
                             if (step_index >= 0) {
                                 flag = false;

@@ -69,9 +69,8 @@ bool TaskAutoSurvey::Execute(UnitInfo& unit_) {
     bool result;
 
     if (unit == unit_ && unit->IsReadyForOrders(this) && GameManager_IsActiveTurn(m_team) && unit->speed > 0) {
-        AILOG(log, "Auto survey: Move {} at [{},{}]",
-              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
-              unit->grid_y + 1);
+        AILOG(log, "Auto survey: Move {} at [{},{}]", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+              unit->grid_x + 1, unit->grid_y + 1);
 
         uint16_t hash_team_id = UnitsManager_TeamInfo[m_team].team_units->hash_team_id;
         TransporterMap map(&*unit, 2, CAUTION_LEVEL_AVOID_ALL_DAMAGE);

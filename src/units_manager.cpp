@@ -2084,9 +2084,8 @@ void UnitsManager_ProcessOrders() {
                 UnitsManager_PendingAttacks.Remove(unit_it);
 
             } else {
-                AILOG(log, "{} at [{},{}] cannot fire.",
-                      ResourceManager_GetUnit((*unit_it).GetUnitType()).GetSingularName().data(), (*unit_it).grid_x + 1,
-                      (*unit_it).grid_y + 1);
+                AILOG(log, "{} at [{},{}] cannot fire.", ResourceManager_GetUnit((*unit_it).GetUnitType()).GetId(),
+                      (*unit_it).grid_x + 1, (*unit_it).grid_y + 1);
 
                 UnitsManager_EndAttack(unit_it->Get());
                 (*unit_it).RestoreOrders();
@@ -2791,8 +2790,8 @@ void UnitsManager_LandMissile(UnitInfo* missile) {
 void UnitsManager_DestroyUnit(UnitInfo* unit, bool count_casualty) {
     SmartPointer<UnitInfo> unit_to_destroy(unit);
 
-    AILOG(log, "{} at [{},{}] destroyed.", ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(),
-          unit->grid_x + 1, unit->grid_y + 1);
+    AILOG(log, "{} at [{},{}] destroyed.", ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->grid_x + 1,
+          unit->grid_y + 1);
 
     // Count casualties for this unit and any units it's holding
     if (count_casualty && unit->GetId() != UnitInfo::NO_ID && !(unit->flags & (EXPLODING | MISSILE_UNIT)) &&
@@ -3411,9 +3410,9 @@ void UnitsManager_ProcessOrderBuild(UnitInfo* unit) {
 
             } else {
                 AILOG(log, "{} at [{},{}] cannot start {} at [{},{}]: site blocked.",
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
-                      unit->grid_y + 1, ResourceManager_GetUnit(*unit->GetBuildList()[0]).GetSingularName().data(),
-                      unit->move_to_grid_x + 1, unit->move_to_grid_y + 1);
+                      ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->grid_x + 1, unit->grid_y + 1,
+                      ResourceManager_GetUnit(*unit->GetBuildList()[0]).GetId(), unit->move_to_grid_x + 1,
+                      unit->move_to_grid_y + 1);
 
                 unit->SetParent(nullptr);
                 unit->ClearBuildListAndPath();

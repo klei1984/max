@@ -134,7 +134,7 @@ UnitInfo* TaskObtainUnits::FindUnit(ResourceID unit_type, bool mode) {
         list = &UnitsManager_MobileLandSeaUnits;
     }
 
-    AILOG(log, "Obtain Unit: Find {} ", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Obtain Unit: Find {} ", ResourceManager_GetUnit(unit_type).GetId());
 
     for (auto unit = list->Begin(), unit_end = list->End(); unit != unit_end; ++unit) {
         if ((*unit).team == m_team && (*unit).GetUnitType() == unit_type) {
@@ -166,8 +166,8 @@ UnitInfo* TaskObtainUnits::FindUnit(ResourceID unit_type, bool mode) {
     if (selected_unit) {
         if (!is_unit_available) {
             AILOG_LOG(log, "{} at [{},{}] has {} turns left to build",
-                      ResourceManager_GetUnit(selected_unit->GetUnitType()).GetSingularName().data(),
-                      selected_unit->grid_x + 1, selected_unit->grid_y + 1, selected_unit->build_time);
+                      ResourceManager_GetUnit(selected_unit->GetUnitType()).GetId(), selected_unit->grid_x + 1,
+                      selected_unit->grid_y + 1, selected_unit->build_time);
 
             selected_unit = nullptr;
 
@@ -252,7 +252,7 @@ std::string TaskObtainUnits::WriteStatusLog() const {
     }
 
     for (uint32_t i = 0; i < units->GetCount() && i < 3; ++i) {
-        result += ResourceManager_GetUnit(*units[i]).GetSingularName().data();
+        result += ResourceManager_GetUnit(*units[i]).GetId();
         if ((i + 1) < units->GetCount() && i < 2) {
             result += ", ";
         }
@@ -282,8 +282,7 @@ bool TaskObtainUnits::IsNeeded() {
 void TaskObtainUnits::AddUnit(UnitInfo& unit) {
     const ResourceID served_type = GetServedType(unit);
 
-    AILOG(log, "Obtain Units: Add {} {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(),
-          unit.unit_id);
+    AILOG(log, "Obtain Units: Add {} {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId(), unit.unit_id);
 
     if (served_type != INVALID_ID) {
         units->Remove(static_cast<uint32_t>(units->Find(&served_type)));
@@ -394,8 +393,8 @@ void TaskObtainUnits::RequestBuilding(ResourceID unit_type) {
 
         } else if (!TaskManager.HasFactory(m_team, {building_type}) && TaskManager.HasFactory(m_team, factory_types)) {
             AILOG(log, "Obtain Unit: no {} is built for the {}, another factory of the team can start it.",
-                  ResourceManager_GetUnit(building_type).GetSingularName().data(),
-                  ResourceManager_GetUnit(order->GetUnitType()).GetSingularName().data());
+                  ResourceManager_GetUnit(building_type).GetId(),
+                  ResourceManager_GetUnit(order->GetUnitType()).GetId());
 
             building_type = INVALID_ID;
         }
@@ -429,7 +428,7 @@ void TaskObtainUnits::RequestUnits(ResourceID unit_type, uint16_t team, int32_t 
     const int32_t ordered_amount = CountOrderedUnits(unit_type);
 
     AILOG(log, "Task: Request {}, team {}, amount {}, requester {}, root {}.",
-          ResourceManager_GetUnit(unit_type).GetSingularName().data(), team, requested_amount,
+          ResourceManager_GetUnit(unit_type).GetId(), team, requested_amount,
           m_parent ? Task_GetName(m_parent.Get()) : std::string_view("none"),
           m_parent ? Task_GetName(Task_GetRoot(m_parent.Get())) : std::string_view("none"));
 

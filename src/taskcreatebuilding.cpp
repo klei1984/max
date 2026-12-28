@@ -330,8 +330,7 @@ void TaskCreateBuilding::BeginBuilding() {
 }
 
 void TaskCreateBuilding::Abort() {
-    AILOG(log, "Create {} at [{},{}] aborted.", ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1,
-          site.y + 1);
+    AILOG(log, "Create {} at [{},{}] aborted.", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1);
 
     SmartPointer<Task> create_building(this);
 
@@ -372,8 +371,7 @@ void TaskCreateBuilding::Abort() {
 }
 
 void TaskCreateBuilding::Finish() {
-    AILOG(log, "Create {} at [{},{}] finished.", ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-          site.x + 1, site.y + 1);
+    AILOG(log, "Create {} at [{},{}] finished.", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1);
 
     // prevent early destruction of object
     SmartPointer<Task> create_building_task(this);
@@ -426,8 +424,8 @@ void TaskCreateBuilding::WaitForClearing(const UnitInfo& obstacle) {
 
     const bool is_wait_over = GameManager_TurnCounter > clearing_wait_turn;
 
-    AILOG(log, "{} at [{},{}] {}.", ResourceManager_GetUnit(obstacle.GetUnitType()).GetSingularName().data(),
-          obstacle.grid_x + 1, obstacle.grid_y + 1,
+    AILOG(log, "{} at [{},{}] {}.", ResourceManager_GetUnit(obstacle.GetUnitType()).GetId(), obstacle.grid_x + 1,
+          obstacle.grid_y + 1,
           is_wait_over ? "still cannot be cleared, looking for another site"
                        : "cannot be cleared now, waiting for the next turn");
 
@@ -570,8 +568,7 @@ bool TaskCreateBuilding::RequestRubbleRemoval() {
 std::string TaskCreateBuilding::WriteStatusLog() const {
     if (unit_type != INVALID_ID) {
         std::string result =
-            std::format("Create a {} at [{},{}]", ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-                        site.x + 1, site.y + 1);
+            std::format("Create a {} at [{},{}]", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1);
 
         switch (op_state) {
             case CREATE_BUILDING_STATE_INITIALIZING: {
@@ -687,8 +684,8 @@ bool TaskCreateBuilding::IsWantedByParent() {
 
 void TaskCreateBuilding::AddUnit(UnitInfo& unit) {
     if (unit_type != INVALID_ID) {
-        AILOG(log, "Build {} at [{},{}]: Add {}", ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-              site.x + 1, site.y + 1, ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Build {} at [{},{}]: Add {}", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1,
+              ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         const bool is_building = unit.GetUnitType() == unit_type && unit.grid_x == site.x && unit.grid_y == site.y;
 
@@ -790,8 +787,8 @@ void TaskCreateBuilding::BeginTurn() {
         Abort();
 
     } else if (op_state < CREATE_BUILDING_STATE_BUILDING && !builder && !GetSitePreparation() && IsSiteTaken()) {
-        AILOG(log, "Create {} at [{},{}]: the site is taken.",
-              ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
+        AILOG(log, "Create {} at [{},{}]: the site is taken.", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1,
+              site.y + 1);
 
         Abort();
 
@@ -813,16 +810,16 @@ void TaskCreateBuilding::EndTurn() {
     if (builder) {
         switch (op_state) {
             case CREATE_BUILDING_STATE_EVALUTING_SITE: {
-                AILOG(log, "Task Create {} at [{},{}]: evaluating site",
-                      ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
+                AILOG(log, "Task Create {} at [{},{}]: evaluating site", ResourceManager_GetUnit(unit_type).GetId(),
+                      site.x + 1, site.y + 1);
 
                 FindBuildSite();
             } break;
 
             case CREATE_BUILDING_STATE_SITE_BLOCKED: {
                 if (IsProcessingNeeded() && site_lost_turn != GameManager_TurnCounter) {
-                    AILOG(log, "Task Create {} at [{},{}]: site blocked",
-                          ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
+                    AILOG(log, "Task Create {} at [{},{}]: site blocked", ResourceManager_GetUnit(unit_type).GetId(),
+                          site.x + 1, site.y + 1);
 
                     SetProcessingNeeded(false);
 
@@ -1041,8 +1038,8 @@ bool TaskCreateBuilding::Execute(UnitInfo& unit) {
 void TaskCreateBuilding::RemoveSelf() { Abort(); }
 
 void TaskCreateBuilding::RemoveUnit(UnitInfo& unit) {
-    AILOG(log, "Create {} at [{},{}]: remove {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-          site.x + 1, site.y + 1, ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Create {} at [{},{}]: remove {}.", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1,
+          ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (builder == unit) {
         builder = nullptr;
@@ -1099,8 +1096,7 @@ void TaskCreateBuilding::Activate() {
 }
 
 void TaskCreateBuilding::FindBuildSite() {
-    AILOG(log, "Task Create Building: Choose new site for {}.",
-          ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Task Create Building: Choose new site for {}.", ResourceManager_GetUnit(unit_type).GetId());
 
     if (builder->GetTask() == this) {
         Point new_site;
@@ -1117,8 +1113,8 @@ void TaskCreateBuilding::FindBuildSite() {
                         site_lost_turn = -1;
                     }
 
-                    AILOG_LOG(log, "New site for {} is [{}, {}].",
-                              ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
+                    AILOG_LOG(log, "New site for {} is [{}, {}].", ResourceManager_GetUnit(unit_type).GetId(),
+                              site.x + 1, site.y + 1);
 
                     SDL_assert(site.x > 0 && site.y > 0);
 
@@ -1268,8 +1264,8 @@ void TaskCreateBuilding::MoveFinishedCallback(Task* task, UnitInfo* unit, char r
         const bool is_lost_again = search_task->site_lost_turn == GameManager_TurnCounter - 1;
 
         AILOG(log, "Create {} at [{},{}]: no path to the site{}.",
-              ResourceManager_GetUnit(search_task->unit_type).GetSingularName().data(), search_task->site.x + 1,
-              search_task->site.y + 1, is_lost_again ? " again" : ", waiting for the next turn");
+              ResourceManager_GetUnit(search_task->unit_type).GetId(), search_task->site.x + 1, search_task->site.y + 1,
+              is_lost_again ? " again" : ", waiting for the next turn");
 
         search_task->op_state = CREATE_BUILDING_STATE_SITE_BLOCKED;
         search_task->site_lost_turn = GameManager_TurnCounter;
@@ -1314,7 +1310,7 @@ bool TaskCreateBuilding::IsSiteLost() {
 
         if (!result) {
             AILOG(log, "Create {} at [{},{}]: out of the builders' reach, waiting for the next turn.",
-                  ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
+                  ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1);
 
             site_lost_turn = GameManager_TurnCounter;
         }
@@ -1332,7 +1328,7 @@ void TaskCreateBuilding::GiveUpSite() {
     TaskCreateBuilding* const building_task = dynamic_cast<TaskCreateBuilding*>(parent.Get());
 
     AILOG(log, "Create {} at [{},{}]: the site stays out of the builders' reach.",
-          ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
+          ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1);
 
     if (building_task && unit_type == BRIDGE) {
         building_task->needs_bridges = true;
@@ -1389,8 +1385,8 @@ bool TaskCreateBuilding::IsSiteTaken() {
  */
 void TaskCreateBuilding::ReleaseBuilder() {
     if (builder) {
-        AILOG(log, "Create {} at [{},{}]: release the builder.",
-              ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1);
+        AILOG(log, "Create {} at [{},{}]: release the builder.", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1,
+              site.y + 1);
 
         TaskManager.ClearUnitTasksAndRemindAvailable(&*builder);
     }

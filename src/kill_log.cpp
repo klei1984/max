@@ -56,13 +56,13 @@ void KillLog_Log(UnitInfo* victim, UnitInfo* shooter, int32_t damage) {
     }
 
     AILOG(log, "Kill: {} id {} team {} at [{},{}], hits {}, order {}, task {}, root {}.",
-          ResourceManager_GetUnit(victim->GetUnitType()).GetSingularName().data(), victim->GetId(), victim->team,
-          victim->grid_x + 1, victim->grid_y + 1, victim->hits, UnitsManager_Orders[victim->GetOrder()],
+          ResourceManager_GetUnit(victim->GetUnitType()).GetId(), victim->GetId(), victim->team, victim->grid_x + 1,
+          victim->grid_y + 1, victim->hits, UnitsManager_Orders[victim->GetOrder()],
           task ? task->WriteStatusLog() : std::string("none"),
           root ? std::string(Task_GetName(root)) : std::string("none"));
 
     AILOG_LOG(log, "Shot by {} id {} team {} at [{},{}], damage {}, seen {}, record {}.",
-              ResourceManager_GetUnit(shooter->GetUnitType()).GetSingularName().data(), shooter->GetId(), shooter->team,
+              ResourceManager_GetUnit(shooter->GetUnitType()).GetId(), shooter->GetId(), shooter->team,
               shooter->grid_x + 1, shooter->grid_y + 1, damage, shooter->IsVisibleToTeam(victim->team) ? "yes" : "no",
               record);
 

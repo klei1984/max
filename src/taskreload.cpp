@@ -145,8 +145,8 @@ void TaskReload::CreateUnit() {
 }
 
 void TaskReload::IssueOrder() {
-    AILOG(log, "Reloading {} from {}.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data(),
-          ResourceManager_GetUnit(operator_unit->GetUnitType()).GetSingularName().data());
+    AILOG(log, "Reloading {} from {}.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId(),
+          ResourceManager_GetUnit(operator_unit->GetUnitType()).GetId());
 
     if (target_unit->GetOrderState() == ORDER_STATE_STORE) {
         TaskRepair::IssueOrder();
@@ -156,7 +156,6 @@ void TaskReload::IssueOrder() {
                                  {.parent = &*target_unit});
 
     } else {
-        AILOG_LOG(log, "{} is no valid partner.",
-                  ResourceManager_GetUnit(target_unit->GetUnitType()).GetSingularName().data());
+        AILOG_LOG(log, "{} is no valid partner.", ResourceManager_GetUnit(target_unit->GetUnitType()).GetId());
     }
 }

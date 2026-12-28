@@ -1348,10 +1348,8 @@ void Remote_NetErrorUnitInfoOutOfSync(UnitInfo* unit, NetPacket& packet) {
 
     AILOG_LOG(
         log, " type          {}, {}",
-        (unit->GetUnitType() < UNIT_END) ? ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data() : "?",
-        (data.unit_type < UNIT_END)
-            ? ResourceManager_GetUnit(static_cast<ResourceID>(data.unit_type)).GetSingularName().data()
-            : "?");
+        (unit->GetUnitType() < UNIT_END) ? ResourceManager_GetUnit(unit->GetUnitType()).GetId() : "?",
+        (data.unit_type < UNIT_END) ? ResourceManager_GetUnit(static_cast<ResourceID>(data.unit_type)).GetId() : "?");
 
     AILOG_LOG(log, " unit id       {}, {}", unit->unit_id, data.unit_id);
     AILOG_LOG(log, " parent id     {}, {}", unit->GetParent() ? unit->GetParent()->GetId() : 0, data.parent_unit_id);

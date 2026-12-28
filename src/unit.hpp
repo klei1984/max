@@ -164,7 +164,6 @@ public:
     [[nodiscard]] uint8_t GetLandType() const;
     [[nodiscard]] CargoType GetCargoType() const;
     [[nodiscard]] std::string_view GetSingularName() const;
-    [[nodiscard]] std::string_view GetPluralName() const;
     [[nodiscard]] std::string_view GetDescription() const;
     [[nodiscard]] std::string_view GetTutorialDescription() const;
 

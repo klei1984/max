@@ -1277,9 +1277,8 @@ void TaskManageBuildings::FindWays(WayMap& way_map, ResourceID unit_type, TaskCr
         for (uint32_t i = 0; i < buildings.size(); ++i) {
             if (type_surfaces[buildings[i]] == way_class &&
                 !TaskManageBuildings_MarkWay(surfaces, way_class, steps, building_bounds[i], way_map.ways)) {
-                AILOG_LOG(log, "{} at [{},{}] has no way out.",
-                          ResourceManager_GetUnit(buildings[i]).GetSingularName().data(), building_bounds[i].ulx + 1,
-                          building_bounds[i].uly + 1);
+                AILOG_LOG(log, "{} at [{},{}] has no way out.", ResourceManager_GetUnit(buildings[i]).GetId(),
+                          building_bounds[i].ulx + 1, building_bounds[i].uly + 1);
             }
         }
 
@@ -2121,13 +2120,13 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
         static const char* const rank_names[] = {"water", "land outside the base margin and below its spacing",
                                                  "land outside the base margin", "land below its spacing", "land"};
 
-        AILOG_LOG(log, "{} site [{},{}] is on {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-                  site.x + 1, site.y + 1, rank_names[best_site_rank % SITE_RANK_WAY_OUT]);
+        AILOG_LOG(log, "{} site [{},{}] is on {}.", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1,
+                  rank_names[best_site_rank % SITE_RANK_WAY_OUT]);
     }
 
     if (is_site_found && way_map.surfaces != SURFACE_TYPE_NONE) {
-        AILOG_LOG(log, "{} site [{},{}] has {} way out.", ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-                  site.x + 1, site.y + 1, (best_site_rank >= SITE_RANK_WAY_OUT) ? "a" : "no");
+        AILOG_LOG(log, "{} site [{},{}] has {} way out.", ResourceManager_GetUnit(unit_type).GetId(), site.x + 1,
+                  site.y + 1, (best_site_rank >= SITE_RANK_WAY_OUT) ? "a" : "no");
     }
 
     if (is_site_found) {
@@ -2147,8 +2146,8 @@ bool TaskManageBuildings::EvaluateSite(uint16_t** construction_map, ResourceID u
             const FuelUser& fuel_user = fuel_users[index];
 
             AILOG_LOG(log, "{} site [{},{}] supplies the power building at [{},{}], whose stores last {} turns.",
-                      ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1,
-                      fuel_user.bounds.ulx + 1, fuel_user.bounds.uly + 1, fuel_user.supply / fuel_user.usage);
+                      ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1, fuel_user.bounds.ulx + 1,
+                      fuel_user.bounds.uly + 1, fuel_user.supply / fuel_user.usage);
         }
 #endif /* !defined(NDEBUG) */
 
@@ -2224,7 +2223,7 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
 
         if (result) {
             AILOG_LOG(log, "{} site [{},{}] keeps {} cells from {} shops of its type.",
-                      ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1,
+                      ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1,
                       GetShopSpacing(site, unit_size), shop_site.same_type.size());
 
 #if !defined(NDEBUG)
@@ -2233,17 +2232,17 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
             if (front_base >= 0) {
                 const BaseCircle& base = AiPlayer_Teams[m_team].GetEnemyBases()[front_base];
 
-                AILOG_LOG(
-                    log, "{} site [{},{}] faces the enemy base of team {} at [{},{}], about {} cells from its edge.",
-                    ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1, base.team,
-                    base.center.x + 1, base.center.y + 1, TaskManageBuildings_GetEdgeDistance(site, base) / 2);
+                AILOG_LOG(log,
+                          "{} site [{},{}] faces the enemy base of team {} at [{},{}], about {} cells from its edge.",
+                          ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1, base.team,
+                          base.center.x + 1, base.center.y + 1, TaskManageBuildings_GetEdgeDistance(site, base) / 2);
             }
 
             const std::vector<Point> zones = AiPlayer_Teams[m_team].GetKillZones().GetZones();
 
             if (!zones.empty()) {
                 AILOG_LOG(log, "{} site [{},{}] lies about {} cells from the nearest of {} kill zones.",
-                          ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1,
+                          ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1,
                           TaskManageBuildings_GetZoneDistance(site, zones) / 2, zones.size());
             }
 #endif /* !defined(NDEBUG) */
@@ -2261,8 +2260,8 @@ bool TaskManageBuildings::FindSite(ResourceID unit_type, TaskCreateBuilding* tas
             if (front_distance >= 0) {
                 AILOG_LOG(log,
                           "{} site [{},{}] lies about {} cells from the front of {} kill zones and {} enemy bases.",
-                          ResourceManager_GetUnit(unit_type).GetSingularName().data(), site.x + 1, site.y + 1,
-                          front_distance / 2, zones.size(), AiPlayer_Teams[m_team].GetEnemyBases().size());
+                          ResourceManager_GetUnit(unit_type).GetId(), site.x + 1, site.y + 1, front_distance / 2,
+                          zones.size(), AiPlayer_Teams[m_team].GetEnemyBases().size());
             }
         }
 #endif /* !defined(NDEBUG) */
@@ -2522,7 +2521,7 @@ bool TaskManageBuildings::PlanFactories() {
             AILOG(log,
                   "Manager: {} orders wait for {} {}, {} turns of work each, {} to build one. All use {} of {} raw "
                   "materials, {} projects wait for one of {} builders.",
-                  work.orders, work.factories, ResourceManager_GetUnit(work.factory_type).GetPluralName().data(), turns,
+                  work.orders, work.factories, ResourceManager_GetUnit(work.factory_type).GetId(), turns,
                   turns_to_build, raw_use, raw_yield, open_projects, builders);
         }
 
@@ -3396,7 +3395,7 @@ void TaskManageBuildings::ClearDefenseSites(AccessMap& access_map, ResourceID un
                                             uint16_t task_priority) {
     Point position;
 
-    AILOG(log, "Clear defended sites for {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Clear defended sites for {}.", ResourceManager_GetUnit(unit_type).GetId());
 
     for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
         if ((*it).GetUnitType() == unit_type) {
@@ -3564,7 +3563,7 @@ void TaskManageBuildings::ClearIdleDefenseSites(uint16_t** construction_map, Acc
     std::vector<Point> rear_sites;
     std::vector<Point> unreached_sites;
 
-    AILOG(log, "Clear idle defense sites for {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Clear idle defense sites for {}.", ResourceManager_GetUnit(unit_type).GetId());
 
     FindRingDepths(depths, task, building);
 
@@ -4202,7 +4201,7 @@ uint8_t TaskManageBuildings::GetType() const { return TaskType_TaskManageBuildin
 bool TaskManageBuildings::IsNeeded() { return true; }
 
 void TaskManageBuildings::AddUnit(UnitInfo& unit) {
-    AILOG(log, "Task Manage Buildings: Add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Task Manage Buildings: Add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (unit.flags & STATIONARY) {
         units.PushBack(unit);
@@ -4395,7 +4394,7 @@ bool TaskManageBuildings::CreateBuilding(ResourceID unit_type, Task* task, uint1
     Point site;
     bool result;
 
-    AILOG(log, "Manager: Create {}", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Manager: Create {}", ResourceManager_GetUnit(unit_type).GetId());
 
     if (Builder_IsBuildable(m_team, unit_type)) {
         if (Task_EstimateTurnsTillMissionEnd() >=
@@ -4745,9 +4744,8 @@ void TaskManageBuildings::OpenShutFactories() {
                 [[maybe_unused]] const Point site = best_task->DeterminePosition();
 
                 AILOG(log, "{} at [{},{}] has no exit, bridge at [{},{}]: priority {:#x} to {:#x}.",
-                      ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(), bounds.ulx + 1,
-                      bounds.uly + 1, site.x + 1, site.y + 1, best_task->GetPriority(),
-                      static_cast<uint16_t>(TASK_PRIORITY_BUILDING_CONNECTOR));
+                      ResourceManager_GetUnit((*it).GetUnitType()).GetId(), bounds.ulx + 1, bounds.uly + 1, site.x + 1,
+                      site.y + 1, best_task->GetPriority(), static_cast<uint16_t>(TASK_PRIORITY_BUILDING_CONNECTOR));
 
                 best_task->Prioritize(TASK_PRIORITY_BUILDING_CONNECTOR);
             }
@@ -5013,7 +5011,7 @@ bool TaskManageBuildings::FindDefenseSite(ResourceID unit_type, TaskCreateBuildi
                                           uint16_t task_priority, const Rect* building) {
     bool result;
 
-    AILOG(log, "Find defense site for {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Find defense site for {}.", ResourceManager_GetUnit(unit_type).GetId());
 
     if (ResourceManager_MapSize.x > 0 && ResourceManager_MapSize.y > 0) {
         uint16_t** construction_map = CreateMap();
@@ -5117,7 +5115,7 @@ bool TaskManageBuildings::ChangeSite(TaskCreateBuilding* task, Point& site) {
     ResourceID unit_type = task->GetUnitType();
     bool is_site_found;
 
-    AILOG(log, "Change site for {}", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Change site for {}", ResourceManager_GetUnit(unit_type).GetId());
 
     if (unit_type == RADAR) {
         is_site_found = FindSiteForRadar(task, site);

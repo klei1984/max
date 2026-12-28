@@ -71,23 +71,13 @@ static std::vector<uint8_t> LanguageTest_MakeResource() {
             {"tag": "de_de", "name": "Deutsch", "fallback": "en_us", "complete": true},
             {"tag": "sr_latn_rs", "name": "Srpski", "fallback": "en_us", "complete": true}])json"),
         LanguageTest_MakePart("en_us", R"({
-            "language": {"messages": {"0001": "One", "0002": "Two", "0003": "Three", "0004": ""},
-                         "grammar": {"genders": [], "forms": {"other": {"number": "plural"}}}},
+            "language": {"messages": {"0001": "One", "0002": "Two", "0003": "Three", "0004": ""}},
             "clan": {"Clan A": {"name": "The Chosen", "description": "Description"}},
-            "subtitle": {"intro": {"captions": ["First", "Second"]}},
-            "unit": {"SCOUT": {"name": "Scout", "forms": {"other": "Scouts"}},
-                     "TANK": {"name": "Tank", "forms": {"other": "Tanks"}},
-                     "WALDO": {"name": "Waldo"}}})"),
+            "subtitle": {"intro": {"captions": ["First", "Second"]}}})"),
         LanguageTest_MakePart("es_es", R"({
-            "language": {"messages": {"0001": "Uno", "0002": "Dos", "0003": ""},
-                         "grammar": {"genders": [], "forms": {"def_pl": {"number": "plural", "definiteness": "definite"},
-                                                              "pl": {"number": "plural"}, "sg": {}}}},
-            "clan": {"Clan A": {"name": "Los Elegidos", "description": ""}},
-            "unit": {"TANK": {"name": "Tanque", "forms": {"def_pl": "Los tanques", "pl": "Tanques"}}}})"),
-        LanguageTest_MakePart("es_419", R"({
-            "language": {"messages": {"0001": "Un"},
-                         "grammar": {"genders": [], "forms": {"gen_pl": {"case": "genitive", "number": "plural"}}}},
-            "unit": {"TANK": {"name": "Carro", "forms": {"gen_pl": "De carros"}}}})"),
+            "language": {"messages": {"0001": "Uno", "0002": "Dos", "0003": ""}},
+            "clan": {"Clan A": {"name": "Los Elegidos", "description": ""}}})"),
+        LanguageTest_MakePart("es_419", R"({"language": {"messages": {"0001": "Un"}}})"),
     };
     std::vector<uint8_t> resource;
     std::string error;
@@ -133,19 +123,6 @@ TEST_F(LanguageTest, NamesWhatNoLanguageHas) {
     EXPECT_EQ(languages.GetMessage(0x12ab), "<missing string 12ab>");
     EXPECT_EQ(languages.GetText("clan/Clan B/name"), "");
     EXPECT_EQ(languages.FindLanguage("clan/Clan B/name"), nullptr);
-}
-
-/* The plural comes from the language that names the thing, and a language without a plural shows the name. */
-TEST_F(LanguageTest, NounsHaveThePluralOfTheirLanguage) {
-    ASSERT_TRUE(languages.SetLanguage("es_es", resource));
-    EXPECT_EQ(languages.GetPlural("unit/TANK"), "Tanques");
-    EXPECT_EQ(languages.GetPlural("unit/SCOUT"), "Scouts");
-    EXPECT_EQ(languages.GetPlural("unit/WALDO"), "Waldo");
-    EXPECT_EQ(languages.GetPlural("unit/LASER"), "");
-
-    ASSERT_TRUE(languages.SetLanguage("es_419", resource));
-    EXPECT_EQ(languages.GetPlural("unit/TANK"), "Carro");
-    EXPECT_EQ(languages.GetPlural("unit/SCOUT"), "Scouts");
 }
 
 TEST_F(LanguageTest, CaptionsBelongToOneLanguage) {
@@ -671,19 +648,14 @@ TEST_F(LanguageFilesTest, PluralsHaveTheCategoriesOfTheirLanguage) {
     EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
 }
 
-/* CLDR knows the cases and categories of each form, and a message or the plural of the game shows the form. */
+/* CLDR knows the cases and categories of each form, and a message shows the form. */
 TEST_F(LanguageFilesTest, FormsSuitTheirLanguage) {
-    const std::vector<uint8_t> resource = LanguageTest_ReadTexts();
-
     for (const auto& [tag, content] : objects.at("language").at("").texts) {
-        Language language(tag);
-
         ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
-        ASSERT_TRUE(language.Load(resource)) << tag;
 
         const std::set<std::string> grammatical_cases = LanguageTest_GetFeature(tag, "case");
         const std::set<std::string> categories = LanguageTest_GetPluralCategories(tag);
-        std::set<std::string> shown = {language.GetPluralForm()};
+        std::set<std::string> shown;
 
         for (const auto& item : content->at("messages").items()) {
             for (const LanguageTestName& name : LanguageTest_ListNames(item.value().get<std::string>())) {

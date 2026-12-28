@@ -876,7 +876,7 @@ void Access_HaltOnEnemySight(UnitInfo* unit) {
     for (const AccessHaltMover& mover : movers) {
         if (halt_index > 0 && halt_index < mover.cells.size() - 1) {
             AILOG(log, "Access: {} at [{},{}] halts at [{},{}].",
-                  ResourceManager_GetUnit(mover.unit->GetUnitType()).GetSingularName().data(), mover.unit->grid_x + 1,
+                  ResourceManager_GetUnit(mover.unit->GetUnitType()).GetId(), mover.unit->grid_x + 1,
                   mover.unit->grid_y + 1, mover.cells[halt_index].x + 1, mover.cells[halt_index].y + 1);
 
             mover.unit->path->SetHaltCell(mover.cells[halt_index]);
@@ -976,8 +976,7 @@ void Access_UpdateMapStatus(UnitInfo* unit, bool mode) {
 
                     if (friendly_target_class & enemy_target_class) {
                         AILOG(log, "Access: {} at [{},{}] spotted enemies",
-                              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
-                              unit->grid_y + 1);
+                              ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->grid_x + 1, unit->grid_y + 1);
 
                         Access_HaltOnEnemySight(unit);
 

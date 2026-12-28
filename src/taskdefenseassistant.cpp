@@ -34,7 +34,7 @@ TaskDefenseAssistant::TaskDefenseAssistant(TaskManageBuildings* manager_, Resour
 TaskDefenseAssistant::~TaskDefenseAssistant() {}
 
 std::string TaskDefenseAssistant::WriteStatusLog() const {
-    return std::string(ResourceManager_GetUnit(unit_type).GetSingularName().data()) + " defense assistant";
+    return ResourceManager_GetUnit(unit_type).GetId() + " defense assistant";
 }
 
 uint8_t TaskDefenseAssistant::GetType() const { return TaskType_TaskDefenseAssistant; }

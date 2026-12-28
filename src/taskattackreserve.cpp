@@ -857,7 +857,7 @@ void TaskAttackReserve::StartSweeps(uint16_t enemy_team) {
 
             if (target->GetTask()) {
                 AILOG(log, "Finish of team {}: sweep {} of team {} at [{},{}].", m_team,
-                      ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), enemy_team,
+                      ResourceManager_GetUnit(target->GetUnitType()).GetId(), enemy_team,
                       target->GetLastPositionX() + 1, target->GetLastPositionY() + 1);
             }
         }

@@ -129,7 +129,7 @@ std::string TaskClearZone::WriteStatusLog() const {
 
         case CLEARZONE_STATE_MOVING_UNIT: {
             result += "moving ";
-            result += ResourceManager_GetUnit(moving_unit->GetUnitType()).GetSingularName().data();
+            result += ResourceManager_GetUnit(moving_unit->GetUnitType()).GetId();
         } break;
     }
 
@@ -169,8 +169,8 @@ void TaskClearZone::EndTurn() {
 
                     if (moving_unit) {
                         AILOG_LOG(log, "Clear Zone: Move Finished for {} at [{},{}].",
-                                  ResourceManager_GetUnit(moving_unit->GetUnitType()).GetSingularName().data(),
-                                  moving_unit->grid_x + 1, moving_unit->grid_y + 1);
+                                  ResourceManager_GetUnit(moving_unit->GetUnitType()).GetId(), moving_unit->grid_x + 1,
+                                  moving_unit->grid_y + 1);
 
                         moving_unit->RemoveTask(this);
 
@@ -223,8 +223,8 @@ void TaskClearZone::RemoveSelf() {
 
 void TaskClearZone::RemoveUnit(UnitInfo& unit) {
     if (moving_unit == unit) {
-        AILOG(log, "Clear Zone: Remove {} at [{},{}].",
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1, unit.grid_y + 1);
+        AILOG(log, "Clear Zone: Remove {} at [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+              unit.grid_x + 1, unit.grid_y + 1);
 
         moving_unit = nullptr;
         state = CLEARZONE_STATE_WAITING;
@@ -514,9 +514,8 @@ void TaskClearZone::SearchMap() {
 void TaskClearZone::AddZone(Zone* zone) {
     auto info_map = AiPlayer_Teams[m_team].GetInfoMap();
 
-    AILOG(log, "Clear Zone: Add Zone for {} at [{},{}].",
-          ResourceManager_GetUnit(zone->unit->GetUnitType()).GetSingularName().data(), zone->unit->grid_x + 1,
-          zone->unit->grid_y + 1);
+    AILOG(log, "Clear Zone: Add Zone for {} at [{},{}].", ResourceManager_GetUnit(zone->unit->GetUnitType()).GetId(),
+          zone->unit->grid_x + 1, zone->unit->grid_y + 1);
 
     zones.Insert(zone);
 
@@ -533,7 +532,7 @@ void TaskClearZone::RemoveZone(Zone* zone) {
     for (uint32_t i = 0; i < zones.GetCount(); ++i) {
         if (&zones[i] == zone) {
             AILOG(log, "Clear Zone: Remove Zone for {} at [{},{}].",
-                  ResourceManager_GetUnit(zone->unit->GetUnitType()).GetSingularName().data(), zone->unit->grid_x + 1,
+                  ResourceManager_GetUnit(zone->unit->GetUnitType()).GetId(), zone->unit->grid_x + 1,
                   zone->unit->grid_y + 1);
 
             EraseZone(i);

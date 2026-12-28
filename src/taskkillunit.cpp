@@ -99,7 +99,7 @@ void TaskKillUnit::MoveFinishedCallback(Task* task, UnitInfo* unit, char result)
         // The unit cannot reach the target. Re-ordering it here would pick the same attack
         // site and issue an identical path request, which fails the same way.
         AILOG(log, "Kill unit: {} cannot reach the target, not re-ordering it this turn.",
-              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(unit->GetUnitType()).GetId());
 
     } else if (result != TASKMOVE_RESULT_SUCCESS || !unit_kill_task->Assault(*unit)) {
         unit_kill_task->GiveOrdersToUnit(unit);
@@ -425,8 +425,7 @@ bool TaskKillUnit::GetNewUnits() {
     bool result;
 
     if (spotted_unit) {
-        AILOG(log, "Kill {}: Get new units ",
-              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Kill {}: Get new units ", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId());
 
         if (!weight_table.GetCount()) {
             FindVaildTypes();
@@ -530,7 +529,7 @@ bool TaskKillUnit::GetNewUnits() {
                         unit_type = table.RollUnitType();
 
                         if (unit_type != INVALID_ID) {
-                            AILOG_LOG(log, "adding {}", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+                            AILOG_LOG(log, "adding {}", ResourceManager_GetUnit(unit_type).GetId());
 
                             unit = new (std::nothrow) UnitInfo(unit_type, m_team, UnitInfo::NO_ID);
 
@@ -603,8 +602,8 @@ bool TaskKillUnit::GiveOrdersToUnit(UnitInfo* unit) {
 
     if (unit->IsReadyForOrders(this) && m_parent && unit->speed > 0) {
         AILOG(log, "Kill {}: give orders to {}.",
-              spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data() : "unit",
-              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+              spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId() : "unit",
+              ResourceManager_GetUnit(unit->GetUnitType()).GetId());
 
         if (spotted_unit && unit->ammo >= unit->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS)) {
             result = dynamic_cast<TaskAttack*>(&*m_parent)->MoveCombatUnit(this, unit);
@@ -723,9 +722,9 @@ uint16_t TaskKillUnit::GetPriority() const {
 
 std::string TaskKillUnit::WriteStatusLog() const {
     if (spotted_unit) {
-        std::string result = std::format("Kill {} at [{},{}]",
-                                         ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
-                                         spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1);
+        std::string result =
+            std::format("Kill {} at [{},{}]", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId(),
+                        spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1);
         int32_t projected_damage = GetProjectedDamage();
 
         if (required_damage > projected_damage) {
@@ -760,9 +759,8 @@ uint8_t TaskKillUnit::GetType() const { return TaskType_TaskKillUnit; }
 bool TaskKillUnit::IsNeeded() { return hits > GetProjectedDamage() && spotted_unit && spotted_unit->GetHits() > 0; }
 
 void TaskKillUnit::AddUnit(UnitInfo& unit) {
-    AILOG(log, "Kill {}: Add {}.",
-          spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data() : "unit",
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Kill {}: Add {}.", spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId() : "unit",
+          ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (units.Find(unit) != units.End()) {
         // a unit is counted once, with the damage it joined with
@@ -792,8 +790,7 @@ void TaskKillUnit::BeginTurn() {
     if (spotted_unit) {
         Point position;
 
-        AILOG(log, "Kill {}: Begin Turn.",
-              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Kill {}: Begin Turn.", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId());
 
         managed_unit = nullptr;
 
@@ -825,7 +822,7 @@ void TaskKillUnit::ChildComplete(Task* task) {
 
 void TaskKillUnit::EndTurn() {
     if (spotted_unit) {
-        AILOG(log, "Kill {}: End Turn.", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Kill {}: End Turn.", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId());
 
         MoveUnits();
     }
@@ -835,9 +832,8 @@ bool TaskKillUnit::Execute(UnitInfo& unit) {
     bool result;
 
     if (spotted_unit) {
-        AILOG(log, "Kill {}: move {} finished.",
-              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Kill {}: move {} finished.", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId(),
+              ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         if (unit.IsReadyForOrders(this) && unit.speed > 0) {
             if (Task_IsRepairDue(&unit, false)) {
@@ -879,8 +875,7 @@ bool TaskKillUnit::Execute(UnitInfo& unit) {
 
 void TaskKillUnit::RemoveSelf() {
     if (spotted_unit) {
-        AILOG(log, "Kill {}: cancelled.",
-              ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Kill {}: cancelled.", ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId());
 
         spotted_unit = nullptr;
 
@@ -910,8 +905,8 @@ void TaskKillUnit::RemoveUnit(UnitInfo& unit) {
     SmartPointer<Task> task(this);
 
     AILOG(log, "Kill {}: Remove {}",
-          spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data() : "unit",
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+          spotted_unit ? ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId() : "unit",
+          ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     units.Remove(unit);
 

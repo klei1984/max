@@ -359,9 +359,9 @@ static void TaskStealthManager_LogStrike(uint16_t team, const TaskStealthManager
         log,
         "Stealth manager: strike {} at [{},{}], danger {}, worth {}, party {}, {} of them for others beside it and as "
         "spares, shots per submarine {}, its submarines within {} steps, {} still to be built.",
-        ResourceManager_GetUnit(target.target->GetUnitType()).GetSingularName().data(),
-        target.target->GetLastPositionX() + 1, target.target->GetLastPositionY() + 1, target.danger, target.worth,
-        target.size, target.size - TaskStealthOperation::GetVolleySize(team, *target.target),
+        ResourceManager_GetUnit(target.target->GetUnitType()).GetId(), target.target->GetLastPositionX() + 1,
+        target.target->GetLastPositionY() + 1, target.danger, target.worth, target.size,
+        target.size - TaskStealthOperation::GetVolleySize(team, *target.target),
         TaskStealthOperation::GetStrikerShots(team), steps, target.size - static_cast<int32_t>(party.size()));
 
     if (target.target->GetUnitFlags() & CONNECTOR_UNIT) {
@@ -556,7 +556,7 @@ void TaskStealthManager::RequestKills() {
 
     for (auto it = threats.Begin(), it_end = threats.End(); it != it_end; ++it) {
         AILOG(log, "Stealth manager: attack {} at [{},{}] before it finds a hidden unit.",
-              ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(), (*it).GetLastPositionX() + 1,
+              ResourceManager_GetUnit((*it).GetUnitType()).GetId(), (*it).GetLastPositionX() + 1,
               (*it).GetLastPositionY() + 1);
 
         player.DetermineAttack(it->Get(), TASK_PRIORITY_ATTACK_MOBILE);
@@ -584,8 +584,8 @@ void TaskStealthManager::PlanCaptures() {
 
         if (best_target) {
             AILOG(log, "Stealth manager: capture {} at [{},{}].",
-                  ResourceManager_GetUnit(best_target->GetUnitType()).GetSingularName().data(),
-                  best_target->GetLastPositionX() + 1, best_target->GetLastPositionY() + 1);
+                  ResourceManager_GetUnit(best_target->GetUnitType()).GetId(), best_target->GetLastPositionX() + 1,
+                  best_target->GetLastPositionY() + 1);
 
             StartOperation(STEALTH_OPERATION_CAPTURE, best_target, {});
         }
@@ -649,7 +649,7 @@ void TaskStealthManager::PlanStrikes(int32_t cap) {
                     if (planned + target.size > cap) {
                         AILOG_LOG(log,
                                   "Strike on {} at [{},{}] waits for room under the cap, party {}, {} of {} planned.",
-                                  ResourceManager_GetUnit(target.target->GetUnitType()).GetSingularName().data(),
+                                  ResourceManager_GetUnit(target.target->GetUnitType()).GetId(),
                                   target.target->GetLastPositionX() + 1, target.target->GetLastPositionY() + 1,
                                   target.size, planned, cap);
 
@@ -763,10 +763,9 @@ void TaskStealthManager::PlanSabotage(int32_t recon_infiltrators) {
             SpottedUnit* const best_target = targets[best_index].target;
 
             AILOG(log, "Stealth manager: {} at [{},{}] counters {} at [{},{}], danger {}, worth {}.",
-                  ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1,
-                  unit.grid_y + 1, ResourceManager_GetUnit(best_target->GetUnitType()).GetSingularName().data(),
-                  best_target->GetLastPositionX() + 1, best_target->GetLastPositionY() + 1, targets[best_index].danger,
-                  targets[best_index].worth);
+                  ResourceManager_GetUnit(unit.GetUnitType()).GetId(), unit.grid_x + 1, unit.grid_y + 1,
+                  ResourceManager_GetUnit(best_target->GetUnitType()).GetId(), best_target->GetLastPositionX() + 1,
+                  best_target->GetLastPositionY() + 1, targets[best_index].danger, targets[best_index].worth);
 
             StartOperation(STEALTH_OPERATION_SABOTAGE, best_target, {&unit});
 
@@ -806,7 +805,7 @@ void TaskStealthManager::BuildUnits(ResourceID unit_type, int32_t wanted_count) 
         SmartPointer<TaskCreateUnit> create_unit_task(new (std::nothrow) TaskCreateUnit(
             unit_type, this, Point(ResourceManager_MapSize.x / 2, ResourceManager_MapSize.y / 2)));
 
-        AILOG(log, "Stealth manager: build {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+        AILOG(log, "Stealth manager: build {}.", ResourceManager_GetUnit(unit_type).GetId());
 
         TaskManager.AppendTask(*create_unit_task);
     }
@@ -852,9 +851,9 @@ bool TaskStealthManager::StartSabotage(UnitInfo& unit) {
 
         if (best_target) {
             AILOG(log, "Stealth manager: {} at [{},{}] goes after {} at [{},{}].",
-                  ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1,
-                  unit.grid_y + 1, ResourceManager_GetUnit(best_target->GetUnitType()).GetSingularName().data(),
-                  best_target->GetLastPositionX() + 1, best_target->GetLastPositionY() + 1);
+                  ResourceManager_GetUnit(unit.GetUnitType()).GetId(), unit.grid_x + 1, unit.grid_y + 1,
+                  ResourceManager_GetUnit(best_target->GetUnitType()).GetId(), best_target->GetLastPositionX() + 1,
+                  best_target->GetLastPositionY() + 1);
 
             StartOperation(STEALTH_OPERATION_SABOTAGE, best_target, {&unit});
 

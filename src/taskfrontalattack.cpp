@@ -332,7 +332,7 @@ int32_t TaskFrontalAttack::GetCautionLevel(UnitInfo& unit) {
 std::string TaskFrontalAttack::WriteStatusLog() const {
     if (spotted_unit && spotted_unit->GetHits() > 0) {
         return std::format("Frontal attack on {} in [{},{}]",
-                           ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
+                           ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId(),
                            spotted_unit->GetLastPositionX() + 1, spotted_unit->GetLastPositionY() + 1);
     } else {
         return "Completed frontal attack.";

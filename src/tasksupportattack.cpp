@@ -101,8 +101,7 @@ bool TaskSupportAttack::IssueOrders(UnitInfo* unit) {
     bool result;
 
     if (unit->IsReadyForOrders(this) && m_parent && unit->speed > 0) {
-        AILOG(log, "Support attack: give orders to {}.",
-              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Support attack: give orders to {}.", ResourceManager_GetUnit(unit->GetUnitType()).GetId());
 
         if (unit->ammo >= unit->GetBaseValues()->GetAttribute(ATTRIB_ROUNDS)) {
             if (Task_IsRepairDue(unit, false)) {
@@ -214,8 +213,7 @@ void TaskSupportAttack::EndTurn() { AddReminders(); }
 bool TaskSupportAttack::Execute(UnitInfo& unit) {
     bool result;
 
-    AILOG(log, "Support attack: think about moving {}",
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Support attack: think about moving {}", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (m_parent) {
         if (unit.IsReadyForOrders(this)) {

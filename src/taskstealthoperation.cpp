@@ -761,7 +761,7 @@ bool TaskStealthOperation::IsPartyTaken(const Ways& target_ways) {
 
 void TaskStealthOperation::ChangeTarget(SpottedUnit& new_target) {
     AILOG(log, "{}: goes for {} at [{},{}] instead.", WriteStatusLog(),
-          ResourceManager_GetUnit(new_target.GetUnitType()).GetSingularName().data(), new_target.GetLastPositionX() + 1,
+          ResourceManager_GetUnit(new_target.GetUnitType()).GetId(), new_target.GetLastPositionX() + 1,
           new_target.GetLastPositionY() + 1);
 
     target = new_target;
@@ -917,7 +917,7 @@ bool TaskStealthOperation::MoveTo(UnitInfo& unit, Point site, uint16_t minimum_d
             new (std::nothrow) TaskMove(&unit, this, minimum_distance, caution_level, site, &MoveFinishedCallback));
 
         AILOG(log, "Stealth {}: move {} to [{},{}].", TaskStealthOperation_GetName(operation),
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), site.x + 1, site.y + 1);
+              ResourceManager_GetUnit(unit.GetUnitType()).GetId(), site.x + 1, site.y + 1);
 
         move_task->SetFinishOnArrival(true);
 
@@ -1133,8 +1133,8 @@ bool TaskStealthOperation::ExecuteSabotage(UnitInfo& unit) {
 
     if (!AiAttack_IsStealthActionWorthy(&unit, *target)) {
         AILOG(log, "Stealth {}: {} gives up on {}.", TaskStealthOperation_GetName(operation),
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(),
-              ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+              ResourceManager_GetUnit(target->GetUnitType()).GetId());
 
         RemoveSelf();
 
@@ -1228,8 +1228,7 @@ void TaskStealthOperation::ClearSiteToSabotage(UnitInfo& unit) {
 
         if (minimum_distance != INT32_MAX) {
             AILOG(log, "Stealth {}: clear [{},{}] next to the target for {}.", TaskStealthOperation_GetName(operation),
-                  best_site.x + 1, best_site.y + 1,
-                  ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+                  best_site.x + 1, best_site.y + 1, ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
             zone = new (std::nothrow) Zone(&unit, this);
 
@@ -1272,23 +1271,22 @@ void TaskStealthOperation::PlanVolley() {
 
     if (!plan.parts.empty() && !TaskStealthOperation_IsWorthVolley(m_team, plan, *target)) {
         AILOG(log, "Stealth strike: no volley without {}, value {}.",
-              ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), plan.gain);
+              ResourceManager_GetUnit(target->GetUnitType()).GetId(), plan.gain);
 
     } else if (!plan.parts.empty()) {
         AILOG(log, "Stealth strike: volley of {} submarines at {} targets near {} at [{},{}], value {}, losses {}.",
-              plan.parts.size(), plan.target_count,
-              ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetLastPositionX() + 1,
-              target->GetLastPositionY() + 1, plan.gain, plan.loss);
+              plan.parts.size(), plan.target_count, ResourceManager_GetUnit(target->GetUnitType()).GetId(),
+              target->GetLastPositionX() + 1, target->GetLastPositionY() + 1, plan.gain, plan.loss);
 
         volley_turn = GameManager_TurnCounter;
         least_steps = INT32_MAX;
 
         for (const StrikePlanner::Part& part : plan.parts) {
             AILOG_LOG(log, "{} at [{},{}] to [{},{}] against {} at [{},{}] with {} shots.",
-                      ResourceManager_GetUnit(part.unit->GetUnitType()).GetSingularName().data(), part.unit->grid_x + 1,
+                      ResourceManager_GetUnit(part.unit->GetUnitType()).GetId(), part.unit->grid_x + 1,
                       part.unit->grid_y + 1, part.site.x + 1, part.site.y + 1,
-                      ResourceManager_GetUnit(part.target->GetUnitType()).GetSingularName().data(),
-                      part.target->GetLastPositionX() + 1, part.target->GetLastPositionY() + 1, part.shots);
+                      ResourceManager_GetUnit(part.target->GetUnitType()).GetId(), part.target->GetLastPositionX() + 1,
+                      part.target->GetLastPositionY() + 1, part.shots);
 
             strikers.push_back({part.unit, part.target, part.unit->ammo, part.shots, part.site, false});
 
@@ -1425,9 +1423,8 @@ std::string TaskStealthOperation::WriteStatusLog() const {
     std::string result = std::format("Stealth {}", TaskStealthOperation_GetName(operation));
 
     if (target) {
-        result +=
-            std::format(" of {} at [{},{}]", ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(),
-                        target->GetLastPositionX() + 1, target->GetLastPositionY() + 1);
+        result += std::format(" of {} at [{},{}]", ResourceManager_GetUnit(target->GetUnitType()).GetId(),
+                              target->GetLastPositionX() + 1, target->GetLastPositionY() + 1);
 
     } else if (post.x >= 0) {
         result += std::format(" at [{},{}]", post.x + 1, post.y + 1);
@@ -1468,7 +1465,7 @@ bool TaskStealthOperation::IsNeeded() {
 }
 
 void TaskStealthOperation::AddUnit(UnitInfo& unit) {
-    AILOG(log, "{}: add {}.", WriteStatusLog(), ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "{}: add {}.", WriteStatusLog(), ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     if (!m_parent || (target && !IsTargetKept())) {
         AILOG_LOG(log, "unit refused.");
@@ -1590,8 +1587,7 @@ void TaskStealthOperation::RemoveSelf() {
 }
 
 void TaskStealthOperation::RemoveUnit(UnitInfo& unit) {
-    AILOG(log, "{}: remove {}.", WriteStatusLog(),
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "{}: remove {}.", WriteStatusLog(), ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     units.Remove(unit);
     blocked_units.Remove(unit);

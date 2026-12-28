@@ -137,20 +137,18 @@ bool TaskRemoveRubble::Execute(UnitInfo& unit_) {
         } else {
             if (!target) {
                 AILOG(log, "Remove Rubble: {} id {} gives up, no target.",
-                      ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data(), unit_.GetId());
+                      ResourceManager_GetUnit(unit_.GetUnitType()).GetId(), unit_.GetId());
 
             } else if (!rubble) {
                 AILOG(log, "Remove Rubble: {} id {} gives up, no removable rubble at [{},{}].",
-                      ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data(), unit_.GetId(),
-                      site.x + 1, site.y + 1);
+                      ResourceManager_GetUnit(unit_.GetUnitType()).GetId(), unit_.GetId(), site.x + 1, site.y + 1);
 
             } else {
                 AILOG(log,
                       "Remove Rubble: {} id {} gives up, {} id {} at [{},{}] for {} id {} at [{},{}] is dangerous.",
-                      ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data(), unit_.GetId(),
-                      ResourceManager_GetUnit(rubble->GetUnitType()).GetSingularName().data(), rubble->GetId(),
-                      rubble->grid_x + 1, rubble->grid_y + 1,
-                      ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetId(),
+                      ResourceManager_GetUnit(unit_.GetUnitType()).GetId(), unit_.GetId(),
+                      ResourceManager_GetUnit(rubble->GetUnitType()).GetId(), rubble->GetId(), rubble->grid_x + 1,
+                      rubble->grid_y + 1, ResourceManager_GetUnit(target->GetUnitType()).GetId(), target->GetId(),
                       target->grid_x + 1, target->grid_y + 1);
             }
 
@@ -261,9 +259,9 @@ void TaskRemoveRubble::MoveFinishedCallback(Task* task, UnitInfo* unit_, char re
         const Point site(clearing->target->grid_x, clearing->target->grid_y);
 
         AILOG(log, "Remove Rubble: {} id {} gives up, no way to {} id {} at [{},{}].",
-              ResourceManager_GetUnit(unit_->GetUnitType()).GetSingularName().data(), unit_->GetId(),
-              ResourceManager_GetUnit(clearing->target->GetUnitType()).GetSingularName().data(),
-              clearing->target->GetId(), site.x + 1, site.y + 1);
+              ResourceManager_GetUnit(unit_->GetUnitType()).GetId(), unit_->GetId(),
+              ResourceManager_GetUnit(clearing->target->GetUnitType()).GetId(), clearing->target->GetId(), site.x + 1,
+              site.y + 1);
 
         AiPlayer_Teams[clearing->GetTeam()].AddBlockedClearing(site);
 

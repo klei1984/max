@@ -160,8 +160,7 @@ void Task_RemoveMovementTasks(UnitInfo* unit) {
     if (unit->GetOrder() != ORDER_IDLE || unit->hits <= 0) {
         for (auto it = unit->GetTasks().Begin(), it_end = unit->GetTasks().End(); it != it_end; ++it) {
             if ((*it).GetType() == TaskType_TaskMove || (*it).GetType() == TaskType_TaskFindPath) {
-                AILOG(log, "Move {}: removing old move task",
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+                AILOG(log, "Move {}: removing old move task", ResourceManager_GetUnit(unit->GetUnitType()).GetId());
 
                 unit->RemoveTask(it->Get(), false);
                 (*it).RemoveUnit(*unit);
@@ -198,7 +197,7 @@ bool Task_ShouldReserveShot(UnitInfo* unit, Point site) {
 
         if (model && model->IsSeen(site, risk_level)) {
             AILOG(log, "Determine if {} should reserve a shot at [{},{}].",
-                  ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), site.x + 1, site.y + 1);
+                  ResourceManager_GetUnit(unit->GetUnitType()).GetId(), site.x + 1, site.y + 1);
 
             if (Ai_IsDangerousLocation(unit, site, CAUTION_LEVEL_AVOID_NEXT_TURNS_FIRE)) {
                 for (auto it = AiPlayer_Teams[unit->team].GetSpottedUnits().Begin(),
@@ -230,7 +229,7 @@ bool Task_ShouldReserveShot(UnitInfo* unit, Point site) {
 
                                 } else {
                                     AILOG_LOG(log, "{} at [{},{}] outranges us.",
-                                              ResourceManager_GetUnit(spotted_unit_type).GetSingularName().data(),
+                                              ResourceManager_GetUnit(spotted_unit_type).GetId(),
                                               (*it).GetLastPositionX(), (*it).GetLastPositionY());
 
                                     return false;

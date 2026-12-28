@@ -48,7 +48,6 @@ struct LanguageInfo {
  */
 class Language {
     const std::string m_tag;
-    std::string m_plural_form;
     std::string m_number_rules;
     std::unordered_map<uint32_t, std::string> m_messages;
     std::unordered_map<std::string, std::string> m_texts;
@@ -59,10 +58,6 @@ public:
     [[nodiscard]] bool Load(const std::vector<uint8_t>& resource);
 
     [[nodiscard]] const std::string& GetTag() const;
-
-    /* The form of a noun that names several things, empty if the language has none.
-     */
-    [[nodiscard]] const std::string& GetPluralForm() const;
 
     /* The rule sets for words and endings that follow the sound of a number, as ICU's RuleBasedNumberFormat reads them,
      * empty if the language has none.
@@ -126,11 +121,6 @@ public:
     /* Empty if no language has the text.
      */
     [[nodiscard]] const std::string& GetText(const std::string& place) const;
-
-    /* The plural of a noun at a place such as "unit/TANK", or its name if the language that names it has no plural for
-     * it.
-     */
-    [[nodiscard]] const std::string& GetPlural(const std::string& noun) const;
 
     /* The language that the text comes from.
      */

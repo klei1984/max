@@ -53,7 +53,7 @@ TaskAbstractSearch::~TaskAbstractSearch() {}
 Point TaskAbstractSearch::GetPoint() const { return point; }
 
 void TaskAbstractSearch::AddUnit(UnitInfo& unit) {
-    AILOG(log, "Abstract search: Add {}", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Abstract search: Add {}", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
     units.PushBack(unit);
     unit.AddTask(this);
@@ -120,8 +120,8 @@ void TaskAbstractSearch::RemoveSelf() {
 }
 
 void TaskAbstractSearch::RemoveUnit(UnitInfo& unit) {
-    AILOG(log, "Abstract search: Remove {} (requestors open: {})",
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), requestors);
+    AILOG(log, "Abstract search: Remove {} (requestors open: {})", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+          requestors);
 
     units.Remove(unit);
 }

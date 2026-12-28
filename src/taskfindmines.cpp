@@ -199,7 +199,7 @@ void TaskFindMines::EndTurn() {
 
 void TaskFindMines::AddUnit(UnitInfo& unit) {
     if (TaskFindMines_IsBlastLauncher(unit)) {
-        AILOG(log, "Find mines: add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Find mines: add {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         launcher = unit;
         unit.AddTask(this);
@@ -342,7 +342,7 @@ void TaskFindMines::RecruitLauncher() {
 
         if (best_unit && FindBlastSite(*best_unit, &site)) {
             AILOG(log, "Find mines: recruit {} to blast [{},{}].",
-                  ResourceManager_GetUnit(best_unit->GetUnitType()).GetSingularName().data(), site.x + 1, site.y + 1);
+                  ResourceManager_GetUnit(best_unit->GetUnitType()).GetId(), site.x + 1, site.y + 1);
 
             best_unit->RemoveTasks();
 
@@ -365,8 +365,8 @@ void TaskFindMines::Blast(UnitInfo& unit, Point site) {
     AiPlayer& player = AiPlayer_Teams[m_team];
     ZoneWalker walker(site, unit.GetBaseValues()->GetAttribute(ATTRIB_ATTACK_RADIUS));
 
-    AILOG(log, "Find mines: {} blasts [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(),
-          site.x + 1, site.y + 1);
+    AILOG(log, "Find mines: {} blasts [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(), site.x + 1,
+          site.y + 1);
 
     Ai_SetReactionState(AI_REACTION_STATE_ANIMATIONS_ACTIVE);
 
@@ -427,7 +427,7 @@ bool TaskFindMines::ExecuteLauncher(UnitInfo& unit) {
         }
 
     } else {
-        AILOG(log, "Find mines: release {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Find mines: release {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         ReleaseLauncher();
 

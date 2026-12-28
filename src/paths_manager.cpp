@@ -69,7 +69,7 @@ void PathsManager::RemoveRequest(PathRequest* path_request) {
     SmartPointer<PathRequest> protect_request(path_request);
 
     AILOG(log, "Remove path request for {}.",
-          ResourceManager_GetUnit(protect_request->GetClient()->GetUnitType()).GetSingularName().data());
+          ResourceManager_GetUnit(protect_request->GetClient()->GetUnitType()).GetId());
 
     // Check pending queue first
     for (auto it = m_pending_requests.Begin(), it_end = m_pending_requests.End(); it != it_end; ++it) {
@@ -106,7 +106,7 @@ void PathsManager::RemoveRequest(UnitInfo* unit) {
     for (auto it = m_pending_requests.Begin(), it_end = m_pending_requests.End(); it != it_end; ++it) {
         if ((*it).GetClient() == unit) {
             AILOG(log, "Remove path request for {}.",
-                  ResourceManager_GetUnit((*it).GetClient()->GetUnitType()).GetSingularName().data());
+                  ResourceManager_GetUnit((*it).GetClient()->GetUnitType()).GetId());
 
             (*it).Cancel();
             to_remove_pending.PushBack(*it);
@@ -123,7 +123,7 @@ void PathsManager::RemoveRequest(UnitInfo* unit) {
     for (auto& [job_id, req] : m_dispatched_requests) {
         if (req && req->GetClient() == unit) {
             AILOG(log, "Remove dispatched path request for {}.",
-                  ResourceManager_GetUnit(req->GetClient()->GetUnitType()).GetSingularName().data());
+                  ResourceManager_GetUnit(req->GetClient()->GetUnitType()).GetId());
 
             m_cancelled_job_ids.insert(job_id);
 
@@ -379,8 +379,8 @@ bool PathsManager::PrepareAndDispatchJob(SmartPointer<PathRequest> request) {
     }
 
     AILOG(log, "Start Search for path for {} at [{},{}] to [{},{}].",
-          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), position.x + 1, position.y + 1,
-          destination.x + 1, destination.y + 1);
+          ResourceManager_GetUnit(unit->GetUnitType()).GetId(), position.x + 1, position.y + 1, destination.x + 1,
+          destination.y + 1);
 
     // the searchers index their maps by the destination
     if (destination.x < 0 || destination.x >= ResourceManager_MapSize.x || destination.y < 0 ||

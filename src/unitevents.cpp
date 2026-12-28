@@ -39,9 +39,8 @@ void UnitEventEmergencyStop::Process() {
     unit->emergency_stop_queued = false;
 
     if (unit->hits > 0) {
-        AILOG(log, "Emergency stop for {} at [{},{}].",
-              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
-              unit->grid_y + 1);
+        AILOG(log, "Emergency stop for {} at [{},{}].", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+              unit->grid_x + 1, unit->grid_y + 1);
 
         unit->StopMovement();
     }

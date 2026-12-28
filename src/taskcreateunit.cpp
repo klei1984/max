@@ -83,7 +83,7 @@ uint16_t TaskCreateUnit::GetPriority() const {
 }
 
 std::string TaskCreateUnit::WriteStatusLog() const {
-    std::string result = std::format("Create a {}", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    std::string result = std::format("Create a {}", ResourceManager_GetUnit(unit_type).GetId());
 
     if (builder && builder->GetBuildRate() > 1) {
         result += std::format(" at x{} rate", builder->GetBuildRate());
@@ -102,8 +102,7 @@ bool TaskCreateUnit::IsNeeded() {
 }
 
 void TaskCreateUnit::AddUnit(UnitInfo& unit_) {
-    AILOG(log, "Task Create Unit: Add builder {}.",
-          ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Task Create Unit: Add builder {}.", ResourceManager_GetUnit(unit_.GetUnitType()).GetId());
 
     if (op_state == CREATE_UNIT_STATE_OBTAININING_BUILDER && (unit_.flags & STATIONARY)) {
         op_state = CREATE_UNIT_STATE_WAITING_FOR_MATERIALS;
@@ -165,7 +164,7 @@ void TaskCreateUnit::BeginTurn() {
 }
 
 void TaskCreateUnit::EndTurn() {
-    AILOG(log, "Create {}: End Turn.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Create {}: End Turn.", ResourceManager_GetUnit(unit_type).GetId());
 
     if (op_state == CREATE_UNIT_STATE_INITIALIZING) {
         if (builder_type != INVALID_ID) {
@@ -199,7 +198,7 @@ bool TaskCreateUnit::Execute(UnitInfo& unit_) {
 }
 
 void TaskCreateUnit::RemoveUnit(UnitInfo& unit_) {
-    AILOG(log, "Task Create Unit: Remove {}.", ResourceManager_GetUnit(unit_.GetUnitType()).GetSingularName().data());
+    AILOG(log, "Task Create Unit: Remove {}.", ResourceManager_GetUnit(unit_.GetUnitType()).GetId());
 
     if (builder == unit_) {
         if (op_state <= CREATE_UNIT_STATE_BUILDING) {
@@ -348,11 +347,10 @@ void TaskCreateUnit::UpdateFactoryTypes() {
 
             for (const ResourceID type : types) {
                 names += names.empty() ? "" : ", ";
-                names += ResourceManager_GetUnit(type).GetSingularName().data();
+                names += ResourceManager_GetUnit(type).GetId();
             }
 
-            AILOG(log, "Create {}: {} can start it for {}.",
-                  ResourceManager_GetUnit(unit_type).GetSingularName().data(), names,
+            AILOG(log, "Create {}: {} can start it for {}.", ResourceManager_GetUnit(unit_type).GetId(), names,
                   TaskCreateUnit_GetNeed(m_parent.Get()));
         }
 #endif /* !defined(NDEBUG) */
@@ -394,10 +392,9 @@ void TaskCreateUnit::StartBuild() {
         if (need_type != INVALID_ID) {
             SmartObjectArray<ResourceID> build_list;
 
-            AILOG(log, "Create {}: the {} starts a {} for {}.",
-                  ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-                  ResourceManager_GetUnit(factory_type).GetSingularName().data(),
-                  ResourceManager_GetUnit(need_type).GetSingularName().data(), TaskCreateUnit_GetNeed(m_parent.Get()));
+            AILOG(log, "Create {}: the {} starts a {} for {}.", ResourceManager_GetUnit(unit_type).GetId(),
+                  ResourceManager_GetUnit(factory_type).GetId(), ResourceManager_GetUnit(need_type).GetId(),
+                  TaskCreateUnit_GetNeed(m_parent.Get()));
 
             unit_type = need_type;
             builder_type = factory_type;
@@ -416,8 +413,7 @@ void TaskCreateUnit::StartBuild() {
 
         } else if (IsServedElsewhere(factory_type)) {
             AILOG(log, "Create {}: the {} goes back, {} takes nothing from it.",
-                  ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-                  ResourceManager_GetUnit(factory_type).GetSingularName().data(),
+                  ResourceManager_GetUnit(unit_type).GetId(), ResourceManager_GetUnit(factory_type).GetId(),
                   TaskCreateUnit_GetNeed(m_parent.Get()));
 
             TaskManager.ClearUnitTasksAndRemindAvailable(&*builder);
@@ -427,8 +423,8 @@ void TaskCreateUnit::StartBuild() {
             TaskObtainUnits* const request = dynamic_cast<TaskObtainUnits*>(m_parent.Get());
 
             AILOG(log, "Create {}: the order leaves, {} takes nothing from the {}.",
-                  ResourceManager_GetUnit(unit_type).GetSingularName().data(), TaskCreateUnit_GetNeed(m_parent.Get()),
-                  ResourceManager_GetUnit(factory_type).GetSingularName().data());
+                  ResourceManager_GetUnit(unit_type).GetId(), TaskCreateUnit_GetNeed(m_parent.Get()),
+                  ResourceManager_GetUnit(factory_type).GetId());
 
             if (request) {
                 request->DropUnitType(unit_type);
@@ -439,7 +435,7 @@ void TaskCreateUnit::StartBuild() {
 
     } else {
         AILOG(log, "Create {}: the factory goes back, the build cannot start there now.",
-              ResourceManager_GetUnit(unit_type).GetSingularName().data());
+              ResourceManager_GetUnit(unit_type).GetId());
 
         TaskManager.ClearUnitTasksAndRemindAvailable(&*builder);
     }
@@ -459,8 +455,7 @@ bool TaskCreateUnit::IsUnitStillNeeded() {
                 result = true;
 
             } else {
-                AILOG(log, "Create {}: aborting, no longer needed.",
-                      ResourceManager_GetUnit(unit_type).GetSingularName().data());
+                AILOG(log, "Create {}: aborting, no longer needed.", ResourceManager_GetUnit(unit_type).GetId());
 
                 Abort();
 

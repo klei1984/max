@@ -96,7 +96,7 @@ bool TaskManager::IsUnitNeeded(ResourceID unit_type, uint16_t team, uint16_t tas
     int32_t ordered_count = 0;
     bool result;
 
-    AILOG(log, "Task: should build {}?", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+    AILOG(log, "Task: should build {}?", ResourceManager_GetUnit(unit_type).GetId());
 
     int32_t available_count = 0;
     int32_t requested_count = 0;
@@ -154,7 +154,7 @@ bool TaskManager::IsUnitNeeded(ResourceID unit_type, uint16_t team, uint16_t tas
 
                 } else if (TaskManager_NeedToReserveRawMaterials(team)) {
                     AILOG_LOG(log, "No, existing {} have a materials shortage",
-                              ResourceManager_GetUnit(unit_type).GetPluralName().data());
+                              ResourceManager_GetUnit(unit_type).GetId());
 
                     result = false;
 
@@ -225,9 +225,8 @@ void TaskManager::CheckComputerReactions() {
 void TaskManager::CheckUnitReaction(UnitInfo& unit) {
     if (unit.hits > 0 && UnitsManager_TeamInfo[unit.team].team_type == TEAM_TYPE_COMPUTER) {
         if (TaskManager_IsReadyToReact(&unit)) {
-            AILOG(log, "Reaction check for {} at [{},{}].",
-                  ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1,
-                  unit.grid_y + 1);
+            AILOG(log, "Reaction check for {} at [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+                  unit.grid_x + 1, unit.grid_y + 1);
 
             unit.ChangeAiStateBits(UnitInfo::AI_STATE_RETREAT_REMINDER, false);
 
@@ -527,7 +526,7 @@ int32_t TaskManager::CountPaidOrders(ResourceID unit_type, const std::vector<Res
         result = materials / price;
 
         AILOG(log, "Production plan: {} of {} raw materials pay for {} {} at 0x{:04X}, at {} each{}.", materials,
-              pool.materials, result, ResourceManager_GetUnit(unit_type).GetPluralName().data(), priority, price,
+              pool.materials, result, ResourceManager_GetUnit(unit_type).GetId(), priority, price,
               pool.has_factory ? "" : ", no factory of the type");
     }
 
@@ -567,7 +566,7 @@ bool TaskManager::IsOrderPaid(ResourceID unit_type, const std::vector<ResourceID
 
         } else if (TaskManager_IsFactoryAwaited(team, factory_types)) {
             AILOG(log, "Production plan: an order already waits for the first {}.",
-                  ResourceManager_GetUnit(factory_types.front()).GetSingularName().data());
+                  ResourceManager_GetUnit(factory_types.front()).GetId());
 
         } else {
             result = true;
@@ -630,8 +629,8 @@ int32_t TaskManager::GetBuildRate(TaskCreate& order, UnitInfo& builder) {
     const int32_t fastest_rate = BuildMenu_GetMaxPossibleBuildRate(builder_type, turns_to_build, storage);
     int32_t result = 1;
 
-    AILOG(log, "Production plan: rate of {}, {}.",
-          ResourceManager_GetUnit(order.GetUnitType()).GetSingularName().data(), is_urgent ? "urgent" : "not urgent");
+    AILOG(log, "Production plan: rate of {}, {}.", ResourceManager_GetUnit(order.GetUnitType()).GetId(),
+          is_urgent ? "urgent" : "not urgent");
 
     if (fastest_rate > 1 && opponent >= (is_urgent ? OPPONENT_TYPE_AVERAGE : OPPONENT_TYPE_MASTER)) {
         int32_t materials = storage;
@@ -839,11 +838,9 @@ void TaskManager::Clear() {
 
 void TaskManager::ClearUnitTasksAndRemindAvailable(UnitInfo* unit, bool priority) {
     SmartPointer<UnitInfo> backup(unit);
-    char unit_name[200];
 
-    unit->GetDisplayName(unit_name, sizeof(unit_name));
-
-    AILOG(log, "Task manager: make {} at [{},{}] available.", unit_name, unit->grid_x + 1, unit->grid_y + 1);
+    AILOG(log, "Task manager: make {} {} at [{},{}] available.", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+          unit->unit_id, unit->grid_x + 1, unit->grid_y + 1);
 
     unit->RemoveTasks();
     unit->ChangeAiStateBits(UnitInfo::AI_STATE_MOVE_FINISHED_REMINDER, false);
@@ -864,8 +861,8 @@ static void TaskManager_SendOffSite(UnitInfo& builder) {
 
     if (manager) {
         AILOG(log, "Task manager: send {} {} off its finished {}.",
-              ResourceManager_GetUnit(builder.GetUnitType()).GetSingularName().data(), builder.unit_id,
-              ResourceManager_GetUnit(building->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(builder.GetUnitType()).GetId(), builder.unit_id,
+              ResourceManager_GetUnit(building->GetUnitType()).GetId());
 
         if (building->team == builder.team && !building->GetTask()) {
             manager->AddUnit(builder);
@@ -892,15 +889,10 @@ void TaskManager::FindTaskForUnit(UnitInfo* unit) {
 
                 SmartPointer<TaskObtainUnits> obtain_units_task;
 
-#if !defined(NDEBUG)
-                if (AiLog_IsEnabled()) {
-                    char unit_name[300];
-
-                    unit->GetDisplayName(unit_name, sizeof(unit_name));
-
-                    AILOG(log, "Task manager: find a task for {}.", unit_name);
+                {
+                    AILOG(log, "Task manager: find a task for {} {}.",
+                          ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->unit_id);
                 }
-#endif /* !defined(NDEBUG) */
 
                 {
                     /* the container of a unit that waits for its activation gets no task, so the activation can go
@@ -929,7 +921,7 @@ void TaskManager::FindTaskForUnit(UnitInfo* unit) {
 
                         if (manager) {
                             AILOG(log, "Task manager: release the finished {} through a new create unit task.",
-                                  ResourceManager_GetUnit(unit->GetParent()->GetUnitType()).GetSingularName().data());
+                                  ResourceManager_GetUnit(unit->GetParent()->GetUnitType()).GetId());
 
                             SmartPointer<TaskCreateUnit> create_unit_task(new (std::nothrow)
                                                                               TaskCreateUnit(unit, manager));
@@ -1105,8 +1097,8 @@ SmartPointer<TaskObtainUnits> TaskManager::SelectRequest(UnitInfo& unit) {
 
             if (oldest) {
                 AILOG(log, "Task manager: {} serves the order that has waited longest below 0x{:04X}: {} at 0x{:04X}.",
-                      ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), priority,
-                      Task_GetName(oldest->GetParent()), oldest->GetPriority());
+                      ResourceManager_GetUnit(unit.GetUnitType()).GetId(), priority, Task_GetName(oldest->GetParent()),
+                      oldest->GetPriority());
 
                 result = oldest;
                 takes = 0;
@@ -1170,7 +1162,7 @@ void TaskManager::UpdatePlan(uint16_t team) {
 
         for (size_t i = 0; i < orders.size(); ++i) {
             AILOG_LOG(log, "0x{:04X} {}: {} for {} turns, {} raw materials{}.", orders[i].order->GetPriority(),
-                      ResourceManager_GetUnit(orders[i].order->GetUnitType()).GetSingularName().data(),
+                      ResourceManager_GetUnit(orders[i].order->GetUnitType()).GetId(),
                       orders[i].order->IsActivelyBuilding() ? "builds" : "waits",
                       GameManager_TurnCounter - orders[i].order->GetOrderTurn(), orders[i].cost,
                       orders[i].is_kept     ? ""
@@ -1190,7 +1182,7 @@ void TaskManager::UpdatePlan(uint16_t team) {
 
         for (size_t i = 0; i < building_orders.size(); ++i) {
             AILOG_LOG(log, "0x{:04X} {}: {} for {} turns.", building_orders[i]->GetPriority(),
-                      ResourceManager_GetUnit(building_orders[i]->GetUnitType()).GetSingularName().data(),
+                      ResourceManager_GetUnit(building_orders[i]->GetUnitType()).GetId(),
                       building_orders[i]->IsActivelyBuilding() ? "builds" : "waits",
                       GameManager_TurnCounter - building_orders[i]->GetOrderTurn());
         }

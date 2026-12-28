@@ -66,7 +66,7 @@ std::string TaskGetMaterials::WriteStatusLog() const {
                 }
 
                 result += std::format("get {} from ", remaining_demand);
-                result += ResourceManager_GetUnit(source->GetUnitType()).GetSingularName().data();
+                result += ResourceManager_GetUnit(source->GetUnitType()).GetId();
 
             } else {
                 result += "waiting for source.";
@@ -157,14 +157,13 @@ void TaskGetMaterials::DoTransfer() {
         if (amount > 0 &&
             !OrderGate_AdmitRequest(source.Get(), ORDER_REQUEST_COMMAND, ORDER_TRANSFER, ORDER_STATE_INIT)) {
             AILOG_LOG(log, "{} at [{},{}] takes no transfer order.",
-                      ResourceManager_GetUnit(source->GetUnitType()).GetSingularName().data(), source->grid_x + 1,
-                      source->grid_y + 1);
+                      ResourceManager_GetUnit(source->GetUnitType()).GetId(), source->grid_x + 1, source->grid_y + 1);
 
             ReleaseSource();
 
         } else if (amount > 0 && !UnitsManager_IsValidPartner(source.Get(), requestor.Get(), ORDER_TRANSFER)) {
             AILOG_LOG(log, "{} at [{},{}] is no valid partner.",
-                      ResourceManager_GetUnit(requestor->GetUnitType()).GetSingularName().data(), requestor->grid_x + 1,
+                      ResourceManager_GetUnit(requestor->GetUnitType()).GetId(), requestor->grid_x + 1,
                       requestor->grid_y + 1);
 
             ReleaseSource();
@@ -175,19 +174,18 @@ void TaskGetMaterials::DoTransfer() {
             SDL_assert(GameManager_IsActiveTurn(m_team));
 
             AILOG_LOG(log, "Order {} materials from {} at [{},{}] for {} at [{},{}] holding {} materials.",
-                      source->transfer_cargo, ResourceManager_GetUnit(source->GetUnitType()).GetSingularName().data(),
-                      source->grid_x + 1, source->grid_y + 1,
-                      ResourceManager_GetUnit(requestor->GetUnitType()).GetSingularName().data(), requestor->grid_x + 1,
-                      requestor->grid_y + 1, requestor->storage);
+                      source->transfer_cargo, ResourceManager_GetUnit(source->GetUnitType()).GetId(),
+                      source->grid_x + 1, source->grid_y + 1, ResourceManager_GetUnit(requestor->GetUnitType()).GetId(),
+                      requestor->grid_x + 1, requestor->grid_y + 1, requestor->storage);
 
             UnitsManager_SetNewOrder(source.Get(), ORDER_REQUEST_COMMAND, ORDER_TRANSFER, ORDER_STATE_INIT,
                                      {.parent = requestor.Get()});
 
         } else {
             AILOG_LOG(log, "No materials to order from {} at [{},{}] for {} at [{},{}] holding {} materials.",
-                      ResourceManager_GetUnit(source->GetUnitType()).GetSingularName().data(), source->grid_x + 1,
-                      source->grid_y + 1, ResourceManager_GetUnit(requestor->GetUnitType()).GetSingularName().data(),
-                      requestor->grid_x + 1, requestor->grid_y + 1, requestor->storage);
+                      ResourceManager_GetUnit(source->GetUnitType()).GetId(), source->grid_x + 1, source->grid_y + 1,
+                      ResourceManager_GetUnit(requestor->GetUnitType()).GetId(), requestor->grid_x + 1,
+                      requestor->grid_y + 1, requestor->storage);
 
             ReleaseSource();
         }

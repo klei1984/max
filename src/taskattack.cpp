@@ -183,14 +183,12 @@ std::string TaskAttack::WriteStatusLog() const {
 
         position = task->DeterminePosition();
 
-        std::string result =
-            std::format("{} {} at [{},{}]", status,
-                        ResourceManager_GetUnit(task->GetSpottedUnit()->GetUnitType()).GetSingularName().data(),
-                        position.x + 1, position.y + 1);
+        std::string result = std::format("{} {} at [{},{}]", status,
+                                         ResourceManager_GetUnit(task->GetSpottedUnit()->GetUnitType()).GetId(),
+                                         position.x + 1, position.y + 1);
 
         if (leader) {
-            result += std::format(", leader {} {} at [{},{}]",
-                                  ResourceManager_GetUnit(leader->GetUnitType()).GetSingularName().data(),
+            result += std::format(", leader {} {} at [{},{}]", ResourceManager_GetUnit(leader->GetUnitType()).GetId(),
                                   leader->unit_id, leader->grid_x + 1, leader->grid_y + 1);
         }
 
@@ -232,8 +230,7 @@ std::string TaskAttack::GetCensus() {
         SpottedUnit* const target = kill_unit_task->GetSpottedUnit();
         const Point position = target->GetLastPosition();
 
-        target_name = std::format("{} of team {} at [{},{}]",
-                                  ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(),
+        target_name = std::format("{} of team {} at [{},{}]", ResourceManager_GetUnit(target->GetUnitType()).GetId(),
                                   target->GetUnitTeam(), position.x + 1, position.y + 1);
     }
 
@@ -452,9 +449,8 @@ void TaskAttack::HandOverUnit(UnitInfo& unit, TaskKillUnit& task) {
     StrikeOrder* order = FindStrikeOrder(unit);
     const bool is_strike_ahead = order && order->state != STRIKE_ORDER_IN_PLACE && IsOrderOpen(*order);
 
-    AILOG(log, "{} at [{},{}] takes on {} at [{},{}].",
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.grid_x + 1, unit.grid_y + 1,
-          ResourceManager_GetUnit(task.GetSpottedUnit()->GetUnitType()).GetSingularName().data(),
+    AILOG(log, "{} at [{},{}] takes on {} at [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+          unit.grid_x + 1, unit.grid_y + 1, ResourceManager_GetUnit(task.GetSpottedUnit()->GetUnitType()).GetId(),
           task.GetSpottedUnit()->GetLastPositionX() + 1, task.GetSpottedUnit()->GetLastPositionY() + 1);
 
     TaskManager.ClearUnitTasksAndRemindAvailable(&unit);
@@ -545,8 +541,7 @@ void TaskAttack::AddTargetsWithinReach(SmartList<UnitInfo>& units) {
 
                 // the units on site alone must be able to destroy the target
                 if (projected_damage >= kill_task->GetRequiredDamage()) {
-                    AILOG_LOG(log, "Add {} at [{},{}].",
-                              ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(),
+                    AILOG_LOG(log, "Add {} at [{},{}].", ResourceManager_GetUnit((*it).GetUnitType()).GetId(),
                               (*it).GetLastPositionX() + 1, (*it).GetLastPositionY() + 1);
 
                     kill_task->HoldRecruitsThisTurn();
@@ -653,9 +648,8 @@ bool TaskAttack::AddNextTarget(const SpottedUnit& lost_target) {
     if (target) {
         SmartPointer<TaskKillUnit> kill_task(new (std::nothrow) TaskKillUnit(this, target, m_base_priority));
 
-        AILOG(log, "Task Attack: next target {} at [{},{}].",
-              ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetLastPositionX() + 1,
-              target->GetLastPositionY() + 1);
+        AILOG(log, "Task Attack: next target {} at [{},{}].", ResourceManager_GetUnit(target->GetUnitType()).GetId(),
+              target->GetLastPositionX() + 1, target->GetLastPositionY() + 1);
 
         target->SetTask(this);
         primary_targets.PushBack(*kill_task);
@@ -991,7 +985,7 @@ bool TaskAttack::MoveCombatUnit(Task* task, UnitInfo* unit) {
                     // the unit waits with the group like a unit whose square is too dangerous; given away, it would be
                     // taken back at once by its kill task, which still needs it
                     AILOG_LOG(log, "Attack with {} impossible, no free square in range.",
-                              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+                              ResourceManager_GetUnit(unit->GetUnitType()).GetId());
                 }
 
             } else {
@@ -1007,8 +1001,8 @@ bool TaskAttack::MoveCombatUnit(Task* task, UnitInfo* unit) {
 
                     } else {
                         AILOG_LOG(log, "Grouping unit with {} at [{},{}]",
-                                  ResourceManager_GetUnit(leader->GetUnitType()).GetSingularName().data(),
-                                  leader->grid_x + 1, leader->grid_y + 1);
+                                  ResourceManager_GetUnit(leader->GetUnitType()).GetId(), leader->grid_x + 1,
+                                  leader->grid_y + 1);
 
                         if (Access_GetApproximateDistance(&*leader, unit) / 2 >
                             unit->GetBaseValues()->GetAttribute(ATTRIB_SPEED)) {
@@ -1125,10 +1119,9 @@ uint8_t TaskAttack::Strike(Task* task, UnitInfo* unit, Point site) {
             if (mine_damage + reaction_fire + next_turn_fire < unit->hits) {
                 AILOG(log,
                       "Strike on {} with {} from [{},{}]: mines {}, reaction fire {}, next turn's fire {}{}, hits {}.",
-                      ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(),
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), site.x + 1, site.y + 1,
-                      mine_damage, reaction_fire, next_turn_fire, destroyed.empty() ? "" : " without the target",
-                      unit->hits);
+                      ResourceManager_GetUnit(target->GetUnitType()).GetId(),
+                      ResourceManager_GetUnit(unit->GetUnitType()).GetId(), site.x + 1, site.y + 1, mine_damage,
+                      reaction_fire, next_turn_fire, destroyed.empty() ? "" : " without the target", unit->hits);
 
                 SmartPointer<TaskMove> move_task(new (std::nothrow) TaskMove(
                     unit, task, 0, CAUTION_LEVEL_AVOID_REACTION_FIRE, site, &TaskTransport_MoveFinishedCallback));
@@ -1139,7 +1132,7 @@ uint8_t TaskAttack::Strike(Task* task, UnitInfo* unit, Point site) {
 
             } else if (IsFodderMoving()) {
                 AILOG(log, "Strike on {} from [{},{}] waits for the units that draw fire.",
-                      ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), site.x + 1, site.y + 1);
+                      ResourceManager_GetUnit(target->GetUnitType()).GetId(), site.x + 1, site.y + 1);
 
                 result = STRIKE_HOLD;
 
@@ -1219,9 +1212,8 @@ bool TaskAttack::SendFodder(UnitInfo* unit, Point site, int32_t shots, int32_t s
         const TaskAttack_Fodder& fodder = candidates.front();
 
         AILOG(log, "{} draws the reaction fire at [{},{}] ahead of {}, the first of {} units; losses {}, target {}.",
-              ResourceManager_GetUnit(fodder.unit->GetUnitType()).GetSingularName().data(), site.x + 1, site.y + 1,
-              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), count, fodder_cost + lost_cost,
-              target_cost);
+              ResourceManager_GetUnit(fodder.unit->GetUnitType()).GetId(), site.x + 1, site.y + 1,
+              ResourceManager_GetUnit(unit->GetUnitType()).GetId(), count, fodder_cost + lost_cost, target_cost);
 
         SmartPointer<TaskMove> move_task(new (std::nothrow) TaskMove(fodder.unit, fodder.task, 0, CAUTION_LEVEL_NONE,
                                                                      site, &FodderMoveFinishedCallback));
@@ -1370,7 +1362,7 @@ void TaskAttack::BeginStrikeTurn() {
         for (const StrikeOrder& order : last_orders) {
             if (IsStrikeMoving(order)) {
                 AILOG(log, "Task Attack: {} did not get to its strike site in time.",
-                      ResourceManager_GetUnit(order.unit->GetUnitType()).GetSingularName().data());
+                      ResourceManager_GetUnit(order.unit->GetUnitType()).GetId());
 
                 Task_RemoveMovementTasks(order.unit.Get());
             }
@@ -1409,11 +1401,11 @@ bool TaskAttack::PlanStrike() {
             RestartWait(*part.unit);
 
             AILOG_LOG(log, "{} {} at [{},{}] to [{},{}] against {} {} at [{},{}]{}.",
-                      ResourceManager_GetUnit(part.unit->GetUnitType()).GetSingularName().data(), part.unit->GetId(),
+                      ResourceManager_GetUnit(part.unit->GetUnitType()).GetId(), part.unit->GetId(),
                       part.unit->grid_x + 1, part.unit->grid_y + 1, part.site.x + 1, part.site.y + 1,
-                      ResourceManager_GetUnit(part.target->GetUnitType()).GetSingularName().data(),
-                      part.target->GetUnitId(), part.target->GetLastPositionX() + 1,
-                      part.target->GetLastPositionY() + 1, part.is_first ? ", first" : "");
+                      ResourceManager_GetUnit(part.target->GetUnitType()).GetId(), part.target->GetUnitId(),
+                      part.target->GetLastPositionX() + 1, part.target->GetLastPositionY() + 1,
+                      part.is_first ? ", first" : "");
         }
 
         result = true;
@@ -2342,7 +2334,7 @@ void TaskAttack::ChooseFirstTarget() {
 
     if (kill_unit_task && kill_unit_task->GetSpottedUnit()) {
         AILOG_LOG(log, "Chose to attack {}",
-                  ResourceManager_GetUnit(kill_unit_task->GetSpottedUnit()->GetUnitType()).GetSingularName().data());
+                  ResourceManager_GetUnit(kill_unit_task->GetSpottedUnit()->GetUnitType()).GetId());
     } else {
         AILOG_LOG(log, "No target chosen.");
     }
@@ -2441,9 +2433,8 @@ bool TaskAttack::MoveUnit(Task* task, UnitInfo* unit, Point site, int32_t cautio
         transporter = SEATRANS;
     }
 
-    AILOG(log, "Task Attack: Move {} at [{},{}] near [{},{}].",
-          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), target_position.x + 1,
-          target_position.y + 1, site.x + 1, site.y + 1);
+    AILOG(log, "Task Attack: Move {} at [{},{}] near [{},{}].", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+          target_position.x + 1, target_position.y + 1, site.x + 1, site.y + 1);
 
     TransporterMap map(unit, 0x01, caution_level, transporter);
     bool is_there_time_to_prepare = IsThereTimeToPrepare();
@@ -3120,8 +3111,8 @@ void TaskAttack::EvaluateAttackReadiness() {
 
                     if (Access_GetSquaredDistance(it2->Get(), position) <= unit_range * unit_range) {
                         AILOG_LOG(log, "{} at [{},{}] is in assault range, shifting to attack mode.",
-                                  ResourceManager_GetUnit((*it2).GetUnitType()).GetSingularName().data(),
-                                  (*it2).grid_x + 1, (*it2).grid_y + 1);
+                                  ResourceManager_GetUnit((*it2).GetUnitType()).GetId(), (*it2).grid_x + 1,
+                                  (*it2).grid_y + 1);
 
                         if (op_state < ATTACK_STATE_NORMAL_SEARCH) {
                             ATTACK_CENSUS_COUNT_ASSAULT(m_team);
@@ -3206,8 +3197,7 @@ void TaskAttack::EventTargetLost(SpottedUnit& target) {
     }
 
     if (lost_task) {
-        AILOG(log, "Task Attack: target {} lost.",
-              ResourceManager_GetUnit(target.GetUnitType()).GetSingularName().data());
+        AILOG(log, "Task Attack: target {} lost.", ResourceManager_GetUnit(target.GetUnitType()).GetId());
 
         KeepStrikers(*lost_task);
         RemoveTask(&*lost_task);

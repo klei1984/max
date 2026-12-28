@@ -178,9 +178,8 @@ bool TaskEscort::IsUnitTransferable(UnitInfo& unit) {
 
 std::string TaskEscort::WriteStatusLog() const {
     if (target) {
-        return std::format("Escort {} at [{},{}]",
-                           ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->grid_x + 1,
-                           target->grid_y + 1);
+        return std::format("Escort {} at [{},{}]", ResourceManager_GetUnit(target->GetUnitType()).GetId(),
+                           target->grid_x + 1, target->grid_y + 1);
     } else {
         return "Completed escort task";
     }
@@ -259,9 +258,8 @@ void TaskEscort::ManageEscort(bool is_release_allowed) {
                         return;
                     }
 
-                    AILOG(log, "Escort: request {} for {} id {}.",
-                          ResourceManager_GetUnit(unit_type).GetSingularName().data(),
-                          ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetId());
+                    AILOG(log, "Escort: request {} for {} id {}.", ResourceManager_GetUnit(unit_type).GetId(),
+                          ResourceManager_GetUnit(target->GetUnitType()).GetId(), target->GetId());
 
                     SmartPointer<TaskObtainUnits> obtain_unit_task(
                         new (std::nothrow) TaskObtainUnits(this, Point(target->grid_x, target->grid_y)));
@@ -284,8 +282,8 @@ void TaskEscort::ReleaseEscort() {
     SmartPointer<UnitInfo> unit(escort);
 
     AILOG(log, "Escort: release {} id {}, {} id {} is not in an attack.",
-          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->GetId(),
-          ResourceManager_GetUnit(target->GetUnitType()).GetSingularName().data(), target->GetId());
+          ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->GetId(),
+          ResourceManager_GetUnit(target->GetUnitType()).GetId(), target->GetId());
 
     escort = nullptr;
 

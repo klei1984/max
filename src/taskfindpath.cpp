@@ -60,7 +60,7 @@ bool TaskFindPath::IsThinking() { return path_request != nullptr; }
 
 void TaskFindPath::Init() {
     AILOG(log, "Task find path for {}: begin.",
-          ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetSingularName().data());
+          ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetId());
 
     path_request->GetClient()->AddTask(this);
     ResourceManager_GetPathsManager().RemoveRequest(path_request->GetClient());
@@ -72,7 +72,7 @@ void TaskFindPath::EndTurn() {}
 void TaskFindPath::RemoveSelf() {
     if (path_request) {
         AILOG(log, "Task find path for {}: parent complete.",
-              ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetId());
 
         ResourceManager_GetPathsManager().RemoveRequest(&*path_request);
 
@@ -86,8 +86,8 @@ void TaskFindPath::RemoveSelf() {
 void TaskFindPath::RemoveUnit(UnitInfo& unit) {
     if (path_request) {
         AILOG(log, "Task find path for {}: remove {}.",
-              ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetSingularName().data(),
-              ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetId(),
+              ResourceManager_GetUnit(unit.GetUnitType()).GetId());
 
         SDL_assert(path_request->GetClient() == &unit);
 
@@ -98,7 +98,7 @@ void TaskFindPath::RemoveUnit(UnitInfo& unit) {
 void TaskFindPath::CancelRequest() {
     if (path_request) {
         AILOG(log, "Task find path for {}: cancelled.",
-              ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetSingularName().data());
+              ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetId());
 
         path_request->GetClient()->RemoveTask(this, false);
 
@@ -112,8 +112,7 @@ void TaskFindPath::CancelRequest() {
 
 void TaskFindPath::Finish(Point position, GroundPath* path, bool result) {
     AILOG(log, "Task find path for {}: finished ({}).",
-          ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetSingularName().data(),
-          result ? "True" : "False");
+          ResourceManager_GetUnit(path_request->GetClient()->GetUnitType()).GetId(), result ? "True" : "False");
 
     path_request->GetClient()->RemoveTask(this, false);
 

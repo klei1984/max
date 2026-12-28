@@ -126,8 +126,7 @@ bool TaskSurvey::IsSkipOver(const SkippedBlock& skipped) { return GameManager_Tu
 void TaskSurvey::BlockClaim(UnitInfo& unit) {
     Claim* claim = FindClaim(unit);
 
-    AILOG(log, "Survey: move of {} {} blocked.", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(),
-          unit.unit_id);
+    AILOG(log, "Survey: move of {} {} blocked.", ResourceManager_GetUnit(unit.GetUnitType()).GetId(), unit.unit_id);
 
     if (claim && claim->block.x >= 0) {
         for (auto it = skipped_blocks.begin(); it != skipped_blocks.end();) {
@@ -356,8 +355,8 @@ bool TaskSurvey::Execute(UnitInfo& unit) {
             result = true;
 
         } else if (FindSurveySite(unit, site)) {
-            AILOG_LOG(log, "{} {} to [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(),
-                      unit.unit_id, site.x + 1, site.y + 1);
+            AILOG_LOG(log, "{} {} to [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(), unit.unit_id,
+                      site.x + 1, site.y + 1);
 
             ClaimBlock(unit, GetBlock(site));
 
@@ -369,8 +368,8 @@ bool TaskSurvey::Execute(UnitInfo& unit) {
             result = true;
 
         } else {
-            AILOG_LOG(log, "No site to survey for {} {}.",
-                      ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.unit_id);
+            AILOG_LOG(log, "No site to survey for {} {}.", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+                      unit.unit_id);
 
             ClaimBlock(unit, Point(-1, -1));
 

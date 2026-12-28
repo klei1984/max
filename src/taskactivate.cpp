@@ -112,10 +112,10 @@ void TaskActivate::Activate() {
                             }
 
                             AILOG(log, "Activate {} {} at [{},{}] from {} {} at [{},{}].",
-                                  ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetSingularName().data(),
+                                  ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetId(),
                                   unit_to_activate->unit_id, unit_to_activate->grid_x + 1, unit_to_activate->grid_y + 1,
-                                  ResourceManager_GetUnit(unit_parent->GetUnitType()).GetSingularName().data(),
-                                  unit_parent->unit_id, unit_parent->grid_x + 1, unit_parent->grid_y + 1);
+                                  ResourceManager_GetUnit(unit_parent->GetUnitType()).GetId(), unit_parent->unit_id,
+                                  unit_parent->grid_x + 1, unit_parent->grid_y + 1);
 
                             if (unit_to_activate->GetOrder() == ORDER_IDLE &&
                                 !UnitsManager_IsReadyToLeave(unit_to_activate.Get())) {
@@ -188,7 +188,7 @@ void TaskActivate::Activate() {
 
                             } else {
                                 AILOG_LOG(log, "{} is not ready for orders.",
-                                          ResourceManager_GetUnit(unit_parent->GetUnitType()).GetSingularName().data());
+                                          ResourceManager_GetUnit(unit_parent->GetUnitType()).GetId());
                             }
                         }
                     }
@@ -205,10 +205,10 @@ bool TaskActivate::IsUnitLendable(UnitInfo& unit) { return unit_to_activate != u
 std::string TaskActivate::WriteStatusLog() const {
     if (unit_to_activate && unit_parent) {
         return std::format("Activate {} {} at [{},{}] from {} {} at [{},{}].",
-                           ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetSingularName().data(),
-                           unit_to_activate->unit_id, unit_to_activate->grid_x + 1, unit_to_activate->grid_y + 1,
-                           ResourceManager_GetUnit(unit_parent->GetUnitType()).GetSingularName().data(),
-                           unit_parent->unit_id, unit_parent->grid_x + 1, unit_parent->grid_y + 1);
+                           ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetId(), unit_to_activate->unit_id,
+                           unit_to_activate->grid_x + 1, unit_to_activate->grid_y + 1,
+                           ResourceManager_GetUnit(unit_parent->GetUnitType()).GetId(), unit_parent->unit_id,
+                           unit_parent->grid_x + 1, unit_parent->grid_y + 1);
     } else {
         return "Activate unit.";
     }
@@ -254,8 +254,7 @@ bool TaskActivate::Execute(UnitInfo& unit) {
             SmartPointer<Task> task(this);
 
             AILOG(log, "Completed activation of {} {}.",
-                  ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetSingularName().data(),
-                  unit_to_activate->unit_id);
+                  ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetId(), unit_to_activate->unit_id);
 
             unit_to_activate->RemoveTask(this);
 
@@ -303,8 +302,7 @@ void TaskActivate::RemoveSelf() {
 
 void TaskActivate::RemoveUnit(UnitInfo& unit) {
     if (unit_to_activate == unit) {
-        AILOG(log, "Removing {} from Activate Unit.",
-              ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetSingularName().data());
+        AILOG(log, "Removing {} from Activate Unit.", ResourceManager_GetUnit(unit_to_activate->GetUnitType()).GetId());
 
         unit_to_activate = nullptr;
         zone = nullptr;

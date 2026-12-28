@@ -240,7 +240,7 @@ std::string CombatForce::GetCensus() const {
 
     for (const Group& group : groups) {
         result += std::format("{}{} {}", result.empty() ? "" : ", ", group.count / OneUnit,
-                              ResourceManager_GetUnit(group.unit_type).GetSingularName().data());
+                              ResourceManager_GetUnit(group.unit_type).GetId());
     }
 
     return result.empty() ? "none" : result;

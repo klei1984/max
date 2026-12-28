@@ -374,10 +374,9 @@ bool TaskDefenseReserve::IsStation(UnitInfo& unit, UnitInfo& shop, int32_t area)
 void TaskDefenseReserve::LeaveStation(UnitInfo& unit) {
     SmartPointer<Task> task(new (std::nothrow) TaskActivate(&unit, this, unit.GetParent()));
 
-    AILOG(log, "Station: {} {} leaves {} at [{},{}].",
-          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.unit_id,
-          ResourceManager_GetUnit(unit.GetParent()->GetUnitType()).GetSingularName().data(),
-          unit.GetParent()->grid_x + 1, unit.GetParent()->grid_y + 1);
+    AILOG(log, "Station: {} {} leaves {} at [{},{}].", ResourceManager_GetUnit(unit.GetUnitType()).GetId(),
+          unit.unit_id, ResourceManager_GetUnit(unit.GetParent()->GetUnitType()).GetId(), unit.GetParent()->grid_x + 1,
+          unit.GetParent()->grid_y + 1);
 
     TaskManager.AppendTask(*task);
 }
@@ -739,7 +738,7 @@ void TaskDefenseReserve::UpdateMembers() {
 
         } else {
             AILOG_LOG(log, "Release {} {} at [{},{}] from the area at [{},{}].",
-                      ResourceManager_GetUnit(rank.unit->GetUnitType()).GetSingularName().data(), rank.unit->unit_id,
+                      ResourceManager_GetUnit(rank.unit->GetUnitType()).GetId(), rank.unit->unit_id,
                       rank.unit->grid_x + 1, rank.unit->grid_y + 1, defense_area.site.x + 1, defense_area.site.y + 1);
 
             releases.push_back(rank.unit);
@@ -755,8 +754,8 @@ void TaskDefenseReserve::UpdateMembers() {
 
         } else if (IsReleasable(*unit)) {
             AILOG_LOG(log, "Release {} {} at [{},{}], no area needs it.",
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->unit_id,
-                      unit->grid_x + 1, unit->grid_y + 1);
+                      ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->unit_id, unit->grid_x + 1,
+                      unit->grid_y + 1);
 
             releases.push_back(unit);
         }
@@ -976,8 +975,8 @@ void TaskDefenseReserve::AddUnit(UnitInfo& unit) {
 
                 if (index >= 0) {
                     AILOG(log, "Defense reserve: {} {} defends the area at [{},{}].",
-                          ResourceManager_GetUnit(unit.GetUnitType()).GetSingularName().data(), unit.unit_id,
-                          areas[index].site.x + 1, areas[index].site.y + 1);
+                          ResourceManager_GetUnit(unit.GetUnitType()).GetId(), unit.unit_id, areas[index].site.x + 1,
+                          areas[index].site.y + 1);
 
                     JoinArea(index, i, unit);
                 }

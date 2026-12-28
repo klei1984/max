@@ -3504,8 +3504,8 @@ void AiPlayer::UnitLost(UnitInfo* unit) {
                            GameManager_TurnCounter);
 
         AILOG(log, "Team {}: {} of team {} lost at [{},{}], kill zone loss {}.", player_team,
-              ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->team, unit->grid_x + 1,
-              unit->grid_y + 1, kill_zones.GetLoss(Point(unit->grid_x, unit->grid_y), 0));
+              ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->team, unit->grid_x + 1, unit->grid_y + 1,
+              kill_zones.GetLoss(Point(unit->grid_x, unit->grid_y), 0));
     }
 }
 
@@ -3850,8 +3850,8 @@ void AiPlayer::RemoveUnit(UnitInfo* unit) {
 
                 if (!(*it).IsVisible() && (*it).GetHits() > 0 && AiPlayer_IsSpottedUnitDismissable(*it)) {
                     AILOG(log, "Team {}: keep {} id {} of team {} at [{},{}], which died out of sight.", player_team,
-                          ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->GetId(),
-                          unit->team, (*it).GetLastPositionX() + 1, (*it).GetLastPositionY() + 1);
+                          ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->GetId(), unit->team,
+                          (*it).GetLastPositionX() + 1, (*it).GetLastPositionY() + 1);
 
                     (*it).DropUnit();
 
@@ -3944,7 +3944,7 @@ void AiPlayer::AttackerUnseen(UnitInfo* attacker, Point site) {
         if ((*it).IsArea() && (*it).GetUnitType() == attacker->GetUnitType() && (*it).GetUnitTeam() == attacker->team &&
             (*it).IsWithinArea(center)) {
             AILOG(log, "Team {}: move the area of {} of team {} from [{},{}] to [{},{}], hit at [{},{}].", player_team,
-                  ResourceManager_GetUnit(attacker->GetUnitType()).GetSingularName().data(), attacker->team,
+                  ResourceManager_GetUnit(attacker->GetUnitType()).GetId(), attacker->team,
                   (*it).GetLastPositionX() + 1, (*it).GetLastPositionY() + 1, center.x + 1, center.y + 1, site.x + 1,
                   site.y + 1);
 
@@ -3959,8 +3959,8 @@ void AiPlayer::AttackerUnseen(UnitInfo* attacker, Point site) {
     spotted_units.PushBack(*area);
 
     AILOG(log, "Team {}: area of {} of team {} at [{},{}], radius {}, hit at [{},{}].", player_team,
-          ResourceManager_GetUnit(attacker->GetUnitType()).GetSingularName().data(), attacker->team, center.x + 1,
-          center.y + 1, area->GetAreaRadius(), site.x + 1, site.y + 1);
+          ResourceManager_GetUnit(attacker->GetUnitType()).GetId(), attacker->team, center.x + 1, center.y + 1,
+          area->GetAreaRadius(), site.x + 1, site.y + 1);
 }
 
 // a unit of the area's type and team in sight within the area is the attacker the team could not see, as far as the
@@ -4058,8 +4058,8 @@ void AiPlayer::ForgetSpottedUnits() {
                 AILOG(log, "Team {}: {} {}{} id {} of team {} at [{},{}], last seen in turn {}.", player_team,
                       is_explained ? "explain" : (is_mobile ? "forget" : "disprove"),
                       spotted_unit->IsArea() ? "the area of " : "",
-                      ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetSingularName().data(),
-                      spotted_unit->GetUnitId(), spotted_unit->GetUnitTeam(), spotted_unit->GetLastPositionX() + 1,
+                      ResourceManager_GetUnit(spotted_unit->GetUnitType()).GetId(), spotted_unit->GetUnitId(),
+                      spotted_unit->GetUnitTeam(), spotted_unit->GetLastPositionX() + 1,
                       spotted_unit->GetLastPositionY() + 1, spotted_unit->GetLastSeenTurn());
 
                 if (task) {
@@ -4677,8 +4677,7 @@ void AiPlayer::BuyUpgrade() {
     team_units->SetGold(team_gold);
     UnitsManager_TeamInfo[player_team].stats_gold_spent_on_upgrades += upgrade_cost;
 
-    AILOG(log, "Upgrade: {} {} for {} gold, {} left.",
-          ResourceManager_GetUnit(build_order.unit_type).GetSingularName().data(),
+    AILOG(log, "Upgrade: {} {} for {} gold, {} left.", ResourceManager_GetUnit(build_order.unit_type).GetId(),
           AiPlayer_GetAttributeName(build_order.primary_attribute), upgrade_cost, team_gold);
 
     UpgradeUnitType();
@@ -4714,14 +4713,14 @@ void AiPlayer::BuyUpgrades() {
 
         if (upgrade_cost <= gold + income * ScanSavingTurns) {
             AILOG(log, "Upgrade: gold kept for {} {}, {} of {} gold, {} a turn.",
-                  ResourceManager_GetUnit(build_order.unit_type).GetSingularName().data(),
+                  ResourceManager_GetUnit(build_order.unit_type).GetId(),
                   AiPlayer_GetAttributeName(build_order.primary_attribute), gold, upgrade_cost, income);
 
             is_gold_kept = true;
 
         } else {
             AILOG(log, "Upgrade: {} {} out of reach, {} of {} gold, {} a turn.",
-                  ResourceManager_GetUnit(build_order.unit_type).GetSingularName().data(),
+                  ResourceManager_GetUnit(build_order.unit_type).GetId(),
                   AiPlayer_GetAttributeName(build_order.primary_attribute), gold, upgrade_cost, income);
         }
     }
@@ -4795,8 +4794,8 @@ void AiPlayer_UpgradeStationaryUnit(UnitInfo* unit) {
 
             if (materials.raw >= cost && UnitsManager_IsValidPartner(unit, unit, ORDER_UPGRADE)) {
                 AILOG(log, "Upgrade {} at [{},{}] for {} raw material.",
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->grid_x + 1,
-                      unit->grid_y + 1, unit->GetUpgradeCost());
+                      ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->grid_x + 1, unit->grid_y + 1,
+                      unit->GetUpgradeCost());
 
                 UnitsManager_SetNewOrder(unit, ORDER_REQUEST_COMMAND, ORDER_UPGRADE, ORDER_STATE_INIT,
                                          {.parent = unit});

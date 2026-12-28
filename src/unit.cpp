@@ -111,8 +111,6 @@ const std::string& Unit::GetText(const std::string& item) const {
 
 std::string_view Unit::GetSingularName() const { return GetText("name"); }
 
-std::string_view Unit::GetPluralName() const { return ResourceManager_GetLanguages().GetPlural("unit/" + m_id); }
-
 std::string_view Unit::GetDescription() const { return GetText("description"); }
 
 std::string_view Unit::GetTutorialDescription() const { return GetText("tutorial_description"); }

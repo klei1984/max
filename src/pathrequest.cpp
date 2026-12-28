@@ -32,9 +32,8 @@
 const char* PathRequest_CautionLevels[] = {"none", "avoid reaction fire", "avoid next turn's fire", "avoid all damage"};
 
 PathRequest::PathRequest(UnitInfo* unit, int32_t mode, Point point) : client(unit), point(point), flags(mode) {
-    AILOG(log, "Path request for {} at [{},{}].",
-          ResourceManager_GetUnit(client->GetUnitType()).GetSingularName().data(), client->grid_x + 1,
-          client->grid_y + 1);
+    AILOG(log, "Path request for {} at [{},{}].", ResourceManager_GetUnit(client->GetUnitType()).GetId(),
+          client->grid_x + 1, client->grid_y + 1);
 
     max_cost = INT16_MAX;
     minimum_distance = 0;
@@ -112,7 +111,7 @@ const std::vector<Point>& PathRequest::GetBlockedCells() const { return blocked_
 
 void PathRequest::CreateTransport(ResourceID unit_type) {
     if (unit_type != INVALID_ID) {
-        AILOG(log, "Use {}.", ResourceManager_GetUnit(unit_type).GetSingularName().data());
+        AILOG(log, "Use {}.", ResourceManager_GetUnit(unit_type).GetId());
 
         transporter = new (std::nothrow) UnitInfo(unit_type, client->team, UnitInfo::NO_ID);
 

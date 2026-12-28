@@ -348,9 +348,8 @@ int32_t TaskMoveHome::MoveToRally(TaskAttackReserve& reserve) {
 
             } else {
                 AILOG(log, "Rally: {} {} to [{},{}] {} the base, toward the enemy base at [{},{}].",
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->unit_id,
-                      destination.x + 1, destination.y + 1, is_inside ? "inside" : "outside", rally.enemy.x + 1,
-                      rally.enemy.y + 1);
+                      ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->unit_id, destination.x + 1,
+                      destination.y + 1, is_inside ? "inside" : "outside", rally.enemy.x + 1, rally.enemy.y + 1);
 
                 SmartPointer<Task> move_task = new (std::nothrow)
                     TaskMove(&*unit, this, 0, CAUTION_LEVEL_AVOID_ALL_DAMAGE, destination, &MoveFinishedCallback);
@@ -394,9 +393,8 @@ bool TaskMoveHome::MoveToStation(TaskDefenseReserve& reserve) {
         if (GameManager_IsActiveTurn(m_team)) {
             SmartPointer<Task> task(this);
 
-            AILOG(log, "Station: {} {} boards {} at [{},{}].",
-                  ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->unit_id,
-                  ResourceManager_GetUnit(adjacent_station->GetUnitType()).GetSingularName().data(),
+            AILOG(log, "Station: {} {} boards {} at [{},{}].", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+                  unit->unit_id, ResourceManager_GetUnit(adjacent_station->GetUnitType()).GetId(),
                   adjacent_station->grid_x + 1, adjacent_station->grid_y + 1);
 
             Task_EnterShop(&*unit, adjacent_station);
@@ -443,9 +441,8 @@ bool TaskMoveHome::MoveToStation(TaskDefenseReserve& reserve) {
 
         if (station) {
             AILOG(log, "Station: {} {} to [{},{}] next to {} at [{},{}].",
-                  ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->unit_id,
-                  destination.x + 1, destination.y + 1,
-                  ResourceManager_GetUnit(station->GetUnitType()).GetSingularName().data(), station->grid_x + 1,
+                  ResourceManager_GetUnit(unit->GetUnitType()).GetId(), unit->unit_id, destination.x + 1,
+                  destination.y + 1, ResourceManager_GetUnit(station->GetUnitType()).GetId(), station->grid_x + 1,
                   station->grid_y + 1);
 
             SmartPointer<Task> move_task = new (std::nothrow)
@@ -559,9 +556,8 @@ bool TaskMoveHome::MoveToBase() {
 
         if (unit->grid_x != destination.x || unit->grid_y != destination.y) {
             if (area >= 0) {
-                AILOG(log, "Move home: {} {} to {} at [{},{}].",
-                      ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), unit->unit_id,
-                      is_post ? "a post" : "the turret cover", destination.x + 1, destination.y + 1);
+                AILOG(log, "Move home: {} {} to {} at [{},{}].", ResourceManager_GetUnit(unit->GetUnitType()).GetId(),
+                      unit->unit_id, is_post ? "a post" : "the turret cover", destination.x + 1, destination.y + 1);
             }
 
             SmartPointer<Task> move_task = new (std::nothrow)
