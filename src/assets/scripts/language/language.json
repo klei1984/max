@@ -175,13 +175,11 @@
 		"bda4": {
 			"turns": "integer"
 		},
-		"e3ee": {},
-		"0a07": {},
-		"a8bd": {},
-		"e3cd": {},
-		"2cd0": {},
-		"9753": {},
-		"9733": {},
+		"9733": {
+			"turn": "index",
+			"units": "list",
+			"total": "integer"
+		},
 		"fd20": {
 			"unit": "noun"
 		},
@@ -327,12 +325,10 @@
 			"unit": "noun",
 			"builder": "noun"
 		},
-		"c64e": {},
-		"8d3e": {},
-		"9df3": {},
-		"5e9c": {},
-		"6fe5": {},
-		"2488": {},
+		"c64e": {
+			"unit": "noun",
+			"count": "integer"
+		},
 		"a2a6": {
 			"unit": "noun"
 		},
@@ -986,6 +982,12 @@
 		},
 		"d7d0": {
 			"note": "Stands on the map over a finished unit until it leaves its factory or its site. unit: its type."
+		},
+		"c64e": {
+			"note": "New units of one type in the report at the start of a turn (9733), which lists them. unit: the type, count: how many."
+		},
+		"9733": {
+			"note": "The report at the start of a turn. turn: its number, units: the new units of the player, one message c64e for each type, total: how many units they are."
 		}
 	},
 	"retired": [
@@ -1001,6 +1003,7 @@
 		"0777",
 		"0886",
 		"08ad",
+		"0a07",
 		"0a15",
 		"0aa6",
 		"0ca9",
@@ -1023,6 +1026,7 @@
 		"1d38",
 		"1f7a",
 		"23bb",
+		"2488",
 		"24cb",
 		"24e7",
 		"2627",
@@ -1034,6 +1038,7 @@
 		"29b9",
 		"2a9f",
 		"2b1a",
+		"2cd0",
 		"2ec0",
 		"301e",
 		"30c9",
@@ -1100,6 +1105,7 @@
 		"5cd9",
 		"5d61",
 		"5e53",
+		"5e9c",
 		"5ea2",
 		"6006",
 		"603b",
@@ -1118,6 +1124,7 @@
 		"6cdf",
 		"6e71",
 		"6fae",
+		"6fe5",
 		"703f",
 		"7084",
 		"70ae",
@@ -1150,6 +1157,7 @@
 		"883c",
 		"8a1d",
 		"8c62",
+		"8d3e",
 		"8def",
 		"8f0d",
 		"8fdf",
@@ -1160,10 +1168,12 @@
 		"95a3",
 		"96b3",
 		"9736",
+		"9753",
 		"97e9",
 		"9a30",
 		"9b5d",
 		"9cbf",
+		"9df3",
 		"9dff",
 		"9eb5",
 		"9ed6",
@@ -1180,6 +1190,7 @@
 		"a44c",
 		"a5d2",
 		"a685",
+		"a8bd",
 		"a8d9",
 		"aaad",
 		"aafe",
@@ -1237,7 +1248,9 @@
 		"e103",
 		"e1a5",
 		"e1c0",
+		"e3cd",
 		"e3e0",
+		"e3ee",
 		"e4c1",
 		"e531",
 		"e7f8",

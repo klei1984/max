@@ -120,12 +120,6 @@ public:
         CARGO_TYPE_AIR,
     };
 
-    enum Gender : uint8_t {
-        GENDER_NEUTER,
-        GENDER_MASCULINE,
-        GENDER_FEMININE,
-    };
-
 private:
     const std::string m_id;
     const ResourceID m_sprite;
@@ -169,7 +163,6 @@ public:
     [[nodiscard]] ResourceID GetArmoryPortrait() const;
     [[nodiscard]] uint8_t GetLandType() const;
     [[nodiscard]] CargoType GetCargoType() const;
-    [[nodiscard]] Gender GetGender() const;
     [[nodiscard]] std::string_view GetSingularName() const;
     [[nodiscard]] std::string_view GetPluralName() const;
     [[nodiscard]] std::string_view GetDescription() const;

@@ -432,7 +432,6 @@ static void GameManager_PlayUnitStatusVoice(UnitInfo* unit);
 static void GameManager_DrawUnitStatusMessage(UnitInfo* unit);
 static void GameManager_MenuDeinitDisplayControls();
 static void GameManager_SpawnNewUnits(uint16_t team, SmartList<UnitInfo>* units, uint32_t* counts);
-static char* GameManager_PrependMessageChunk(const char* chunk, char* message);
 static void GameManager_ReportNewUnitsMessage(uint32_t* counts);
 static void GameManager_DrawProximityZones(int32_t grid_x, int32_t grid_y);
 static int32_t GameManager_UpdateProximityState(uint16_t team);
@@ -8167,91 +8166,41 @@ void GameManager_SpawnNewUnits(uint16_t team, SmartList<UnitInfo>* units, uint32
     }
 }
 
-char* GameManager_PrependMessageChunk(const char* chunk, char* message) {
-    memmove(&message[strlen(chunk)], message, strlen(message) + 1);
-    memcpy(message, chunk, strlen(chunk));
-
-    return message;
-}
-
+/* Shows the player what the turn has brought: the new units of each type.
+ */
 void GameManager_ReportNewUnitsMessage(uint32_t* counts) {
-    const char* const GameManager_EventStrings_NewSingular[] = {_(c64e), _(8d3e), _(9df3)};
-    const char* const GameManager_EventStrings_NewPlural[] = {_(5e9c), _(6fe5), _(2488)};
+    std::vector<Message> units;
     uint32_t unit_count = 0;
-    uint32_t different_type_count = 0;
     bool flag = false;
-    char message[3000];
-    char chunk[400];
 
-    message[0] = '\0';
-
-    for (int32_t unit_type = UNIT_END - 1; unit_type >= 0; --unit_type) {
+    for (int32_t unit_type = 0; unit_type < UNIT_END; ++unit_type) {
         if (counts[unit_type]) {
             if (BuildMenu_GetTurnsToBuild(static_cast<ResourceID>(unit_type), GameManager_PlayerTeam) > 1) {
                 flag = true;
             }
 
             unit_count += counts[unit_type];
-            ++different_type_count;
 
-            if (counts[unit_type] > 1) {
-                sprintf(chunk,
-                        GameManager_EventStrings_NewPlural[ResourceManager_GetUnit(static_cast<ResourceID>(unit_type))
-                                                               .GetGender()],
-                        counts[unit_type],
-                        ResourceManager_GetUnit(static_cast<ResourceID>(unit_type)).GetPluralName().data());
-
-            } else {
-                sprintf(chunk,
-                        GameManager_EventStrings_NewSingular[ResourceManager_GetUnit(static_cast<ResourceID>(unit_type))
-                                                                 .GetGender()],
-                        ResourceManager_GetUnit(static_cast<ResourceID>(unit_type)).GetSingularName().data());
-            }
-
-            if (different_type_count == 1) {
-                Text_AppendUtf8(message, chunk, sizeof(message));
-
-            } else {
-                if (different_type_count == 2) {
-                    Text_AppendUtf8(chunk, _(e3ee), sizeof(chunk));
-
-                } else {
-                    Text_AppendUtf8(chunk, _(0a07), sizeof(chunk));
-                }
-
-                SDL_assert(strlen(chunk) + strlen(message) < sizeof(message) + 1);
-
-                GameManager_PrependMessageChunk(chunk, message);
-            }
+            units.push_back(Message(0xc64e)
+                                .AddNoun("unit", ResourceManager_GetUnit(static_cast<ResourceID>(unit_type)).GetId())
+                                .AddInteger("count", counts[unit_type]));
         }
     }
 
-    if (unit_count > 0) {
-        message[0] = toupper(message[0]);
-
+    if (flag) {
         if (unit_count == 1) {
-            Text_AppendUtf8(message, _(a8bd), sizeof(message));
-            Text_AppendUtf8(message, _(e3cd), sizeof(message));
-
-            if (flag) {
-                ResourceManager_GetSoundManager().PlayVoice(V_M215, V_F217);
-            }
+            ResourceManager_GetSoundManager().PlayVoice(V_M215, V_F217);
 
         } else {
-            Text_AppendUtf8(message, _(2cd0), sizeof(message));
-            Text_AppendUtf8(message, _(9753), sizeof(message));
-
-            if (flag) {
-                ResourceManager_GetSoundManager().PlayVoice(V_M206, V_F207);
-            }
+            ResourceManager_GetSoundManager().PlayVoice(V_M206, V_F207);
         }
     }
 
-    sprintf(chunk, _(9733), GameManager_TurnCounter);
-
-    GameManager_PrependMessageChunk(chunk, message);
-
-    MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS, false, true);
+    MessageManager_DrawMessage(Message(0x9733)
+                                   .AddIndex("turn", GameManager_TurnCounter)
+                                   .AddList("units", units)
+                                   .AddInteger("total", unit_count),
+                               MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS, false, true);
 }
 
 void GameManager_ProgressBuildState(uint16_t team) {

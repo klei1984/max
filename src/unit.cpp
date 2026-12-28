@@ -109,20 +109,6 @@ const std::string& Unit::GetText(const std::string& item) const {
     return ResourceManager_GetLanguages().GetText("unit/" + m_id + "/" + item);
 }
 
-Unit::Gender Unit::GetGender() const {
-    const std::string& gender = GetText("gender");
-    Gender result{GENDER_NEUTER};
-
-    if (gender == "masculine") {
-        result = GENDER_MASCULINE;
-
-    } else if (gender == "feminine") {
-        result = GENDER_FEMININE;
-    }
-
-    return result;
-}
-
 std::string_view Unit::GetSingularName() const { return GetText("name"); }
 
 std::string_view Unit::GetPluralName() const { return ResourceManager_GetLanguages().GetPlural("unit/" + m_id); }
