@@ -753,7 +753,7 @@ void ReportMenu::DrawCasualties() {
             const std::string team_name = Text_Format(Message(0xd699).AddTeam("team", team));
 
             Text_TextBox(window.buffer, window.width, team_name.c_str(), window_ulx, report_screen_image->GetULY(),
-                         width, Text_GetHeight() + 1, ReportMenu_TeamColors[team], true);
+                         width, Text_GetHeight() * 2, ReportMenu_TeamColors[team], true);
             window_ulx += width;
         }
     }

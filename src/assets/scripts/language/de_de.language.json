@@ -260,7 +260,7 @@
 		"dfe1": "Wählen Sie die Startposition.",
 		"c2eb": "{team_color}:\nBeginnen Sie die Runde.",
 		"df36": "Die automatisch gespeicherte Datei wurde nicht gefunden. Dieses Spiel kann nicht fortgesetzt werden.",
-		"263f": "Auto-Speichern, Runde {turn}",
+		"263f": "Auto-Speichern {turn}",
 		"0d6b": "Beginne mit der Ankündigungsphase\u00a0…",
 		"758a": "Warte auf das Rundenende der Mitspieler.",
 		"c977": "Warte, bis der Computer die Runde beendet hat.",
