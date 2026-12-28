@@ -365,7 +365,7 @@ void ResearchControl::Init(ResearchMenu* menu, uint8_t research_topic_index, uin
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
-    Text_TextBox(&window, ResearchMenu_TopicLabels[topic_index], 185, uly_slider, 52, 15, false, true);
+    Text_TextBox(&window, ResearchMenu_TopicLabels[topic_index], 185, uly_slider, 53, 15, false, true);
 
     icon = ResourceManager_LoadResource(ResearchMenu_TopicIcons[topic_index]);
     image = reinterpret_cast<struct ImageSimpleHeader*>(icon);

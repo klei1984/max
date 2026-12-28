@@ -1014,8 +1014,10 @@ TextEdit* NetworkMenu::CreateTextEdit(int32_t index) {
     return text_edit;
 }
 
+/* Lists the settings of the game. A setting that is too long for its row goes on in the next one. */
 void NetworkMenu::DrawTextWindow() {
-    const int32_t height = 10;
+    const Rect& bounds = network_menu_titles[MENU_ITEM_JOIN_TEXT_WINDOW].bounds;
+    const int32_t ulx = bounds.ulx + 5;
     const Message settings[] = {
         Message(0xb764).AddText("map", menu_planet_names[ini_world_index]),
         Message(0x6c04).AddText("file", is_multi_scenario ? world_name : ""),
@@ -1029,16 +1031,19 @@ void NetworkMenu::DrawTextWindow() {
         ini_victory_type == VICTORY_TYPE_DURATION ? Message(0x961e).AddInteger("turns", ini_victory_limit)
                                                   : Message(0xd82a).AddInteger("points", ini_victory_limit),
     };
-    int32_t line_index = 0;
+    std::string text;
+
+    for (const Message& setting : settings) {
+        text += "\n" + Text_Format(setting);
+    }
 
     images[2]->Write(window);
 
-    DrawTextLine(line_index, _(a661), height, true);
+    DrawTextLine(0, _(a661), 10, true);
 
-    for (const Message& setting : settings) {
-        ++line_index;
-        DrawTextLine(line_index, Text_Format(setting).c_str(), height, false);
-    }
+    Text_TextBox(window->buffer, window->width, text.c_str(), WindowManager_ScaleUlx(window, ulx),
+                 WindowManager_ScaleUly(window, bounds.uly), bounds.lrx - ulx, bounds.lry - bounds.uly, COLOR_GREEN,
+                 false, false);
 
     if (is_host_mode) {
         SetButtonState(MENU_CONTROL_OPTIONS_BUTTON, true);

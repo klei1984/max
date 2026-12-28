@@ -385,7 +385,7 @@
 		"3d0b": "Simultan",
 		"ec45": "Rundenweise",
 		"af71": "Spielmodus: {mode}",
-		"fc1c": "Rundenzeit: {turntime} – Rundenende: {endturn}",
+		"fc1c": "Rundenzeit: {turntime} – Rundenende:\u00a0{endturn}",
 		"1c7d": "Startguthaben: {credits}",
 		"d895": "Rohstoffvorkommen: {level}",
 		"85cd": "Treibstoffvorkommen: {level}",
