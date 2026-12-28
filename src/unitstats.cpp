@@ -466,7 +466,6 @@ void UnitStats_Menu(UnitInfo* unit) {
 UnitStatsMenu::UnitStatsMenu(UnitInfo* unit_)
     : Window(STATS, GameManager_GetDialogWindowCenterMode()), unit(unit_), event_release(false) {
     WindowInfo debug_window;
-    char text[40];
 
     Add();
     FillWindowInfo(&window);
@@ -517,9 +516,7 @@ UnitStatsMenu::UnitStatsMenu(UnitInfo* unit_)
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
-    unit->GetDisplayName(text, sizeof(text));
-
-    Text_TextBox(window.buffer, window.width, text, 336, 60, 287, 11, 0xA2, true);
+    Text_TextBox(window.buffer, window.width, unit->GetDisplayName().c_str(), 336, 60, 287, 11, 0xA2, true);
     Text_TextBox(window.buffer, window.width, base_unit.GetDescription().data(), 345, 90, 270, 117, 0xA2, false, false);
 
     Text_SetFont(GNW_TEXT_FONT_5);

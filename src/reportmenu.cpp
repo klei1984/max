@@ -677,7 +677,6 @@ void ReportMenu::DrawUnits() {
     int64_t item_max;
     WindowInfo window;
     Rect bounds;
-    char text[50];
 
     row_limit = report_screen_image->GetHeight() / row_counts[0];
 
@@ -693,11 +692,10 @@ void ReportMenu::DrawUnits() {
         ReportStats_DrawListItemIcon(window.buffer, window.width, units[i].GetUnitType(), GameManager_PlayerTeam,
                                      window_ulx + 16, window_uly + 25);
 
-        units[i].GetDisplayName(text, sizeof(text));
-
         Text_SetFont(GNW_TEXT_FONT_5);
 
-        Text_TextBox(window.buffer, window.width, text, window_ulx + 35, window_uly, 80, 50, 0xA2, false);
+        Text_TextBox(window.buffer, window.width, units[i].GetDisplayName().c_str(), window_ulx + 35, window_uly, 80,
+                     50, 0xA2, false);
 
         bounds.ulx = window_ulx + 117;
         bounds.uly = window_uly;

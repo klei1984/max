@@ -23,6 +23,7 @@
 #define UNITINFO_HPP
 
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "button.hpp"
@@ -173,21 +174,13 @@ public:
     /** Destructor. */
     ~UnitInfo();
 
-    /**
-     * Get UTF-8 encoded null terminated name of unit without mark segment.
-     *
-     * \param text a plain char* buffer to hold the returned unit name
-     * \param size buffer size in bytes
+    /* The name of the unit without its mark.
      */
-    void GetName(char* const text, const size_t size) const;
+    [[nodiscard]] std::string GetName() const;
 
-    /**
-     * Get UTF-8 encoded null terminated full name of unit.
-     *
-     * \param text a plain char* buffer to hold the returned unit name
-     * \param size buffer size in bytes
+    /* The name of the unit with its mark.
      */
-    void GetDisplayName(char* const text, const size_t size) const;
+    [[nodiscard]] std::string GetDisplayName() const;
 
     /* The unit as the argument of a message.
      */

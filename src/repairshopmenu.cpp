@@ -236,7 +236,6 @@ void RepairShopSlot::Draw(UnitInfo* unit, bool draw_to_screen) {
     if (this->client != nullptr) {
         const auto& base_unit = ResourceManager_GetUnit(unit->GetUnitType());
         WindowInfo local_window = window;
-        char text[200];
 
         local_window.buffer =
             &local_window.buffer[bg_image_area->GetULY() * local_window.width + bg_image_area->GetULX()];
@@ -251,12 +250,11 @@ void RepairShopSlot::Draw(UnitInfo* unit, bool draw_to_screen) {
                                bg_image_area->GetULY(), false, false);
         }
 
-        unit->GetDisplayName(text, sizeof(text));
-
         Text_SetFont(GNW_TEXT_FONT_5);
 
-        Text_TextBox(local_window.buffer, local_window.width, text, 10, 3, bg_image_area->GetWidth() - 20,
-                     bg_image_area->GetHeight() - 6, GNW_TEXT_OUTLINE | 0xA2, false, false);
+        Text_TextBox(local_window.buffer, local_window.width, unit->GetDisplayName().c_str(), 10, 3,
+                     bg_image_area->GetWidth() - 20, bg_image_area->GetHeight() - 6, GNW_TEXT_OUTLINE | 0xA2, false,
+                     false);
 
         DrawStats(draw_to_screen);
 

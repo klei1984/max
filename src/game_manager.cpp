@@ -2317,15 +2317,13 @@ void GameManager_DrawDisplayPanel(int32_t control_id, const char* text, int32_t 
 /* Shows the name of a unit in the panel for the unit under the cursor, or nothing if there is none.
  */
 void GameManager_DrawUnitDescription(UnitInfo* unit) {
-    char text[100];
-
-    text[0] = '\0';
+    std::string text;
 
     if (unit) {
-        unit->GetDisplayName(text, sizeof(text));
+        text = unit->GetDisplayName();
     }
 
-    GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_UNIT_DESCRIPTION, text, 0xA2);
+    GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_UNIT_DESCRIPTION, text.c_str(), 0xA2);
 }
 
 void GameManager_UpdateGuiControl(uint16_t team) {
@@ -4063,15 +4061,15 @@ void GameManager_FlicButtonRFunction(ButtonID bid, intptr_t value) {
         UnitsManager_TeamInfo[GameManager_PlayerTeam].team_type == TEAM_TYPE_PLAYER) {
         WindowInfo* window;
         Rect bounds;
-        char text[40];
+        const std::string name = GameManager_SelectedUnit->GetName();
+        const std::string display_name = GameManager_SelectedUnit->GetDisplayName();
 
         window = WindowManager_GetWindow(WINDOW_CORNER_FLIC);
-        GameManager_SelectedUnit->GetName(GameManager_UnitName, sizeof(GameManager_UnitName));
-        GameManager_SelectedUnit->GetDisplayName(text, sizeof(text));
+        SDL_utf8strlcpy(GameManager_UnitName, name.c_str(), sizeof(GameManager_UnitName));
 
         Text_SetFont(GNW_TEXT_FONT_2);
 
-        bounds.ulx = Text_GetWidth(text) - Text_GetWidth(GameManager_UnitName);
+        bounds.ulx = Text_GetWidth(display_name.c_str()) - Text_GetWidth(name.c_str());
         bounds.uly = 0;
         bounds.lrx = window->window.lrx - window->window.ulx;
         bounds.lry = Text_GetHeight();
@@ -7265,7 +7263,6 @@ void GameManager_MenuUnitSelect(UnitInfo* unit) {
         if (unit) {
             WindowInfo* window;
             Unit::SfxType sound;
-            char text[100];
 
             unit->targeting_mode = 0;
             unit->enter_mode = 0;
@@ -7285,12 +7282,10 @@ void GameManager_MenuUnitSelect(UnitInfo* unit) {
 
             GameManager_MenuCreateFlic(unit->GetUnitType(), window->window.ulx, window->window.uly);
 
-            unit->GetDisplayName(text, sizeof(text));
-
             Text_SetFont(GNW_TEXT_FONT_2);
 
-            win_print(window->id, text, FLICSMGR_FLIC_SIZE, window->window.ulx, window->window.uly,
-                      GNW_TEXT_REFRESH_WINDOW | GNW_TEXT_ALLOW_TRUNCATED | COLOR_GREEN);
+            win_print(window->id, unit->GetDisplayName().c_str(), FLICSMGR_FLIC_SIZE, window->window.ulx,
+                      window->window.uly, GNW_TEXT_REFRESH_WINDOW | GNW_TEXT_ALLOW_TRUNCATED | COLOR_GREEN);
 
             if (unit->GetUnitType() == COMMANDO) {
                 const int32_t experience = unit->GetExperience();

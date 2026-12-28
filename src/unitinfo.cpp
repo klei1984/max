@@ -822,14 +822,12 @@ void UnitInfo::UpdateUnitDrawZones() {
     }
 }
 
-void UnitInfo::GetName(char* const text, const size_t size) const {
+std::string UnitInfo::GetName() const {
     // the pattern of plain text shows any argument as it is, for a unit its name
-    SDL_utf8strlcpy(text, Text_Format(Message(Message_TextKey).AddUnit("text", GetMessageUnit())).c_str(), size);
+    return Text_Format(Message(Message_TextKey).AddUnit("text", GetMessageUnit()));
 }
 
-void UnitInfo::GetDisplayName(char* const text, const size_t size) const {
-    SDL_utf8strlcpy(text, Text_Format(Message(0x660b).AddUnit("unit", GetMessageUnit())).c_str(), size);
-}
+std::string UnitInfo::GetDisplayName() const { return Text_Format(Message(0x660b).AddUnit("unit", GetMessageUnit())); }
 
 MessageUnit UnitInfo::GetMessageUnit() const {
     return {ResourceManager_GetUnit(unit_type).GetId(), unit_id, static_cast<uint16_t>(base_values->GetVersion()),

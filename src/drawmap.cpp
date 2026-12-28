@@ -750,8 +750,6 @@ void DrawMap_RenderTextBox(UnitInfo* unit, const char* text, int32_t color) {
 }
 
 void DrawMap_RenderNamesDisplay(UnitInfo* unit) {
-    char text[400];
-
     if (unit->GetUnitType() == RESEARCH && unit->IsSwitchedOn() &&
         UnitsManager_TeamInfo[unit->team].research_topics[unit->research_topic].turns_to_complete == 0) {
         const std::string label =
@@ -775,8 +773,7 @@ void DrawMap_RenderNamesDisplay(UnitInfo* unit) {
 
     } else if (GameManager_DisplayButtonNames && (unit->flags & SELECTABLE) && unit->GetUnitType() != LRGTAPE &&
                unit->GetUnitType() != SMLTAPE) {
-        unit->GetDisplayName(text, sizeof(text));
-        DrawMap_RenderTextBox(unit, text, GNW_TEXT_OUTLINE | COLOR_YELLOW);
+        DrawMap_RenderTextBox(unit, unit->GetDisplayName().c_str(), GNW_TEXT_OUTLINE | COLOR_YELLOW);
     }
 }
 
