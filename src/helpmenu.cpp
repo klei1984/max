@@ -36,8 +36,7 @@
 #include "unitstats.hpp"
 #include "window_manager.hpp"
 
-static inline void HelpMenu_ScaleCursor(const std::string& section, const int32_t window_id, int32_t& cursor_x,
-                                        int32_t& cursor_y);
+static void HelpMenu_ScaleCursor(const int32_t window_index, int32_t& cursor_x, int32_t& cursor_y);
 
 HelpMenu::HelpMenu(const std::string& section, int32_t cursor_x, int32_t cursor_y, const int32_t window_id)
     : Window(HELPFRAM, window_id),
@@ -55,7 +54,7 @@ HelpMenu::HelpMenu(const std::string& section, int32_t cursor_x, int32_t cursor_
       event_click_done(false),
       keys_mode(false),
       window_id(window_id) {
-    HelpMenu_ScaleCursor(section, window_id, cursor_x, cursor_y);
+    HelpMenu_ScaleCursor(window_id, cursor_x, cursor_y);
 
     text = ResourceManager_GetHelpEntry(section, cursor_x, cursor_y);
 
@@ -409,14 +408,28 @@ bool HelpMenu_UnitReport(int32_t mouse_x, int32_t mouse_y) {
     return result;
 }
 
-void HelpMenu_ScaleCursor(const std::string& section, const int32_t window_id, int32_t& cursor_x, int32_t& cursor_y) {
-    if (window_id == WINDOW_MAIN_WINDOW || (window_id == WINDOW_MAIN_MAP && (section == "REPORTS_SETUP"))) {
-        WindowInfo* const window = WindowManager_GetWindow(GameManager_GetDialogWindowCenterMode());
+/* The help regions of a menu are given in the pixels of its picture, those of the game screen in the pixels of its
+ * smallest size.
+ */
+void HelpMenu_ScaleCursor(const int32_t window_index, int32_t& cursor_x, int32_t& cursor_y) {
+    WindowInfo* const main_window = WindowManager_GetWindow(WINDOW_MAIN_WINDOW);
+    const Rect& center = WindowManager_GetWindow(GameManager_GetDialogWindowCenterMode())->window;
+    /* A menu with a window of its own stands in the middle. */
+    const WinID window_id = win_get_top_win((center.ulx + center.lrx) / 2, (center.uly + center.lry) / 2);
 
-        cursor_x -= ((window->window.lrx + window->window.ulx + 1) - WINDOW_WIDTH) / 2;
-        cursor_y -= ((window->window.lry + window->window.uly + 1) - WINDOW_HEIGHT) / 2;
+    if (window_id != main_window->id) {
+        Rect bounds;
 
-    } else if (window_id == WINDOW_MAIN_MAP) {
+        win_get_rect(window_id, &bounds);
+
+        cursor_x -= bounds.ulx;
+        cursor_y -= bounds.uly;
+
+    } else if (window_index == WINDOW_MAIN_WINDOW) {
+        cursor_x -= WindowManager_ScaleUlx(main_window, 0);
+        cursor_y -= WindowManager_ScaleUly(main_window, 0);
+
+    } else if (window_index == WINDOW_MAIN_MAP) {
         const auto wcd = WindowManager_GetWindow(WINDOW_COORDINATES_DISPLAY);
         const auto wud = WindowManager_GetWindow(WINDOW_UNIT_DESCRIPTION_DISPLAY);
         const auto wtc = WindowManager_GetWindow(WINDOW_TURN_COUNTER_DISPLAY);

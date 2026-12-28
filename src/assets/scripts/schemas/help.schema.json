@@ -60,7 +60,7 @@
 								}
 							},
 							"additionalProperties": false,
-							"description": "Upper left and lower right corner of the area"
+							"description": "Upper left and lower right corner of the area, in the pixels of the menu's picture or of the game screen at 640 x 480"
 						}
 					},
 					"additionalProperties": false

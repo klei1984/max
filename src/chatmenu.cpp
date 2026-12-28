@@ -56,7 +56,7 @@ public:
     void Run();
 };
 
-ChatMenu::ChatMenu(uint16_t team) : Window(CHATWNDO, WINDOW_MAIN_MAP) {
+ChatMenu::ChatMenu(uint16_t team) : Window(CHATWNDO, GameManager_GetDialogWindowCenterMode()) {
     Cursor_SetCursor(CURSOR_HAND);
     Text_SetFont(GNW_TEXT_FONT_5);
 
