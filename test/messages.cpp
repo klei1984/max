@@ -118,8 +118,13 @@ static constexpr const char* MessagesTest_English = R"json({
 static constexpr const char* MessagesTest_British = R"json({
     "language": {
         "messages": {
+            "0008": "",
             "000f": "{count_an_cap} {count} turn queue."
-        }
+        },
+        "nouns": {"green_team": {"name": "Emerald Team"}}
+    },
+    "unit": {
+        "SCOUT": {"name": "Scout Car", "forms": {"one": "scout car", "other": "scout cars"}}
     }})json";
 
 static constexpr const char* MessagesTest_German = R"json({
@@ -535,6 +540,30 @@ TEST_F(MessagesTest, RuleSetsFallBack) {
 
     EXPECT_EQ(languages.Format(Message(MESSAGE_QUEUE).AddInteger("count", 8)), "An 8 turn queue.");
     EXPECT_EQ(languages.Format(Message(MESSAGE_QUEUE).AddInteger("count", 10)), "A 10 turn queue.");
+}
+
+/* A variant of a language needs patterns of its own only where the words around the names differ. */
+TEST_F(MessagesTest, VariantsShareTheirPatterns) {
+    const Message scout = Message(MESSAGE_CONTACT).AddUnit("unit", {"SCOUT", 5, 1, ""});
+    const Message units = Message(MESSAGE_ALL_READY)
+                              .AddList("units", {Message(MESSAGE_A_UNIT).AddNoun("unit", "TANK"),
+                                                 Message(MESSAGE_A_UNIT).AddNoun("unit", "CORVETTE"),
+                                                 Message(MESSAGE_A_UNIT).AddNoun("unit", "SCOUT")});
+    const Message team = Message(MESSAGE_COLOR).AddTeam("team", 1);
+    const Message place = Message(MESSAGE_PLACE).AddInteger("place", 2);
+
+    EXPECT_EQ(FormatAll({scout, MakeCount(MESSAGE_NEW_UNITS, "SCOUT", 3), units, team, place}),
+              (std::vector<std::string>{"Enemy Scout 5 in radar range.", "3 new scouts",
+                                        "A tank, a corvette, and a scout are ready.", "Bordeaux is the Green Team.",
+                                        "2nd place"}));
+
+    SetLanguage("en_gb");
+
+    EXPECT_EQ(FormatAll({scout, MakeCount(MESSAGE_NEW_UNITS, "SCOUT", 3), units, team, place}),
+              (std::vector<std::string>{"Enemy Scout Car 5 in radar range.", "3 new scout cars",
+                                        "A tank, a corvette and a scout car are ready.",
+                                        "Bordeaux is the Emerald Team.", "2nd place"}));
+    EXPECT_EQ(CountFaults(scout), 0);
 }
 
 TEST_F(MessagesTest, FormatsNumbersBySkeletons) {

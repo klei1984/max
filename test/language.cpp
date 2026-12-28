@@ -224,6 +224,25 @@ protected:
         return tags;
     }
 
+    /* The messages that a language shows in its own words: its own, and what it takes from variants of the language. */
+    static std::map<std::string, std::string> GetMessages(const std::string& tag) {
+        const auto& texts = objects.at("language").at("").texts;
+        std::map<std::string, std::string> messages;
+        std::string variant = tag;
+
+        while (Language_GetSubtag(variant) == Language_GetSubtag(tag)) {
+            for (const auto& item : texts.at(variant)->at("messages").items()) {
+                if (!item.value().get<std::string>().empty()) {
+                    messages.emplace(item.key(), item.value().get<std::string>());
+                }
+            }
+
+            variant = texts.at(variant)->value("fallback", "");
+        }
+
+        return messages;
+    }
+
     static Rpk::JsonReader* reader;
     static Rpk::TextObjects objects;
     static std::vector<Rpk::MissingText> missing;
@@ -438,17 +457,17 @@ TEST_F(LanguageFilesTest, TheGameReadsEveryText) {
     ASSERT_EQ(languages.GetIndex().size(), GetTags(false).size());
 
     for (const std::string& tag : GetTags(false)) {
-        const auto& messages = objects.at("language").at("").texts.at(tag)->at("messages");
+        const std::map<std::string, std::string> messages = GetMessages(tag);
         Rpk::Json texts = Rpk::MergeTexts(objects, tag);
 
         ASSERT_TRUE(languages.SetLanguage(tag, resource)) << tag;
 
         for (const auto& item : base.items()) {
-            const Rpk::Json& text = messages.contains(item.key()) ? messages.at(item.key()) : item.value();
+            const auto it = messages.find(item.key());
+            const std::string text = (it != messages.end()) ? it->second : item.value().get<std::string>();
 
             if (arguments.at(item.key()).empty()) {
-                EXPECT_EQ(languages.GetMessage(std::stoul(item.key(), nullptr, 16)), text.get<std::string>())
-                    << tag << " " << item.key();
+                EXPECT_EQ(languages.GetMessage(std::stoul(item.key(), nullptr, 16)), text) << tag << " " << item.key();
             }
         }
 
@@ -650,19 +669,19 @@ TEST_F(LanguageFilesTest, MessagesKnowTheGrammarOfTheirLanguage) {
         const auto& genders = content->at("grammar").at("genders");
         const auto& forms = content->at("grammar").at("forms");
 
-        for (const auto& item : content->at("messages").items()) {
-            for (const auto& [name, type, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
+        for (const auto& [key, message] : GetMessages(tag)) {
+            for (const auto& [name, type, cases] : LanguageTest_ListNames(message)) {
                 const std::string suffix = LanguageTest_GetSuffix(name);
 
                 for (const std::string& gender : cases) {
                     EXPECT_TRUE(suffix != "gender" || gender == "other" ||
                                 std::find(genders.begin(), genders.end(), gender) != genders.end())
-                        << tag << " " << item.key() << ": " << gender;
+                        << tag << " " << key << ": " << gender;
                 }
 
-                EXPECT_TRUE(!Nouns.contains(arguments.at(item.key()).value(name.substr(0, name.find('_')), "")) ||
+                EXPECT_TRUE(!Nouns.contains(arguments.at(key).value(name.substr(0, name.find('_')), "")) ||
                             Fields.contains(suffix) || suffix.starts_with("serial_") || forms.contains(suffix))
-                    << tag << " " << item.key() << ": " << name;
+                    << tag << " " << key << ": " << name;
             }
         }
     }
@@ -715,15 +734,15 @@ static std::set<std::string> LanguageTest_GetPluralCategories(const std::string&
 
 /* A plural has a text for every category of its language and for no other, besides texts for single numbers. */
 TEST_F(LanguageFilesTest, PluralsHaveTheCategoriesOfTheirLanguage) {
-    for (const auto& [tag, content] : objects.at("language").at("").texts) {
+    for (const std::string& tag : GetTags(false)) {
         ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
 
         const std::map<UMessagePatternArgType, std::set<std::string>> categories = {
             {UMSGPAT_ARG_TYPE_PLURAL, LanguageTest_GetPluralCategories(tag)},
             {UMSGPAT_ARG_TYPE_SELECTORDINAL, LanguageTest_GetPluralCategories(tag, UPLURAL_TYPE_ORDINAL)}};
 
-        for (const auto& item : content->at("messages").items()) {
-            for (const auto& [name, type, cases] : LanguageTest_ListNames(item.value().get<std::string>())) {
+        for (const auto& [key, message] : GetMessages(tag)) {
+            for (const auto& [name, type, cases] : LanguageTest_ListNames(message)) {
                 if (categories.contains(type)) {
                     std::set<std::string> shown;
 
@@ -733,7 +752,7 @@ TEST_F(LanguageFilesTest, PluralsHaveTheCategoriesOfTheirLanguage) {
                         }
                     }
 
-                    EXPECT_EQ(shown, categories.at(type)) << tag << " " << item.key() << ": " << name;
+                    EXPECT_EQ(shown, categories.at(type)) << tag << " " << key << ": " << name;
                 }
             }
         }
@@ -751,8 +770,8 @@ TEST_F(LanguageFilesTest, FormsSuitTheirLanguage) {
         const std::set<std::string> categories = LanguageTest_GetPluralCategories(tag);
         std::set<std::string> shown;
 
-        for (const auto& item : content->at("messages").items()) {
-            for (const LanguageTestName& name : LanguageTest_ListNames(item.value().get<std::string>())) {
+        for (const auto& [key, message] : GetMessages(tag)) {
+            for (const LanguageTestName& name : LanguageTest_ListNames(message)) {
                 shown.insert(LanguageTest_GetSuffix(name.name));
             }
         }

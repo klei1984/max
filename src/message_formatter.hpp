@@ -42,7 +42,8 @@
 #include "text.h"
 
 /* Turns messages into text by the patterns, nouns and rules of one language. A message without a pattern in the
- * language goes to the formatter of the fallback, which shows all of it in its own language.
+ * language goes to the formatter of the fallback, which shows all of it in its own language. From another variant of
+ * the same language, as en_us is for en_gb, the formatter takes only the pattern.
  *
  * A pattern shows the argument x at {x}. Other names come from the argument too: {x_gender} of a noun, unit, team or
  * list, {x_type}, {x_serial} and {x_mark} of a unit, {x_named} of a unit or team, "yes" if the player typed the name or
@@ -94,6 +95,7 @@ class MessageFormatter {
 
     void Report(const std::string& fault);
 
+    [[nodiscard]] const std::string* FindMessage(const uint32_t key) const;
     [[nodiscard]] static int32_t AddName(Pattern& pattern, const std::string& text);
     [[nodiscard]] Pattern Compile(const std::string& text) const;
     [[nodiscard]] const Pattern& GetPattern(const uint32_t key);

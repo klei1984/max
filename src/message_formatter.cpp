@@ -149,6 +149,19 @@ void MessageFormatter::Report(const std::string& fault) {
     }
 }
 
+/* The pattern of a message in the language, or in the first of its fallbacks that is a variant of it and has one.
+ */
+const std::string* MessageFormatter::FindMessage(const uint32_t key) const {
+    const std::string* result = m_language.FindMessage(key);
+
+    if (m_fallback && (!result || result->empty()) &&
+        Language_GetSubtag(m_fallback->m_language.GetTag()) == Language_GetSubtag(m_language.GetTag())) {
+        result = m_fallback->FindMessage(key);
+    }
+
+    return result;
+}
+
 /* The index of a name in the list of the pattern, which has each name once.
  */
 int32_t MessageFormatter::AddName(Pattern& pattern, const std::string& text) {
@@ -232,7 +245,7 @@ const MessageFormatter::Pattern& MessageFormatter::GetPattern(const uint32_t key
     auto it = m_patterns.find(key);
 
     if (it == m_patterns.end()) {
-        const std::string* const text = m_language.FindMessage(key);
+        const std::string* const text = FindMessage(key);
 
         if (!text) {
             throw std::runtime_error("no language has it");
@@ -680,7 +693,7 @@ std::string MessageFormatter::FormatWithIcu(const Pattern& pattern, const std::v
 
 std::string MessageFormatter::Format(const Message& message) {
     const uint32_t key = message.GetKey();
-    const std::string* const text = m_language.FindMessage(key);
+    const std::string* const text = FindMessage(key);
     std::string result;
 
     if (m_fallback && (!text || text->empty())) {
