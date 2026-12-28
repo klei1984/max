@@ -21,7 +21,8 @@
 
 #include "clanselectmenu.hpp"
 
-#include <format>
+#include <string>
+#include <vector>
 
 #include "helpmenu.hpp"
 #include "menu.hpp"
@@ -163,9 +164,10 @@ void ClanSelectMenu::SelectMenuItems() {
 }
 
 void ClanSelectMenu::DrawClanUpgrades() {
-    const char* attribute_names[Clans::ATTRIB_COUNT] = {
-        _(6976), _(62f5), _(d81e), _(fca3), _(4027), _(bbcc), _(2269),
-        _(206c), _(59ad), _(49a2), _(24d8), _(4a91), _(e9d8),
+    const Message attribute_messages[Clans::ATTRIB_COUNT] = {
+        Message(0x6976), Message(0x62f5), Message(0xd81e), Message(0xfca3), Message(0x4027),
+        Message(0xbbcc), Message(0x2269), Message(0x206c), Message(0x59ad), Message(0x49a2),
+        Message(0x24d8), Message(0x4a91), Message(0xe9d8),
     };
 
     auto clans = ResourceManager_GetClans();
@@ -174,24 +176,22 @@ void ClanSelectMenu::DrawClanUpgrades() {
     std::string unit_bonuses_text;
 
     for (ResourceID unit_id = UNIT_START; unit_id < UNIT_END; unit_id = static_cast<ResourceID>(unit_id + 1)) {
-        std::string unit_bonuses;
+        std::vector<Message> upgrades;
 
         for (int32_t attr = Clans::ATTRIB_TURNS_TO_BUILD; attr < Clans::ATTRIB_COUNT; ++attr) {
             int32_t value = clans->GetUnitTradeoff(clan_id, unit_id, static_cast<Clans::AttributeID>(attr));
 
             if (value != 0) {
-                if (!unit_bonuses.empty()) {
-                    unit_bonuses += ", ";
-                }
+                Message upgrade = attribute_messages[attr];
 
-                // use non breaking space
-                unit_bonuses += std::format("{:+}\xC2\xA0{}", value, attribute_names[attr]);
+                upgrades.push_back(upgrade.AddInteger("value", value));
             }
         }
 
-        if (!unit_bonuses.empty()) {
-            unit_bonuses_text +=
-                std::format(" {}: {}.", ResourceManager_GetUnit(unit_id).GetSingularName().data(), unit_bonuses);
+        if (!upgrades.empty()) {
+            unit_bonuses_text += " " + Text_Format(Message(0x3b76)
+                                                       .AddNoun("unit", ResourceManager_GetUnit(unit_id).GetId())
+                                                       .AddList("upgrades", upgrades));
         }
     }
 

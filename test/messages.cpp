@@ -57,6 +57,7 @@ enum : uint32_t {
     MESSAGE_TWO_NUMBERS = 0x0017,
     MESSAGE_OTHERS = 0x0018,
     MESSAGE_IDENTITY = 0x0019,
+    MESSAGE_CHANGE = 0x001a,
     MESSAGE_BROKEN = 0x0020,
     MESSAGE_WRONG_FORM = 0x0021,
     MESSAGE_WRONG_CAPITAL = 0x0022,
@@ -93,6 +94,7 @@ static constexpr const char* MessagesTest_English = R"json({
             "0017": "{days, plural, one {# day} other {{units, plural, one {''#'' unit} other {# units}} in # days}}",
             "0018": "{count, plural, offset:1 =1 {you} one {you and # other of {count}} other {you and # others}}",
             "0019": "{unit} is {unit_type} {unit_serial}.",
+            "001a": "{total} ({change, number, ::sign-always} / turn)",
             "0020": "{count, plural, one {broken}",
             "0021": "{name_acc}",
             "0022": "{count_cap}",
@@ -538,6 +540,18 @@ TEST_F(MessagesTest, FormatsNumbersBySkeletons) {
     SetLanguage("de_de");
 
     EXPECT_EQ(languages.Format(message), "1.234.567");
+}
+
+/* A change of nothing has a sign too. */
+TEST_F(MessagesTest, NumbersCanShowTheirSign) {
+    static constexpr std::pair<int64_t, const char*> Changes[] = {
+        {3, "16 (+3 / turn)"}, {0, "16 (+0 / turn)"}, {-21, "16 (-21 / turn)"}, {1250, "16 (+1,250 / turn)"}};
+
+    for (const auto& [change, text] : Changes) {
+        const Message message = Message(MESSAGE_CHANGE).AddInteger("total", 16).AddInteger("change", change);
+
+        EXPECT_EQ(languages.Format(message), text);
+    }
 }
 
 TEST_F(MessagesTest, JoinsLists) {

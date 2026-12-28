@@ -682,7 +682,7 @@ void NetworkMenu::ReadIniSettings(int32_t game_state) {
     }
 }
 
-void NetworkMenu::DrawTextLine(int32_t line_index, char* text, int32_t height, bool horizontal_align) {
+void NetworkMenu::DrawTextLine(int32_t line_index, const char* text, int32_t height, bool horizontal_align) {
     MenuTitleItem* menu_item = &network_menu_titles[MENU_ITEM_JOIN_TEXT_WINDOW];
     int32_t ulx;
     int32_t uly;
@@ -1023,74 +1023,30 @@ TextEdit* NetworkMenu::CreateTextEdit(int32_t index) {
 }
 
 void NetworkMenu::DrawTextWindow() {
-    int32_t line_index;
-    int32_t height;
-    char text[90];
-    char text_ini_timer[10];
-    char text_ini_endturn[10];
-
-    line_index = 0;
-    height = 10;
+    const int32_t height = 10;
+    const Message settings[] = {
+        Message(0xb764).AddText("map", is_multi_scenario ? menu_planet_names[ini_world_index] : world_name),
+        Message(0x6c04).AddText("file", is_multi_scenario ? world_name : ""),
+        Message(0xaf71).AddText("mode", ini_play_mode == 0 ? _(ec45) : _(3d0b)),
+        Message(0xfc1c).AddInteger("turntime", ini_timer).AddInteger("endturn", ini_endturn),
+        Message(0x1c7d).AddInteger("credits", ini_start_gold),
+        Message(0xd895).AddText("level", raw_resource_levels[ini_raw_resource]),
+        Message(0x85cd).AddText("level", fuel_resource_levels[ini_fuel_resource]),
+        Message(0xd46a).AddText("level", gold_resource_levels[ini_gold_resource]),
+        Message(0xdd95).AddText("level", alien_derelict_levels[ini_alien_derelicts]),
+        ini_victory_type == VICTORY_TYPE_DURATION ? Message(0x961e).AddInteger("turns", ini_victory_limit)
+                                                  : Message(0xd82a).AddInteger("points", ini_victory_limit),
+    };
+    int32_t line_index = 0;
 
     images[2]->Write(window);
-    SDL_utf8strlcpy(text, _(a661), sizeof(text));
 
-    DrawTextLine(line_index, text, height, true);
-    ++line_index;
+    DrawTextLine(line_index, _(a661), height, true);
 
-    if (is_multi_scenario) {
-        sprintf(text, _(b764), menu_planet_names[ini_world_index]);
-        DrawTextLine(line_index, text, height, false);
+    for (const Message& setting : settings) {
         ++line_index;
-
-        sprintf(text, _(6c04), world_name);
-        DrawTextLine(line_index, text, height, false);
-        ++line_index;
-
-    } else {
-        sprintf(text, _(c56b), world_name);
-        DrawTextLine(line_index, text, height, false);
-        ++line_index;
-
-        sprintf(text, _(1c1d), "");
-        DrawTextLine(line_index, text, height, false);
-        ++line_index;
+        DrawTextLine(line_index, Text_Format(setting).c_str(), height, false);
     }
-
-    sprintf(text, _(af71), ini_play_mode == 0 ? _(ec45) : _(3d0b));
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
-
-    snprintf(text_ini_timer, 10, "%d", ini_timer);
-    snprintf(text_ini_endturn, 10, "%d", ini_endturn);
-
-    sprintf(text, _(fc1c), text_ini_timer, text_ini_endturn);
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
-
-    sprintf(text, _(1c7d), ini_start_gold);
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
-
-    sprintf(text, _(d895), raw_resource_levels[ini_raw_resource]);
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
-
-    sprintf(text, _(85cd), fuel_resource_levels[ini_fuel_resource]);
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
-
-    sprintf(text, _(d46a), gold_resource_levels[ini_gold_resource]);
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
-
-    sprintf(text, _(dd95), alien_derelict_levels[ini_alien_derelicts]);
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
-
-    sprintf(text, _(961e), ini_victory_limit, ini_victory_type ? _(e878) : _(97c6));
-    DrawTextLine(line_index, text, height, false);
-    ++line_index;
 
     if (is_host_mode) {
         SetButtonState(MENU_CONTROL_OPTIONS_BUTTON, true);

@@ -530,13 +530,11 @@ void ResourceManager_TestMemory() {
     const int32_t memory = SDL_GetSystemRAM();
 
     if (memory < ResourceManager_MinimumMemory) {
-        /// \todo Convert to std::vformat()
-        SmartString message;
+        const std::string message = ResourceManager_Languages.Format(
+            Message(0xd0a2).AddInteger("needed", ResourceManager_MinimumMemory).AddInteger("found", memory));
 
-        message.Sprintf(200, _(d0a2), ResourceManager_MinimumMemory, memory);
-
-        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), message.GetCStr());
-        SDL_Log("%s", message.GetCStr());
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), message.c_str());
+        SDL_Log("%s", message.c_str());
 
         SDL_Quit();
         exit(EXIT_FAILURE);
@@ -548,13 +546,11 @@ void ResourceManager_TestDiskSpace() {
     const auto info = std::filesystem::space(ResourceManager_FilePathGamePref, ec);
 
     if (!ec && info.available < ResourceManager_MinimumDiskSpace) {
-        /// \todo Convert to std::vformat()
-        SmartString message;
+        const std::string message = ResourceManager_Languages.Format(
+            Message(0xefb0).AddInteger("size", ResourceManager_MinimumDiskSpace / (1024 * 1024)));
 
-        message.Sprintf(200, _(efb0), static_cast<float>(ResourceManager_MinimumDiskSpace) / (1024 * 1024));
-
-        ResourceManager_ShowMessage(SDL_MESSAGEBOX_WARNING, _(b7f4), message.GetCStr());
-        SDL_Log("%s", message.GetCStr());
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_WARNING, _(b7f4), message.c_str());
+        SDL_Log("%s", message.c_str());
     }
 }
 

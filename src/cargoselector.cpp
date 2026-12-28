@@ -24,10 +24,40 @@
 #include "cargomenu.hpp"
 #include "game_manager.hpp"
 #include "reportstats.hpp"
-#include "smartstring.hpp"
 #include "text.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
+
+static Message CargoSelector_GetMessage(const ResourceID unit_type, const uint16_t serial, const int32_t storage,
+                                        const int32_t cargo);
+
+/* What the list says about a unit: its type with its number among them, and what its storage holds.
+ */
+Message CargoSelector_GetMessage(const ResourceID unit_type, const uint16_t serial, const int32_t storage,
+                                 const int32_t cargo) {
+    const MessageUnit unit{ResourceManager_GetUnit(unit_type).GetId(), serial, 0, ""};
+    Message result = Message(Message_TextKey).AddUnit("text", unit);
+
+    if (storage > 0) {
+        if (cargo == 0) {
+            result = Message(0x64fd).AddUnit("unit", unit);
+
+        } else if (cargo >= storage) {
+            result = Message(0xed1b).AddUnit("unit", unit);
+
+        } else if (unit_type == FUELTRCK) {
+            result = Message(0x2683).AddUnit("unit", unit).AddInteger("amount", cargo);
+
+        } else if (unit_type == GOLDTRCK) {
+            result = Message(0x0dfd).AddUnit("unit", unit).AddInteger("amount", cargo);
+
+        } else {
+            result = Message(0xb0e8).AddUnit("unit", unit).AddInteger("amount", cargo);
+        }
+    }
+
+    return result;
+}
 
 CargoSelector::CargoSelector(Window* window, WindowInfo* window_info, SmartObjectArray<ResourceID> unit_types,
                              SmartObjectArray<uint16_t> cargos, uint16_t team, int32_t key_code,
@@ -60,9 +90,7 @@ void CargoSelector::RemoveLast() {
 
 void CargoSelector::Draw() {
     int32_t width;
-    char text[200];
-    char text2[50];
-    int32_t index;
+    uint16_t serial;
     int32_t storage;
     int32_t cargo;
 
@@ -79,50 +107,22 @@ void CargoSelector::Draw() {
         ReportStats_DrawListItemIcon(window_info.buffer, window_info.width, unit_type, GameManager_PlayerTeam, 16,
                                      32 * i + 16);
 
-        SDL_utf8strlcpy(text, ResourceManager_GetUnit(unit_type).GetSingularName().data(), sizeof(text));
-
-        index = 1;
+        serial = 1;
 
         for (int32_t j = 0; j < (page_min_index + i); ++j) {
             if (unit_type == *unit_types[j]) {
-                ++index;
+                ++serial;
             }
-        }
-
-        {
-            SmartString string;
-
-            Text_AppendUtf8(text, string.Sprintf(10, " %i", index).GetCStr(), sizeof(text));
         }
 
         storage = dynamic_cast<CargoMenu*>(window)->GetCurrentUnitValues(unit_type)->GetAttribute(ATTRIB_STORAGE);
         cargo = *cargos[page_min_index + i];
 
-        if (storage > 0) {
-            if (cargo) {
-                if (storage > cargo) {
-                    if (unit_type == FUELTRCK) {
-                        sprintf(text2, _(2683), cargo);
-                    } else if (unit_type == GOLDTRCK) {
-                        sprintf(text2, _(0dfd), cargo);
-                    } else {
-                        sprintf(text2, _(b0e8), cargo);
-                    }
-
-                    Text_AppendUtf8(text, text2, sizeof(text));
-
-                } else {
-                    Text_AppendUtf8(text, _(ed1b), sizeof(text));
-                }
-
-            } else {
-                Text_AppendUtf8(text, _(64fd), sizeof(text));
-            }
-        }
+        const std::string text = Text_Format(CargoSelector_GetMessage(unit_type, serial, storage, cargo));
 
         Text_SetFont(GNW_TEXT_FONT_5);
 
-        Text_TextBox(window_info.buffer, window_info.width, text, 32, 32 * i, width - 32, 32, 0xA2, false);
+        Text_TextBox(window_info.buffer, window_info.width, text.c_str(), 32, 32 * i, width - 32, 32, 0xA2, false);
     }
 
     if (page_max_index >= page_min_index && page_max_index < max_item_count + page_min_index) {

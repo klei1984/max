@@ -21,17 +21,41 @@
 		}
 	},
 	"nouns": {
+		"armor": {
+			"name": "Panzer."
+		},
+		"attack": {
+			"name": "Angriff"
+		},
+		"cost": {
+			"name": "Preis"
+		},
 		"fuel": {
 			"name": "Treibstoff"
 		},
 		"gold": {
 			"name": "Gold"
 		},
+		"hits": {
+			"name": "Treffer"
+		},
 		"power": {
 			"name": "Energie"
 		},
+		"range": {
+			"name": "Reichw."
+		},
 		"raw_material": {
 			"name": "Rohstoff"
+		},
+		"scan": {
+			"name": "Scan"
+		},
+		"shots": {
+			"name": "Schüsse"
+		},
+		"speed": {
+			"name": "Geschw."
 		},
 		"workers": {
 			"name": "Arbeiter"
@@ -84,11 +108,11 @@
 		"7a2c": "Beschreiben",
 		"f199": "Preis",
 		"fb18": "Kredit",
-		"64fd": "\n(Leer)",
-		"ed1b": "\n(Voll)",
-		"2683": "\n(%i Treibst.)",
-		"0dfd": "\n(%i Gold)",
-		"b0e8": "\n(%i Rohstoff)",
+		"64fd": "{unit}\n(Leer)",
+		"ed1b": "{unit}\n(Voll)",
+		"2683": "{unit}\n({amount} Treibst.)",
+		"0dfd": "{unit}\n({amount} Gold)",
+		"b0e8": "{unit}\n({amount} Rohstoff)",
 		"4d73": "Entf",
 		"64e3": "Kauf",
 		"834a": "Kauf",
@@ -117,7 +141,7 @@
 		"eeb4": "Nicht möglich, die Einheit an dieser Stelle zu aktivieren.",
 		"a1f0": "Nicht möglich, die Einheit an dieser Stelle zu aktivieren.",
 		"755b": "Wählen Sie eine freie Fläche, um die Einheit zu plazieren.",
-		"e3a4": "%s Forschung abgeschlossen.",
+		"e3a4": "{topic} Forschung abgeschlossen.",
 		"d7d0": "{unit_gender, select, masculine {Neuer {unit} verfügbar} feminine {Neue {unit} verfügbar} other {Neues {unit} verfügbar}}",
 		"71f1": "Spiel beendet",
 		"77de": "Punkte",
@@ -169,8 +193,8 @@
 		"f900": "Versuch, {unit_type} einzunehmen! Drücken Sie F1.",
 		"eb6c": "Versuch, {unit_type} außer Gefecht zu setzen! Drücken Sie F1.",
 		"dcc6": "End turn delayed because {unit_type} at [{place}] is {status}",
-		"e285": "OK, Datei zu speichern \n%s\"%s\"",
-		"470e": "OK, Datei zu laden \n%s\n\"%s\"",
+		"e285": "OK, Datei zu speichern \n{file}\"{name}\"",
+		"470e": "OK, Datei zu laden \n{file}\n\"{name}\"",
 		"f640": "Spiel gespeichert.",
 		"f47b": "Schummelversuch erkannt!",
 		"abd7": "Schummelversuch erkannt! Dafür werden Sie zahlen.",
@@ -204,10 +228,10 @@
 		"758a": "Warte auf Runden-Ende",
 		"c977": "Warte, bis der Computer die Runde beendet hat.",
 		"ea0b": "Grünschnabel",
-		"b38a": "Durchschnitt",
-		"abcf": "Veteran",
-		"13d9": "Experte",
-		"1d69": "Elite",
+		"b38a": "Durchschnitt (+{experience})",
+		"abcf": "Veteran (+{experience})",
+		"13d9": "Experte (+{experience})",
+		"1d69": "Elite (+{experience})",
 		"848e": "Energie",
 		"8d59": "Verbr.",
 		"c9b3": "Gesamt",
@@ -293,19 +317,20 @@
 		"f3e3": "\nM.A.X. INI Datei nicht gefunden..  Voreinstellungen benutzen_\n",
 		"db0c": "\nNicht möglich, Datei zu schreiben..  Festplatte voll?\n",
 		"7f53": "Keine Clan ausgewählt - der Computer wird willkürlich einen Clan auswählen.",
-		"6976": "Runden",
-		"62f5": "Treffer",
-		"d81e": "Panzerung",
-		"fca3": "Angriff",
-		"4027": "Nachladen",
-		"bbcc": "Geschwindigkeit",
-		"2269": "Reichweite",
-		"206c": "Geschosse",
-		"59ad": "Scan",
-		"49a2": "Speicher",
-		"24d8": "Munition",
-		"4a91": "Bereich",
-		"e9d8": "Deaktivierung",
+		"6976": "{value, number, ::sign-always}\u00a0Runden",
+		"62f5": "{value, number, ::sign-always}\u00a0Treffer",
+		"d81e": "{value, number, ::sign-always}\u00a0Panzerung",
+		"fca3": "{value, number, ::sign-always}\u00a0Angriff",
+		"4027": "{value, number, ::sign-always}\u00a0Nachladen",
+		"bbcc": "{value, number, ::sign-always}\u00a0Geschwindigkeit",
+		"2269": "{value, number, ::sign-always}\u00a0Reichweite",
+		"206c": "{value, number, ::sign-always}\u00a0Geschosse",
+		"59ad": "{value, number, ::sign-always}\u00a0Scan",
+		"49a2": "{value, number, ::sign-always}\u00a0Speicher",
+		"24d8": "{value, number, ::sign-always}\u00a0Munition",
+		"4a91": "{value, number, ::sign-always}\u00a0Bereich",
+		"e9d8": "{value, number, ::sign-always}\u00a0Deaktivierung",
+		"3b76": "{unit}: {upgrades}.",
 		"5512": "Individuelles-Spiel-Menü",
 		"55c8": "Hot Seat-Menü",
 		"bc94": "Es werden mindestens 2 Spieler benötigt, um ein neues Spiel zu beginnen.",
@@ -319,22 +344,19 @@
 		"35f9": "Hauptmenü",
 		"0cb7": "Keine Name",
 		"a661": "Spiel Setup:",
-		"b764": "Karte: %s",
-		"6c04": "Datei: %s",
-		"c56b": "Karte: %s",
-		"1c1d": "Datei: %s",
+		"b764": "Karte: {map}",
+		"6c04": "Datei: {file}",
 		"3d0b": "Simultane",
 		"ec45": "Runden-Spiel",
-		"af71": "Spielmodus: %s",
-		"fc1c": "Runden-Zeit: %s - Ende: %s",
-		"1c7d": "Startpunkte: %i",
-		"d895": "Rohstoff: %s",
-		"85cd": "Treibstoff: %s",
-		"d46a": "Gold: %s",
-		"dd95": "Alien-Wracks: %s",
-		"961e": "Sieg: %i %s",
-		"97c6": "Runden",
-		"e878": "Punkte",
+		"af71": "Spielmodus: {mode}",
+		"fc1c": "Runden-Zeit: {turntime} - Ende: {endturn}",
+		"1c7d": "Startpunkte: {credits}",
+		"d895": "Rohstoff: {level}",
+		"85cd": "Treibstoff: {level}",
+		"d46a": "Gold: {level}",
+		"dd95": "Alien-Wracks: {level}",
+		"961e": "Sieg: {turns} Runden",
+		"d82a": "Sieg: {points} Punkte",
 		"6637": "Nachrichten:",
 		"cdfc": "Der Host hat eine Lade-Datei gewählt, die nicht mit der Lade-Datei Ihres Systems kompatibel ist. Sie können nicht starten solange der Host nicht eine andere Datei oder eine neue Weltkarte auswählt.",
 		"4ba6": "Der Host hat eine Lade-Datei gewählt, die nicht mit der Lade-Datei Ihres Systems kompatibel ist. Sie können nicht starten solange der Host nicht eine andere Datei oder eine neue Weltkarte auswählt.",
@@ -604,9 +626,10 @@
 		"24e6": "Schnell-Scroll",
 		"86df": "Runden-Zeit",
 		"de3f": "Runden-Ende",
-		"f019": "Spielmodus: %s",
-		"d5b2": "Computer-Spieler: %s",
-		"e791": "Spiel endet bei %i %s.",
+		"f019": "Spielmodus: {mode}",
+		"d5b2": "Computer-Spieler: {level}",
+		"e791": "Spiel endet bei {turns} Runden.",
+		"eba0": "Spiel endet bei {points} Punkte.",
 		"d5fa": "Feuer deaktivieren",
 		"6a65": "Echt-Zeit",
 		"3bda": "Team Rot",
@@ -621,8 +644,6 @@
 		"b663": "Experte",
 		"ab89": "Meister",
 		"c7e3": "Gott",
-		"b542": "Runden",
-		"c303": "Punkte",
 		"ef35": "Unknown unit, id %i, referenced in remote packet.",
 		"7be4": "Achtung: Rundenuhren wurden geändert.",
 		"62a6": "%s antwortet nicht. Beende Verbindung.",
@@ -722,7 +743,7 @@
 		"7dfb": "Kosten",
 		"cf39": "Fertig",
 		"94b7": "Einheit-Status",
-		"592f": "%i (%+i / Runde)",
+		"592f": "{usage} ({change, number, ::sign-always} / Runde)",
 		"eb74": "?",
 		"40c7": "Fertig",
 		"c771": "Verteilungs-Menü",

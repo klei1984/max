@@ -108,7 +108,7 @@ class NetworkMenu {
     void InitPlayerPanel();
     void SetButtonState(int32_t button_index, bool state);
     void ReadIniSettings(int32_t game_state);
-    void DrawTextLine(int32_t line_index, char* text, int32_t height, bool horizontal_align);
+    void DrawTextLine(int32_t line_index, const char* text, int32_t height, bool horizontal_align);
     void UpdateSaveSettings(struct SaveFileInfo* save_file_info);
     void SetClans(int32_t team_clan);
     void UpdateMenuButtonStates();

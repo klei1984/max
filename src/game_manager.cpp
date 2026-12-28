@@ -4087,7 +4087,6 @@ void GameManager_SaveLoadGame(bool save_load_mode) {
 
     if (SaveLoadMenu_SaveSlot != -1) {
         SaveFileInfo save_file_info;
-        SmartString string;
 
         const auto mission_category = ResourceManager_GetMissionManager().get()->GetMission()->GetCategory();
         const auto save_file_category = SaveLoad_GetSaveFileCategory(mission_category);
@@ -4095,10 +4094,11 @@ void GameManager_SaveLoadGame(bool save_load_mode) {
         const auto file_name = SaveLoad_GetSaveFileName(save_file_category, SaveLoadMenu_SaveSlot);
 
         if (SaveLoad_GetSaveFileInfo(save_file_category, SaveLoadMenu_SaveSlot, save_file_info)) {
-            string.Sprintf(200, save_load_mode ? _(e285) : _(470e), file_name.c_str(),
-                           save_file_info.save_name.c_str());
+            const std::string question = Text_Format(Message(save_load_mode ? 0xe285 : 0x470e)
+                                                         .AddText("file", file_name)
+                                                         .AddText("name", save_file_info.save_name));
 
-            if (OKCancelMenu_Menu(string.GetCStr())) {
+            if (OKCancelMenu_Menu(question.c_str())) {
                 if (save_load_mode) {
                     if (Remote_IsNetworkGame) {
                         Remote_SendNetPacket_16(file_name.c_str(), save_file_info.save_name.c_str());
@@ -7282,39 +7282,24 @@ void GameManager_MenuUnitSelect(UnitInfo* unit) {
                       GNW_TEXT_REFRESH_WINDOW | GNW_TEXT_ALLOW_TRUNCATED | COLOR_GREEN);
 
             if (unit->GetUnitType() == COMMANDO) {
-                int32_t experience;
-                char exp_text[10];
+                const int32_t experience = unit->GetExperience();
+                Message rank(0xea0b);
 
-                experience = unit->GetExperience();
+                if (experience > 10) {
+                    rank = Message(0x1d69).AddInteger("experience", experience);
 
-                if (experience > 0) {
-                    if (experience > 2) {
-                        if (experience > 5) {
-                            if (experience > 10) {
-                                SDL_utf8strlcpy(text, _(1d69), sizeof(text));
+                } else if (experience > 5) {
+                    rank = Message(0x13d9).AddInteger("experience", experience);
 
-                            } else {
-                                SDL_utf8strlcpy(text, _(13d9), sizeof(text));
-                            }
+                } else if (experience > 2) {
+                    rank = Message(0xabcf).AddInteger("experience", experience);
 
-                        } else {
-                            SDL_utf8strlcpy(text, _(abcf), sizeof(text));
-                        }
-
-                    } else {
-                        SDL_utf8strlcpy(text, _(b38a), sizeof(text));
-                    }
-
-                } else {
-                    SDL_utf8strlcpy(text, _(ea0b), sizeof(text));
+                } else if (experience > 0) {
+                    rank = Message(0xb38a).AddInteger("experience", experience);
                 }
 
-                if (experience > 0) {
-                    sprintf(exp_text, " (+%i)", experience);
-                    Text_AppendUtf8(text, exp_text, sizeof(text));
-                }
-
-                win_print(window->id, text, 128, window->window.ulx, window->window.uly + Text_GetHeight() * 2,
+                win_print(window->id, Text_Format(rank).c_str(), 128, window->window.ulx,
+                          window->window.uly + Text_GetHeight() * 2,
                           GNW_TEXT_REFRESH_WINDOW | GNW_TEXT_ALLOW_TRUNCATED | COLOR_GREEN);
             }
 

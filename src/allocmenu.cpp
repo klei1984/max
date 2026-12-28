@@ -22,6 +22,7 @@
 #include "allocmenu.hpp"
 
 #include <array>
+#include <string>
 
 #include "complex.hpp"
 #include "cursor.hpp"
@@ -78,7 +79,7 @@ struct CargoBarData {
     int16_t cargo_2;
     int16_t cargo_3;
     int32_t flag;
-    char* caption;
+    std::string caption;
     ResourceID bar_id;
     ResourceID tape_id;
     uint8_t* color_index_map;
@@ -279,7 +280,7 @@ void CargoBarData::Draw() {
 
     Text_SetFont(GNW_TEXT_FONT_1);
 
-    str_width = Text_GetWidth(caption);
+    str_width = Text_GetWidth(caption.c_str());
 
     if (str_width > rect_width) {
         str_width = rect_width;
@@ -297,7 +298,7 @@ void CargoBarData::Draw() {
 
     offset *= width;
 
-    Text_Blit(&window->buffer[((rect_width - str_width) / 2) + rect.ulx + offset], caption, rect_width, width,
+    Text_Blit(&window->buffer[((rect_width - str_width) / 2) + rect.ulx + offset], caption.c_str(), rect_width, width,
               GNW_TEXT_OUTLINE | 0xFF);
 
     win_draw_rect(window->id, &rect);
@@ -305,9 +306,6 @@ void CargoBarData::Draw() {
 
 void CargoBar::Draw() {
     CargoBarData data;
-    char text[100];
-
-    data.caption = text;
 
     data.window = window;
     data.width = width;
@@ -332,7 +330,7 @@ void CargoBar::Draw() {
         data.cargo_3 = cargo_4;
     }
 
-    sprintf(text, "%i", cargo_1);
+    data.caption = std::to_string(cargo_1);
 
     data.Draw();
 
@@ -343,7 +341,7 @@ void CargoBar::Draw() {
 
     data.flag = false;
 
-    sprintf(text, _(592f), cargo_4, cargo_1 - cargo_4);
+    data.caption = Text_Format(Message(0x592f).AddInteger("usage", cargo_4).AddInteger("change", cargo_1 - cargo_4));
 
     data.Draw();
 
@@ -353,7 +351,7 @@ void CargoBar::Draw() {
     data.cargo_1 = cargo_5;
     data.cargo_3 = cargo_6;
 
-    sprintf(text, "%i", cargo_5);
+    data.caption = std::to_string(cargo_5);
 
     data.Draw();
 }

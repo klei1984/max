@@ -42,14 +42,13 @@ enum OptionsType {
 #define OPTIONS_BUTTON_COUNT 36
 #define OPTIONS_PLAY_MODE_ITEM_COUNT 2
 #define OPTIONS_OPPONENT_ITEM_COUNT 6
-#define OPTIONS_VICTORY_TYPE_ITEM_COUNT 2
 
 #define OPTIONS_BUTTON_DEF(type, caption, ini_param_index, ulx, range_min, range_max) \
     {(type), (caption), (ini_param_index), (ulx), (range_min), (range_max), nullptr, nullptr, "", 0, 0}
 
 struct OptionsButton {
     char type;
-    const char* format;
+    const char* caption;
     std::string setting_key;
     int16_t ulx;
     int32_t range_min;
@@ -65,7 +64,6 @@ class OptionsMenu : public Window {
     const char* options_menu_play_mode_strings[OPTIONS_PLAY_MODE_ITEM_COUNT] = {_(d0a7), _(ee25)};
     const char* options_menu_opponent_strings[OPTIONS_OPPONENT_ITEM_COUNT] = {_(a24d), _(37b7), _(bb85),
                                                                               _(b663), _(ab89), _(c7e3)};
-    const char* options_menu_victory_type_strings[OPTIONS_VICTORY_TYPE_ITEM_COUNT] = {_(b542), _(c303)};
 
     struct OptionsButton options_menu_buttons[OPTIONS_BUTTON_COUNT] = {
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_SECTION, nullptr, "setup", 0, 0, 0),
@@ -94,9 +92,9 @@ class OptionsMenu : public Window {
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_SECTION, nullptr, "options", 0, 0, 0),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_INT, _(86df), "timer", 25, 0, 32767),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_INT, _(de3f), "endturn", 210, 0, 32767),
-        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LABEL, _(f019), "play_mode", 25, 0, 0),
-        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LABEL, _(d5b2), "opponent", 25, 0, 0),
-        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LABEL, _(e791), "victory_limit", 25, 0, 0),
+        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LABEL, nullptr, "play_mode", 25, 0, 0),
+        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LABEL, nullptr, "opponent", 25, 0, 0),
+        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LABEL, nullptr, "victory_limit", 25, 0, 0),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_SECTION, nullptr, "invalid", 0, 0, 0),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(d5fa), "disable_fire", 25, 0, 1),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(6a65), "real_time", 210, 0, 1),

@@ -19,17 +19,41 @@
 		}
 	},
 	"nouns": {
+		"armor": {
+			"name": "Blindge"
+		},
+		"attack": {
+			"name": "Attaq."
+		},
+		"cost": {
+			"name": "Coût"
+		},
 		"fuel": {
 			"name": "carburant"
 		},
 		"gold": {
 			"name": "or"
 		},
+		"hits": {
+			"name": "Coups"
+		},
 		"power": {
 			"name": "énergie"
 		},
+		"range": {
+			"name": "Munit."
+		},
 		"raw_material": {
 			"name": "minerai"
+		},
+		"scan": {
+			"name": "Scan."
+		},
+		"shots": {
+			"name": "Tirs"
+		},
+		"speed": {
+			"name": "Mouvt."
 		},
 		"workers": {
 			"name": "ouvriers"
@@ -82,11 +106,11 @@
 		"7a2c": "Description",
 		"f199": "Coût",
 		"fb18": "Credit",
-		"64fd": "\n(Vide)",
-		"ed1b": "\n(Plein)",
-		"2683": "\n(%i Carb.)",
-		"0dfd": "\n(%i Or)",
-		"b0e8": "\n(%i Mat.)",
+		"64fd": "{unit}\n(Vide)",
+		"ed1b": "{unit}\n(Plein)",
+		"2683": "{unit}\n({amount} Carb.)",
+		"0dfd": "{unit}\n({amount} Or)",
+		"b0e8": "{unit}\n({amount} Mat.)",
 		"4d73": "Supp.",
 		"64e3": "Acht",
 		"834a": "Acheter",
@@ -115,7 +139,7 @@
 		"eeb4": "Impossible d'activer l'unité sur ce site.",
 		"a1f0": "Impossible d'activer l'unité sur ce site.",
 		"755b": "Sélectionnez une case libre pour placer l'unité.",
-		"e3a4": "Recherche terminée sur %s",
+		"e3a4": "Recherche terminée sur {topic}",
 		"d7d0": "{unit_gender, select, masculine {Nouveau {unit} disponible.} feminine {Nouvelle {unit} disponible.} other {{unit} available}}",
 		"71f1": "Jeu Terminé",
 		"77de": "Points",
@@ -167,8 +191,8 @@
 		"f900": "Tentative de capture de {unit_type} Appuyer sur F1.",
 		"eb6c": "Tentative de neutralisation de {unit_type}! Appuyer sur F1.",
 		"dcc6": "End turn delayed because {unit_type} at [{place}] is {status}",
-		"e285": "OK pour sauvegarder le fichier?\n%s\n\"%s\"",
-		"470e": "OK pour charger le fichier?\n%s\n\"%s\"",
+		"e285": "OK pour sauvegarder le fichier?\n{file}\n\"{name}\"",
+		"470e": "OK pour charger le fichier?\n{file}\n\"{name}\"",
 		"f640": "Jeu enregistré.",
 		"f47b": "Tricheur!",
 		"abd7": "Tricheur! Préparez-vous à payer le prix.",
@@ -202,10 +226,10 @@
 		"758a": "Attente de Fin de Tour dans le réseau",
 		"c977": "Attente de Fin de Tour de L'Ordinateur.",
 		"ea0b": "Débutant",
-		"b38a": "Moyen",
-		"abcf": "Expérimenté",
-		"13d9": "Crack",
-		"1d69": "Elite",
+		"b38a": "Moyen (+{experience})",
+		"abcf": "Expérimenté (+{experience})",
+		"13d9": "Crack (+{experience})",
+		"1d69": "Elite (+{experience})",
 		"848e": "Energie",
 		"8d59": "Utilisat.",
 		"c9b3": "Total",
@@ -291,19 +315,20 @@
 		"f3e3": "\nFichier M.A.X. INI introuvable…Utilisation des valeurs par Défaut...\n",
 		"db0c": "\nImpossible d'écrire le fichier. Disque saturé?\n",
 		"7f53": "Pas de clan choisi - L'Ordinateur choisira son clan au hasard.",
-		"6976": "Tours",
-		"62f5": "Coups",
-		"d81e": "Blindage",
-		"fca3": "Attaque",
-		"4027": "Rechargement",
-		"bbcc": "Vitesse",
-		"2269": "Portée",
-		"206c": "Projectiles",
-		"59ad": "Balayage",
-		"49a2": "Stockage",
-		"24d8": "Munitions",
-		"4a91": "Zone",
-		"e9d8": "Désactivation",
+		"6976": "{value, number, ::sign-always}\u00a0Tours",
+		"62f5": "{value, number, ::sign-always}\u00a0Coups",
+		"d81e": "{value, number, ::sign-always}\u00a0Blindage",
+		"fca3": "{value, number, ::sign-always}\u00a0Attaque",
+		"4027": "{value, number, ::sign-always}\u00a0Rechargement",
+		"bbcc": "{value, number, ::sign-always}\u00a0Vitesse",
+		"2269": "{value, number, ::sign-always}\u00a0Portée",
+		"206c": "{value, number, ::sign-always}\u00a0Projectiles",
+		"59ad": "{value, number, ::sign-always}\u00a0Balayage",
+		"49a2": "{value, number, ::sign-always}\u00a0Stockage",
+		"24d8": "{value, number, ::sign-always}\u00a0Munitions",
+		"4a91": "{value, number, ::sign-always}\u00a0Zone",
+		"e9d8": "{value, number, ::sign-always}\u00a0Désactivation",
+		"3b76": "{unit}: {upgrades}.",
 		"5512": "Menu Jeu sur Mesure",
 		"55c8": "Menu Jeu en Direct",
 		"bc94": "Il faut au moins deux joueurs pour commencer un nouveau jeu.",
@@ -317,22 +342,19 @@
 		"35f9": "Menu Principal",
 		"0cb7": "Sans Nom",
 		"a661": "Configuration du jeu:",
-		"b764": "Carte: %s",
-		"6c04": "Fichier: %s",
-		"c56b": "Carte: %s",
-		"1c1d": "Fichier: %s",
+		"b764": "Carte: {map}",
+		"6c04": "Fichier: {file}",
 		"3d0b": "Simultanés",
 		"ec45": "Jeu au Tour",
-		"af71": "Mode Jeu: %s",
-		"fc1c": "Durée du Tour: %s - Fin: %s",
-		"1c7d": "Crédits de départ: %i",
-		"d895": "Matières Premières: %s",
-		"85cd": "Carburant: %s",
-		"d46a": "Or: %s",
-		"dd95": "Epaves Alien: %s",
-		"961e": "Victoire: %i %s",
-		"97c6": "tours",
-		"e878": "points",
+		"af71": "Mode Jeu: {mode}",
+		"fc1c": "Durée du Tour: {turntime} - Fin: {endturn}",
+		"1c7d": "Crédits de départ: {credits}",
+		"d895": "Matières Premières: {level}",
+		"85cd": "Carburant: {level}",
+		"d46a": "Or: {level}",
+		"dd95": "Epaves Alien: {level}",
+		"961e": "Victoire: {turns} tours",
+		"d82a": "Victoire: {points} points",
 		"6637": "Messages:",
 		"cdfc": "L'hôte a sélectionné un fichier de chargement qui n'est pas compatible avec le fichier de chargement de votre système. Vous ne pouvez pas commencer cette session avant  que l'hôte n'ait sélectionné un autre fichier de chargement ou une nouvelle carte du monde.",
 		"4ba6": "L'hôte a sélectionné un fichier de chargement qui n'est pas compatible avec le fichier de chargement de votre système. Vous ne pouvez pas commencer cette session avant  que l'hôte n'ait sélectionné un autre fichier de chargement ou une nouvelle carte du monde.",
@@ -602,9 +624,10 @@
 		"24e6": "Vitesse défil.",
 		"86df": "Durée du Tour:",
 		"de3f": "Fin de Tour:",
-		"f019": "Mode Jeu: %s",
-		"d5b2": "Joueur(s) par ordinateur: %s",
-		"e791": "Fin jeu à %i %s.",
+		"f019": "Mode Jeu: {mode}",
+		"d5b2": "Joueur(s) par ordinateur: {level}",
+		"e791": "Fin jeu à {turns} tours.",
+		"eba0": "Fin jeu à {points} points.",
 		"d5fa": "Désactiver Tir",
 		"6a65": "Temps Réel",
 		"3bda": "Eqpe Rouge",
@@ -619,8 +642,6 @@
 		"b663": "Expert",
 		"ab89": "Maître",
 		"c7e3": "Dieu",
-		"b542": "tours",
-		"c303": "points",
 		"ef35": "Unknown unit, id %i, referenced in remote packet.",
 		"7be4": "NOTICE: Les minuteurs de Tours ont été changés.",
 		"62a6": "%s ne répond(ent) pas. Fin de Connexion.",
@@ -720,7 +741,7 @@
 		"7dfb": "Coût",
 		"cf39": "Fini",
 		"94b7": "Ecran Etat Unité",
-		"592f": "%i (%+i / tour)",
+		"592f": "{usage} ({change, number, ::sign-always} / tour)",
 		"eb74": "?",
 		"40c7": "Fini",
 		"c771": "Menu d'affectation",

@@ -82,11 +82,24 @@
 		"7a2c": {},
 		"f199": {},
 		"fb18": {},
-		"64fd": {},
-		"ed1b": {},
-		"2683": {},
-		"0dfd": {},
-		"b0e8": {},
+		"64fd": {
+			"unit": "unit"
+		},
+		"ed1b": {
+			"unit": "unit"
+		},
+		"2683": {
+			"unit": "unit",
+			"amount": "integer"
+		},
+		"0dfd": {
+			"unit": "unit",
+			"amount": "integer"
+		},
+		"b0e8": {
+			"unit": "unit",
+			"amount": "integer"
+		},
 		"4d73": {},
 		"64e3": {},
 		"834a": {},
@@ -115,7 +128,9 @@
 		"eeb4": {},
 		"a1f0": {},
 		"755b": {},
-		"e3a4": {},
+		"e3a4": {
+			"topic": "noun"
+		},
 		"d7d0": {
 			"unit": "noun"
 		},
@@ -199,8 +214,14 @@
 			"place": "point",
 			"status": "text"
 		},
-		"e285": {},
-		"470e": {},
+		"e285": {
+			"file": "text",
+			"name": "text"
+		},
+		"470e": {
+			"file": "text",
+			"name": "text"
+		},
 		"f640": {},
 		"f47b": {},
 		"abd7": {},
@@ -234,10 +255,18 @@
 		"758a": {},
 		"c977": {},
 		"ea0b": {},
-		"b38a": {},
-		"abcf": {},
-		"13d9": {},
-		"1d69": {},
+		"b38a": {
+			"experience": "integer"
+		},
+		"abcf": {
+			"experience": "integer"
+		},
+		"13d9": {
+			"experience": "integer"
+		},
+		"1d69": {
+			"experience": "integer"
+		},
 		"848e": {},
 		"8d59": {},
 		"c9b3": {},
@@ -335,19 +364,49 @@
 		"f3e3": {},
 		"db0c": {},
 		"7f53": {},
-		"6976": {},
-		"62f5": {},
-		"d81e": {},
-		"fca3": {},
-		"4027": {},
-		"bbcc": {},
-		"2269": {},
-		"206c": {},
-		"59ad": {},
-		"49a2": {},
-		"24d8": {},
-		"4a91": {},
-		"e9d8": {},
+		"6976": {
+			"value": "integer"
+		},
+		"62f5": {
+			"value": "integer"
+		},
+		"d81e": {
+			"value": "integer"
+		},
+		"fca3": {
+			"value": "integer"
+		},
+		"4027": {
+			"value": "integer"
+		},
+		"bbcc": {
+			"value": "integer"
+		},
+		"2269": {
+			"value": "integer"
+		},
+		"206c": {
+			"value": "integer"
+		},
+		"59ad": {
+			"value": "integer"
+		},
+		"49a2": {
+			"value": "integer"
+		},
+		"24d8": {
+			"value": "integer"
+		},
+		"4a91": {
+			"value": "integer"
+		},
+		"e9d8": {
+			"value": "integer"
+		},
+		"3b76": {
+			"unit": "noun",
+			"upgrades": "list"
+		},
 		"5512": {},
 		"55c8": {},
 		"bc94": {},
@@ -361,22 +420,42 @@
 		"35f9": {},
 		"0cb7": {},
 		"a661": {},
-		"b764": {},
-		"6c04": {},
-		"c56b": {},
-		"1c1d": {},
+		"b764": {
+			"map": "text"
+		},
+		"6c04": {
+			"file": "text"
+		},
 		"3d0b": {},
 		"ec45": {},
-		"af71": {},
-		"fc1c": {},
-		"1c7d": {},
-		"d895": {},
-		"85cd": {},
-		"d46a": {},
-		"dd95": {},
-		"961e": {},
-		"97c6": {},
-		"e878": {},
+		"af71": {
+			"mode": "text"
+		},
+		"fc1c": {
+			"turntime": "integer",
+			"endturn": "integer"
+		},
+		"1c7d": {
+			"credits": "integer"
+		},
+		"d895": {
+			"level": "text"
+		},
+		"85cd": {
+			"level": "text"
+		},
+		"d46a": {
+			"level": "text"
+		},
+		"dd95": {
+			"level": "text"
+		},
+		"961e": {
+			"turns": "integer"
+		},
+		"d82a": {
+			"points": "integer"
+		},
 		"6637": {},
 		"cdfc": {},
 		"4ba6": {},
@@ -646,9 +725,18 @@
 		"24e6": {},
 		"86df": {},
 		"de3f": {},
-		"f019": {},
-		"d5b2": {},
-		"e791": {},
+		"f019": {
+			"mode": "text"
+		},
+		"d5b2": {
+			"level": "text"
+		},
+		"e791": {
+			"turns": "integer"
+		},
+		"eba0": {
+			"points": "integer"
+		},
 		"d5fa": {},
 		"6a65": {},
 		"3bda": {},
@@ -663,8 +751,6 @@
 		"b663": {},
 		"ab89": {},
 		"c7e3": {},
-		"b542": {},
-		"c303": {},
 		"ef35": {},
 		"7be4": {},
 		"62a6": {},
@@ -768,7 +854,10 @@
 		"7dfb": {},
 		"cf39": {},
 		"94b7": {},
-		"592f": {},
+		"592f": {
+			"usage": "integer",
+			"change": "integer"
+		},
 		"eb74": {},
 		"40c7": {},
 		"c771": {},
@@ -893,8 +982,13 @@
 		"416b": {},
 		"0f72": {},
 		"438a": {},
-		"d0a2": {},
-		"efb0": {},
+		"d0a2": {
+			"needed": "integer",
+			"found": "integer"
+		},
+		"efb0": {
+			"size": "integer"
+		},
 		"cf05": {},
 		"b7f4": {},
 		"3889": {},
@@ -1056,6 +1150,138 @@
 		},
 		"dcc6": {
 			"note": "A command for the developers of the game names a unit that keeps the turn from ending. unit: the unit, place: where it stands, status: what it does, in the words of the status line."
+		},
+		"2683": {
+			"note": "The list of the units that a landing force takes along: a unit that carries fuel. unit: its type with its number among them, amount: how much it carries. The second row is short of room."
+		},
+		"0dfd": {
+			"note": "The list of the units that a landing force takes along: a unit that carries gold. unit: its type with its number among them, amount: how much it carries. The second row is short of room."
+		},
+		"b0e8": {
+			"note": "The list of the units that a landing force takes along: a unit that carries raw material. unit: its type with its number among them, amount: how much it carries. The second row is short of room."
+		},
+		"ed1b": {
+			"note": "The list of the units that a landing force takes along: a unit whose storage is full. unit: its type with its number among them."
+		},
+		"64fd": {
+			"note": "The list of the units that a landing force takes along: a unit whose storage is empty. unit: its type with its number among them."
+		},
+		"592f": {
+			"note": "The menu that shares out what the mines of a complex produce. usage: what the complex uses of a material in a turn, change: what is left over or missing in a turn, with its sign."
+		},
+		"6976": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its turns to build. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"62f5": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its hits. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"d81e": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its armor. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"fca3": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its attack. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"4027": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its right to fire in the turn of a move, 0 or 1. No clan of the game changes it. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"bbcc": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its speed. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"2269": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its attack range. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"206c": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its shots in a turn. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"59ad": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its scan range. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"49a2": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its storage. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"24d8": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its ammunition. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"4a91": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its blast radius. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"e9d8": {
+			"note": "The menu of the clans, in the list of a unit type (3b76): what the clan adds to its skill to disable. value: the difference, with its sign. A no-break space keeps it with the word."
+		},
+		"3b76": {
+			"note": "The menu of the clans, behind the description of a clan: what it changes for a unit type. unit: the type, upgrades: the changes, such as d81e."
+		},
+		"e3a4": {
+			"note": "Stands on the map over a research center that has reached the next step of its topic. topic: one of the nouns attack, shots, range, armor, hits, speed, scan and cost."
+		},
+		"e285": {
+			"note": "A key saves the game in the file of last time, and the player confirms it. file: the name of the file, name: the name that the player gave the game."
+		},
+		"470e": {
+			"note": "A key loads the game in the file of last time, and the player confirms it. file: the name of the file, name: the name that the player gave the game."
+		},
+		"1d69": {
+			"note": "The rank of an Infiltrator beside its picture, the highest of five. The lowest rank is ea0b. experience: the points that it has gained by its missions."
+		},
+		"13d9": {
+			"note": "The rank of an Infiltrator beside its picture, the second of five. The lowest rank is ea0b. experience: the points that it has gained by its missions."
+		},
+		"abcf": {
+			"note": "The rank of an Infiltrator beside its picture, the third of five. The lowest rank is ea0b. experience: the points that it has gained by its missions."
+		},
+		"b38a": {
+			"note": "The rank of an Infiltrator beside its picture, the fourth of five. The lowest rank is ea0b. experience: the points that it has gained by its missions."
+		},
+		"b764": {
+			"note": "A line of the settings in the lobby of a network game. map: the name of the map."
+		},
+		"6c04": {
+			"note": "A line of the settings in the lobby of a network game. file: the name of the scenario or of the saved game, empty for a new game."
+		},
+		"af71": {
+			"note": "A line of the settings in the lobby of a network game. mode: ec45 or 3d0b."
+		},
+		"fc1c": {
+			"note": "A line of the settings in the lobby of a network game. turntime: the seconds that a turn may take, endturn: the seconds that are left once a player has ended the turn. 0 means no limit."
+		},
+		"1c7d": {
+			"note": "A line of the settings in the lobby of a network game. credits: what each player has to spend at the start."
+		},
+		"d895": {
+			"note": "A line of the settings in the lobby of a network game. level: 94df, 8e58 or dca9."
+		},
+		"85cd": {
+			"note": "A line of the settings in the lobby of a network game. level: 8c28, ccfe or eac9."
+		},
+		"d46a": {
+			"note": "A line of the settings in the lobby of a network game. level: ec35, 9c1d or 0c4a."
+		},
+		"dd95": {
+			"note": "A line of the settings in the lobby of a network game. level: 2484, 291d or 3099."
+		},
+		"961e": {
+			"note": "A line of the settings in the lobby of a network game. turns: the number of turns after which the game ends."
+		},
+		"d82a": {
+			"note": "A line of the settings in the lobby of a network game. points: the number of points that ends the game."
+		},
+		"f019": {
+			"note": "The preferences of a running game. mode: d0a7 or ee25."
+		},
+		"d5b2": {
+			"note": "The preferences of a running game. level: how well the computer players play, a24d, 37b7, bb85, b663, ab89 or c7e3."
+		},
+		"e791": {
+			"note": "The preferences of a running game. turns: the number of turns after which the game ends."
+		},
+		"eba0": {
+			"note": "The preferences of a running game. points: the number of points that ends the game."
+		},
+		"d0a2": {
+			"note": "A window of the operating system at the start of the game. needed: the memory that the game needs, found: what the computer has, both in MiB."
+		},
+		"efb0": {
+			"note": "A window of the operating system at the start of the game. size: the room on the drive that the game wants, in MiB."
 		}
 	},
 	"retired": [
@@ -1092,6 +1318,7 @@
 		"1801",
 		"19b2",
 		"1a05",
+		"1c1d",
 		"1c3b",
 		"1c9b",
 		"1ccb",
@@ -1257,6 +1484,7 @@
 		"96b3",
 		"9736",
 		"9753",
+		"97c6",
 		"97e9",
 		"9a30",
 		"9b5d",
@@ -1295,6 +1523,7 @@
 		"b41b",
 		"b441",
 		"b4dc",
+		"b542",
 		"b66a",
 		"b6ef",
 		"b88e",
@@ -1312,10 +1541,12 @@
 		"c263",
 		"c2d8",
 		"c2e2",
+		"c303",
 		"c323",
 		"c3d2",
 		"c498",
 		"c4e7",
+		"c56b",
 		"c597",
 		"c719",
 		"c75e",
@@ -1352,6 +1583,7 @@
 		"e531",
 		"e7f8",
 		"e812",
+		"e878",
 		"e8a8",
 		"e9d2",
 		"eb57",

@@ -121,11 +121,11 @@ void OptionsMenu::InitSliderControl(int32_t id, int32_t ulx, int32_t uly) {
     int32_t prfslit_pos_y;
     std::string setting_key = options_menu_buttons[id].setting_key;
 
-    Text_TextBox(&window, options_menu_buttons[id].format, ulx, uly, 185, 20, false, true);
+    Text_TextBox(&window, options_menu_buttons[id].caption, ulx, uly, 185, 20, false, true);
     slider_slit_image = reinterpret_cast<struct ImageSimpleHeader*>(ResourceManager_LoadResource(PRFSLIT));
     prfslit_ulx = slider_slit_image->width;
 
-    prfslit_pos_x = Text_GetWidth(options_menu_buttons[id].format) + ulx + 10;
+    prfslit_pos_x = Text_GetWidth(options_menu_buttons[id].caption) + ulx + 10;
     prfslit_pos_y = uly + (20 - slider_slit_image->height) / 2;
 
     WindowManager_LoadSimpleImage(PRFSLIT, prfslit_pos_x, prfslit_pos_y, 1, &window);
@@ -152,7 +152,7 @@ void OptionsMenu::InitEditControl(int32_t id, int32_t ulx, int32_t uly) {
     int32_t image_pos_x;
     int32_t image_pos_y;
 
-    Text_TextBox(&window, options_menu_buttons[id].format, ulx, uly, 185, 20, false, true);
+    Text_TextBox(&window, options_menu_buttons[id].caption, ulx, uly, 185, 20, false, true);
 
     std::string setting_key = options_menu_buttons[id].setting_key;
 
@@ -197,7 +197,7 @@ void OptionsMenu::InitEditControl(int32_t id, int32_t ulx, int32_t uly) {
     image_ulx = resource_image->width;
     image_uly = resource_image->height;
 
-    image_pos_x = Text_GetWidth(options_menu_buttons[id].format) + ulx + 10;
+    image_pos_x = Text_GetWidth(options_menu_buttons[id].caption) + ulx + 10;
     image_pos_y = uly + (20 - image_uly) / 2;
 
     WindowManager_LoadSimpleImage(resource_id, image_pos_x, image_pos_y, 1, &window);
@@ -238,29 +238,35 @@ void OptionsMenu::InitCheckboxControl(int32_t id, int32_t ulx, int32_t uly) {
 
     options_menu_buttons[id].button = button;
 
-    Text_TextBox(&window, options_menu_buttons[id].format, ulx + 25, uly - 2, 155, 24, false, true);
+    Text_TextBox(&window, options_menu_buttons[id].caption, ulx + 25, uly - 2, 155, 24, false, true);
 }
 
 void OptionsMenu::InitLabelControl(int32_t id, int32_t ulx, int32_t uly) {
-    char buffer[200];
     FontColor font_color = Fonts_BrightYellowColor;
     std::string setting_key = options_menu_buttons[id].setting_key;
+    std::string text;
 
-    if (strcmp(setting_key.c_str(), "play_mode") == 0) {
-        sprintf(buffer, options_menu_buttons[id].format,
-                options_menu_play_mode_strings[ResourceManager_GetSettings()->GetNumericValue("play_mode")]);
-    } else if (strcmp(setting_key.c_str(), "opponent") == 0) {
-        sprintf(buffer, options_menu_buttons[id].format,
-                options_menu_opponent_strings[ResourceManager_GetSettings()->GetNumericValue("opponent")]);
-    } else if (strcmp(setting_key.c_str(), "victory_limit") == 0) {
-        sprintf(buffer, options_menu_buttons[id].format, ini_setting_victory_limit,
-                options_menu_victory_type_strings[ini_setting_victory_type]);
-    } else if (strcmp(setting_key.c_str(), "music_level") == 0) {
-        SDL_utf8strlcpy(buffer, options_menu_buttons[id].format, sizeof(buffer));
+    if (setting_key == "play_mode") {
+        const int32_t play_mode = ResourceManager_GetSettings()->GetNumericValue("play_mode");
+
+        text = Text_Format(Message(0xf019).AddText("mode", options_menu_play_mode_strings[play_mode]));
+
+    } else if (setting_key == "opponent") {
+        const int32_t opponent = ResourceManager_GetSettings()->GetNumericValue("opponent");
+
+        text = Text_Format(Message(0xd5b2).AddText("level", options_menu_opponent_strings[opponent]));
+
+    } else if (setting_key == "victory_limit") {
+        text = Text_Format(ini_setting_victory_type == VICTORY_TYPE_DURATION
+                               ? Message(0xe791).AddInteger("turns", ini_setting_victory_limit)
+                               : Message(0xeba0).AddInteger("points", ini_setting_victory_limit));
+
+    } else if (setting_key == "music_level") {
+        text = options_menu_buttons[id].caption;
         font_color = Fonts_GoldColor;
     }
 
-    Text_TextBox(&window, buffer, ulx, uly, window.width, 20, false, true, font_color);
+    Text_TextBox(&window, text.c_str(), ulx, uly, window.width, 20, false, true, font_color);
 }
 
 void OptionsMenu::DrawSlider(int32_t id, int32_t value) {

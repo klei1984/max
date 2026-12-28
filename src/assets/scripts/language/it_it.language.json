@@ -19,17 +19,41 @@
 		}
 	},
 	"nouns": {
+		"armor": {
+			"name": "Corazza"
+		},
+		"attack": {
+			"name": "Attacco"
+		},
+		"cost": {
+			"name": "Costo"
+		},
 		"fuel": {
 			"name": "combustibile"
 		},
 		"gold": {
 			"name": "oro"
 		},
+		"hits": {
+			"name": "Colpi"
+		},
 		"power": {
 			"name": "energia"
 		},
+		"range": {
+			"name": "Raggio"
+		},
 		"raw_material": {
 			"name": "materie prime"
+		},
+		"scan": {
+			"name": "Scan"
+		},
+		"shots": {
+			"name": "Spari"
+		},
+		"speed": {
+			"name": "Velocità"
 		},
 		"workers": {
 			"name": "operai"
@@ -82,11 +106,11 @@
 		"7a2c": "Descrizione",
 		"f199": "Costo",
 		"fb18": "Credito",
-		"64fd": "\n(Vuoto)",
-		"ed1b": "\n(Pieno)",
-		"2683": "\n(%i Comb.)",
-		"0dfd": "\n(%i Oro)",
-		"b0e8": "\n(%i Mat.)",
+		"64fd": "{unit}\n(Vuoto)",
+		"ed1b": "{unit}\n(Pieno)",
+		"2683": "{unit}\n({amount} Comb.)",
+		"0dfd": "{unit}\n({amount} Oro)",
+		"b0e8": "{unit}\n({amount} Mat.)",
 		"4d73": "Cancel",
 		"64e3": "Acqu",
 		"834a": "Acquisti",
@@ -115,7 +139,7 @@
 		"eeb4": "Impossibile attivare unità in questo punto.",
 		"a1f0": "Impossibile attivare unità in questo punto.",
 		"755b": "Seleziona un quadrato aperto in cui collocare l'unità.",
-		"e3a4": "%s completata ricerca",
+		"e3a4": "{topic} completata ricerca",
 		"d7d0": "{unit_gender, select, feminine {Disponibile nuova {unit}} other {Disponibile nuovo {unit}}}",
 		"71f1": "Fine Gioco",
 		"77de": "Punti",
@@ -167,8 +191,8 @@
 		"f900": "Cerca di catturare {unit_type}! Premi F1.",
 		"eb6c": "Cerca di disattivare {unit_type}! Premi F1.",
 		"dcc6": "End turn delayed because {unit_type} at [{place}] is {status}",
-		"e285": "Vuoi salvare il file?\n%s\n\"%s\"",
-		"470e": "Vuoi caricare il file?\n%s\n\"%s\"",
+		"e285": "Vuoi salvare il file?\n{file}\n\"{name}\"",
+		"470e": "Vuoi caricare il file?\n{file}\n\"{name}\"",
 		"f640": "gioco salvato",
 		"f47b": "Imbroglione!",
 		"abd7": "Imbroglione! La pagherai cara.",
@@ -202,10 +226,10 @@
 		"758a": "In attesa del Turno Finale remoto",
 		"c977": "In attesa che il computer termini il turno",
 		"ea0b": "Recluta",
-		"b38a": "Medio",
-		"abcf": "Veterano",
-		"13d9": "Fuoriclasse",
-		"1d69": "Il migliore",
+		"b38a": "Medio (+{experience})",
+		"abcf": "Veterano (+{experience})",
+		"13d9": "Fuoriclasse (+{experience})",
+		"1d69": "Il migliore (+{experience})",
 		"848e": "Energia",
 		"8d59": "Utilizzo",
 		"c9b3": "Totale",
@@ -291,19 +315,20 @@
 		"f3e3": "\nM.A.X. INI non trovato... Utilizzo valori di default...\n",
 		"db0c": "\nImpossibile scrivere il file... disco pieno?\n",
 		"7f53": "Non è stato scelto alcun clan - il computer sceglierà un clan a caso.",
-		"6976": "turni",
-		"62f5": "colpi",
-		"d81e": "corazza",
-		"fca3": "attacco",
-		"4027": "ricarica",
-		"bbcc": "velocitè",
-		"2269": "portata",
-		"206c": "munizioni",
-		"59ad": "scanner",
-		"49a2": "stoccaggio",
-		"24d8": "munizioni",
-		"4a91": "area",
-		"e9d8": "disattivazione",
+		"6976": "{value, number, ::sign-always}\u00a0turni",
+		"62f5": "{value, number, ::sign-always}\u00a0colpi",
+		"d81e": "{value, number, ::sign-always}\u00a0corazza",
+		"fca3": "{value, number, ::sign-always}\u00a0attacco",
+		"4027": "{value, number, ::sign-always}\u00a0ricarica",
+		"bbcc": "{value, number, ::sign-always}\u00a0velocitè",
+		"2269": "{value, number, ::sign-always}\u00a0portata",
+		"206c": "{value, number, ::sign-always}\u00a0munizioni",
+		"59ad": "{value, number, ::sign-always}\u00a0scanner",
+		"49a2": "{value, number, ::sign-always}\u00a0stoccaggio",
+		"24d8": "{value, number, ::sign-always}\u00a0munizioni",
+		"4a91": "{value, number, ::sign-always}\u00a0area",
+		"e9d8": "{value, number, ::sign-always}\u00a0disattivazione",
+		"3b76": "{unit}: {upgrades}.",
 		"5512": "Menu Gioco Personalizzato",
 		"55c8": "Menu In Diretta",
 		"bc94": "Ci devono essere almeno due giocatori per iniziare un nuovo gioco.",
@@ -317,22 +342,19 @@
 		"35f9": "Menu Principale",
 		"0cb7": "Nessun Nome",
 		"a661": "Settaggio del Gioco:",
-		"b764": "Mappa: %s",
-		"6c04": "File: %s",
-		"c56b": "Mappa: %s",
-		"1c1d": "File: %s",
+		"b764": "Mappa: {map}",
+		"6c04": "File: {file}",
 		"3d0b": "Simultanee",
 		"ec45": "Basato su Turni",
-		"af71": "Modalità di gioco: %s",
-		"fc1c": "Tempo delturno:%s - fine:%s",
-		"1c7d": "Credito Iniziale: %i",
-		"d895": "Materie Prime: %s",
-		"85cd": "Combustibile: %s",
-		"d46a": "Risorse d'Oro: %s",
-		"dd95": "Relitti alieni: %s",
-		"961e": "Vittoria: %i %s",
-		"97c6": "turni",
-		"e878": "punti",
+		"af71": "Modalità di gioco: {mode}",
+		"fc1c": "Tempo delturno:{turntime} - fine:{endturn}",
+		"1c7d": "Credito Iniziale: {credits}",
+		"d895": "Materie Prime: {level}",
+		"85cd": "Combustibile: {level}",
+		"d46a": "Risorse d'Oro: {level}",
+		"dd95": "Relitti alieni: {level}",
+		"961e": "Vittoria: {turns} turni",
+		"d82a": "Vittoria: {points} punti",
 		"6637": "Messaggi",
 		"cdfc": "Il computer host ha scelto un file di avvio che non è compatibile con quello del tuo sistema.  Non potrai iniziare questa sessione finché l'host non avrà scelto un altro file di avvio o non sceglierà una nuova mappa del mondo.",
 		"4ba6": "Il computer host ha scelto un file di avvio che non è compatibile con quello del tuo sistema.  Non potrai iniziare questa sessione finché l'host non avrà scelto un altro file di avvio o non sceglierà una nuova mappa del mondo.",
@@ -602,9 +624,10 @@
 		"24e6": "Scorrimento rapido",
 		"86df": "Tempo Turno:",
 		"de3f": "Turno Fine:",
-		"f019": "Modalità di gioco: %s",
-		"d5b2": "Giocatori Virtuali: %s",
-		"e791": "Il Gioco finisce al %i %s.",
+		"f019": "Modalità di gioco: {mode}",
+		"d5b2": "Giocatori Virtuali: {level}",
+		"e791": "Il Gioco finisce al {turns} turni.",
+		"eba0": "Il Gioco finisce al {points} punti.",
 		"d5fa": "Disattivare Fuoco",
 		"6a65": "Tempo Reale",
 		"3bda": "Sq. Rossa",
@@ -619,8 +642,6 @@
 		"b663": "Esperto",
 		"ab89": "Maestro",
 		"c7e3": "Dio",
-		"b542": "turni",
-		"c303": "punti",
 		"ef35": "Unknown unit, id %i, referenced in remote packet.",
 		"7be4": "AVVISO: I turnometri sono stati modificati.",
 		"62a6": "%s non risponde. Chiuso il collegamento.",
@@ -720,7 +741,7 @@
 		"7dfb": "Costo",
 		"cf39": "Fatto",
 		"94b7": "Schermo Stato Unità",
-		"592f": "%i(%+i/turnoi)",
+		"592f": "{usage}({change, number, ::sign-always}/turnoi)",
 		"eb74": "?",
 		"40c7": "Fatto",
 		"c771": "Menu d'allocazione",

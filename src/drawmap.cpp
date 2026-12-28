@@ -48,6 +48,11 @@ static int32_t DrawMap_BuildMMarkDelayCounter = 2;
 static int32_t DrawMap_BuildMarkImageIndex;
 static ResourceID DrawMap_BuildMarkImages[] = {BLDMRK1, BLDMRK2, BLDMRK3, BLDMRK4, BLDMRK5};
 
+/* The nouns of the topics of research in the order of ResearchTopic.
+ */
+static const char* const DrawMap_ResearchTopics[RESEARCH_TOPIC_COUNT] = {"attack", "shots", "range", "armor",
+                                                                         "hits",   "speed", "scan",  "cost"};
+
 static int32_t DrawMap_GetSideOverlap(int32_t lr1, int32_t ul1, int32_t lr2, int32_t ul2);
 static void Drawmap_AddDirtyZone(Rect* bounds1, Rect* bounds2, int32_t horizontal_side, int32_t vertical_side);
 static void DrawMap_Callback1(int32_t ulx, int32_t uly);
@@ -746,13 +751,13 @@ void DrawMap_RenderTextBox(UnitInfo* unit, const char* text, int32_t color) {
 
 void DrawMap_RenderNamesDisplay(UnitInfo* unit) {
     char text[400];
-    const char* const ResearchMenu_TopicLabels[] = {_(4cd5), _(7382), _(86bc), _(a592),
-                                                    _(07f9), _(5857), _(920c), _(dbae)};
 
     if (unit->GetUnitType() == RESEARCH && unit->IsSwitchedOn() &&
         UnitsManager_TeamInfo[unit->team].research_topics[unit->research_topic].turns_to_complete == 0) {
-        sprintf(text, _(e3a4), ResearchMenu_TopicLabels[unit->research_topic]);
-        DrawMap_RenderTextBox(unit, text, GNW_TEXT_OUTLINE | 0x1F);
+        const std::string label =
+            Text_Format(Message(0xe3a4).AddNoun("topic", DrawMap_ResearchTopics[unit->research_topic]));
+
+        DrawMap_RenderTextBox(unit, label.c_str(), GNW_TEXT_OUTLINE | 0x1F);
 
     } else if (unit->GetOrderState() == ORDER_STATE_UNIT_READY) {
         UnitInfo* parent = unit->GetParent();

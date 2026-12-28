@@ -19,17 +19,41 @@
 		}
 	},
 	"nouns": {
+		"armor": {
+			"name": "Blindaje"
+		},
+		"attack": {
+			"name": "Ataque"
+		},
+		"cost": {
+			"name": "Coste"
+		},
 		"fuel": {
 			"name": "combustible"
 		},
 		"gold": {
 			"name": "oro"
 		},
+		"hits": {
+			"name": "Impactos"
+		},
 		"power": {
 			"name": "energía"
 		},
+		"range": {
+			"name": "Alcance"
+		},
 		"raw_material": {
 			"name": "materia prima"
+		},
+		"scan": {
+			"name": "Detectar"
+		},
+		"shots": {
+			"name": "Tiros"
+		},
+		"speed": {
+			"name": "Rapidez"
 		},
 		"workers": {
 			"name": "obreros"
@@ -82,11 +106,11 @@
 		"7a2c": "Descripción",
 		"f199": "Coste",
 		"fb18": "Crédito",
-		"64fd": "\n(Vacío)",
-		"ed1b": "\n(Lleno)",
-		"2683": "\n(%i Comb.)",
-		"0dfd": "\n(%i Oro)",
-		"b0e8": "\n(%i Mat.)",
+		"64fd": "{unit}\n(Vacío)",
+		"ed1b": "{unit}\n(Lleno)",
+		"2683": "{unit}\n({amount} Comb.)",
+		"0dfd": "{unit}\n({amount} Oro)",
+		"b0e8": "{unit}\n({amount} Mat.)",
 		"4d73": "Suprimir",
 		"64e3": "Comprar",
 		"834a": "Comprar unidades",
@@ -115,7 +139,7 @@
 		"eeb4": "Imposible activar la unidad en este lugar.",
 		"a1f0": "Imposible activar la unidad en este lugar.",
 		"755b": "Selecciona una casilla libre para colocar la unidad.",
-		"e3a4": "Investigación sobre %s terminada",
+		"e3a4": "Investigación sobre {topic} terminada",
 		"d7d0": "Esta disponible el nuevo {unit}",
 		"71f1": "Juego terminado",
 		"77de": "Puntos",
@@ -167,8 +191,8 @@
 		"f900": "¡Intento de captura de {unit_type}! Pulsa F1.",
 		"eb6c": "¡Intento de neutralización de {unit_type}! Pulsa F1.",
 		"dcc6": "End turn delayed because {unit_type} at [{place}] is {status}",
-		"e285": "¿Estás seguro de que quieres guardar el archivo?\n%s\n\"%s\"",
-		"470e": "¿Estás seguro de que quieres abrir el archivo?\n%s\n\"%s\"",
+		"e285": "¿Estás seguro de que quieres guardar el archivo?\n{file}\n\"{name}\"",
+		"470e": "¿Estás seguro de que quieres abrir el archivo?\n{file}\n\"{name}\"",
 		"f640": "Juego guardado.",
 		"f47b": "¡Tramposo!",
 		"abd7": "¡Tramposo! Prepárate para pagar el precio.",
@@ -202,10 +226,10 @@
 		"758a": "En espera del fin de turno de la unidad remota.",
 		"c977": "En espera del fin de turno del ordenador.",
 		"ea0b": "Novato",
-		"b38a": "Medio",
-		"abcf": "Veterano",
-		"13d9": "Crack",
-		"1d69": "Élite",
+		"b38a": "Medio (+{experience})",
+		"abcf": "Veterano (+{experience})",
+		"13d9": "Crack (+{experience})",
+		"1d69": "Élite (+{experience})",
 		"848e": "Energía",
 		"8d59": "Uso",
 		"c9b3": "Total",
@@ -291,19 +315,20 @@
 		"f3e3": "\nNo se encuentra el archivo M.A.X. INI.. Usando valores predeterminados...\n",
 		"db0c": "\nImposible escribir el archivo.. Es posible que el disco esté lleno.\n",
 		"7f53": "No se ha elegido clan - El ordenador elegirá clan de forma aleatoria.",
-		"6976": "turnos",
-		"62f5": "impactos",
-		"d81e": "blindaje",
-		"fca3": "ataque",
-		"4027": "recarga",
-		"bbcc": "rapidez",
-		"2269": "alcance",
-		"206c": "proyectiles",
-		"59ad": "escaneo",
-		"49a2": "almacenamiento",
-		"24d8": "munición",
-		"4a91": "área",
-		"e9d8": "neutralización",
+		"6976": "{value, number, ::sign-always}\u00a0turnos",
+		"62f5": "{value, number, ::sign-always}\u00a0impactos",
+		"d81e": "{value, number, ::sign-always}\u00a0blindaje",
+		"fca3": "{value, number, ::sign-always}\u00a0ataque",
+		"4027": "{value, number, ::sign-always}\u00a0recarga",
+		"bbcc": "{value, number, ::sign-always}\u00a0rapidez",
+		"2269": "{value, number, ::sign-always}\u00a0alcance",
+		"206c": "{value, number, ::sign-always}\u00a0proyectiles",
+		"59ad": "{value, number, ::sign-always}\u00a0escaneo",
+		"49a2": "{value, number, ::sign-always}\u00a0almacenamiento",
+		"24d8": "{value, number, ::sign-always}\u00a0munición",
+		"4a91": "{value, number, ::sign-always}\u00a0área",
+		"e9d8": "{value, number, ::sign-always}\u00a0neutralización",
+		"3b76": "{unit}: {upgrades}.",
 		"5512": "Menú Juego personalizado",
 		"55c8": "Menú Juego en directo",
 		"bc94": "Debe haber por lo menos dos jugadores para dar comienzo a un juego nuevo.",
@@ -317,22 +342,19 @@
 		"35f9": "Menú principal",
 		"0cb7": "Sin nombre",
 		"a661": "Configuración del juego:",
-		"b764": "Mapa: %s",
-		"6c04": "Arch: %s",
-		"c56b": "Mapa: %s",
-		"1c1d": "Arch: %s",
+		"b764": "Mapa: {map}",
+		"6c04": "Arch: {file}",
 		"3d0b": "Simultáneo",
 		"ec45": "Juego por turnos",
-		"af71": "Modo de juego: %s",
-		"fc1c": "Cronometro:%s - Fin turno:%s",
-		"1c7d": "Crédito de comienzo: %i",
-		"d895": "Materia prima: %s",
-		"85cd": "Recursos de combustible: %s",
-		"d46a": "Recursos de oro: %s",
-		"dd95": "Desechos alienígenas: %s",
-		"961e": "Victoria: %i %s",
-		"97c6": "turnos",
-		"e878": "puntos",
+		"af71": "Modo de juego: {mode}",
+		"fc1c": "Cronometro:{turntime} - Fin turno:{endturn}",
+		"1c7d": "Crédito de comienzo: {credits}",
+		"d895": "Materia prima: {level}",
+		"85cd": "Recursos de combustible: {level}",
+		"d46a": "Recursos de oro: {level}",
+		"dd95": "Desechos alienígenas: {level}",
+		"961e": "Victoria: {turns} turnos",
+		"d82a": "Victoria: {points} puntos",
 		"6637": "Mensajes:",
 		"cdfc": "El anfitrión ha seleccionado la apertura de un archivo que no es compatible con el archivo a abrir existente en tu sistema. Te será imposible comenzar esta sesión hasta que el anfitrión seleccione otro archivo a abrir o elija un nuevo mapa del mundo.",
 		"4ba6": "El anfitrión ha seleccionado la apertura de un archivo que no es compatible con el archivo a abrir existente en tu sistema. Te será imposible comenzar esta sesión hasta que el anfitrión seleccione otro archivo a abrir o elija un nuevo mapa del mundo.",
@@ -602,9 +624,10 @@
 		"24e6": "Velocidad de desplazam.",
 		"86df": "Cronometro:",
 		"de3f": "Fin turno:",
-		"f019": "Modo de juego: %s",
-		"d5b2": "Jugadores por ordenador: %s",
-		"e791": "Fin de partida a %i %s.",
+		"f019": "Modo de juego: {mode}",
+		"d5b2": "Jugadores por ordenador: {level}",
+		"e791": "Fin de partida a {turns} turnos.",
+		"eba0": "Fin de partida a {points} puntos.",
 		"d5fa": "Desactivar disparo",
 		"6a65": "Tiempo real",
 		"3bda": "Eq. rojo",
@@ -619,8 +642,6 @@
 		"b663": "Experto",
 		"ab89": "Maestro",
 		"c7e3": "Dios",
-		"b542": "turnos",
-		"c303": "puntos",
 		"ef35": "Unknown unit, id %i, referenced in remote packet.",
 		"7be4": "AVISO: Los cronómetros de turno han sido modificados.",
 		"62a6": "%s no responde. Fin de conexión.",
@@ -720,7 +741,7 @@
 		"7dfb": "Coste",
 		"cf39": "Fin",
 		"94b7": "Estado de la unidad",
-		"592f": "%i (%+i / turno)",
+		"592f": "{usage} ({change, number, ::sign-always} / turno)",
 		"eb74": "?",
 		"40c7": "Fin",
 		"c771": "Menú Asignación",
