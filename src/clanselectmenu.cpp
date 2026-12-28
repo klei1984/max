@@ -25,10 +25,12 @@
 #include <vector>
 
 #include "helpmenu.hpp"
+#include "language.hpp"
 #include "menu.hpp"
 #include "resource_manager.hpp"
 #include "settings.hpp"
 #include "text.hpp"
+#include "textwrap.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 #include "window_manager.hpp"
@@ -147,9 +149,7 @@ void ClanSelectMenu::SelectMenuItems() {
             const auto clan_id = ResourceManager_GetClanID(static_cast<TeamClanType>(i + 1));
             const int32_t color = ((i + 1) == team_clan_selection) ? COLOR_GREEN : 0xA2;
 
-            clan_select_menu_clan_icons[i].title = clans->GetName(clan_id);
-
-            menu_draw_menu_title(window, &clan_select_menu_clan_icons[i], color | GNW_TEXT_OUTLINE, true);
+            DrawClanName(i, clans->GetName(clan_id), color | GNW_TEXT_OUTLINE);
         }
     }
 
@@ -161,6 +161,29 @@ void ClanSelectMenu::SelectMenuItems() {
     }
 
     win_draw(window->id);
+}
+
+/* Draws the name of a clan on its plate, in two rows if it is too wide for one. */
+void ClanSelectMenu::DrawClanName(const int32_t index, const std::string& name, const int32_t color) {
+    MenuTitleItem& plate = clan_select_menu_clan_icons[index];
+    const std::string& language = ResourceManager_GetLanguages().GetLanguage();
+    MenuTitleItem rows[] = {plate, plate};
+
+    if (Text_GetWidth(name.c_str()) > plate.bounds.lrx - plate.bounds.ulx &&
+        TextWrap_SplitInTwo(name, language, Text_GetGlyphWidth, rows[0].title, rows[1].title)) {
+        rows[0].bounds.uly = plate.bounds.uly - 1;
+        rows[0].bounds.lry = rows[0].bounds.uly + Text_GetHeight() + 1;
+        rows[1].bounds.uly = rows[0].bounds.uly + Text_GetHeight();
+        rows[1].bounds.lry = rows[1].bounds.uly + Text_GetHeight() + 1;
+
+        for (MenuTitleItem& row : rows) {
+            menu_draw_menu_title(window, &row, color, true);
+        }
+
+    } else {
+        plate.title = name;
+        menu_draw_menu_title(window, &plate, color, true);
+    }
 }
 
 void ClanSelectMenu::DrawClanUpgrades() {

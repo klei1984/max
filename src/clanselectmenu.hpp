@@ -83,6 +83,7 @@ class ClanSelectMenu {
 
     void ButtonInit(int32_t index, int32_t mode);
     void SelectMenuItems();
+    void DrawClanName(int32_t index, const std::string& name, int32_t color);
     void DrawClanUpgrades();
 
 public:
