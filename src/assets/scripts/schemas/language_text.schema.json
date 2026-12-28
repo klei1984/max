@@ -73,7 +73,7 @@
 						"type": "string",
 						"pattern": "^[a-z][a-z0-9_]*$",
 						"not": {
-							"pattern": "^(gender|serial|mark|named|cap)$|_cap$"
+							"pattern": "^(gender|serial|mark|named|cap)$|^serial_|_cap$"
 						}
 					},
 					"additionalProperties": {
@@ -163,6 +163,40 @@
 			},
 			"additionalProperties": false
 		},
+		"numberRules": {
+			"type": "object",
+			"description": "Rule sets for words and endings that follow the sound of a number, in the notation of ICU's RuleBasedNumberFormat. A message shows what the set %loc makes of the number turn as {turn_loc}. Sets whose names begin with %% serve the other sets only.",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^(%[a-z][a-z0-9_]*|%%[a-z][a-z0-9_-]*)$",
+				"not": {
+					"pattern": "^%(gender|serial|mark|named|cap)$|_cap$"
+				}
+			},
+			"additionalProperties": {
+				"type": "string",
+				"pattern": ";$"
+			}
+		},
+		"numberRuleExamples": {
+			"type": "object",
+			"description": "What each rule set makes of some numbers, for the tests",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^%[a-z][a-z0-9_]*$"
+			},
+			"additionalProperties": {
+				"type": "object",
+				"minProperties": 1,
+				"propertyNames": {
+					"type": "string",
+					"pattern": "^-?[0-9]+$"
+				},
+				"additionalProperties": {
+					"type": "string"
+				}
+			}
+		},
 		"nouns": {
 			"type": "object",
 			"description": "Names of what is no unit, by IDs of their own",
@@ -221,6 +255,11 @@
 				"type": "string"
 			}
 		}
+	},
+	"dependencies": {
+		"numberRules": [
+			"numberRuleExamples"
+		]
 	},
 	"additionalProperties": false
 }

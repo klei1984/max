@@ -45,19 +45,28 @@ enum : uint32_t {
     MESSAGE_LIST_FACTS = 0x000c,
     MESSAGE_AMOUNT = 0x000d,
     MESSAGE_ROUNDED = 0x000e,
+    MESSAGE_QUEUE = 0x000f,
     MESSAGE_QUOTES = 0x0010,
     MESSAGE_KEY_HINT = 0x0011,
     MESSAGE_CANNOT = 0x0012,
+    MESSAGE_ENDINGS = 0x0013,
+    MESSAGE_TURN_BEGINS = 0x0014,
+    MESSAGE_RESTARTED = 0x0015,
+    MESSAGE_CAPTURED = 0x0016,
     MESSAGE_BROKEN = 0x0020,
     MESSAGE_WRONG_FORM = 0x0021,
     MESSAGE_WRONG_CAPITAL = 0x0022,
     MESSAGE_WRONG_PLURAL = 0x0023,
     MESSAGE_WRONG_FIELD = 0x0024,
     MESSAGE_NUMBERED = 0x0025,
+    MESSAGE_WRONG_RULE = 0x0026,
 };
 
 static constexpr const char* MessagesTest_English = R"json({
     "language": {
+        "numberRules": {
+            "%an": "0: a; 8: an; 9: a; 11: an; 12: a; 18: an; 19: a; 80: an; 90: a; 100: <<; 1000: <<; 1000000: <<;"
+        },
         "messages": {
             "0001": "Enemy {unit} in radar range.",
             "0002": "{unit} at [{place}] reacting to enemy {enemy} at [{target}].",
@@ -73,6 +82,7 @@ static constexpr const char* MessagesTest_English = R"json({
             "000c": "{units_count} {units_gender}",
             "000d": "{number}",
             "000e": "{number, number, ::precision-integer}",
+            "000f": "Waiting in {count_an} {count} turn queue.",
             "0010": "It''s {name}'s turn: '{'{turn}'}'",
             "0011": "Press '{F1}', it''s free.",
             "0012": "Can't open 'x'",
@@ -82,6 +92,7 @@ static constexpr const char* MessagesTest_English = R"json({
             "0023": "{name, plural, other {#}}",
             "0024": "{noun_gender} {name_gender}",
             "0025": "{0}",
+            "0026": "{turn}{turn_loc}",
             "1ed9": "{name} {serial}"
         },
         "nouns": {"team_red": {"name": "Red Team"}}
@@ -90,6 +101,14 @@ static constexpr const char* MessagesTest_English = R"json({
         "CORVETTE": {"name": "Corvette", "forms": {"one": "corvette", "other": "corvettes"}},
         "SCOUT": {"name": "Scout", "forms": {"one": "scout", "other": "scouts"}},
         "TANK": {"name": "Tank", "forms": {"one": "tank", "other": "tanks"}}
+    }})json";
+
+/* Has no rule sets, and takes the one of its fallback. */
+static constexpr const char* MessagesTest_British = R"json({
+    "language": {
+        "messages": {
+            "000f": "{count_an_cap} {count} turn queue."
+        }
     }})json";
 
 static constexpr const char* MessagesTest_German = R"json({
@@ -139,13 +158,37 @@ static constexpr const char* MessagesTest_Polish = R"json({
         }
     }})json";
 
-static constexpr const char* MessagesTest_Hungarian = R"json({
+/* The rule sets give a number the article before it and the endings of "in" and "with". */
+static constexpr const char* MessagesTest_Hungarian =
+    R"json({
     "language": {
+        "numberRules": {
+            "%az": "-x: a; 0: a; 1: az; 2: a; 5: az; 6: a; 50: az; 60: a; 200: <<; 1000: az; 2000: <<; )json"
+    R"json(1000000: az; 2000000: <<; 1000000000: az; 2000000000: <<;",
+            "%ban": "-x: >>; 0: ban; 1: ben; 2: ben; 3: ban; 4: ben; 5: ben; 6: ban; 7: ben; 8: ban; 9: ben; )json"
+    R"json(10: ben; 11: >>; 20: ban; 21: >>; 30: ban; 31: >>; 40: ben; 41: >>; 50: ben; 51: >>; )json"
+    R"json(60: ban; 61: >>; 70: ben; 71: >>; 80: ban; 81: >>; 90: ben; 91: >>; )json"
+    R"json(100: >%%ban-100>; 1000: >%%ban-1000>; 1000000: >%%ban-1000000>; 1000000000: >%%ban-1000000000>;",
+            "%%ban-100": "0: ban; 1: =%ban=;",
+            "%%ban-1000": "0: ben; 1: =%ban=;",
+            "%%ban-1000000": "0: ban; 1: =%ban=;",
+            "%%ban-1000000000": "0: ban; 1: =%ban=;",
+            "%val": "-x: >>; 0: val; 1: gyel; 2: vel; 3: mal; 4: gyel; 5: tel; 6: tal; 7: tel; 8: cal; 9: cel; )json"
+    R"json(10: zel; 11: >>; 20: szal; 21: >>; 30: cal; 31: >>; 40: nel; 41: >>; 50: nel; 51: >>; )json"
+    R"json(60: nal; 61: >>; 70: nel; 71: >>; 80: nal; 81: >>; 90: nel; 91: >>; )json"
+    R"json(100: >%%val-100>; 1000: >%%val-1000>; 1000000: >%%val-1000000>; 1000000000: >%%val-1000000000>;",
+            "%%val-100": "0: zal; 1: =%val=;",
+            "%%val-1000": "0: rel; 1: =%val=;",
+            "%%val-1000000": "0: val; 1: =%val=;",
+            "%%val-1000000000": "0: dal; 1: =%val=;"
+        },
         "messages": {
             "0001": "Ellenséges {unit_nom} radarhatótávolságon belül.",
             "0005": "{team_named, select, yes {{team} csapata} other {{team_art_cap} {team_nom}}} )json"
-                                                      R"json(kilépett a játékból.",
-            "0007": ""
+    R"json(kilépett a játékból.",
+            "0007": "",
+            "0013": "{turn_az} {turn}. / {turn}-{turn_ban} / {turn}-{turn_val}",
+            "0014": "{turn_az_cap} {turn}. kör kezdődik."
         },
         "nouns": {"team_red": {"name": "Vörös csapat", "forms": {"nom": "vörös csapat", "art": "a"}}}
     },
@@ -153,17 +196,42 @@ static constexpr const char* MessagesTest_Hungarian = R"json({
         "SUBMARNE": {"name": "Tengeralattjáró", "forms": {"nom": "tengeralattjáró"}}
     }})json";
 
-static constexpr const char* MessagesTest_Turkish = R"json({
+/* The rule sets give a number the endings of the locative and the accusative. */
+static constexpr const char* MessagesTest_Turkish =
+    R"json({
     "language": {
+        "numberRules": {
+            "%loc": "-x: >>; 0: ’da; 1: ’de; 2: ’de; 3: ’te; 4: ’te; 5: ’te; 6: ’da; 7: ’de; 8: ’de; 9: ’da; )json"
+    R"json(10: ’da; 11: >>; 20: ’de; 21: >>; 30: ’da; 31: >>; 40: ’ta; 41: >>; 50: ’de; 51: >>; )json"
+    R"json(60: ’ta; 61: >>; 70: ’te; 71: >>; 80: ’de; 81: >>; 90: ’da; 91: >>; )json"
+    R"json(100: >%%loc-100>; 1000: >%%loc-1000>; 1000000: >%%loc-1000000>; 1000000000: >%%loc-1000000000>;",
+            "%%loc-100": "0: ’de; 1: =%loc=;",
+            "%%loc-1000": "0: ’de; 1: =%loc=;",
+            "%%loc-1000000": "0: ’da; 1: =%loc=;",
+            "%%loc-1000000000": "0: ’da; 1: =%loc=;",
+            "%acc": "-x: >>; 0: ’ı; 1: ’i; 2: ’yi; 3: ’ü; 4: ’ü; 5: ’i; 6: ’yı; 7: ’yi; 8: ’i; 9: ’u; )json"
+    R"json(10: ’u; 11: >>; 20: ’yi; 21: >>; 30: ’u; 31: >>; 40: ’ı; 41: >>; 50: ’yi; 51: >>; )json"
+    R"json(60: ’ı; 61: >>; 70: ’i; 71: >>; 80: ’i; 81: >>; 90: ’ı; 91: >>; )json"
+    R"json(100: >%%acc-100>; 1000: >%%acc-1000>; 1000000: >%%acc-1000000>; 1000000000: >%%acc-1000000000>;",
+            "%%acc-100": "0: ’ü; 1: =%acc=;",
+            "%%acc-1000": "0: ’i; 1: =%acc=;",
+            "%%acc-1000000": "0: ’u; 1: =%acc=;",
+            "%%acc-1000000000": "0: ’ı; 1: =%acc=;"
+        },
         "messages": {
             "0009": "{unit_named, select, yes {{unit} adlı {unit_nom}} other {{unit_nom_cap} {unit_serial}}} )json"
-                                                    R"json(hazır.",
+    R"json(hazır.",
             "000a": "{units_cap} hazır.",
-            "000b": "{unit_nom}"
+            "000b": "{unit_nom}",
+            "0013": "{turn}{turn_loc} / {turn}{turn_acc}",
+            "0015": "Kompleks {complex}{complex_loc}ki fabrikalar yeniden çalıştırıldı.",
+            "0016": "Düşman, {unit_named, select, yes {{unit} adlı {unit_acc}} )json"
+    R"json(other {{unit_nom_cap} {unit_serial}{unit_serial_acc}}} ele geçirdi."
         }
     },
     "unit": {
-        "ENGINEER": {"name": "İstihkam aracı", "forms": {"nom": "istihkam aracı"}}
+        "ENGINEER": {"name": "İstihkam aracı", "forms": {"nom": "istihkam aracı"}},
+        "TANK": {"name": "Tank", "forms": {"nom": "tank", "acc": "tankı"}}
     }})json";
 
 static constexpr const char* MessagesTest_French = R"json({
@@ -256,6 +324,7 @@ protected:
     }
 
     const std::vector<uint8_t> resource = MessagesTest_MakeResource({{"en_us", MessagesTest_English},
+                                                                     {"en_gb", MessagesTest_British},
                                                                      {"de_de", MessagesTest_German},
                                                                      {"ru_ru", MessagesTest_Russian},
                                                                      {"pl_pl", MessagesTest_Polish},
@@ -347,6 +416,67 @@ TEST_F(MessagesTest, CountsAsTheLanguageDoes) {
     for (const auto& [count, text] : Turns) {
         EXPECT_EQ(languages.Format(Message(MESSAGE_TURNS).AddInteger("count", count)), text);
     }
+}
+
+/* The ending of a number follows the last word that a speaker says, the article before it the first one. */
+TEST_F(MessagesTest, EndingsFollowTheSoundOfTheNumber) {
+    static constexpr struct {
+        int64_t number;
+        const char* hungarian;
+        const char* turkish;
+    } Numbers[] = {{1, "az 1. / 1-ben / 1-gyel", "1’de / 1’i"},
+                   {5, "az 5. / 5-ben / 5-tel", "5’te / 5’i"},
+                   {6, "a 6. / 6-ban / 6-tal", "6’da / 6’yı"},
+                   {40, "a 40. / 40-ben / 40-nel", "40’ta / 40’ı"},
+                   {53, "az 53. / 53-ban / 53-mal", "53’te / 53’ü"},
+                   {100, "a 100. / 100-ban / 100-zal", "100’de / 100’ü"},
+                   {1000, "az 1000. / 1000-ben / 1000-rel", "1000’de / 1000’i"},
+                   {2001, "a 2001. / 2001-ben / 2001-gyel", "2001’de / 2001’i"},
+                   {1000000, "az 1000000. / 1000000-ban / 1000000-val", "1000000’da / 1000000’u"},
+                   {-5, "a -5. / -5-ben / -5-tel", "-5’te / -5’i"}};
+
+    SetLanguage("hu_hu");
+
+    for (const auto& number : Numbers) {
+        EXPECT_EQ(languages.Format(Message(MESSAGE_ENDINGS).AddIndex("turn", number.number)), number.hungarian);
+    }
+
+    EXPECT_EQ(languages.Format(Message(MESSAGE_TURN_BEGINS).AddIndex("turn", 5)), "Az 5. kör kezdődik.");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_TURN_BEGINS).AddIndex("turn", 6)), "A 6. kör kezdődik.");
+
+    SetLanguage("tr_tr");
+
+    for (const auto& number : Numbers) {
+        EXPECT_EQ(languages.Format(Message(MESSAGE_ENDINGS).AddIndex("turn", number.number)), number.turkish);
+    }
+
+    EXPECT_EQ(languages.Format(Message(MESSAGE_ENDINGS).AddInteger("turn", 40)), "40’ta / 40’ı");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_RESTARTED).AddIndex("complex", 5)),
+              "Kompleks 5’teki fabrikalar yeniden çalıştırıldı.");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_RESTARTED).AddIndex("complex", 6)),
+              "Kompleks 6’daki fabrikalar yeniden çalıştırıldı.");
+}
+
+/* No ending follows a typed name, as nobody knows how it sounds. */
+TEST_F(MessagesTest, SerialNumbersHaveEndings) {
+    SetLanguage("tr_tr");
+
+    EXPECT_EQ(languages.Format(Message(MESSAGE_CAPTURED).AddUnit("unit", {"TANK", 5, 1, ""})),
+              "Düşman, Tank 5’i ele geçirdi.");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_CAPTURED).AddUnit("unit", {"TANK", 1206, 1, ""})),
+              "Düşman, Tank 1206’yı ele geçirdi.");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_CAPTURED).AddUnit("unit", {"TANK", 5, 1, "Bordeaux"})),
+              "Düşman, Bordeaux adlı tankı ele geçirdi.");
+}
+
+TEST_F(MessagesTest, RuleSetsFallBack) {
+    EXPECT_EQ(languages.Format(Message(MESSAGE_QUEUE).AddInteger("count", 8)), "Waiting in an 8 turn queue.");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_QUEUE).AddInteger("count", 11000)), "Waiting in an 11,000 turn queue.");
+
+    SetLanguage("en_gb");
+
+    EXPECT_EQ(languages.Format(Message(MESSAGE_QUEUE).AddInteger("count", 8)), "An 8 turn queue.");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_QUEUE).AddInteger("count", 10)), "A 10 turn queue.");
 }
 
 TEST_F(MessagesTest, FormatsNumbersBySkeletons) {
@@ -493,6 +623,7 @@ TEST_F(MessagesTest, NamesWhatItCannotFormat) {
     const Message wrong_plural = Message(MESSAGE_WRONG_PLURAL).AddText("name", "x");
     const Message wrong_field = Message(MESSAGE_WRONG_FIELD).AddNoun("noun", "TANK").AddText("name", "x");
     const Message numbered = Message(MESSAGE_NUMBERED).AddText("name", "x");
+    const Message wrong_rule = Message(MESSAGE_WRONG_RULE).AddIndex("turn", 5);
 
     EXPECT_EQ(languages.Format(broken), "<format error 0020>");
     EXPECT_EQ(languages.Format(no_argument), "<format error 0001>");
@@ -501,6 +632,7 @@ TEST_F(MessagesTest, NamesWhatItCannotFormat) {
     EXPECT_EQ(languages.Format(wrong_plural), "<format error 0023>");
     EXPECT_EQ(languages.Format(wrong_field), "<format error 0024>");
     EXPECT_EQ(languages.Format(numbered), "<format error 0025>");
+    EXPECT_EQ(languages.Format(wrong_rule), "<format error 0026>");
     EXPECT_EQ(languages.Format(Message(0x12ab)), "<missing string 12ab>");
     EXPECT_EQ(languages.GetMessage(MESSAGE_CONTACT), "<format error 0001>");
     EXPECT_EQ(languages.Format(Message(MESSAGE_ALL_READY).AddList("units", {broken, Message(0x12ab)})),

@@ -49,6 +49,7 @@ struct LanguageInfo {
 class Language {
     const std::string m_tag;
     std::string m_plural_form;
+    std::string m_number_rules;
     std::unordered_map<uint32_t, std::string> m_messages;
     std::unordered_map<std::string, std::string> m_texts;
 
@@ -62,6 +63,11 @@ public:
     /* The form of a noun that names several things, empty if the language has none.
      */
     [[nodiscard]] const std::string& GetPluralForm() const;
+
+    /* The rule sets for words and endings that follow the sound of a number, as ICU's RuleBasedNumberFormat reads them,
+     * empty if the language has none.
+     */
+    [[nodiscard]] const std::string& GetNumberRules() const;
 
     [[nodiscard]] const std::string* FindMessage(const uint32_t key) const;
     [[nodiscard]] const std::string* FindText(const std::string& place) const;

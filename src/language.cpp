@@ -95,6 +95,12 @@ bool Language::Load(const std::vector<uint8_t>& resource) {
         m_plural_form =
             Language_FindPluralForm(language.value("grammar", json::object()).value("forms", json::object()));
 
+        const json number_rules = language.value("numberRules", json::object());
+
+        for (const auto& [name, rules] : number_rules.items()) {
+            m_number_rules += name + ":" + rules.get<std::string>();
+        }
+
         for (const auto& [type, texts] : content.items()) {
             Language_AddTexts(texts, type, m_texts);
         }
@@ -111,6 +117,8 @@ bool Language::Load(const std::vector<uint8_t>& resource) {
 const std::string& Language::GetTag() const { return m_tag; }
 
 const std::string& Language::GetPluralForm() const { return m_plural_form; }
+
+const std::string& Language::GetNumberRules() const { return m_number_rules; }
 
 const std::string* Language::FindMessage(const uint32_t key) const {
     const auto it = m_messages.find(key);

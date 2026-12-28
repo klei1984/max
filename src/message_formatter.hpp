@@ -26,6 +26,7 @@
 #include <unicode/locid.h>
 #include <unicode/msgfmt.h>
 #include <unicode/numfmt.h>
+#include <unicode/rbnf.h>
 
 #include <cstdint>
 #include <memory>
@@ -45,7 +46,8 @@
  * A pattern shows the argument x at {x}. Other names come from the argument too: {x_gender} of a noun, unit, team or
  * list, {x_serial} and {x_mark} of a unit, {x_named} of a unit or team, "yes" if the player typed the name or else
  * "no", {x_count} of a list, and the forms of the noun of a noun, unit or team, as {x_acc}, which are empty for a team
- * with a typed name. A name that ends in "_cap" starts with a capital letter.
+ * with a typed name. A number, and the serial number of a unit, go through the rule sets of the language, as {x_loc}
+ * and {x_serial_loc}. A name that ends in "_cap" starts with a capital letter.
  *
  * The objects belong to ICU's data, so a formatter must be gone before ICU is reset.
  */
@@ -80,6 +82,7 @@ class MessageFormatter {
     std::unique_ptr<MessageFormatter> m_fallback;
     std::unordered_map<uint32_t, Pattern> m_patterns;
     std::unique_ptr<icu::NumberFormat> m_number_format;
+    std::unique_ptr<icu::RuleBasedNumberFormat> m_rule_format;
     std::unique_ptr<icu::ListFormatter> m_list_formatter;
     std::set<std::string> m_faults;
 
@@ -98,6 +101,7 @@ class MessageFormatter {
     [[nodiscard]] std::string JoinList(const std::vector<Message>& items);
     [[nodiscard]] std::string Capitalize(const std::string& text) const;
 
+    [[nodiscard]] std::optional<Value> FormatByRule(const int64_t number, const std::string& rule);
     [[nodiscard]] std::optional<Value> FindValue(const MessageArgument& argument, const std::string& suffix);
     [[nodiscard]] Value GetValue(const Name& name, const Message& message);
 

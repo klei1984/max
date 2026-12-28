@@ -344,10 +344,45 @@ std::string MessageFormatter::Capitalize(const std::string& text) const {
     return result;
 }
 
+/* What a rule set makes of a number, nothing if neither the language nor its fallbacks have the rule set.
+ */
+std::optional<MessageFormatter::Value> MessageFormatter::FormatByRule(const int64_t number, const std::string& rule) {
+    const std::string name = "%" + rule;
+    std::optional<Value> result;
+
+    if (m_language.FindText("language/numberRules/" + name)) {
+        icu::UnicodeString text;
+        icu::FieldPosition position;
+        UErrorCode status{U_ZERO_ERROR};
+
+        if (!m_rule_format) {
+            UParseError error;
+            auto format = std::make_unique<icu::RuleBasedNumberFormat>(
+                icu::UnicodeString::fromUTF8(m_language.GetNumberRules()), m_locale, error, status);
+
+            MessageFormatter_Check(status);
+
+            m_rule_format = std::move(format);
+        }
+
+        m_rule_format->format(number, icu::UnicodeString::fromUTF8(name), text, position, status);
+
+        MessageFormatter_Check(status);
+
+        result = MessageFormatter_ToUtf8(text);
+
+    } else if (m_fallback) {
+        result = m_fallback->FormatByRule(number, rule);
+    }
+
+    return result;
+}
+
 /* What a name with this suffix shows of an argument, nothing if the suffix does not fit the type.
  */
 std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const MessageArgument& argument,
                                                                    const std::string& suffix) {
+    static constexpr std::string_view Serial{"serial_"};
     std::optional<Value> result;
 
     if (suffix == "gender") {
@@ -360,14 +395,24 @@ std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const Message
     } else {
         switch (argument.type) {
             case MESSAGE_ARGUMENT_INTEGER: {
+                const int64_t number = std::get<int64_t>(argument.value);
+
                 if (suffix.empty()) {
-                    result = std::get<int64_t>(argument.value);
+                    result = number;
+
+                } else {
+                    result = FormatByRule(number, suffix);
                 }
             } break;
 
             case MESSAGE_ARGUMENT_INDEX: {
+                const int64_t number = std::get<int64_t>(argument.value);
+
                 if (suffix.empty()) {
-                    result = std::to_string(std::get<int64_t>(argument.value));
+                    result = std::to_string(number);
+
+                } else {
+                    result = FormatByRule(number, suffix);
                 }
             } break;
 
@@ -395,6 +440,9 @@ std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const Message
 
                 } else if (suffix == "named") {
                     result = unit.name.empty() ? "no" : "yes";
+
+                } else if (suffix.starts_with(Serial)) {
+                    result = FormatByRule(unit.serial, suffix.substr(Serial.size()));
 
                 } else {
                     result = GetNoun(unit.noun, suffix);

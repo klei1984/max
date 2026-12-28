@@ -25,6 +25,7 @@
 #include <gtest/gtest.h>
 #include <unicode/messagepattern.h>
 #include <unicode/plurrule.h>
+#include <unicode/rbnf.h>
 #include <unicode/uchar.h>
 #include <unicode/ulocdata.h>
 #include <unicode/ures.h>
@@ -580,7 +581,7 @@ TEST_F(LanguageFilesTest, MessagesKnowTheGrammarOfTheirLanguage) {
                 }
 
                 EXPECT_TRUE(!Nouns.contains(arguments.at(item.key()).value(name.substr(0, name.find('_')), "")) ||
-                            Fields.contains(suffix) || forms.contains(suffix))
+                            Fields.contains(suffix) || suffix.starts_with("serial_") || forms.contains(suffix))
                     << tag << " " << item.key() << ": " << name;
             }
         }
@@ -659,6 +660,51 @@ TEST_F(LanguageFilesTest, FormsSuitTheirLanguage) {
                 << tag << " " << form.key();
             EXPECT_TRUE(category.empty() || categories.contains(category)) << tag << " " << form.key();
             EXPECT_TRUE(shown.contains(form.key())) << tag << " " << form.key() << " is in no message";
+        }
+    }
+
+    EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
+}
+
+/* The number rules of a language compile, and each rule set that a message can name shows what its examples say. */
+TEST_F(LanguageFilesTest, NumberRulesShowTheirExamples) {
+    const std::vector<uint8_t> resource = LanguageTest_ReadTexts();
+
+    for (const auto& [tag, content] : objects.at("language").at("").texts) {
+        if (content->contains("numberRules")) {
+            const auto& examples = content->at("numberRuleExamples");
+            Language language(tag);
+            UErrorCode status = U_ZERO_ERROR;
+            UParseError error;
+
+            ASSERT_TRUE(TestMain_SetIcuLanguage(tag));
+            ASSERT_TRUE(language.Load(resource)) << tag;
+
+            const icu::RuleBasedNumberFormat format(icu::UnicodeString::fromUTF8(language.GetNumberRules()),
+                                                    icu::Locale(tag.c_str()), error, status);
+
+            ASSERT_TRUE(U_SUCCESS(status)) << tag << ": " << u_errorName(status);
+
+            for (const auto& rule : content->at("numberRules").items()) {
+                EXPECT_TRUE(rule.key().starts_with("%%") || examples.contains(rule.key()))
+                    << tag << " " << rule.key() << " has no examples";
+            }
+
+            for (const auto& rule : examples.items()) {
+                for (const auto& example : rule.value().items()) {
+                    const int64_t number = std::stoll(example.key());
+                    icu::UnicodeString text;
+                    icu::FieldPosition position;
+                    std::string shown;
+
+                    status = U_ZERO_ERROR;
+                    format.format(number, icu::UnicodeString::fromUTF8(rule.key()), text, position, status);
+                    text.toUTF8String(shown);
+
+                    EXPECT_TRUE(U_SUCCESS(status)) << tag << " " << rule.key() << ": " << u_errorName(status);
+                    EXPECT_EQ(shown, example.value().get<std::string>()) << tag << " " << rule.key() << " " << number;
+                }
+            }
         }
     }
 
