@@ -30,17 +30,32 @@
 #include "helpmenu.hpp"
 #include "language.hpp"
 #include "menu.hpp"
+#include "missionmanager.hpp"
 #include "remote.hpp"
 #include "resource_manager.hpp"
+#include "saveload.hpp"
 #include "settings.hpp"
 #include "sound_manager.hpp"
 #include "text.hpp"
+#include "units_manager.hpp"
 #include "window_manager.hpp"
 
 static constexpr int32_t OPTIONS_AUDIO_TYPE_NONE = -1;
 
 /* The value of the help button. It is no key code, so that the button is told from a typed question mark. */
 static constexpr int32_t OPTIONS_MENU_HELP = 999;
+
+static bool OptionsMenu_HasPlayersOwnName(const uint16_t team);
+
+/* Whether the team goes by the player's own name. Loading a game names a human's team after the player, except in
+ * hot-seat games, where several players share the computer.
+ */
+bool OptionsMenu_HasPlayersOwnName(const uint16_t team) {
+    const auto mission_category = ResourceManager_GetMissionManager()->GetMission()->GetCategory();
+
+    return UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_PLAYER &&
+           SaveLoad_GetSaveFileCategory(mission_category) != MISSION_CATEGORY_HOT_SEAT;
+}
 
 OptionsMenu::OptionsMenu(uint16_t team, ResourceID variant)
     : Window(PREFSPIC, GameManager_GetDialogWindowCenterMode()),
@@ -606,17 +621,20 @@ int32_t OptionsMenu::ProcessKeyPress(int32_t key) {
                     } break;
 
                     case OPTIONS_TYPE_EDIT_STR: {
-                        ResourceManager_GetSettings()->SetStringValue(setting_key,
-                                                                      options_menu_buttons[i].ini_string_value);
+                        const bool is_team_name = variant == PREFSPIC && setting_key == "player_name";
 
-                        if (variant == PREFSPIC && setting_key == "player_name") {
-                            setting_key = menu_team_name_setting[team].c_str();
-                            ResourceManager_GetSettings()->SetStringValue(setting_key,
+                        if (is_team_name) {
+                            ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[team],
                                                                           options_menu_buttons[i].ini_string_value);
 
                             if (Remote_IsNetworkGame) {
                                 Remote_SendNetPacket_09(team);
                             }
+                        }
+
+                        if (!is_team_name || OptionsMenu_HasPlayersOwnName(team)) {
+                            ResourceManager_GetSettings()->SetStringValue(setting_key,
+                                                                          options_menu_buttons[i].ini_string_value);
                         }
 
                     } break;

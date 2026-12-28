@@ -858,7 +858,8 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
     uint16_t selected_unit_ids[PLAYER_TEAM_MAX];
     uint16_t game_state;
 
-    if (!is_remote_game) {
+    /* The players of a multiplayer scenario come from the menu, their names as well as their types. */
+    if (!is_remote_game && file_kind != MISSION_CATEGORY_MULTI_PLAYER_SCENARIO) {
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
             settings->SetStringValue(menu_team_name_setting[team], SaveLoad_GetTypedTeamName(team, team_names[team]));
         }
@@ -1200,7 +1201,8 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory file_ki
     int32_t backup_alien_derelicts;
     uint32_t selected_unit_ids[PLAYER_TEAM_MAX];
 
-    if (!is_remote_game) {
+    /* The players of a multiplayer scenario come from the menu, their names as well as their types. */
+    if (!is_remote_game && file_kind != MISSION_CATEGORY_MULTI_PLAYER_SCENARIO) {
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
             settings->SetStringValue(menu_team_name_setting[team], team_names[team].c_str());
         }
