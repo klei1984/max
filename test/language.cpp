@@ -750,11 +750,15 @@ TEST_F(LanguageFilesTest, NumberRulesShowTheirExamples) {
     EXPECT_TRUE(TestMain_SetIcuLanguage("en_us"));
 }
 
-/* An apostrophe before a brace would quote it. */
+/* An apostrophe before a brace would quote it, two stand for one that is shown. */
 TEST_F(LanguageFilesTest, NoApostropheStandsBeforeABrace) {
     for (const auto& [tag, content] : objects.at("language").at("").texts) {
         for (const auto& item : content->at("messages").items()) {
-            const std::string text = item.value().get<std::string>();
+            std::string text = item.value().get<std::string>();
+
+            for (size_t pair = text.find("''"); pair != std::string::npos; pair = text.find("''", pair)) {
+                text.erase(pair, 2);
+            }
 
             EXPECT_TRUE(text.find("'{") == std::string::npos && text.find("'}") == std::string::npos)
                 << tag << " " << item.key();

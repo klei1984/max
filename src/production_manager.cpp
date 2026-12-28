@@ -22,6 +22,7 @@
 #include "production_manager.hpp"
 
 #include <algorithm>
+#include <string>
 #include <vector>
 
 #include "access.hpp"
@@ -30,7 +31,6 @@
 #include "message_manager.hpp"
 #include "remote.hpp"
 #include "task.hpp"
-#include "text.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 
@@ -50,7 +50,7 @@ class ProductionManager {
     SmartPointer<UnitInfo> selected_unit;
     SmartObjectArray<ResourceID> units;
     bool show_messages;
-    char buffer[800];
+    std::vector<Message> lines;
 
     [[nodiscard]] bool IsMember(const UnitInfo* unit) const;
     void UpdateUnitPowerConsumption(UnitInfo* unit, uint16_t* generator_count, uint16_t* generator_active);
@@ -58,15 +58,13 @@ class ProductionManager {
     void ChangeProduction(const int32_t type, const int32_t amount);
     int32_t FreeUpProductionCapacity(const int32_t type, int32_t amount);
     int32_t SwapProduction(const int32_t type_to_increase, const int32_t type_to_reduce, int32_t amount);
-    void ComposeIndustryMessage(UnitInfo* const unit, const char* format1, const char* format2, const char* material);
+    void ComposeIndustryMessage(UnitInfo* const unit, const bool is_turned_on, const char* material);
     bool PowerOn(ResourceID unit_type);
     void SatisfyPowerDemand(int32_t amount);
     void UpdateUnitLifeConsumption(UnitInfo* unit);
     bool ValidateAuxilaryIndustry(UnitInfo* const unit, const bool forceful_shutoff);
     bool IsIndustryStoppable(UnitInfo* const unit, const bool mode);
     bool ValidateIndustry(UnitInfo* const unit, const bool mode);
-    static void ComposeResourceMessage(char* buffer, const size_t buffer_size, int32_t new_value, int32_t old_value,
-                                       const char* format1, const char* format2);
 
     friend bool ProductionManager_UpdateIndustryOrders(const uint16_t team, Complex* const complex);
     friend void ProductionManager_OptimizeProduction(const uint16_t team, Complex* const complex, UnitInfo* const unit,
@@ -92,8 +90,6 @@ ProductionManager::ProductionManager(const uint16_t team, Complex* const complex
     this->complex = complex;
 
     show_messages = false;
-
-    buffer[0] = '\0';
 
     power_generator_active = 0;
     power_generator_count = 0;
@@ -181,13 +177,13 @@ void ProductionManager::UpdateUnitPowerConsumption(UnitInfo* unit, uint16_t* gen
                 --*generator_active;
 
             } else {
-                ComposeIndustryMessage(unit, _(cdcc), _(b9d9), _(acbe));
+                ComposeIndustryMessage(unit, false, "fuel");
                 UnitsManager_SetNewOrder(unit, ORDER_REQUEST_ECONOMY, ORDER_POWER_OFF, ORDER_STATE_INIT);
             }
 
         } else {
             if (*generator_active == *generator_count) {
-                ComposeIndustryMessage(unit, _(cfb8), _(d25b), _(07d7));
+                ComposeIndustryMessage(unit, true, "power");
                 UnitsManager_SetNewOrder(unit, ORDER_REQUEST_ECONOMY, ORDER_POWER_ON, ORDER_STATE_INIT);
                 --*generator_active;
             }
@@ -317,27 +313,29 @@ int32_t ProductionManager::SwapProduction(const int32_t type_to_increase, const 
     return result;
 }
 
-void ProductionManager::ComposeIndustryMessage(UnitInfo* const unit, const char* format1, const char* format2,
-                                               const char* material) {
+/* Adds a line about the first building of each type that goes on or off, and the noun of what it is for. About the
+ * selected building the line tells why it cannot do what the player wants.
+ */
+void ProductionManager::ComposeIndustryMessage(UnitInfo* const unit, const bool is_turned_on, const char* material) {
     auto unit_type{unit->GetUnitType()};
 
     if (show_messages && units->Find(&unit_type) == -1) {
-        char text[300];
+        const std::string& unit_id = ResourceManager_GetUnit(unit_type).GetId();
 
         units.PushBack(&unit_type);
 
         if (selected_unit == unit) {
-            sprintf(text, format1, ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), material);
+            lines.push_back(
+                Message(is_turned_on ? 0xcfb8 : 0xcdcc).AddNoun("unit", unit_id).AddNoun("material", material));
 
         } else {
-            if (buffer[0] == '\0') {
-                SDL_utf8strlcpy(buffer, _(b441), sizeof(buffer));
+            if (lines.empty()) {
+                lines.push_back(Message(0x3226));
             }
 
-            sprintf(text, format2, material, ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data());
+            lines.push_back(
+                Message(is_turned_on ? 0xd25b : 0xb9d9).AddNoun("material", material).AddNoun("unit", unit_id));
         }
-
-        Text_AppendUtf8(buffer, text, sizeof(buffer));
     }
 }
 
@@ -346,12 +344,11 @@ bool ProductionManager::PowerOn(ResourceID unit_type) {
 
     if (Cargo_GetFuelConsumptionRate(unit_type) > total.fuel) {
         if (units->Find(&unit_type) == -1) {
-            char text[300];
-
             units.PushBack(&unit_type);
 
-            sprintf(text, _(0aea), ResourceManager_GetUnit(unit_type).GetSingularName().data(), _(ff10));
-            Text_AppendUtf8(buffer, text, sizeof(buffer));
+            lines.push_back(Message(0xcdcc)
+                                .AddNoun("unit", ResourceManager_GetUnit(unit_type).GetId())
+                                .AddNoun("material", "fuel"));
         }
 
         result = true;
@@ -384,7 +381,7 @@ void ProductionManager::UpdateUnitLifeConsumption(UnitInfo* unit) {
         total.life -= life_consumption_rate;
         net_production.life -= life_consumption_rate;
 
-        ComposeIndustryMessage(unit, _(5fd6), _(0a4b), _(ed57));
+        ComposeIndustryMessage(unit, true, "workers");
 
         UnitsManager_SetNewOrder(unit, ORDER_REQUEST_ECONOMY, ORDER_POWER_ON, ORDER_STATE_INIT);
     }
@@ -406,39 +403,39 @@ bool ProductionManager::ValidateAuxilaryIndustry(UnitInfo* const unit, const boo
                 const char* material;
 
                 if (production.raw < 0 && total.raw < 0) {
-                    material = _(9c91);
+                    material = "raw_material";
 
                 } else if (production.fuel < 0 && total.fuel < 0) {
-                    material = _(2162);
+                    material = "fuel";
 
                 } else if (production.gold < 0 && total.gold < 0) {
-                    material = _(24d7);
+                    material = "gold";
 
                 } else if (production.power < 0 && (total.power < 0 || total.fuel < 0)) {
-                    material = _(f814);
+                    material = "power";
                     power_needed = true;
 
                 } else if (production.life < 0 && total.life < 0) {
-                    material = _(73f7);
+                    material = "workers";
 
                 } else if (production.raw < 0) {
-                    material = _(2acf);
+                    material = "raw_material";
 
                 } else if (production.fuel < 0) {
-                    material = _(19b2);
+                    material = "fuel";
 
                 } else if (production.gold < 0) {
-                    material = _(f260);
+                    material = "gold";
 
                 } else if (production.power < 0) {
-                    material = _(7a37);
+                    material = "power";
                     power_needed = true;
 
                 } else {
-                    material = "debugging :P";
+                    material = "workers";
                 }
 
-                ComposeIndustryMessage(unit, _(961d), _(b215), material);
+                ComposeIndustryMessage(unit, false, material);
 
                 total -= production;
 
@@ -463,22 +460,6 @@ bool ProductionManager::ValidateAuxilaryIndustry(UnitInfo* const unit, const boo
     }
 
     return result;
-}
-
-void ProductionManager::ComposeResourceMessage(char* buffer_, const size_t buffer_size, int32_t new_value,
-                                               int32_t old_value, const char* format1, const char* format2) {
-    char text[300];
-
-    if (new_value >= old_value) {
-        if (new_value > old_value) {
-            sprintf(text, format2, new_value);
-            Text_AppendUtf8(buffer_, text, buffer_size);
-        }
-
-    } else {
-        sprintf(text, format1, new_value);
-        Text_AppendUtf8(buffer_, text, buffer_size);
-    }
 }
 
 void ProductionManager::OptimizePowerProduction() {
@@ -708,13 +689,13 @@ bool ProductionManager::ValidateIndustry(UnitInfo* const unit, const bool mode) 
         Cargo cargo = Cargo_GetNetProduction(unit, true);
 
         if (cargo.life < 0 && total.life < 0) {
-            ComposeIndustryMessage(unit, _(d139), _(7516), _(0579));
+            ComposeIndustryMessage(unit, false, "workers");
 
         } else if (mode) {
-            ComposeIndustryMessage(unit, _(87e8), _(9665), _(57f8));
+            ComposeIndustryMessage(unit, false, "power");
 
         } else {
-            ComposeIndustryMessage(unit, _(5f9a), _(ac9d), _(61e6));
+            ComposeIndustryMessage(unit, false, "raw_material");
         }
 
         total -= cargo;
@@ -796,7 +777,7 @@ bool ProductionManager::OptimizeMiningIndustry() {
 
         UnitsManager_SetNewOrder(mine.Get(), ORDER_REQUEST_ECONOMY, ORDER_POWER_OFF, ORDER_STATE_INIT);
 
-        ComposeIndustryMessage(mine.Get(), _(2ff7), _(b8fe), _(5f24));
+        ComposeIndustryMessage(mine.Get(), false, "power");
 
         result = true;
 
@@ -824,17 +805,26 @@ bool ProductionManager::OptimizeAuxilaryIndustry(const ResourceID unit_type, con
 }
 
 void ProductionManager::DrawResourceMessage() {
-    if (buffer[0] == '\0') {
-        SDL_utf8strlcpy(buffer, _(3226), sizeof(buffer));
+    if (lines.empty()) {
+        lines.push_back(Message(0x3226));
     }
 
-    ComposeResourceMessage(buffer, sizeof(buffer), net_production.raw, prev_net_production.raw, _(3d58), _(61fa));
+    if (net_production.raw != prev_net_production.raw) {
+        lines.push_back(Message(net_production.raw > prev_net_production.raw ? 0x61fa : 0x3d58)
+                            .AddInteger("amount", net_production.raw));
+    }
 
-    ComposeResourceMessage(buffer, sizeof(buffer), net_production.fuel, prev_net_production.fuel, _(f957), _(1dfe));
+    if (net_production.fuel != prev_net_production.fuel) {
+        lines.push_back(Message(net_production.fuel > prev_net_production.fuel ? 0x1dfe : 0xf957)
+                            .AddInteger("amount", net_production.fuel));
+    }
 
-    ComposeResourceMessage(buffer, sizeof(buffer), net_production.gold, prev_net_production.gold, _(1226), _(17c7));
+    if (net_production.gold != prev_net_production.gold) {
+        lines.push_back(Message(net_production.gold > prev_net_production.gold ? 0x17c7 : 0x1226)
+                            .AddInteger("amount", net_production.gold));
+    }
 
-    MessageManager_DrawMessage(buffer, MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS, false, true);
+    MessageManager_DrawMessage(Message(lines), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS, false, true);
 }
 
 /* Restarts the starved builds of the complex that the materials allow, the most urgent first.

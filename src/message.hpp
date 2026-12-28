@@ -48,6 +48,10 @@ class SmartFileWriter;
  */
 static constexpr uint32_t Message_TextKey{0};
 
+/* The key of messages that stand on lines of their own, which no language file has either.
+ */
+static constexpr uint32_t Message_LinesKey{0xffff};
+
 /* What a message says about one unit. The message has it from the unit, which may be gone when the message is shown.
  */
 struct MessageUnit {
@@ -86,6 +90,10 @@ public:
     /* Text that is the same in every language, such as what a player typed.
      */
     explicit Message(const std::string& text);
+
+    /* Messages that stand on lines of their own, such as those of a report.
+     */
+    explicit Message(const std::vector<Message>& lines);
 
     /* A message of a save file. V70 has its text alone.
      */

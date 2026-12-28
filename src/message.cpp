@@ -97,6 +97,8 @@ Message::Message(const uint32_t key) : m_key(key) {}
 
 Message::Message(const std::string& text) : m_key(Message_TextKey) { AddText("text", text); }
 
+Message::Message(const std::vector<Message>& lines) : m_key(Message_LinesKey) { AddList("messages", lines); }
+
 Message::Message(SmartFileReader& file) : m_key(Message_TextKey) {
     if (file.GetFormat() == SmartFileFormat::V70) {
         uint16_t length{0};

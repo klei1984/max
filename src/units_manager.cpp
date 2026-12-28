@@ -924,25 +924,19 @@ void UnitsManager_Popup_InitFactories(UnitInfo* unit, struct PopupButtons* butto
 }
 
 void UnitsManager_Popup_OnClick_PowerOn(ButtonID bid, UnitInfo* unit) {
-    char message[400];
-
     GameManager_DeinitPopupButtons(true);
     UnitsManager_SetNewOrder(unit, ORDER_REQUEST_COMMAND, ORDER_POWER_ON, ORDER_STATE_INIT);
 
-    sprintf(message, _(8576), ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), _(b8d3));
-
-    MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+    MessageManager_DrawMessage(Message(0x8576).AddNoun("unit", ResourceManager_GetUnit(unit->GetUnitType()).GetId()),
+                               MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 }
 
 void UnitsManager_Popup_OnClick_PowerOff(ButtonID bid, UnitInfo* unit) {
-    char message[400];
-
     GameManager_DeinitPopupButtons(true);
     UnitsManager_SetNewOrder(unit, ORDER_REQUEST_COMMAND, ORDER_POWER_OFF, ORDER_STATE_INIT);
 
-    sprintf(message, _(d599), ResourceManager_GetUnit(unit->GetUnitType()).GetSingularName().data(), _(b4dc));
-
-    MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+    MessageManager_DrawMessage(Message(0xd599).AddNoun("unit", ResourceManager_GetUnit(unit->GetUnitType()).GetId()),
+                               MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 }
 
 void UnitsManager_Popup_OnClick_Steal(ButtonID bid, UnitInfo* unit) {

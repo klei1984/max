@@ -91,6 +91,7 @@ bool Language::Load(const std::vector<uint8_t>& resource) {
         }
 
         m_messages[Message_TextKey] = "{text}";
+        m_messages[Message_LinesKey] = "{messages_lines}";
 
         language.erase("messages");
 

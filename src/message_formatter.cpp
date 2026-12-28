@@ -380,6 +380,17 @@ std::string MessageFormatter::JoinList(const std::vector<Message>& items) {
     return MessageFormatter_ToUtf8(result);
 }
 
+std::string MessageFormatter::JoinLines(const std::vector<Message>& items) {
+    std::string result;
+
+    for (size_t i = 0; i < items.size(); ++i) {
+        result += (i > 0) ? "\n" : "";
+        result += Format(items[i]);
+    }
+
+    return result;
+}
+
 /* The text with a capital first letter by the rules of the language.
  */
 std::string MessageFormatter::Capitalize(const std::string& text) const {
@@ -532,6 +543,9 @@ std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const Message
 
                 } else if (suffix == "count") {
                     result = static_cast<int64_t>(items.size());
+
+                } else if (suffix == "lines") {
+                    result = JoinLines(items);
                 }
             } break;
         }

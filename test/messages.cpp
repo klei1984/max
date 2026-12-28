@@ -547,6 +547,21 @@ TEST_F(MessagesTest, JoinsLists) {
               "Runde 1012.\nIn dieser Runde sind ein neuer Panzer, eine neue Korvette und 3 neue Panzer verfügbar.");
 }
 
+TEST_F(MessagesTest, AReportHasALineForEachMessage) {
+    const Message contact = Message(MESSAGE_CONTACT).AddNoun("unit", "TANK");
+    const Message turns = Message(MESSAGE_TURNS).AddInteger("count", 1200);
+    const Message report(std::vector<Message>{contact, turns, Message("x")});
+
+    EXPECT_EQ(languages.Format(report), "Enemy Tank in radar range.\n1,200 turns\nx");
+    EXPECT_EQ(languages.Format(Message(std::vector<Message>{contact})), "Enemy Tank in radar range.");
+    EXPECT_EQ(languages.Format(Message(std::vector<Message>{})), "");
+
+    /* A line that the language lacks comes from its fallback alone. */
+    SetLanguage("de_de");
+
+    EXPECT_EQ(languages.Format(report), "Feindlicher Panzer in Radarreichweite gesichtet.\n1,200 turns\nx");
+}
+
 TEST_F(MessagesTest, ListsHaveACountAndAGender) {
     const Message corvette = Message(MESSAGE_A_UNIT).AddNoun("unit", "CORVETTE");
     const Message boat = Message(MESSAGE_A_UNIT).AddIndex("turn", 1).AddUnit("unit", {"FASTBOAT", 1, 1, ""});
@@ -683,6 +698,7 @@ TEST_F(MessagesTest, SavesKeepMessages) {
         Message(MESSAGE_TEAM_LEFT).AddTeam("team", 1),
         Message(MESSAGE_QUOTES).AddText("name", "{x}\n''").AddIndex("turn", -7),
         Message("Bordeaux: it''s {x}"),
+        Message(std::vector<Message>{Message(MESSAGE_KEY_HINT), Message(MESSAGE_CONTACT).AddNoun("unit", "TANK")}),
         Message(MESSAGE_KEY_HINT)};
     const std::vector<std::string> english = FormatAll(messages);
     std::vector<Message> loaded;

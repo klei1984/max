@@ -4,48 +4,41 @@
 	"copyright": "(c) 2026 M.A.X. Port Team",
 	"license": "MIT",
 	"arguments": {
-		"acbe": {},
-		"b9d9": {},
-		"cdcc": {},
-		"07d7": {},
-		"d25b": {},
-		"cfb8": {},
-		"b441": {},
-		"ff10": {},
-		"0aea": {},
-		"ed57": {},
-		"0a4b": {},
-		"5fd6": {},
-		"0579": {},
-		"7516": {},
-		"d139": {},
-		"57f8": {},
-		"9665": {},
-		"87e8": {},
-		"61e6": {},
-		"ac9d": {},
-		"5f9a": {},
-		"5f24": {},
-		"b8fe": {},
-		"2ff7": {},
-		"9c91": {},
-		"2162": {},
-		"24d7": {},
-		"f814": {},
-		"73f7": {},
-		"2acf": {},
-		"19b2": {},
-		"f260": {},
-		"7a37": {},
-		"b215": {},
-		"961d": {},
+		"b9d9": {
+			"material": "noun",
+			"unit": "noun"
+		},
+		"cdcc": {
+			"unit": "noun",
+			"material": "noun"
+		},
+		"d25b": {
+			"material": "noun",
+			"unit": "noun"
+		},
+		"cfb8": {
+			"unit": "noun",
+			"material": "noun"
+		},
 		"3226": {},
-		"61fa": {},
-		"3d58": {},
-		"1dfe": {},
-		"f957": {},
-		"17c7": {},
-		"1226": {},
+		"61fa": {
+			"amount": "integer"
+		},
+		"3d58": {
+			"amount": "integer"
+		},
+		"1dfe": {
+			"amount": "integer"
+		},
+		"f957": {
+			"amount": "integer"
+		},
+		"17c7": {
+			"amount": "integer"
+		},
+		"1226": {
+			"amount": "integer"
+		},
 		"2ab8": {},
 		"ba19": {},
 		"d486": {},
@@ -827,10 +820,12 @@
 		"7b6d": {},
 		"cced": {},
 		"bcf7": {},
-		"8576": {},
-		"b8d3": {},
-		"d599": {},
-		"b4dc": {},
+		"8576": {
+			"unit": "noun"
+		},
+		"d599": {
+			"unit": "noun"
+		},
 		"6d6a": {},
 		"a0fd": {},
 		"5f6b": {},
@@ -988,6 +983,45 @@
 		},
 		"9733": {
 			"note": "The report at the start of a turn. turn: its number, units: the new units of the player, one message c64e for each type, total: how many units they are."
+		},
+		"8576": {
+			"note": "The player has switched a building on. unit: its type."
+		},
+		"d599": {
+			"note": "The player has switched a building off. unit: its type."
+		},
+		"b9d9": {
+			"note": "A line of the report on a complex that runs short (3226). material: what it lacks, unit: the type of the buildings that go off for it."
+		},
+		"cdcc": {
+			"note": "The player wants to switch a building on, but its complex runs short. unit: its type, material: what the complex lacks."
+		},
+		"d25b": {
+			"note": "A line of the report on a complex that runs short (3226). material: what it lacks, unit: the type of the buildings that go on for it."
+		},
+		"cfb8": {
+			"note": "The player wants to switch a building off that the others need. unit: its type, material: what it supplies."
+		},
+		"3226": {
+			"note": "The heading of the report on a complex that runs short. The lines that follow tell what it has switched on and off (d25b, b9d9) and which production has changed."
+		},
+		"61fa": {
+			"note": "A line of the report on a complex that runs short (3226). amount: what its mines produce now in a turn."
+		},
+		"3d58": {
+			"note": "A line of the report on a complex that runs short (3226). amount: what its mines produce now in a turn."
+		},
+		"1dfe": {
+			"note": "A line of the report on a complex that runs short (3226). amount: what its mines produce now in a turn."
+		},
+		"f957": {
+			"note": "A line of the report on a complex that runs short (3226). amount: what its mines produce now in a turn."
+		},
+		"17c7": {
+			"note": "A line of the report on a complex that runs short (3226). amount: what its mines produce now in a turn."
+		},
+		"1226": {
+			"note": "A line of the report on a complex that runs short (3226). amount: what its mines produce now in a turn."
 		}
 	},
 	"retired": [
@@ -998,14 +1032,18 @@
 		"0334",
 		"03cb",
 		"051d",
+		"0579",
 		"05fa",
 		"06b2",
 		"0777",
+		"07d7",
 		"0886",
 		"08ad",
 		"0a07",
 		"0a15",
+		"0a4b",
 		"0aa6",
+		"0aea",
 		"0ca9",
 		"0f0c",
 		"0f27",
@@ -1018,6 +1056,7 @@
 		"156b",
 		"16f4",
 		"1801",
+		"19b2",
 		"1a05",
 		"1c3b",
 		"1c9b",
@@ -1025,9 +1064,11 @@
 		"1cff",
 		"1d38",
 		"1f7a",
+		"2162",
 		"23bb",
 		"2488",
 		"24cb",
+		"24d7",
 		"24e7",
 		"2627",
 		"2643",
@@ -1037,9 +1078,11 @@
 		"2962",
 		"29b9",
 		"2a9f",
+		"2acf",
 		"2b1a",
 		"2cd0",
 		"2ec0",
+		"2ff7",
 		"301e",
 		"30c9",
 		"3184",
@@ -1095,6 +1138,7 @@
 		"53b3",
 		"53d5",
 		"5662",
+		"57f8",
 		"5972",
 		"5a01",
 		"5a0e",
@@ -1107,10 +1151,14 @@
 		"5e53",
 		"5e9c",
 		"5ea2",
+		"5f24",
+		"5f9a",
+		"5fd6",
 		"6006",
 		"603b",
 		"60d7",
 		"6182",
+		"61e6",
 		"62eb",
 		"64b7",
 		"656d",
@@ -1134,8 +1182,10 @@
 		"72a5",
 		"731e",
 		"73ae",
+		"73f7",
 		"7423",
 		"74d3",
+		"7516",
 		"751e",
 		"75d4",
 		"75fb",
@@ -1144,6 +1194,7 @@
 		"784f",
 		"79a5",
 		"79b5",
+		"7a37",
 		"7a39",
 		"7c23",
 		"7ccc",
@@ -1154,6 +1205,7 @@
 		"809e",
 		"836d",
 		"8672",
+		"87e8",
 		"883c",
 		"8a1d",
 		"8c62",
@@ -1166,12 +1218,15 @@
 		"93dc",
 		"93e1",
 		"95a3",
+		"961d",
+		"9665",
 		"96b3",
 		"9736",
 		"9753",
 		"97e9",
 		"9a30",
 		"9b5d",
+		"9c91",
 		"9cbf",
 		"9df3",
 		"9dff",
@@ -1196,14 +1251,21 @@
 		"aafe",
 		"abea",
 		"ac8d",
+		"ac9d",
+		"acbe",
 		"ad96",
 		"af4a",
+		"b215",
 		"b2bb",
 		"b393",
 		"b41b",
+		"b441",
+		"b4dc",
 		"b66a",
 		"b6ef",
 		"b88e",
+		"b8d3",
+		"b8fe",
 		"b952",
 		"b9f3",
 		"baf1",
@@ -1233,6 +1295,7 @@
 		"cbf4",
 		"cc81",
 		"cd46",
+		"d139",
 		"d26f",
 		"d28e",
 		"d2c2",
@@ -1259,18 +1322,21 @@
 		"e9d2",
 		"eb57",
 		"eb92",
+		"ed57",
 		"ee2f",
 		"ee79",
 		"eebb",
 		"efbe",
 		"f152",
 		"f243",
+		"f260",
 		"f2b2",
 		"f368",
 		"f3a3",
 		"f511",
 		"f5be",
 		"f5c8",
+		"f814",
 		"f830",
 		"fa10",
 		"fac3",
@@ -1278,6 +1344,7 @@
 		"fbcd",
 		"fe06",
 		"fe5b",
+		"ff10",
 		"ff73"
 	]
 }

@@ -18,49 +18,35 @@
 			}
 		}
 	},
+	"nouns": {
+		"fuel": {
+			"name": "carburant"
+		},
+		"gold": {
+			"name": "or"
+		},
+		"power": {
+			"name": "énergie"
+		},
+		"raw_material": {
+			"name": "minerai"
+		},
+		"workers": {
+			"name": "ouvriers"
+		}
+	},
 	"messages": {
-		"acbe": "carburant",
-		"b9d9": "Besoin de plus d'(de)%s, arrêt d'(de)%s.\n",
-		"cdcc": "Impossible d'activer %s, besoin d'%s.\n",
-		"07d7": "énergie",
-		"d25b": "Besoin de plus d'(de)%s, activation d'(de)%s.\n",
-		"cfb8": "Impossible d'arrêter %s, les autres installations ont besoin de %s.\n",
-		"b441": "Ajustements effectués:\n",
-		"ff10": "carburant",
-		"0aea": "Impossible d'activer %s, besoin d'%s.\n",
-		"ed57": "ouvriers",
-		"0a4b": "Besoin de plus d'(de)%s, activation d'(de)%s.\n",
-		"5fd6": "Impossible d'arrêter %s, les autres installations ont besoin de %s.\n",
-		"0579": "ouvriers",
-		"7516": "Besoin de plus d'(de)%s, arrêt d'(de)%s.\n",
-		"d139": "Impossible d'activer %s, besoin d'%s.\n",
-		"57f8": "énergie",
-		"9665": "Besoin de plus d'(de)%s, arrêt d'(de)%s.\n",
-		"87e8": "Impossible d'activer %s, besoin d'%s.\n",
-		"61e6": "minerai",
-		"ac9d": "Besoin de plus d'(de)%s, arrêt d'(de)%s.\n",
-		"5f9a": "Impossible d'activer %s, besoin d'%s.\n",
-		"5f24": "énergie",
-		"b8fe": "Besoin de plus d'(de)%s, arrêt d'(de)%s.\n",
-		"2ff7": "Impossible d'activer %s, besoin d'%s.\n",
-		"9c91": "minerai",
-		"2162": "carburant",
-		"24d7": "or",
-		"f814": "énergie",
-		"73f7": "ouvriers",
-		"2acf": "minerai",
-		"19b2": "carburant",
-		"f260": "or",
-		"7a37": "énergie",
-		"b215": "Besoin de plus d'(de)%s, arrêt d'(de)%s.\n",
-		"961d": "Impossible d'activer %s, besoin d'%s.\n",
-		"3226": "Ajustements effectués:\n",
-		"61fa": "Extraction de minerai augmentée à %i.\n",
-		"3d58": "Extraction de minerai réduite à %i.\n",
-		"1dfe": "Extraction de carburant augmentée à %i.\n",
-		"f957": "Extraction de carburant réduite à %i.\n",
-		"17c7": "Extraction d'or augmentée à %i.\n",
-		"1226": "Extraction d'or réduite à %i.\n",
+		"b9d9": "Besoin de plus d'(de){material}, arrêt d'(de){unit}.",
+		"cdcc": "Impossible d'activer {unit}, besoin d''{material}.",
+		"d25b": "Besoin de plus d'(de){material}, activation d'(de){unit}.",
+		"cfb8": "Impossible d'arrêter {unit}, les autres installations ont besoin de {material}.",
+		"3226": "Ajustements effectués:",
+		"61fa": "Extraction de minerai augmentée à {amount}.",
+		"3d58": "Extraction de minerai réduite à {amount}.",
+		"1dfe": "Extraction de carburant augmentée à {amount}.",
+		"f957": "Extraction de carburant réduite à {amount}.",
+		"17c7": "Extraction d'or augmentée à {amount}.",
+		"1226": "Extraction d'or réduite à {amount}.",
 		"2ab8": "Tour de l'Ordinateur %s.",
 		"ba19": "Rouge",
 		"d486": "Vert",
@@ -781,9 +767,7 @@
 		"cced": "démar.",
 		"bcf7": "stop",
 		"8576": "activé",
-		"b8d3": "%s alimentation %s",
 		"d599": "coupée",
-		"b4dc": "%s alimentation %s",
 		"6d6a": "couper",
 		"a0fd": "voler",
 		"5f6b": "attaque",
