@@ -22,12 +22,15 @@
 #include "message_manager.hpp"
 
 #include <algorithm>
+#include <vector>
 
 #include "color.h"
 #include "dialogmenu.hpp"
 #include "game_manager.hpp"
+#include "language.hpp"
 #include "resource_manager.hpp"
 #include "text.hpp"
+#include "textwrap.hpp"
 #include "window_manager.hpp"
 #include "world.hpp"
 
@@ -35,13 +38,9 @@ static_assert(sizeof(Point) == 4, "It is expected that Point is exactly 2+2 byte
 static_assert(sizeof(bool) == 1, "It is expected that bool is exactly 1 byte int8_t.");
 
 #define MESSAGE_MANAGER_MAX_COUNT 50
-#define MESSAGE_MANAGER_MESSAGE_BUFFER_SIZE 800
-#define MESSAGE_MANAGER_TEXT_BUFFER_SIZE 300
+#define MESSAGE_MANAGER_BOX_MARGIN 10
 
-char MessageManager_MessageBuffer[MESSAGE_MANAGER_MESSAGE_BUFFER_SIZE];
-char MessageManager_TextBuffer[MESSAGE_MANAGER_TEXT_BUFFER_SIZE];
-
-uint16_t MessageManager_MessageBuffer_Length;
+static std::vector<std::string> MessageManager_MessageRows;
 int16_t MessageManager_MessageBox_Width;
 int16_t MessageManager_MessageBox_Height;
 ColorIndex* MessageManager_MessageBox_BgColor;
@@ -59,26 +58,25 @@ static_assert(std::size(MessageManager_MessageBox_BgColorArray) == MESSAGE_BOX_S
 SmartList<MessageLogEntry> MessageManager_TeamMessageLog[PLAYER_TEAM_MAX - 1];
 
 static void MessageManager_LogMessage(MessageLogEntry* const entry);
+static void MessageManager_WrapText(const std::string& text, int32_t width, int32_t height);
 
-void MessageManager_WrapText(const char* text, int16_t width) {
-    int32_t row_count{0};
-    auto strings = Text_SplitText(text, 10, width, &row_count);
+/* Splits a text into the rows of the message box, which gets as large as they need, up to the given size.
+ */
+void MessageManager_WrapText(const std::string& text, const int32_t width, const int32_t height) {
+    const int32_t text_width = width - 2 * MESSAGE_MANAGER_BOX_MARGIN;
+    const int32_t text_height = height - 2 * MESSAGE_MANAGER_BOX_MARGIN;
+    int32_t row_width{0};
 
-    for (int32_t i = 0; i < row_count; ++i) {
-        auto stride{strings[i].GetLength() + 1};
+    MessageManager_MessageRows = TextWrap_SplitText(text.c_str(), ResourceManager_GetLanguages().GetLanguage(),
+                                                    text_height / Text_GetHeight(), text_width, Text_GetGlyphWidth);
 
-        SDL_memcpy(&MessageManager_MessageBuffer[MessageManager_MessageBuffer_Length], strings[i].GetCStr(), stride);
-        MessageManager_MessageBuffer_Length += stride;
-        MessageManager_MessageBox_Width =
-            std::max<int16_t>(Text_GetWidth(strings[i].GetCStr()), MessageManager_MessageBox_Width);
-        MessageManager_MessageBox_Height += Text_GetHeight();
+    for (const std::string& row : MessageManager_MessageRows) {
+        row_width = std::max(row_width, Text_GetWidth(row.c_str()));
     }
 
-    MessageManager_MessageBuffer[MessageManager_MessageBuffer_Length++] = '\0';
-
-    delete[] strings;
-
-    SDL_assert(MessageManager_MessageBuffer_Length < sizeof(MessageManager_MessageBuffer));
+    MessageManager_MessageBox_Width = std::min(row_width, text_width) + 2 * MESSAGE_MANAGER_BOX_MARGIN;
+    MessageManager_MessageBox_Height =
+        MessageManager_MessageRows.size() * Text_GetHeight() + 2 * MESSAGE_MANAGER_BOX_MARGIN;
 }
 
 void MessageManager_BuildMessageBoxColorTables(const World* world) {
@@ -93,30 +91,6 @@ void MessageManager_BuildMessageBoxColorTables(const World* world) {
     world->GetMessageBoxNoticeTintParameters(r_level, g_level, b_level);
     Color_GenerateIntensityTable2(WindowManager_ColorPalette, r_level, g_level, b_level,
                                   ResourceManager_MessageBoxNoticeColorIndexTable);
-}
-
-void MessageManager_DrawMessageBoxText(uint8_t* buffer, int32_t width, int32_t left_margin, int32_t top_margin,
-                                       char* text, int32_t color, bool monospace) {
-    int32_t flags;
-    int32_t offset;
-
-    offset = 0;
-    Text_SetFont(GNW_TEXT_FONT_5);
-
-    top_margin *= width;
-
-    if (monospace) {
-        flags = GNW_TEXT_MONOSPACE;
-    } else {
-        flags = 0;
-    }
-
-    color += flags + GNW_TEXT_OUTLINE;
-    do {
-        Text_Blit(&buffer[left_margin + top_margin], &text[offset], width, width, color);
-        top_margin += 10 * width;
-        offset += strlen(&text[offset]) + 1;
-    } while (text[offset] != '\0');
 }
 
 /* Adds an entry to the log of the player, which holds a limited number of them.
@@ -167,6 +141,7 @@ void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle st
             WindowInfo* window_message_box;
             WindowInfo* window_main_map;
             int32_t width;
+            int32_t height;
             int32_t offset_x;
             int32_t offset_y;
             Rect bounds;
@@ -181,19 +156,13 @@ void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle st
 
             Text_SetFont(GNW_TEXT_FONT_5);
             window_main_map = WindowManager_GetWindow(WINDOW_MAIN_MAP);
-            width = window_main_map->window.lrx - window_main_map->window.ulx;
-
-            MessageManager_MessageBox_Width = 0;
-            MessageManager_MessageBuffer_Length = 0;
-            MessageManager_MessageBox_Height = 20;
-
-            MessageManager_WrapText(text.c_str(), width - 20);
-
-            MessageManager_MessageBuffer[MessageManager_MessageBuffer_Length] = '\0';
-            MessageManager_MessageBox_Width += 20;
 
             offset_x = 0;
             offset_y = 10;
+            width = window_main_map->window.lrx - window_main_map->window.ulx - offset_x;
+            height = window_main_map->window.lry - window_main_map->window.uly - offset_y;
+
+            MessageManager_WrapText(text, width, height);
 
             window_message_box = WindowManager_GetWindow(WINDOW_MESSAGE_BOX);
 
@@ -215,6 +184,7 @@ void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle st
 
 void MessageManager_DrawMessageBox() {
     WindowInfo* window;
+    uint8_t* buffer;
     int32_t height;
     int32_t fullw;
     int32_t row;
@@ -227,7 +197,16 @@ void MessageManager_DrawMessageBox() {
         }
     }
 
-    MessageManager_DrawMessageBoxText(window->buffer, window->width, 10, 10, MessageManager_MessageBuffer, 0xFF, false);
+    Text_SetFont(GNW_TEXT_FONT_5);
+
+    buffer = &window->buffer[MESSAGE_MANAGER_BOX_MARGIN * window->width + MESSAGE_MANAGER_BOX_MARGIN];
+
+    for (const std::string& text : MessageManager_MessageRows) {
+        Text_Blit(buffer, text.c_str(), MessageManager_MessageBox_Width - 2 * MESSAGE_MANAGER_BOX_MARGIN, window->width,
+                  GNW_TEXT_OUTLINE | 0xFF);
+
+        buffer += Text_GetHeight() * window->width;
+    }
 }
 
 void MessageManager_ClearMessageBox() {
@@ -245,32 +224,6 @@ void MessageManager_ClearMessageBox() {
     window->window.lry = -1;
 
     MessageManager_MessageBox_IsActive = false;
-}
-
-void MessageManager_DrawTextMessage(WindowInfo* window, uint8_t* buffer, int32_t width, int32_t left_margin,
-                                    int32_t top_margin, char* text, int32_t color, bool screen_refresh) {
-    int32_t text_position = 0;
-    int32_t buffer_position = 0;
-
-    do {
-        if (text[text_position] == '\n') {
-            MessageManager_TextBuffer[buffer_position] = ' ';
-            ++buffer_position;
-            MessageManager_TextBuffer[buffer_position] = '\0';
-            ++buffer_position;
-        } else {
-            MessageManager_TextBuffer[buffer_position] = text[text_position];
-            ++buffer_position;
-        }
-    } while (text[text_position++] != '\0');
-
-    MessageManager_TextBuffer[buffer_position] = '\0';
-
-    MessageManager_DrawMessageBoxText(buffer, width, left_margin, top_margin, MessageManager_TextBuffer, color, false);
-
-    if (screen_refresh) {
-        win_draw_rect(window->id, &window->window);
-    }
 }
 
 void MessageManager_LoadMessageLogs(SmartFileReader& file) {

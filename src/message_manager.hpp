@@ -66,8 +66,6 @@ void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, c
                                 bool center_align_text = false, bool save_to_log = false);
 void MessageManager_DrawMessageBox();
 void MessageManager_ClearMessageBox();
-void MessageManager_DrawTextMessage(WindowInfo* window, uint8_t* buffer, int32_t width, int32_t left_margin,
-                                    int32_t top_margin, char* text, int32_t color, bool screen_refresh);
 void MessageManager_LoadMessageLogs(SmartFileReader& file);
 void MessageManager_SaveMessageLogs(SmartFileWriter& file);
 void MessageManager_ClearMessageLogs();
