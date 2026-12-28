@@ -198,7 +198,7 @@ bool SaveLoad_GetSaveFileInfoV70(SmartFileReader& file, struct SaveFileInfo& sav
         save_file_info.mission = SaveLoad_TranslateMissionIndexToHashKey(save_game_type, mission_index - 1);
         save_file_info.world = SaveLoad_TranslateWorldIndexToHashKey(world_index);
 
-        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 2; ++team) {
+        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
             save_file_info.team_names[team] = team_names[team];
         }
 
