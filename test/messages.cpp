@@ -54,6 +54,8 @@ enum : uint32_t {
     MESSAGE_TURN_BEGINS = 0x0014,
     MESSAGE_RESTARTED = 0x0015,
     MESSAGE_CAPTURED = 0x0016,
+    MESSAGE_TWO_NUMBERS = 0x0017,
+    MESSAGE_OTHERS = 0x0018,
     MESSAGE_BROKEN = 0x0020,
     MESSAGE_WRONG_FORM = 0x0021,
     MESSAGE_WRONG_CAPITAL = 0x0022,
@@ -87,6 +89,8 @@ static constexpr const char* MessagesTest_English = R"json({
             "0010": "It''s {name}'s turn: '{'{turn}'}'",
             "0011": "Press '{F1}', it''s free.",
             "0012": "Can't open 'x'",
+            "0017": "{days, plural, one {# day} other {{units, plural, one {''#'' unit} other {# units}} in # days}}",
+            "0018": "{count, plural, offset:1 =1 {you} one {you and # other of {count}} other {you and # others}}",
             "0020": "{count, plural, one {broken}",
             "0021": "{name_acc}",
             "0022": "{count_cap}",
@@ -405,9 +409,9 @@ TEST_F(MessagesTest, CountsAsTheLanguageDoes) {
                                                                      {3, "3 новые подводные лодки"},
                                                                      {12, "12 новых подводных лодок"},
                                                                      {101, "101 новая подводная лодка"}};
-    static constexpr std::pair<int64_t, const char*> Turns[] = {{0, "0 tur"},    {1, "1 tura"},   {2, "2 tury"},
-                                                                {5, "5 tur"},    {12, "12 tur"},  {21, "21 tur"},
-                                                                {22, "22 tury"}, {112, "112 tur"}};
+    static constexpr std::pair<int64_t, const char*> Turns[] = {
+        {0, "0 tur"},   {1, "1 tura"},   {2, "2 tury"},    {5, "5 tur"},       {12, "12 tur"},
+        {21, "21 tur"}, {22, "22 tury"}, {112, "112 tur"}, {1200, "1200 tur"}, {12000, "12\302\240000 tur"}};
 
     for (const auto& [place, text] : Places) {
         EXPECT_EQ(languages.Format(Message(MESSAGE_PLACE).AddInteger("place", place)), std::string(text) + " place");
@@ -432,6 +436,26 @@ TEST_F(MessagesTest, CountsAsTheLanguageDoes) {
     for (const auto& [count, text] : Turns) {
         EXPECT_EQ(languages.Format(Message(MESSAGE_TURNS).AddInteger("count", count)), text);
     }
+}
+
+/* The number sign shows the number of the plural around it, less the offset of that plural. */
+TEST_F(MessagesTest, NumberSignsShowTheirNumber) {
+    static constexpr struct {
+        int64_t days;
+        int64_t units;
+        const char* text;
+    } Numbers[] = {{1, 5, "1 day"}, {12, 1, "'1' unit in 12 days"}, {1200, 34000, "34,000 units in 1,200 days"}};
+
+    for (const auto& number : Numbers) {
+        const Message message =
+            Message(MESSAGE_TWO_NUMBERS).AddInteger("days", number.days).AddInteger("units", number.units);
+
+        EXPECT_EQ(languages.Format(message), number.text);
+    }
+
+    EXPECT_EQ(languages.Format(Message(MESSAGE_OTHERS).AddInteger("count", 1)), "you");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_OTHERS).AddInteger("count", 2)), "you and 1 other of 2");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_OTHERS).AddInteger("count", 1201)), "you and 1,200 others");
 }
 
 /* The ending of a number follows the last word that a speaker says, the article before it the first one. */
@@ -763,13 +787,14 @@ TEST_F(MessagesTest, LogsAFaultOnce) {
     EXPECT_EQ(languages.Format(no_noun), "Enemy LASER in radar range.");
 }
 
-/* Patterns that only place their arguments are formatted without ICU, and nobody shall see the difference. */
-TEST(MessagesIcuTest, NumbersLookAsIcuWritesThem) {
+/* All numbers are grouped by the rules of the language, whether or not ICU formats the rest of the message. */
+TEST(MessagesIcuTest, NumbersLookAsTheLanguageWritesThem) {
     static constexpr int64_t Numbers[] = {0, 1, 10, 999, 1000, 9999, 10000, 1234567, -1, -1000, INT64_MAX, INT64_MIN};
     std::vector<std::pair<std::string, std::string>> texts;
 
     for (const char* const tag : Rpk::LanguageTags) {
-        texts.emplace_back(tag, R"json({"language": {"messages": {"000d": "{number}"}}})json");
+        texts.emplace_back(tag, R"json({"language": {"messages": {"0007": "{count, plural, other {{count} / #}}", )json"
+                                R"json("000d": "{number}"}}})json");
     }
 
     const std::vector<uint8_t> resource = MessagesTest_MakeResource(texts);
@@ -785,7 +810,7 @@ TEST(MessagesIcuTest, NumbersLookAsIcuWritesThem) {
 
         for (const int64_t number : Numbers) {
             const icu::UnicodeString name(u"number");
-            const icu::UnicodeString pattern(u"{number}");
+            const icu::UnicodeString pattern(u"{number, number, ::precision-integer}");
             const icu::Formattable argument(number);
             icu::UnicodeString expected;
             std::string text;
@@ -796,6 +821,7 @@ TEST(MessagesIcuTest, NumbersLookAsIcuWritesThem) {
 
             ASSERT_TRUE(U_SUCCESS(status)) << tag;
             EXPECT_EQ(languages.Format(Message(MESSAGE_AMOUNT).AddInteger("number", number)), text) << tag;
+            EXPECT_EQ(languages.Format(Message(MESSAGE_TURNS).AddInteger("count", number)), text + " / " + text) << tag;
         }
     }
 

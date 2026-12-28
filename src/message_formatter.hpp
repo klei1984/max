@@ -25,7 +25,7 @@
 #include <unicode/listformatter.h>
 #include <unicode/locid.h>
 #include <unicode/msgfmt.h>
-#include <unicode/numfmt.h>
+#include <unicode/numberformatter.h>
 #include <unicode/rbnf.h>
 
 #include <cstdint>
@@ -68,11 +68,13 @@ class MessageFormatter {
         int32_t name;
     };
 
-    /* A pattern that only places its arguments is joined from its pieces, any other has a format of ICU.
+    /* A pattern that only places its arguments is joined from its pieces, any other has a format of ICU, which finds
+     * the value and the text of each name.
      */
     struct Pattern {
         std::vector<Name> names;
         std::vector<Piece> pieces;
+        std::vector<icu::UnicodeString> icu_names;
         std::unique_ptr<icu::MessageFormat> format;
     };
 
@@ -81,7 +83,7 @@ class MessageFormatter {
     const icu::Locale m_locale;
     std::unique_ptr<MessageFormatter> m_fallback;
     std::unordered_map<uint32_t, Pattern> m_patterns;
-    std::unique_ptr<icu::NumberFormat> m_number_format;
+    const icu::number::LocalizedNumberFormatter m_number_format;
     std::unique_ptr<icu::RuleBasedNumberFormat> m_rule_format;
     std::unique_ptr<icu::ListFormatter> m_list_formatter;
     std::set<std::string> m_faults;
@@ -105,9 +107,9 @@ class MessageFormatter {
     [[nodiscard]] std::optional<Value> FindValue(const MessageArgument& argument, const std::string& suffix);
     [[nodiscard]] Value GetValue(const Name& name, const Message& message);
 
-    [[nodiscard]] std::string FormatNumber(const int64_t number);
-    [[nodiscard]] std::string JoinPieces(const Pattern& pattern, const std::vector<Value>& values);
-    [[nodiscard]] static std::string FormatWithIcu(const Pattern& pattern, const std::vector<Value>& values);
+    [[nodiscard]] std::string FormatNumber(const int64_t number) const;
+    [[nodiscard]] std::string JoinPieces(const Pattern& pattern, const std::vector<Value>& values) const;
+    [[nodiscard]] std::string FormatWithIcu(const Pattern& pattern, const std::vector<Value>& values) const;
 
 public:
     /* The languages are a language and its fallbacks in turn, and the formatter is for the one at the index.

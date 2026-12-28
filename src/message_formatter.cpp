@@ -36,7 +36,12 @@
  */
 static constexpr uint32_t MessageFormatter_UnitNameKey{0x1ed9};
 
+/* Stands behind the name of an argument for the text that the argument shows.
+ */
+static constexpr std::u16string_view MessageFormatter_TextMark{u"Text"};
+
 static void MessageFormatter_Check(const UErrorCode status);
+static icu::UnicodeString MessageFormatter_PlaceTexts(const icu::MessagePattern& parts);
 static std::string MessageFormatter_ToUtf8(const icu::UnicodeString& text);
 static std::string MessageFormatter_GetRomanNumeral(uint16_t number);
 
@@ -46,6 +51,44 @@ void MessageFormatter_Check(const UErrorCode status) {
     if (U_FAILURE(status)) {
         throw std::runtime_error(u_errorName(status));
     }
+}
+
+/* The pattern with the text of an argument wherever the pattern only shows it, so that every number goes through
+ * FormatNumber(). A message format of ICU groups the digits of a number even if the language leaves four of them whole.
+ */
+icu::UnicodeString MessageFormatter_PlaceTexts(const icu::MessagePattern& parts) {
+    const icu::UnicodeString& source = parts.getPatternString();
+    std::vector<int32_t> names;
+    icu::UnicodeString result;
+    int32_t position{0};
+
+    for (int32_t i = 0; i < parts.countParts(); ++i) {
+        const icu::MessagePattern::Part& part = parts.getPart(i);
+        const UMessagePatternPartType type = part.getType();
+
+        if (type == UMSGPAT_PART_TYPE_ARG_START) {
+            names.push_back(i + 1);
+
+            if (part.getArgType() == UMSGPAT_ARG_TYPE_NONE) {
+                const int32_t end = parts.getPart(names.back()).getLimit();
+
+                result.append(source, position, end - position).append(MessageFormatter_TextMark);
+                position = end;
+            }
+
+        } else if (type == UMSGPAT_PART_TYPE_ARG_LIMIT) {
+            names.pop_back();
+
+        } else if (type == UMSGPAT_PART_TYPE_REPLACE_NUMBER && parts.getPluralOffset(names.back() + 1) == 0) {
+            const icu::UnicodeString name = parts.getSubstring(parts.getPart(names.back()));
+
+            result.append(source, position, part.getIndex() - position);
+            result.append(u'{').append(name).append(MessageFormatter_TextMark).append(u'}');
+            position = part.getLimit();
+        }
+    }
+
+    return result.append(source, position, source.length() - position);
 }
 
 std::string MessageFormatter_ToUtf8(const icu::UnicodeString& text) {
@@ -76,7 +119,10 @@ std::string MessageFormatter_GetRomanNumeral(uint16_t number) {
 
 MessageFormatter::MessageFormatter(const std::vector<const Language*>& languages, const MessageTeamLookup get_team,
                                    const size_t index)
-    : m_language(*languages[index]), m_get_team(get_team), m_locale(m_language.GetTag().c_str()) {
+    : m_language(*languages[index]),
+      m_get_team(get_team),
+      m_locale(m_language.GetTag().c_str()),
+      m_number_format(icu::number::NumberFormatter::withLocale(m_locale)) {
     if (index + 1 < languages.size()) {
         m_fallback = std::make_unique<MessageFormatter>(languages, get_team, index + 1);
     }
@@ -156,9 +202,14 @@ MessageFormatter::Pattern MessageFormatter::Compile(const std::string& text) con
 
     } else {
         result.pieces.clear();
-        result.format = std::make_unique<icu::MessageFormat>(source, m_locale, status);
+        result.format = std::make_unique<icu::MessageFormat>(MessageFormatter_PlaceTexts(parts), m_locale, status);
 
         MessageFormatter_Check(status);
+
+        for (const Name& name : result.names) {
+            result.icu_names.push_back(icu::UnicodeString::fromUTF8(name.text));
+            result.icu_names.push_back(result.icu_names.back() + MessageFormatter_TextMark);
+        }
     }
 
     return result;
@@ -509,32 +560,26 @@ MessageFormatter::Value MessageFormatter::GetValue(const Name& name, const Messa
     return std::move(*result);
 }
 
-/* The number as a message format of ICU shows it. No language groups or changes the digits below 1,000.
+/* The number as the language writes it. No language groups or changes the digits below 1,000.
  */
-std::string MessageFormatter::FormatNumber(const int64_t number) {
+std::string MessageFormatter::FormatNumber(const int64_t number) const {
     std::string result;
 
     if (number >= 0 && number < 1000) {
         result = std::to_string(number);
 
     } else {
-        icu::UnicodeString text;
+        UErrorCode status{U_ZERO_ERROR};
 
-        if (!m_number_format) {
-            UErrorCode status{U_ZERO_ERROR};
+        result = MessageFormatter_ToUtf8(m_number_format.formatInt(number, status).toString(status));
 
-            m_number_format.reset(icu::NumberFormat::createInstance(m_locale, status));
-
-            MessageFormatter_Check(status);
-        }
-
-        result = MessageFormatter_ToUtf8(m_number_format->format(number, text));
+        MessageFormatter_Check(status);
     }
 
     return result;
 }
 
-std::string MessageFormatter::JoinPieces(const Pattern& pattern, const std::vector<Value>& values) {
+std::string MessageFormatter::JoinPieces(const Pattern& pattern, const std::vector<Value>& values) const {
     std::string result;
 
     for (const Piece& piece : pattern.pieces) {
@@ -555,24 +600,30 @@ std::string MessageFormatter::JoinPieces(const Pattern& pattern, const std::vect
     return result;
 }
 
-std::string MessageFormatter::FormatWithIcu(const Pattern& pattern, const std::vector<Value>& values) {
-    std::vector<icu::UnicodeString> names;
+std::string MessageFormatter::FormatWithIcu(const Pattern& pattern, const std::vector<Value>& values) const {
     std::vector<icu::Formattable> arguments;
     icu::UnicodeString result;
     UErrorCode status{U_ZERO_ERROR};
 
-    for (size_t i = 0; i < values.size(); ++i) {
-        names.push_back(icu::UnicodeString::fromUTF8(pattern.names[i].text));
+    arguments.reserve(pattern.icu_names.size());
 
-        if (std::holds_alternative<int64_t>(values[i])) {
-            arguments.emplace_back(std::get<int64_t>(values[i]));
+    for (const Value& value : values) {
+        if (std::holds_alternative<int64_t>(value)) {
+            const int64_t number = std::get<int64_t>(value);
+
+            arguments.emplace_back(number);
+            arguments.emplace_back(icu::UnicodeString::fromUTF8(FormatNumber(number)));
 
         } else {
-            arguments.emplace_back(icu::UnicodeString::fromUTF8(std::get<std::string>(values[i])));
+            const icu::UnicodeString text = icu::UnicodeString::fromUTF8(std::get<std::string>(value));
+
+            arguments.emplace_back(text);
+            arguments.emplace_back(text);
         }
     }
 
-    pattern.format->format(names.data(), arguments.data(), static_cast<int32_t>(values.size()), result, status);
+    pattern.format->format(pattern.icu_names.data(), arguments.data(), static_cast<int32_t>(arguments.size()), result,
+                           status);
 
     MessageFormatter_Check(status);
 
