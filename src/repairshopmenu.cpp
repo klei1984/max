@@ -593,7 +593,7 @@ void RepairShopMenu::Run() {
                 } break;
 
                 default: {
-                    HelpMenu_Menu("TRANSFER_SETUP", WINDOW_MAIN_WINDOW);
+                    HelpMenu_Menu("TRANSPORT_SETUP", WINDOW_MAIN_WINDOW);
                 } break;
             }
         }
@@ -964,7 +964,7 @@ void RepairShopMenu_OnClick_Help(ButtonID bid, intptr_t value) {
         } break;
 
         default: {
-            HelpMenu_Menu("TRANSFER_SETUP", WINDOW_MAIN_WINDOW);
+            HelpMenu_Menu("TRANSPORT_SETUP", WINDOW_MAIN_WINDOW);
         } break;
     }
 }
