@@ -1752,7 +1752,7 @@ bool SaveLoad_Load(const std::filesystem::path& filepath, const MissionCategory 
             } break;
 
             default: {
-                MessageManager_DrawMessage(_(61ef), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
+                MessageManager_DrawMessage(Message(0x61ef), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
 
                 result = false;
             } break;

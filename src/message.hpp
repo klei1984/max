@@ -61,11 +61,13 @@ struct MessageUnit {
     std::string name;
 };
 
-/* The name that the player typed for a team, or else the noun of its default name.
+/* The name that the player typed for a team, or else the noun of its default name. The team has a name by its color in
+ * any case.
  */
 struct MessageTeam {
     std::string name;
     std::string noun;
+    std::string color;
 };
 
 using MessageTeamLookup = MessageTeam (*)(const int64_t team);

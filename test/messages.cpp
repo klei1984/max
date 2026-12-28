@@ -58,6 +58,7 @@ enum : uint32_t {
     MESSAGE_OTHERS = 0x0018,
     MESSAGE_IDENTITY = 0x0019,
     MESSAGE_CHANGE = 0x001a,
+    MESSAGE_COLOR = 0x001b,
     MESSAGE_BROKEN = 0x0020,
     MESSAGE_WRONG_FORM = 0x0021,
     MESSAGE_WRONG_CAPITAL = 0x0022,
@@ -95,6 +96,7 @@ static constexpr const char* MessagesTest_English = R"json({
             "0018": "{count, plural, offset:1 =1 {you} one {you and # other of {count}} other {you and # others}}",
             "0019": "{unit} is {unit_type} {unit_serial}.",
             "001a": "{total} ({change, number, ::sign-always} / turn)",
+            "001b": "{team} is the {team_color}.",
             "0020": "{count, plural, one {broken}",
             "0021": "{name_acc}",
             "0022": "{count_cap}",
@@ -104,7 +106,7 @@ static constexpr const char* MessagesTest_English = R"json({
             "0026": "{turn}{turn_loc}",
             "1ed9": "{name} {serial}"
         },
-        "nouns": {"team_red": {"name": "Red Team"}}
+        "nouns": {"green_team": {"name": "Green Team"}, "red_team": {"name": "Red Team"}}
     },
     "unit": {
         "CORVETTE": {"name": "Corvette", "forms": {"one": "corvette", "other": "corvettes"}},
@@ -150,8 +152,11 @@ static constexpr const char* MessagesTest_Russian =
     R"json(=1 {{unit_gender, select, feminine {новая} neuter {новое} other {новый}} {unit_nom}} )json"
     R"json(one {# {unit_gender, select, feminine {новая} neuter {новое} other {новый}} {unit_nom}} )json"
     R"json(few {# {unit_gender, select, feminine {новые} other {новых}} {unit_count_few}} )json"
-    R"json(many {# новых {unit_count_many}} other {# новых {unit_count_few}}}"
-        }
+    R"json(many {# новых {unit_count_many}} other {# новых {unit_count_few}}}",
+            "001b": "Из игры {team_color_gender, select, feminine {вышла} other {вышел}} {team_color_nom}."
+        },
+        "nouns": {"green_team": {"gender": "feminine", "name": "Зеленая команда", )json"
+    R"json("forms": {"nom": "зеленая команда"}}}
     },
     "unit": {
         "SUBMARNE": {"gender": "feminine", "name": "Подводная лодка",
@@ -199,7 +204,7 @@ static constexpr const char* MessagesTest_Hungarian =
             "0013": "{turn_az} {turn}. / {turn}-{turn_ban} / {turn}-{turn_val}",
             "0014": "{turn_az_cap} {turn}. kör kezdődik."
         },
-        "nouns": {"team_red": {"name": "Vörös csapat", "forms": {"nom": "vörös csapat", "art": "a"}}}
+        "nouns": {"red_team": {"name": "Vörös csapat", "forms": {"nom": "vörös csapat", "art": "a"}}}
     },
     "unit": {
         "SUBMARNE": {"name": "Tengeralattjáró", "forms": {"nom": "tengeralattjáró"}}
@@ -284,7 +289,7 @@ static std::vector<uint8_t> MessagesTest_MakeResource(const std::vector<std::pai
 
 /* The player named every team but the first one. */
 static MessageTeam MessagesTest_GetTeam(const int64_t team) {
-    return (team == 0) ? MessageTeam{"", "team_red"} : MessageTeam{"Bordeaux", ""};
+    return (team == 0) ? MessageTeam{"", "red_team", "red_team"} : MessageTeam{"Bordeaux", "", "green_team"};
 }
 
 static void SDLCALL MessagesTest_CountLog(void* const count, int, SDL_LogPriority, const char*) {
@@ -623,6 +628,16 @@ TEST_F(MessagesTest, NamesTeams) {
 }
 
 /* The Hungarian pattern has the forms of a default name too, which the pattern does not show for a typed name. */
+/* The name that a player typed for a team hides its color, which a message can still name. */
+TEST_F(MessagesTest, NamesTeamsByTheirColors) {
+    EXPECT_EQ(languages.Format(Message(MESSAGE_COLOR).AddTeam("team", 0)), "Red Team is the Red Team.");
+    EXPECT_EQ(languages.Format(Message(MESSAGE_COLOR).AddTeam("team", 1)), "Bordeaux is the Green Team.");
+
+    SetLanguage("ru_ru");
+
+    EXPECT_EQ(languages.Format(Message(MESSAGE_COLOR).AddTeam("team", 1)), "Из игры вышла зеленая команда.");
+}
+
 TEST_F(MessagesTest, ATypedTeamNameNeedsNoNoun) {
     SetLanguage("hu_hu");
 

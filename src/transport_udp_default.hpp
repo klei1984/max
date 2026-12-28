@@ -27,13 +27,11 @@
 class TransportUdpDefault : public Transport {
     struct TransportUdpDefault_Context* context{nullptr};
 
-    void SetError(const char* error);
-
 public:
     TransportUdpDefault() {}
     ~TransportUdpDefault();
 
-    const char* GetError() const;
+    [[nodiscard]] Message GetError() const;
     [[nodiscard]] TransportStatus GetStatus() const;
     bool Init(int32_t mode);
     bool Deinit();

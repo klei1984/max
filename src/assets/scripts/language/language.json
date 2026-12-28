@@ -39,11 +39,9 @@
 		"1226": {
 			"amount": "integer"
 		},
-		"2ab8": {},
-		"ba19": {},
-		"d486": {},
-		"ec7d": {},
-		"0d5a": {},
+		"2ab8": {
+			"color": "text"
+		},
 		"11a6": {},
 		"1976": {},
 		"6b67": {},
@@ -237,18 +235,30 @@
 		"c65e": {},
 		"5ae3": {},
 		"42b7": {},
-		"ea89": {},
-		"311d": {},
-		"9880": {},
+		"ea89": {
+			"amount": "integer"
+		},
+		"311d": {
+			"amount": "integer"
+		},
+		"9880": {
+			"amount": "integer"
+		},
 		"f37a": {},
 		"3e56": {},
 		"9897": {},
-		"df78": {},
-		"851c": {},
+		"df78": {
+			"team": "team"
+		},
+		"851c": {
+			"team": "team"
+		},
 		"3a97": {},
 		"5cb4": {},
 		"dfe1": {},
-		"c2eb": {},
+		"c2eb": {
+			"team": "team"
+		},
 		"df36": {},
 		"263f": {},
 		"0d6b": {},
@@ -292,7 +302,9 @@
 		"c372": {},
 		"2bce": {},
 		"d28b": {},
-		"a9fd": {},
+		"a9fd": {
+			"complex": "index"
+		},
 		"abc7": {},
 		"6696": {},
 		"7391": {},
@@ -751,11 +763,39 @@
 		"b663": {},
 		"ab89": {},
 		"c7e3": {},
-		"ef35": {},
+		"ef35": {
+			"unit": "index"
+		},
+		"9f54": {
+			"unit": "index"
+		},
+		"9138": {},
+		"98b3": {},
+		"8c7c": {},
+		"4a9d": {},
+		"1914": {},
+		"0267": {},
+		"810a": {},
+		"ec70": {},
+		"9273": {
+			"type": "text",
+			"default": "text"
+		},
+		"4053": {},
 		"7be4": {},
-		"62a6": {},
-		"9a28": {},
-		"2abe": {},
+		"62a6": {
+			"team": "team"
+		},
+		"9a28": {
+			"team": "team"
+		},
+		"2abe": {
+			"team": "team"
+		},
+		"35ca": {
+			"team": "team",
+			"text": "text"
+		},
 		"87d7": {},
 		"1dc1": {},
 		"6da5": {},
@@ -837,7 +877,13 @@
 		"4bf8": {},
 		"dea8": {},
 		"8a2c": {},
-		"2954": {},
+		"2954": {
+			"number": "index"
+		},
+		"7e1a": {
+			"number": "index",
+			"title": "text"
+		},
 		"3bc3": {},
 		"98a8": {},
 		"5e40": {},
@@ -990,8 +1036,12 @@
 			"size": "integer"
 		},
 		"cf05": {},
+		"5d0b": {},
+		"c4d2": {},
 		"b7f4": {},
-		"3889": {},
+		"3889": {
+			"error": "text"
+		},
 		"37d9": {},
 		"6a9c": {},
 		"17ee": {},
@@ -1282,6 +1332,93 @@
 		},
 		"efb0": {
 			"note": "A window of the operating system at the start of the game. size: the room on the drive that the game wants, in MiB."
+		},
+		"2ab8": {
+			"note": "A computer player begins its turn, in a game whose teams take turns. color: the color of its team, red, green, blue or gray."
+		},
+		"ea89": {
+			"note": "The player has moved raw material from a unit to another one. amount: how much."
+		},
+		"311d": {
+			"note": "The player has moved fuel from a unit to another one. amount: how much."
+		},
+		"9880": {
+			"note": "The player has moved gold from a unit to another one. amount: how much."
+		},
+		"df78": {
+			"note": "Several players share one computer: the next one chooses what the landing force takes along. team: the team of the player."
+		},
+		"851c": {
+			"note": "Several players share one computer: the next one chooses the landing site. team: the team of the player."
+		},
+		"c2eb": {
+			"note": "Several players share one computer: the next one takes the turn. team: the team of the player."
+		},
+		"a9fd": {
+			"note": "Factories of the player that had stood still for want of raw material, workers or power build again. complex: the number of their complex."
+		},
+		"ef35": {
+			"note": "A fault in a network game: the computer of another player speaks of a unit that this one does not know. unit: its number."
+		},
+		"62a6": {
+			"note": "The computer of another player in a network game does not answer any more. team: the team of the player."
+		},
+		"9a28": {
+			"note": "Another player has left the network game. team: the team of the player."
+		},
+		"2abe": {
+			"note": "Another player in a network game has ended the turn. team: the team of the player."
+		},
+		"3889": {
+			"note": "A line of the log file of the game. error: what the operating system reports."
+		},
+		"2954": {
+			"note": "A line of the settings in the lobby of a network game (6c04): the name of a scenario. number: its place in the list of scenarios."
+		},
+		"35ca": {
+			"note": "What another player of a network game has written, on the map and in the log of messages. team: the team of that player, text: what the player wrote."
+		},
+		"9f54": {
+			"note": "A fault in a network game: the computers of two players disagree about a unit. unit: its number."
+		},
+		"9138": {
+			"note": "A network game cannot start. ENET is the program library that connects the computers."
+		},
+		"98b3": {
+			"note": "A network game cannot start. ENET is the program library that connects the computers."
+		},
+		"8c7c": {
+			"note": "Shown when the lobby of a network game closes: the port that the game needs is not free."
+		},
+		"4a9d": {
+			"note": "Shown when the lobby of a network game closes: the computer of another player cannot be reached."
+		},
+		"1914": {
+			"note": "Shown when the lobby of a network game closes: not every player could be told of a new one."
+		},
+		"0267": {
+			"note": "Shown when the lobby of a network game closes."
+		},
+		"810a": {
+			"note": "Shown when the lobby of a network game closes."
+		},
+		"ec70": {
+			"note": "Shown when the lobby of a network game closes: the versions of the game on the two computers do not work together."
+		},
+		"9273": {
+			"note": "A network game starts, but the settings name a way to connect the computers that the game does not know. type: the name in the settings, default: the name of the way that the game takes."
+		},
+		"4053": {
+			"note": "A network game cannot start."
+		},
+		"5d0b": {
+			"note": "A window of the operating system with the title cf05: the game cannot start, as a file of it is missing or damaged."
+		},
+		"c4d2": {
+			"note": "A window of the operating system with the title cf05: the game cannot start, as its settings cannot be read."
+		},
+		"7e1a": {
+			"note": "A line in the list of the missions or scenarios. number: its place in the list, title: the name of the mission."
 		}
 	},
 	"retired": [
@@ -1305,6 +1442,7 @@
 		"0aa6",
 		"0aea",
 		"0ca9",
+		"0d5a",
 		"0f0c",
 		"0f27",
 		"0fc3",
@@ -1531,6 +1669,7 @@
 		"b8fe",
 		"b952",
 		"b9f3",
+		"ba19",
 		"baf1",
 		"bbf4",
 		"bc7b",
@@ -1564,6 +1703,7 @@
 		"d26f",
 		"d28e",
 		"d2c2",
+		"d486",
 		"d58b",
 		"d82e",
 		"d8d2",
@@ -1588,6 +1728,7 @@
 		"e9d2",
 		"eb57",
 		"eb92",
+		"ec7d",
 		"ed57",
 		"ee2f",
 		"ee79",

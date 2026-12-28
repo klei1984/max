@@ -27,6 +27,9 @@
 		"attack": {
 			"name": "Angriff"
 		},
+		"blue_team": {
+			"name": "Team Blau"
+		},
 		"cost": {
 			"name": "Preis"
 		},
@@ -35,6 +38,12 @@
 		},
 		"gold": {
 			"name": "Gold"
+		},
+		"gray_team": {
+			"name": "Team Grau"
+		},
+		"green_team": {
+			"name": "Team Grün"
 		},
 		"hits": {
 			"name": "Treffer"
@@ -47,6 +56,9 @@
 		},
 		"raw_material": {
 			"name": "Rohstoff"
+		},
+		"red_team": {
+			"name": "Team Rot"
 		},
 		"scan": {
 			"name": "Scan"
@@ -73,11 +85,7 @@
 		"f957": "Treibstoffgewinnung auf {amount} reduziert.",
 		"17c7": "Goldgewinnung auf {amount} gesteigert.",
 		"1226": "Goldgewinnung auf {amount} reduziert.",
-		"2ab8": "%s Computer-Runde.",
-		"ba19": "Rot",
-		"d486": "Grüne",
-		"ec7d": "Blaue",
-		"0d5a": "Graue",
+		"2ab8": "{color, select, red {Rot Computer-Runde.} green {Grüne Computer-Runde.} blue {Blaue Computer-Runde.} other {Graue Computer-Runde.}}",
 		"11a6": "Fertig",
 		"1976": "Abbruch",
 		"6b67": "Bauen X1",
@@ -210,18 +218,18 @@
 		"c65e": "Nicht genügend Material im Lager, um Einheit zu reparieren.",
 		"5ae3": "Einheit repariert.",
 		"42b7": "Nicht möglich, zu manövrierunfähigen Einheiten zu transferieren.",
-		"ea89": "Gesamte Rohstoffe transferiert: %i",
-		"311d": "Gesamter Treibstoff transferiert: %i",
-		"9880": "Gesamtes Gold transferiert: %i",
+		"ea89": "Gesamte Rohstoffe transferiert: {amount}",
+		"311d": "Gesamter Treibstoff transferiert: {amount}",
+		"9880": "Gesamtes Gold transferiert: {amount}",
 		"f37a": "Infiltrator hat seine Aktion in dieser Runde schon verbraucht. Versuchen Sie es in der nächsten Runde erneut.",
 		"3e56": "Infiltrator hat seine Aktion in dieser Runde schon verbraucht. Versuchen Sie es in der nächsten Runde erneut.",
 		"9897": "Nicht möglich, manövrierunfähige Einheiten zu beladen.",
-		"df78": "%s:\nStarte Auswahl der Ladung.",
-		"851c": "Startpunkt wählen.",
+		"df78": "{team_color}:\nStarte Auswahl der Ladung.",
+		"851c": "{team_color}:\nStartpunkt wählen.",
 		"3a97": "Warnung: Ausschluß-Zonen überschneiden sich! Wählen Sie erneut.",
 		"5cb4": "Beachten Sie: Nachbarzonen überschneiden sich! Wählen Sie erneut oder\nklicken Sie in den roten Kreis, um auf der aktuellen Position zu bleiben.",
 		"dfe1": "Startpunkt wählen.",
-		"c2eb": "%s:\nStarte Runde.",
+		"c2eb": "{team_color}:\nStarte Runde.",
 		"df36": "Auto-Speichern-Datei nicht gefunden, unmöglich mit diesem Spiel fortzufahren.",
 		"263f": "Auto. Runde %i",
 		"0d6b": "Beginne die Ankündigungphase_",
@@ -255,7 +263,7 @@
 		"c372": "Geschw.",
 		"2bce": "Schüsse",
 		"d28b": "Gesamt",
-		"a9fd": "Fabriken in Komplex %i wieder eingeschaltet.",
+		"a9fd": "Fabriken in Komplex {complex} wieder eingeschaltet.",
 		"abc7": "Dateien",
 		"6696": "Präferenzen",
 		"7391": "<<",
@@ -644,11 +652,12 @@
 		"b663": "Experte",
 		"ab89": "Meister",
 		"c7e3": "Gott",
-		"ef35": "Unknown unit, id %i, referenced in remote packet.",
+		"ef35": "Unknown unit, id {unit}, referenced in remote packet.",
 		"7be4": "Achtung: Rundenuhren wurden geändert.",
-		"62a6": "%s antwortet nicht. Beende Verbindung.",
-		"9a28": "%s hat das Spiel verlassen",
-		"2abe": "%s hat die Runde beendet.",
+		"62a6": "{team_color} antwortet nicht. Beende Verbindung.",
+		"9a28": "{team_color} hat das Spiel verlassen",
+		"2abe": "{team_color} hat die Runde beendet.",
+		"35ca": "{team}: {text}",
 		"87d7": "Spiel gespeichert.",
 		"1dc1": "Spiel in Pausen-Position.\n Klicken Sie OK um fortzufahren.",
 		"6da5": "Warte, daß angeschlossener Spieler\nStartposition auswählt.",
@@ -726,7 +735,7 @@
 		"4bf8": "Hot Seat",
 		"dea8": "Multi",
 		"8a2c": "Demo",
-		"2954": "Szenario",
+		"2954": "Szenario #{number}",
 		"3bc3": "MPS",
 		"98a8": "Angriff",
 		"5e40": "Schüsse",

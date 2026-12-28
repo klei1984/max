@@ -109,24 +109,9 @@ void MessageManager_AddMessage(const Message& message, ResourceID id) {
     MessageManager_LogMessage(new (std::nothrow) MessageLogEntry(message, id));
 }
 
-void MessageManager_AddMessage(const char* text, ResourceID id) { MessageManager_AddMessage(Message(text), id); }
-
 void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, UnitInfo* unit, Point point) {
     MessageManager_LogMessage(new (std::nothrow) MessageLogEntry(message, unit, point));
     MessageManager_DrawMessage(message, style, MESSAGE_BOX_MODELESS);
-}
-
-void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, UnitInfo* unit, Point point) {
-    if (text[0] != '\0') {
-        MessageManager_DrawMessage(Message(text), style, unit, point);
-    }
-}
-
-void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, const MessageBoxMode mode,
-                                bool center_align_text, bool save_to_log) {
-    if (text) {
-        MessageManager_DrawMessage(Message(text), style, mode, center_align_text, save_to_log);
-    }
 }
 
 void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, const MessageBoxMode mode,

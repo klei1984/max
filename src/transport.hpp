@@ -24,6 +24,8 @@
 
 #include "net_packet.hpp"
 
+class Message;
+
 #define TRANSPORT_MAX_TEAM_COUNT 4
 #define TRANSPORT_MAX_PACKET_SIZE 1440
 #define TRANSPORT_DEFAULT_TYPE "udp_default"
@@ -47,7 +49,7 @@ enum : int32_t {
     TRANSPORT_NETSTATE_DISCONNECTED,
 };
 
-/* Failure reasons the network worker thread can report.
+/* Failure reasons. The network worker thread reports all but the first two.
  *
  * An enum rather than a string: it crosses a thread boundary, so it must have no lifetime
  * questions, and it has to be translatable at the point of display rather than at the point of
@@ -55,6 +57,8 @@ enum : int32_t {
  */
 enum : int32_t {
     TRANSPORT_ERROR_NONE,
+    TRANSPORT_ERROR_INIT_FAILED,
+    TRANSPORT_ERROR_THREAD_FAILED,
     TRANSPORT_ERROR_BIND_FAILED,
     TRANSPORT_ERROR_PEER_CONNECT_FAILED,
     TRANSPORT_ERROR_MESH_INCOMPLETE,
@@ -77,7 +81,9 @@ struct TransportStatus {
 class Transport {
 public:
     virtual ~Transport() {};
-    virtual const char* GetError() const = 0;
+
+    /* Tells the player about the failure, empty if there is none. */
+    [[nodiscard]] virtual Message GetError() const = 0;
 
     /* Reads the state the worker thread publishes. Atomic loads only -- never blocks, never waits,
      * so it is safe to call from the frame loop every frame. See the no-blocking rule in

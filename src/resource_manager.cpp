@@ -665,8 +665,7 @@ void ResourceManager_LoadMaxResources() {
     if (ResourceManager_BuildResourceTable(
             (ResourceManager_GetFileResourcePath("MAX.RES", ResourceManager_FilePathGameData)).lexically_normal()) !=
         EXIT_CODE_NO_ERROR) {
-        /// \todo Convert to translated string
-        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, "M.A.X. Error", "Failed to load MAX.RES.");
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), _(5d0b));
         SDL_Log("%s", "Failed to load MAX.RES.");
 
         SDL_Quit();
@@ -1584,14 +1583,16 @@ void ResourceManager_InitLanguages() {
     }
 }
 
-/* The name of a team for messages. The settings hold one for every team, so it needs no noun.
+/* The names of a team for messages.
  */
 MessageTeam ResourceManager_GetMessageTeam(const int64_t team) {
+    static constexpr const char* Colors[PLAYER_TEAM_MAX - 1] = {"red_team", "green_team", "blue_team", "gray_team"};
+
 #if !defined(NDEBUG)
-    SDL_assert(team >= PLAYER_TEAM_RED && team < PLAYER_TEAM_MAX);
+    SDL_assert(team >= PLAYER_TEAM_RED && team < PLAYER_TEAM_MAX - 1);
 #endif /* !defined(NDEBUG) */
 
-    return {ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]), std::string()};
+    return {ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[team]), Colors[team], Colors[team]};
 }
 
 bool ResourceManager_SetLanguage(const std::string& language) {
@@ -1671,7 +1672,7 @@ void ResourceManager_InitSettings() {
         Headless_ApplySettings();
 
     } else {
-        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), "Failed to load settings definitions.");
+        ResourceManager_ShowMessage(SDL_MESSAGEBOX_ERROR, _(cf05), _(c4d2));
         exit(EXIT_FAILURE);
     }
 }

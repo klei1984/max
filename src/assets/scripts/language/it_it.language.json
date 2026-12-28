@@ -25,6 +25,9 @@
 		"attack": {
 			"name": "Attacco"
 		},
+		"blue_team": {
+			"name": "Sq. Blu"
+		},
 		"cost": {
 			"name": "Costo"
 		},
@@ -33,6 +36,12 @@
 		},
 		"gold": {
 			"name": "oro"
+		},
+		"gray_team": {
+			"name": "Sq. Grigia"
+		},
+		"green_team": {
+			"name": "Sq. Verde"
 		},
 		"hits": {
 			"name": "Colpi"
@@ -45,6 +54,9 @@
 		},
 		"raw_material": {
 			"name": "materie prime"
+		},
+		"red_team": {
+			"name": "Sq. Rossa"
 		},
 		"scan": {
 			"name": "Scan"
@@ -71,11 +83,7 @@
 		"f957": "Produzione di combustibile ridotta a {amount}.",
 		"17c7": "Produzione di oro aumentata a {amount}.n",
 		"1226": "Produzione di oro ridotta a {amount}.",
-		"2ab8": "Turno del computer %s.",
-		"ba19": "Rossa",
-		"d486": "Verde",
-		"ec7d": "Blu",
-		"0d5a": "Grigia",
+		"2ab8": "{color, select, red {Turno del computer Rossa.} green {Turno del computer Verde.} blue {Turno del computer Blu.} other {Turno del computer Grigia.}}",
 		"11a6": "Fatto",
 		"1976": "Annulla",
 		"6b67": "Costr. X1",
@@ -208,18 +216,18 @@
 		"c65e": "Materiale in magazzino insufficiente per riparare l'unità.",
 		"5ae3": "Unità riparata.",
 		"42b7": "Impossibile trasferirsi sulle unità disattivate.",
-		"ea89": "Totale materiali trasferiti: %i",
-		"311d": "Totale combustibile trasferito: %i",
-		"9880": "Totale oro trasferito: %i",
+		"ea89": "Totale materiali trasferiti: {amount}",
+		"311d": "Totale combustibile trasferito: {amount}",
+		"9880": "Totale oro trasferito: {amount}",
 		"f37a": "L'infiltratore ha già utilizzato le sue mosse in questo turno.  Riprova al prossimo turno.",
 		"3e56": "L'infiltratore ha già utilizzato le sue mosse in questo turno.  Riprova al prossimo turno.",
 		"9897": "Impossibile caricare le unità disattivate.",
-		"df78": "%s:\nInizia selezione del carico.",
-		"851c": "Scegli la posizione di partenza.",
+		"df78": "{team_color}:\nInizia selezione del carico.",
+		"851c": "{team_color}:\nScegli la posizione di partenza.",
 		"3a97": "Attenzione: Sovrapposizione delle zone di esclusione! Scegli di nuovo.",
 		"5cb4": "Avviso: Sovrapposizione di zone contigue!\nScegli di nuovo o\n clicca all'interno del cerchio\nrosso per rimanere nell'attuale posizione.",
 		"dfe1": "Scegli la posizione di partenza.",
-		"c2eb": "%s:Inizia turno.",
+		"c2eb": "{team_color}:Inizia turno.",
 		"df36": "File autosalvato non trovato. Impossibile proseguire con questo gioco.",
 		"263f": "Turno autosalvato %i",
 		"0d6b": "Inizio fase annuncio...",
@@ -253,7 +261,7 @@
 		"c372": "Veloc.",
 		"2bce": "Spari",
 		"d28b": "Totale",
-		"a9fd": "Fabbriche nel complesso %i riavviate.",
+		"a9fd": "Fabbriche nel complesso {complex} riavviate.",
 		"abc7": "File",
 		"6696": "Preferenze",
 		"7391": "Prec",
@@ -642,11 +650,12 @@
 		"b663": "Esperto",
 		"ab89": "Maestro",
 		"c7e3": "Dio",
-		"ef35": "Unknown unit, id %i, referenced in remote packet.",
+		"ef35": "Unknown unit, id {unit}, referenced in remote packet.",
 		"7be4": "AVVISO: I turnometri sono stati modificati.",
-		"62a6": "%s non risponde. Chiuso il collegamento.",
-		"9a28": "%s ha abbandonato la partita.",
-		"2abe": "%s ha terminato il turno.",
+		"62a6": "{team_color} non risponde. Chiuso il collegamento.",
+		"9a28": "{team_color} ha abbandonato la partita.",
+		"2abe": "{team_color} ha terminato il turno.",
+		"35ca": "{team}: {text}",
 		"87d7": "gioco salvato",
 		"1dc1": "Gioco sospeso.\nClicca OK per riprendere.",
 		"6da5": "In attesa che il giocatore remoto\nscelga il punto di partenza...",
@@ -724,7 +733,7 @@
 		"4bf8": "In diretta",
 		"dea8": "Multi",
 		"8a2c": "Demo",
-		"2954": "Scenario",
+		"2954": "Scenario #{number}",
 		"3bc3": "SMP",
 		"98a8": "Attac.",
 		"5e40": "Spari",

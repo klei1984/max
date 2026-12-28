@@ -354,6 +354,13 @@ void Remote_ReadGameSettings(NetPacket& packet) {
         team_name[sizeof(team_name) - 1] = '\0';
     }
 
+    /* The host sends the name of a scenario in its own language. */
+    if (mission_category == MISSION_CATEGORY_MULTI_PLAYER_SCENARIO && Remote_NetworkMenu->multi_scenario_id) {
+        SDL_utf8strlcpy(Remote_NetworkMenu->world_name,
+                        NetworkMenu_GetScenarioName(Remote_NetworkMenu->multi_scenario_id).c_str(),
+                        sizeof(Remote_NetworkMenu->world_name));
+    }
+
     /* The world index selects a resource id by arithmetic (SNOW_1 + index), so an out of range
      * value reads past the world resources instead of failing a lookup.
      */
@@ -639,9 +646,6 @@ int32_t Remote_SetupPlayers() {
 }
 
 void Remote_ResponseTimeout(uint16_t team, bool mode) {
-    char message[100];
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
-
     ResourceManager_GetSettings()->SetNumericValue(menu_team_player_setting[team], TEAM_TYPE_ELIMINATED);
 
     UnitsManager_TeamInfo[team].team_type = TEAM_TYPE_ELIMINATED;
@@ -656,22 +660,18 @@ void Remote_ResponseTimeout(uint16_t team, bool mode) {
         }
     }
 
-    if (mode) {
-        sprintf(message, _(62a6), menu_team_names[team]);
-
-    } else {
+    if (!mode) {
         if (GameManager_WrapUpGame) {
             return;
         }
-
-        sprintf(message, _(9a28), menu_team_names[team]);
 
         ResourceManager_GetSoundManager().PlayVoice(static_cast<ResourceID>(V_M025 + team * 4),
                                                     static_cast<ResourceID>(V_F026 + team * 4));
     }
 
     if (GameManager_GameState != GAME_STATE_3_MAIN_MENU) {
-        MessageManager_DrawMessage(message, MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS, false, true);
+        MessageManager_DrawMessage(Message(mode ? 0x62a6 : 0x9a28).AddTeam("team", team), MESSAGE_BOX_NOTICE,
+                                   MESSAGE_BOX_MODELESS, false, true);
     }
 
     for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
@@ -905,7 +905,7 @@ static void Remote_TransmitPacket(NetPacket& packet, int32_t transmit_mode) {
     }
 
     if (!Remote_Transport->TransmitPacket(std::move(packet))) {
-        AILOG(log, "Remote: Transport rejected the packet: {}\n", Remote_Transport->GetError());
+        AILOG(log, "Remote: Transport rejected the packet, error code {}.\n", Remote_Transport->GetStatus().error_code);
     }
 }
 
@@ -988,14 +988,11 @@ int32_t Remote_Lobby(bool is_host_mode) {
             transort_type = TRANSPORT_DEFAULT_UDP;
 
         } else {
-            SmartString error_message;
-
             ResourceManager_GetSettings()->SetStringValue("transport", TRANSPORT_DEFAULT_TYPE);
 
-            error_message.Sprintf(
-                100, "Unknown network transport layer type (%s), using default (" TRANSPORT_DEFAULT_TYPE ").\n",
-                transport_setting.c_str());
-            MessageManager_DrawMessage(error_message.GetCStr(), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
+            MessageManager_DrawMessage(
+                Message(0x9273).AddText("type", transport_setting).AddText("default", TRANSPORT_DEFAULT_TYPE),
+                MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
 
             transort_type = TRANSPORT_DEFAULT_UDP;
         }
@@ -1032,8 +1029,7 @@ int32_t Remote_Lobby(bool is_host_mode) {
     } else {
         WindowManager_LoadBigImage(MAINPIC, WindowManager_GetWindow(WINDOW_MAIN_WINDOW),
                                    WindowManager_GetWindow(WINDOW_MAIN_WINDOW)->width, false, true, -1, -1, true);
-        MessageManager_DrawMessage("Unable to initialize network transport layer.\n", MESSAGE_BOX_WARNING,
-                                   MESSAGE_BOX_MODAL);
+        MessageManager_DrawMessage(Message(0x4053), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL);
 
         result = false;
     }
@@ -1325,13 +1321,10 @@ void Remote_ProcessNetPackets() {
 }
 
 void Remote_NetErrorUnknownUnit(uint32_t unit_id) {
-    char message[100];
+    AILOG(log, "Unknown unit, id {}, referenced in remote packet.", unit_id);
 
-    sprintf(message, _(ef35), unit_id);
-
-    AILOG(log, "{}", message);
-
-    MessageManager_DrawMessage(message, MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS, false, true);
+    MessageManager_DrawMessage(Message(0xef35).AddIndex("unit", unit_id), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS,
+                               false, true);
 }
 
 void Remote_NetErrorUnitInfoOutOfSync(UnitInfo* unit, NetPacket& packet) {
@@ -1387,9 +1380,8 @@ void Remote_NetErrorUnitInfoOutOfSync(UnitInfo* unit, NetPacket& packet) {
     AILOG_LOG(log, " stealth dice  {}, {}", unit->stealth_dice_roll, data.stealth_dice_roll);
     AILOG_LOG(log, " ammo          {}, {}", unit->ammo, data.ammo);
 
-    std::string message = std::format("Unit, id {}, is in different state in remote packet.", unit->GetId());
-
-    MessageManager_DrawMessage(message.c_str(), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS, false, true);
+    MessageManager_DrawMessage(Message(0x9f54).AddIndex("unit", unit->GetId()), MESSAGE_BOX_WARNING,
+                               MESSAGE_BOX_MODELESS, false, true);
 }
 
 static bool Remote_IsDesyncAuditAuthorityPresent() {
@@ -1497,7 +1489,7 @@ void Remote_NotifyTimeout(bool main_menu_state) {
             Cursor_SetCursor(CURSOR_UNIT_NO_GO);
             MessageManager_ClearMessageBox();
             win_draw_rect(window->id, &window->window);
-            MessageManager_DrawMessage(_(17ee), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x17ee), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
             MessageManager_DrawMessageBox();
             win_draw_rect(window->id, &window->window);
         }
@@ -1526,7 +1518,7 @@ bool Remote_DrawBarrierWaitIndicator(bool is_drawn, uint64_t time_stamp) {
         Cursor_SetCursor(CURSOR_UNIT_NO_GO);
         MessageManager_ClearMessageBox();
         win_draw_rect(window->id, &window->window);
-        MessageManager_DrawMessage(_(17ee), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x17ee), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
         MessageManager_DrawMessageBox();
         win_draw_rect(window->id, &window->window);
 
@@ -1722,7 +1714,7 @@ int32_t Remote_SiteSelectMenu() {
     }
 
     if (stay_in_loop && Remote_IsNetworkGame) {
-        MessageManager_DrawMessage(_(6da5), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x6da5), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
         Cursor_SetCursor(CURSOR_HAND);
 
@@ -1984,7 +1976,6 @@ void Remote_ReceiveNetPacket_05(NetPacket& packet) {
 
 void Remote_ReceiveNetPacket_06(NetPacket& packet) {
     uint16_t entity_id;
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
 
     packet >> entity_id;
 
@@ -2011,11 +2002,8 @@ void Remote_ReceiveNetPacket_06(NetPacket& packet) {
         GameManager_HandleTurnTimer();
 
         if (is_found) {
-            char message[100];
-
-            sprintf(message, _(2abe), menu_team_names[entity_id]);
-
-            MessageManager_DrawMessage(message, MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x2abe).AddTeam("team", entity_id), MESSAGE_BOX_NOTICE,
+                                       MESSAGE_BOX_MODELESS);
 
             ResourceManager_GetSoundManager().PlayVoice(static_cast<ResourceID>(V_M279 + entity_id * 2),
                                                         static_cast<ResourceID>(V_F279 + entity_id * 2));
@@ -2480,7 +2468,7 @@ void Remote_ReceiveNetPacket_16(NetPacket& packet) {
 
     SaveLoadMenu_Save(file_name.GetCStr(), file_title.GetCStr(), true);
 
-    MessageManager_DrawMessage(_(87d7), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+    MessageManager_DrawMessage(Message(0x87d7), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 }
 
 void Remote_SendNetPacket_17() {
@@ -2756,7 +2744,7 @@ void Remote_ReceiveNetPacket_17(NetPacket& packet) {
         }
 
         if (backup_timer != timer || backup_endturn != endturn) {
-            MessageManager_DrawMessage(_(7be4), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x7be4), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
         }
     }
 }
@@ -2794,6 +2782,7 @@ void Remote_SendNetPacket_18(int32_t sender_team, int32_t addresse_team, const c
 
 void Remote_ReceiveNetPacket_18(NetPacket& packet) {
     uint16_t entity_id;
+    SmartString text;
 
     packet >> entity_id;
 
@@ -2801,18 +2790,12 @@ void Remote_ReceiveNetPacket_18(NetPacket& packet) {
         return;
     }
 
-    const auto team_name = ResourceManager_GetSettings()->GetStringValue(menu_team_name_setting[entity_id]);
+    packet >> text;
 
-    SmartString message_text;
-    SmartString message(team_name.c_str());
+    const Message message = Message(0x35ca).AddTeam("team", entity_id).AddText("text", text.GetCStr());
 
-    packet >> message_text;
-
-    message += ": ";
-    message += message_text;
-
-    MessageManager_DrawMessage(message.GetCStr(), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS, true, false);
-    MessageManager_AddMessage(message.GetCStr(), LIPS);
+    MessageManager_DrawMessage(message, MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS, true, false);
+    MessageManager_AddMessage(message, LIPS);
 }
 
 void Remote_SendNetPacket_20(UnitInfo* unit) {

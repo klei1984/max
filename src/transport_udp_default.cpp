@@ -37,6 +37,7 @@
 #include <utility>
 
 #include "ailog.hpp"
+#include "message.hpp"
 #include "netlog.hpp"
 #include "resource_manager.hpp"
 #include "settings.hpp"
@@ -114,7 +115,6 @@ struct TransportUdpDefault_Context {
     std::atomic<int32_t> NetState;
     std::atomic<int32_t> ErrorCode;
     int32_t NetRole;
-    const char* LastError;
 };
 
 static void TransportUdpDefault_ClientFunction(struct TransportUdpDefault_Context* const context) noexcept;
@@ -219,7 +219,6 @@ bool TransportUdpDefault::Init(int32_t mode) {
         context->NetState.store(TRANSPORT_NETSTATE_DEINITED, std::memory_order_release);
         context->ErrorCode.store(TRANSPORT_ERROR_NONE, std::memory_order_release);
         context->NetRole = -1;
-        context->LastError = "No error.";
 
 #if !defined(NDEBUG)
         if (ResourceManager_GetSettings()->GetNumericValue("log_file_debug")) {
@@ -252,11 +251,11 @@ bool TransportUdpDefault::Init(int32_t mode) {
 
             } catch (const std::system_error&) {
                 Deinit();
-                SetError("ENET worker thread initialization error.");
+                TransportUdpDefault_SetErrorCode(context, TRANSPORT_ERROR_THREAD_FAILED);
             }
 
         } else {
-            SetError("ENET initialization error.");
+            TransportUdpDefault_SetErrorCode(context, TRANSPORT_ERROR_INIT_FAILED);
         }
 
     } else {
@@ -285,12 +284,6 @@ bool TransportUdpDefault::Connect() { return false; }
 
 bool TransportUdpDefault::Disconnect() { return false; }
 
-void TransportUdpDefault::SetError(const char* error) {
-    if (context) {
-        context->LastError = error;
-    }
-}
-
 void TransportUdpDefault_SetErrorCode(struct TransportUdpDefault_Context* const context, int32_t error_code) noexcept {
     int32_t expected{TRANSPORT_ERROR_NONE};
 
@@ -298,42 +291,44 @@ void TransportUdpDefault_SetErrorCode(struct TransportUdpDefault_Context* const 
                                                      std::memory_order_relaxed);
 }
 
-const char* TransportUdpDefault::GetError() const {
-    const char* error{""};
+Message TransportUdpDefault::GetError() const {
+    Message result("");
 
-    if (context) {
-        switch (context->ErrorCode.load(std::memory_order_acquire)) {
-            case TRANSPORT_ERROR_BIND_FAILED: {
-                error = "Could not bind the network port.";
-            } break;
+    switch (GetStatus().error_code) {
+        case TRANSPORT_ERROR_INIT_FAILED: {
+            result = Message(0x98b3);
+        } break;
 
-            case TRANSPORT_ERROR_PEER_CONNECT_FAILED: {
-                error = "Could not connect to a remote peer.";
-            } break;
+        case TRANSPORT_ERROR_THREAD_FAILED: {
+            result = Message(0x9138);
+        } break;
 
-            case TRANSPORT_ERROR_MESH_INCOMPLETE: {
-                error = "Could not announce a peer to every participant.";
-            } break;
+        case TRANSPORT_ERROR_BIND_FAILED: {
+            result = Message(0x8c7c);
+        } break;
 
-            case TRANSPORT_ERROR_OUT_OF_MEMORY: {
-                error = "Out of memory in the network layer.";
-            } break;
+        case TRANSPORT_ERROR_PEER_CONNECT_FAILED: {
+            result = Message(0x4a9d);
+        } break;
 
-            case TRANSPORT_ERROR_SEND_FAILED: {
-                error = "Could not send to a remote peer.";
-            } break;
+        case TRANSPORT_ERROR_MESH_INCOMPLETE: {
+            result = Message(0x1914);
+        } break;
 
-            case TRANSPORT_ERROR_VERSION_MISMATCH: {
-                error = "The other player runs a different version of the game.";
-            } break;
+        case TRANSPORT_ERROR_OUT_OF_MEMORY: {
+            result = Message(0x0267);
+        } break;
 
-            default: {
-                error = context->LastError;
-            } break;
-        }
+        case TRANSPORT_ERROR_SEND_FAILED: {
+            result = Message(0x810a);
+        } break;
+
+        case TRANSPORT_ERROR_VERSION_MISMATCH: {
+            result = Message(0xec70);
+        } break;
     }
 
-    return error;
+    return result;
 }
 
 TransportStatus TransportUdpDefault::GetStatus() const {

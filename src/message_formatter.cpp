@@ -445,6 +445,7 @@ std::optional<MessageFormatter::Value> MessageFormatter::FormatByRule(const int6
 std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const MessageArgument& argument,
                                                                    const std::string& suffix) {
     static constexpr std::string_view Serial{"serial_"};
+    static constexpr std::string_view Color{"color_"};
     std::optional<Value> result;
 
     if (suffix == "gender") {
@@ -520,6 +521,13 @@ std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const Message
 
                     if (suffix == "named") {
                         result = team.name.empty() ? "no" : "yes";
+
+                    } else if (suffix == "color") {
+                        result = GetNoun(team.color, std::string());
+
+                    } else if (suffix.starts_with(Color)) {
+                        result =
+                            FindValue({argument.name, MESSAGE_ARGUMENT_NOUN, team.color}, suffix.substr(Color.size()));
 
                     } else if (team.name.empty()) {
                         result = GetNoun(team.noun, suffix);

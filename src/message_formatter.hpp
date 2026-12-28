@@ -45,10 +45,10 @@
  *
  * A pattern shows the argument x at {x}. Other names come from the argument too: {x_gender} of a noun, unit, team or
  * list, {x_type}, {x_serial} and {x_mark} of a unit, {x_named} of a unit or team, "yes" if the player typed the name or
- * else "no", {x_count} of a list and {x_lines}, its items on lines of their own, and the forms of the noun of a noun,
- * unit or team, as {x_acc}, which are empty for a team with a typed name. A number, and the serial number of a unit, go
- * through the rule sets of the language, as {x_loc} and {x_serial_loc}. A name that ends in "_cap" starts with a
- * capital letter.
+ * else "no", {x_color}, the name of a team by its color, {x_count} of a list and {x_lines}, its items on lines of their
+ * own, and the forms of the noun of a noun, unit or team, as {x_acc}, which are empty for a team with a typed name. The
+ * name by the color has them too, as {x_color_acc}. A number, and the serial number of a unit, go through the rule sets
+ * of the language, as {x_loc} and {x_serial_loc}. A name that ends in "_cap" starts with a capital letter.
  *
  * The objects belong to ICU's data, so a formatter must be gone before ICU is reset.
  */

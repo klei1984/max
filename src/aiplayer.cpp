@@ -1929,12 +1929,10 @@ void AiPlayer::BeginTurn() {
         ForgetSpottedUnits();
 
         if (GameManager_PlayMode == PLAY_MODE_TURN_BASED) {
-            const char* team_colors[PLAYER_TEAM_MAX - 1] = {_(ba19), _(d486), _(ec7d), _(0d5a)};
-            char message[80];
+            static constexpr const char* Colors[PLAYER_TEAM_MAX - 1] = {"red", "green", "blue", "gray"};
 
-            sprintf(message, _(2ab8), team_colors[player_team]);
-
-            MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x2ab8).AddText("color", Colors[player_team]), MESSAGE_BOX_INFO,
+                                       MESSAGE_BOX_MODELESS);
         }
 
         Point position = GetTeamClusterCoordinates(player_team);

@@ -162,7 +162,7 @@ public:
     char is_map_changed;
     char is_multi_scenario;
     std::string player_name;
-    char world_name[30];
+    char world_name[30];  // the scenario or the saved game
     char default_team_names[TRANSPORT_MAX_TEAM_COUNT][30];
     char team_names[TRANSPORT_MAX_TEAM_COUNT][30];
     char text_buffer[150];
@@ -192,5 +192,9 @@ public:
 };
 
 bool NetworkMenu_MenuLoop(bool is_host_mode);
+
+/* The name of a scenario by its place in the list of scenarios.
+ */
+[[nodiscard]] std::string NetworkMenu_GetScenarioName(const int32_t number);
 
 #endif /* NETWORKMENU_HPP */

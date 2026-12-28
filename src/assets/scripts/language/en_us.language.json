@@ -21,6 +21,9 @@
 		"attack": {
 			"name": "Attack"
 		},
+		"blue_team": {
+			"name": "Blue Team"
+		},
 		"cost": {
 			"name": "Cost"
 		},
@@ -29,6 +32,12 @@
 		},
 		"gold": {
 			"name": "gold"
+		},
+		"gray_team": {
+			"name": "Gray Team"
+		},
+		"green_team": {
+			"name": "Green Team"
 		},
 		"hits": {
 			"name": "Hits"
@@ -41,6 +50,9 @@
 		},
 		"raw_material": {
 			"name": "raw material"
+		},
+		"red_team": {
+			"name": "Red Team"
 		},
 		"scan": {
 			"name": "Scan"
@@ -67,11 +79,7 @@
 		"f957": "Fuel mining reduced to {amount}.",
 		"17c7": "Gold mining increased to {amount}.",
 		"1226": "Gold mining reduced to {amount}.",
-		"2ab8": "%s Computer Turn.",
-		"ba19": "Red",
-		"d486": "Green",
-		"ec7d": "Blue",
-		"0d5a": "Gray",
+		"2ab8": "{color, select, red {Red Computer Turn.} green {Green Computer Turn.} blue {Blue Computer Turn.} other {Gray Computer Turn.}}",
 		"11a6": "Done",
 		"1976": "Cancel",
 		"6b67": "Build X1",
@@ -204,18 +212,18 @@
 		"c65e": "Insufficient material in storage to repair unit.",
 		"5ae3": "Unit repaired.",
 		"42b7": "Unable to transfer to disabled units.",
-		"ea89": "Total materials transferred: %i",
-		"311d": "Total fuel transferred: %i",
-		"9880": "Total gold transferred: %i",
+		"ea89": "Total materials transferred: {amount}",
+		"311d": "Total fuel transferred: {amount}",
+		"9880": "Total gold transferred: {amount}",
 		"f37a": "Infiltrator has already used his action this turn.  Try again next turn.",
 		"3e56": "Infiltrator has already used his action this turn.  Try again next turn.",
 		"9897": "Unable to load disabled units.",
-		"df78": "%s:\nBegin cargo selection.",
-		"851c": "Select starting location.",
+		"df78": "{team_color}:\nBegin cargo selection.",
+		"851c": "{team_color}:\nSelect starting location.",
 		"3a97": "Warning: Exclusion zones overlap! Select again.",
 		"5cb4": "Notice: Proximity zones overlap! Select again or\nclick inside red circle to remain at current location.",
 		"dfe1": "Select starting location.",
-		"c2eb": "%s:\nBegin turn.",
+		"c2eb": "{team_color}:\nBegin turn.",
 		"df36": "Auto-save file not found. Unable to continue with this game.",
 		"263f": "Auto-Saved turn %i",
 		"0d6b": "Starting announcement phase...",
@@ -249,7 +257,7 @@
 		"c372": "Speed",
 		"2bce": "Shots",
 		"d28b": "Total",
-		"a9fd": "Factories in complex %i re-started.",
+		"a9fd": "Factories in complex {complex} re-started.",
 		"abc7": "Files",
 		"6696": "Preferences",
 		"7391": "Prev",
@@ -638,11 +646,23 @@
 		"b663": "Expert",
 		"ab89": "Master",
 		"c7e3": "God",
-		"ef35": "Unknown unit, id %i, referenced in remote packet.",
+		"ef35": "Unknown unit, id {unit}, referenced in remote packet.",
+		"9f54": "Unit, id {unit}, is in different state in remote packet.",
+		"9138": "ENET worker thread initialization error.",
+		"98b3": "ENET initialization error.",
+		"8c7c": "Could not bind the network port.",
+		"4a9d": "Could not connect to a remote peer.",
+		"1914": "Could not announce a peer to every participant.",
+		"0267": "Out of memory in the network layer.",
+		"810a": "Could not send to a remote peer.",
+		"ec70": "The other player runs a different version of the game.",
+		"9273": "Unknown network transport layer type ({type}), using default ({default}).",
+		"4053": "Unable to initialize network transport layer.",
 		"7be4": "NOTICE: Turn timers have been changed.",
-		"62a6": "%s does not respond. Terminating Connection.",
-		"9a28": "%s has left the game.",
-		"2abe": "%s has ended turn.",
+		"62a6": "{team_color} does not respond. Terminating Connection.",
+		"9a28": "{team_color} has left the game.",
+		"2abe": "{team_color} has ended turn.",
+		"35ca": "{team}: {text}",
 		"87d7": "Game saved.",
 		"1dc1": "Game Paused.\nClick OK to continue.",
 		"6da5": "Waiting for remote player\nto select starting location...",
@@ -720,7 +740,8 @@
 		"4bf8": "Hot seat",
 		"dea8": "Multi",
 		"8a2c": "Demo",
-		"2954": "Scenario",
+		"2954": "Scenario #{number}",
+		"7e1a": "{number}. {title}",
 		"3bc3": "MPS",
 		"98a8": "Attack",
 		"5e40": "Shots",
@@ -830,8 +851,10 @@
 		"d0a2": "Not enough memory available to run M.A.X.\nAmount Needed: {needed} MiB, Amount found: {found} MiB.",
 		"efb0": "The Drive has less than {size} MiB available space.\nYou may have trouble saving games...",
 		"cf05": "M.A.X. Error",
+		"5d0b": "Failed to load MAX.RES.",
+		"c4d2": "Failed to load settings definitions.",
 		"b7f4": "M.A.X. Warning",
-		"3889": "Cannot create saved game backup: '%s'.",
+		"3889": "Cannot create saved game backup: ''{error}'.",
 		"37d9": "Failed to initialize audio library.",
 		"6a9c": "Failed to initialize font library.",
 		"17ee": "Peer unresponsive. Reconnecting now.",

@@ -372,7 +372,7 @@ static std::vector<uint8_t> LanguageTest_ReadTexts() {
     return resource;
 }
 
-static MessageTeam LanguageTest_GetTeam(const int64_t) { return {"Bordeaux", ""}; }
+static MessageTeam LanguageTest_GetTeam(const int64_t) { return {"Bordeaux", "", "red_team"}; }
 
 /* A message with a value for each argument that the catalog declares, and with a number for every quantity. */
 static Message LanguageTest_MakeMessage(const std::string& key, const Rpk::Json& arguments, const int64_t number) {
@@ -530,12 +530,15 @@ TEST(LanguageNamesTest, StandInAPatternWithTheirCases) {
                                              {"unit_gen_cap", UMSGPAT_ARG_TYPE_NONE, {}}}));
 }
 
-/* What a name in a pattern shows of its argument, empty for the argument itself. */
+/* What a name in a pattern shows of its argument, empty for the argument itself. The color of a team has the fields and
+ * forms of a noun. */
 static std::string LanguageTest_GetSuffix(const std::string& name) {
+    static constexpr std::string_view Color{"color_"};
     const std::string base = name.ends_with("_cap") ? name.substr(0, name.size() - 4) : name;
     const size_t position = base.find('_');
+    const std::string suffix = (position != std::string::npos) ? base.substr(position + 1) : std::string();
 
-    return (position != std::string::npos) ? base.substr(position + 1) : std::string();
+    return suffix.starts_with(Color) ? suffix.substr(Color.size()) : suffix;
 }
 
 TEST(LanguageNamesTest, EndInWhatTheyShow) {
@@ -543,13 +546,15 @@ TEST(LanguageNamesTest, EndInWhatTheyShow) {
     EXPECT_EQ(LanguageTest_GetSuffix("unit_cap"), "");
     EXPECT_EQ(LanguageTest_GetSuffix("unit_gender"), "gender");
     EXPECT_EQ(LanguageTest_GetSuffix("unit_count_few_cap"), "count_few");
+    EXPECT_EQ(LanguageTest_GetSuffix("team_color"), "color");
+    EXPECT_EQ(LanguageTest_GetSuffix("team_color_gender"), "gender");
 }
 
 /* A message chooses its words by the genders of its language, and names things in the forms that the language declares.
  * Any other form would show the name as it is. */
 TEST_F(LanguageFilesTest, MessagesKnowTheGrammarOfTheirLanguage) {
     static const std::set<std::string> Nouns = {"noun", "unit", "team"};
-    static const std::set<std::string> Fields = {"", "gender", "type", "serial", "mark", "named"};
+    static const std::set<std::string> Fields = {"", "gender", "type", "serial", "mark", "named", "color"};
     const auto& arguments = objects.at("language").at("").data->at("arguments");
 
     for (const auto& [tag, content] : objects.at("language").at("").texts) {

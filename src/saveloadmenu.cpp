@@ -446,7 +446,7 @@ int32_t SaveLoadMenu_MenuLoop(const MissionCategory mission_category, const bool
 
                         game_state = GameManager_GameState;
                         GameManager_GameState = GAME_STATE_10_LOAD_GAME;
-                        MessageManager_DrawMessage(_(1fc6), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
+                        MessageManager_DrawMessage(Message(0x1fc6), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
                         GameManager_GameState = game_state;
                     } else if (save_slot_index != -1 && slots[save_slot_index].in_use) {
                         const int32_t save_slot = SaveLoadMenu_FirstSaveSlotOnPage + save_slot_index;
@@ -708,7 +708,7 @@ void SaveLoadMenu_CreateBackup(const char* file_name) {
         std::filesystem::rename(save_path, backup_path, ec);
 
         if (ec) {
-            SDL_Log(_(3889), ec.message().c_str());
+            SDL_Log("%s", Text_Format(Message(0x3889).AddText("error", ec.message())).c_str());
         }
     }
 }

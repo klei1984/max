@@ -25,6 +25,9 @@
 		"attack": {
 			"name": "Attaq."
 		},
+		"blue_team": {
+			"name": "Eqpe Bleue"
+		},
 		"cost": {
 			"name": "Coût"
 		},
@@ -33,6 +36,12 @@
 		},
 		"gold": {
 			"name": "or"
+		},
+		"gray_team": {
+			"name": "Eqpe Grise"
+		},
+		"green_team": {
+			"name": "Eqpe Verte"
 		},
 		"hits": {
 			"name": "Coups"
@@ -45,6 +54,9 @@
 		},
 		"raw_material": {
 			"name": "minerai"
+		},
+		"red_team": {
+			"name": "Eqpe Rouge"
 		},
 		"scan": {
 			"name": "Scan."
@@ -71,11 +83,7 @@
 		"f957": "Extraction de carburant réduite à {amount}.",
 		"17c7": "Extraction d'or augmentée à {amount}.",
 		"1226": "Extraction d'or réduite à {amount}.",
-		"2ab8": "Tour de l'Ordinateur %s.",
-		"ba19": "Rouge",
-		"d486": "Vert",
-		"ec7d": "Bleue",
-		"0d5a": "Grise",
+		"2ab8": "{color, select, red {Tour de l'Ordinateur Rouge.} green {Tour de l'Ordinateur Vert.} blue {Tour de l'Ordinateur Bleue.} other {Tour de l'Ordinateur Grise.}}",
 		"11a6": "Fini",
 		"1976": "Annuler",
 		"6b67": "Constr. X1",
@@ -208,18 +216,18 @@
 		"c65e": "Matériel en stock insuffisant pour réparer l'unité.",
 		"5ae3": "Unité réparée.",
 		"42b7": "Impossible de faire un transfert vers les unités neutralisées.",
-		"ea89": "Total de matériaux transférés: %i",
-		"311d": "Total de carburant transféré: %i",
-		"9880": "Total d'or transféré: %i",
+		"ea89": "Total de matériaux transférés: {amount}",
+		"311d": "Total de carburant transféré: {amount}",
+		"9880": "Total d'or transféré: {amount}",
 		"f37a": "Pour ce tour-ci, l'infiltrateur a déjà utilisé son action. Essayez à nouveau au tour suivant.",
 		"3e56": "Pour ce tour-ci, l'infiltrateur a déjà utilisé son action. Essayez à nouveau au tour suivant.",
 		"9897": "Impossible de charger les unités neutralisées.",
-		"df78": "%s: \nCommencer la sélection du chargmt.",
-		"851c": "Choisissez un emplacement de départ.",
+		"df78": "{team_color}: \nCommencer la sélection du chargmt.",
+		"851c": "{team_color}:\nChoisissez un emplacement de départ.",
 		"3a97": "Attention: les zones d'exclusion se chevauchent! Faites un nouveau choix.",
 		"5cb4": "Avis: \nles zones de proximité se chevauchent! Faites un nouveau choix ou\ncliquez à l'intérieur du cercle rouge pour rester sur l'emplacement actuel.",
 		"dfe1": "Choisissez un emplacement de départ.",
-		"c2eb": "%s\n:Début du tour.",
+		"c2eb": "{team_color}\n:Début du tour.",
 		"df36": "Fichier Auto-sauvegardé introuvable. Impossible de continuer ce jeu.",
 		"263f": "Auto-Enregistré %i",
 		"0d6b": "Démarrage de la phase d'annonce...",
@@ -253,7 +261,7 @@
 		"c372": "Mouvt.",
 		"2bce": "Tirs",
 		"d28b": "Total",
-		"a9fd": "Usine(s) du complexe %i redémarrée(s).",
+		"a9fd": "Usine(s) du complexe {complex} redémarrée(s).",
 		"abc7": "Fichiers",
 		"6696": "Préférences",
 		"7391": "Préc.",
@@ -642,11 +650,12 @@
 		"b663": "Expert",
 		"ab89": "Maître",
 		"c7e3": "Dieu",
-		"ef35": "Unknown unit, id %i, referenced in remote packet.",
+		"ef35": "Unknown unit, id {unit}, referenced in remote packet.",
 		"7be4": "NOTICE: Les minuteurs de Tours ont été changés.",
-		"62a6": "%s ne répond(ent) pas. Fin de Connexion.",
-		"9a28": "%s a(ont) quitté le jeu.",
-		"2abe": "%s a(ont) terminé le tour.",
+		"62a6": "{team_color} ne répond(ent) pas. Fin de Connexion.",
+		"9a28": "{team_color} a(ont) quitté le jeu.",
+		"2abe": "{team_color} a(ont) terminé le tour.",
+		"35ca": "{team}: {text}",
 		"87d7": "Jeu enregistré.",
 		"1dc1": "Pause.\nCliquez sur OK pour continuer.",
 		"6da5": "Attente du joueur réseau pour sélectionner l'emplacement de départ...",
@@ -724,7 +733,7 @@
 		"4bf8": "En direct",
 		"dea8": "Multi",
 		"8a2c": "Démo",
-		"2954": "Scénario",
+		"2954": "Scénario #{number}",
 		"3bc3": "MPS",
 		"98a8": "Attaq.",
 		"5e40": "Tirs",

@@ -157,7 +157,7 @@ bool ChatMenu::ProcessKey(int32_t key) {
                 }
             }
 
-            MessageManager_AddMessage(text, LIPS);
+            MessageManager_AddMessage(Message(text), LIPS);
             text_edit->LeaveTextEditField();
             event_click_done_cancel = true;
 

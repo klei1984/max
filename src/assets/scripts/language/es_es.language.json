@@ -25,6 +25,9 @@
 		"attack": {
 			"name": "Ataque"
 		},
+		"blue_team": {
+			"name": "Eq. azul"
+		},
 		"cost": {
 			"name": "Coste"
 		},
@@ -33,6 +36,12 @@
 		},
 		"gold": {
 			"name": "oro"
+		},
+		"gray_team": {
+			"name": "Eq. gris"
+		},
+		"green_team": {
+			"name": "Eq. verde"
 		},
 		"hits": {
 			"name": "Impactos"
@@ -45,6 +54,9 @@
 		},
 		"raw_material": {
 			"name": "materia prima"
+		},
+		"red_team": {
+			"name": "Eq. rojo"
 		},
 		"scan": {
 			"name": "Detectar"
@@ -71,11 +83,7 @@
 		"f957": "Extracción de combustible reducida a {amount}.",
 		"17c7": "Extracción de oro incrementada a {amount}.",
 		"1226": "Extracción de oro reducida a {amount}.",
-		"2ab8": "%s turno del ordenador.",
-		"ba19": "Rojo",
-		"d486": "Verde",
-		"ec7d": "Azul",
-		"0d5a": "Gris",
+		"2ab8": "{color, select, red {Rojo turno del ordenador.} green {Verde turno del ordenador.} blue {Azul turno del ordenador.} other {Gris turno del ordenador.}}",
 		"11a6": "Fin",
 		"1976": "Cancelar",
 		"6b67": "Crear X1",
@@ -208,18 +216,18 @@
 		"c65e": "Material insuficiente en almacén para reparar la unidad.",
 		"5ae3": "Unidad reparada.",
 		"42b7": "Imposible hacer transferencias a unidades neutralizadas.",
-		"ea89": "Total de material transferido: %i",
-		"311d": "Total de combustible transferido: %i",
-		"9880": "Total de oro transferido: %i",
+		"ea89": "Total de material transferido: {amount}",
+		"311d": "Total de combustible transferido: {amount}",
+		"9880": "Total de oro transferido: {amount}",
 		"f37a": "El infiltrado ya ha realizado su acción en este turno. Inténtalo de nuevo el próximo turno.",
 		"3e56": "El infiltrado ya ha realizado su acción en este turno. Inténtalo de nuevo el próximo turno.",
 		"9897": "Imposible cargar unidades neutralizadas.",
-		"df78": "%s:\nComenzar la selección de la carga.",
-		"851c": "Elige un lugar para comenzar.",
+		"df78": "{team_color}:\nComenzar la selección de la carga.",
+		"851c": "{team_color}:\nElige un lugar para comenzar.",
 		"3a97": "¡Precaución! Las zonas de exclusión se superponen. Repite la selección.",
 		"5cb4": "¡AVISO! Las zonas de proximidad se superponen. Repite la selección o\nhaz clic dentro del círculo rojo para permanecer en la posición actual.",
 		"dfe1": "Elige un lugar para comenzar.",
-		"c2eb": "%s:\nComienzo del turno.",
+		"c2eb": "{team_color}:\nComienzo del turno.",
 		"df36": "No se encuentra el archivo de autoguardado. Imposible continuar con esta partida.",
 		"263f": "Turno autoguardado %i",
 		"0d6b": "Comienzo de la fase de anuncio...",
@@ -253,7 +261,7 @@
 		"c372": "Rapidez",
 		"2bce": "Disparos",
 		"d28b": "Total",
-		"a9fd": "Fábricas del complejo %i reactivadas.",
+		"a9fd": "Fábricas del complejo {complex} reactivadas.",
 		"abc7": "Archivos",
 		"6696": "Preferencias",
 		"7391": "Previo",
@@ -642,11 +650,12 @@
 		"b663": "Experto",
 		"ab89": "Maestro",
 		"c7e3": "Dios",
-		"ef35": "Unknown unit, id %i, referenced in remote packet.",
+		"ef35": "Unknown unit, id {unit}, referenced in remote packet.",
 		"7be4": "AVISO: Los cronómetros de turno han sido modificados.",
-		"62a6": "%s no responde. Fin de conexión.",
-		"9a28": "%s ha abandonado el juego.",
-		"2abe": "%s ha terminado el turno.",
+		"62a6": "{team_color} no responde. Fin de conexión.",
+		"9a28": "{team_color} ha abandonado el juego.",
+		"2abe": "{team_color} ha terminado el turno.",
+		"35ca": "{team}: {text}",
 		"87d7": "Juego guardado.",
 		"1dc1": "Juego en pausa.\nHaz clic en Aceptar para continuar.",
 		"6da5": "En espera de que el jugador en red seleccione lugar de comienzo...",
@@ -724,7 +733,7 @@
 		"4bf8": "Juego en directo",
 		"dea8": "Multijugador",
 		"8a2c": "Demo",
-		"2954": "Escenario",
+		"2954": "Escenario #{number}",
 		"3bc3": "MPS",
 		"98a8": "Ataque",
 		"5e40": "Disparos",

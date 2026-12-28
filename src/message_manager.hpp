@@ -57,13 +57,6 @@ void MessageManager_AddMessage(const Message& message, ResourceID id);
 void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, UnitInfo* unit, Point point);
 void MessageManager_DrawMessage(const Message& message, const MessageBoxStyle style, const MessageBoxMode mode,
                                 bool center_align_text = false, bool save_to_log = false);
-
-/* The log keeps text as it is.
- */
-void MessageManager_AddMessage(const char* text, ResourceID id);
-void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, UnitInfo* unit, Point point);
-void MessageManager_DrawMessage(const char* text, const MessageBoxStyle style, const MessageBoxMode mode,
-                                bool center_align_text = false, bool save_to_log = false);
 void MessageManager_DrawMessageBox();
 void MessageManager_ClearMessageBox();
 void MessageManager_LoadMessageLogs(SmartFileReader& file);

@@ -18,6 +18,9 @@
 		"attack": {
 			"name": "Tűzerő"
 		},
+		"blue_team": {
+			"name": "Kék csapat"
+		},
 		"cost": {
 			"name": "Költség"
 		},
@@ -26,6 +29,12 @@
 		},
 		"gold": {
 			"name": "arany"
+		},
+		"gray_team": {
+			"name": "Szürke csapat"
+		},
+		"green_team": {
+			"name": "Zöld csapat"
 		},
 		"hits": {
 			"name": "Életerő"
@@ -38,6 +47,9 @@
 		},
 		"raw_material": {
 			"name": "nyersanyag"
+		},
+		"red_team": {
+			"name": "Vörös csapat"
 		},
 		"scan": {
 			"name": "Látás"
@@ -64,11 +76,7 @@
 		"f957": "Az üzemanyag-kitermelés {amount} egységre csökkent.",
 		"17c7": "Az aranykitermelés {amount} egységre nőtt.",
 		"1226": "Az aranykitermelés {amount} egységre csökkent.",
-		"2ab8": "%s számítógép köre.",
-		"ba19": "Vörös",
-		"d486": "Zöld",
-		"ec7d": "Kék",
-		"0d5a": "Szürke",
+		"2ab8": "{color, select, red {Vörös számítógép köre.} green {Zöld számítógép köre.} blue {Kék számítógép köre.} other {Szürke számítógép köre.}}",
 		"11a6": "Kész",
 		"1976": "Mégse",
 		"6b67": "Építés X1",
@@ -201,18 +209,18 @@
 		"c65e": "Nincs elég nyersanyag a raktárban az egység javításához.",
 		"5ae3": "Az egység kijavítva.",
 		"42b7": "Megbénított egységbe nem lehet átrakni.",
-		"ea89": "Átrakott nyersanyag összesen: %i",
-		"311d": "Átrakott üzemanyag összesen: %i",
-		"9880": "Átrakott arany összesen: %i",
+		"ea89": "Átrakott nyersanyag összesen: {amount}",
+		"311d": "Átrakott üzemanyag összesen: {amount}",
+		"9880": "Átrakott arany összesen: {amount}",
 		"f37a": "A beszivárgó egység ebben a körben már végrehajtotta a feladatát. Próbáld újra a következő körben.",
 		"3e56": "A beszivárgó egység ebben a körben már végrehajtotta a feladatát. Próbáld újra a következő körben.",
 		"9897": "Megbénított egység nem rakható be.",
-		"df78": "%s:\nVálaszd ki a rakományt.",
-		"851c": "Válassz kiindulási helyet.",
+		"df78": "{team_color}:\nVálaszd ki a rakományt.",
+		"851c": "{team_color}:\nVálassz kiindulási helyet.",
 		"3a97": "Figyelem: a tilalmi övezetek átfedik egymást! Válassz újra.",
 		"5cb4": "Megjegyzés: a közelségi övezetek átfedik egymást! Válassz újra, vagy\nkattints a vörös körön belülre, ha a jelenlegi helyen maradsz.",
 		"dfe1": "Válassz kiindulási helyet.",
-		"c2eb": "%s:\nKezdődik a köröd.",
+		"c2eb": "{team_color}:\nKezdődik a köröd.",
 		"df36": "Az automatikus mentés fájlja nem található. Ez a játék nem folytatható.",
 		"263f": "Autom. mentés: %i. kör",
 		"0d6b": "Kezdődik a bejelentések szakasza...",
@@ -246,7 +254,7 @@
 		"c372": "Sebess.",
 		"2bce": "Lövés",
 		"d28b": "Összes",
-		"a9fd": "%i. komplexum: a gyárak újraindultak.",
+		"a9fd": "{complex}. komplexum: a gyárak újraindultak.",
 		"abc7": "Fájlok",
 		"6696": "Beállítások",
 		"7391": "Előző",
@@ -635,11 +643,12 @@
 		"b663": "Szakértő",
 		"ab89": "Mester",
 		"c7e3": "Isten",
-		"ef35": "Egy távoli csomag ismeretlen egységre hivatkozott, azonosítója: %i.",
+		"ef35": "Egy távoli csomag ismeretlen egységre hivatkozott, azonosítója: {unit}.",
 		"7be4": "MEGJEGYZÉS: a körök időkorlátja megváltozott.",
-		"62a6": "%s nem válaszol. A kapcsolat megszakad.",
-		"9a28": "%s kilépett a játékból.",
-		"2abe": "%s befejezte a körét.",
+		"62a6": "{team_color} nem válaszol. A kapcsolat megszakad.",
+		"9a28": "{team_color} kilépett a játékból.",
+		"2abe": "{team_color} befejezte a körét.",
+		"35ca": "{team}: {text}",
 		"87d7": "A játék elmentve.",
 		"1dc1": "A játék szünetel.\nA folytatáshoz kattints az „OK” gombra.",
 		"6da5": "Várakozás arra, hogy a távoli játékos\nkiindulási helyet válasszon...",
@@ -717,7 +726,7 @@
 		"4bf8": "Egygépes",
 		"dea8": "Hálózati",
 		"8a2c": "Bemutató",
-		"2954": "Hadművelet",
+		"2954": "Hadművelet #{number}",
 		"3bc3": "Többfős",
 		"98a8": "Tűzerő",
 		"5e40": "Lövés",
@@ -828,7 +837,7 @@
 		"efb0": "A meghajtón kevesebb mint {size} MiB szabad hely van.\nA játékok mentése nehézségbe ütközhet...",
 		"cf05": "M.A.X. hiba",
 		"b7f4": "M.A.X. figyelmeztetés",
-		"3889": "Nem készíthető biztonsági másolat a mentett játékról: „%s”.",
+		"3889": "Nem készíthető biztonsági másolat a mentett játékról: „{error}”.",
 		"37d9": "A hangkezelő programkönyvtár indítása nem sikerült.",
 		"6a9c": "A betűkezelő programkönyvtár indítása nem sikerült.",
 		"17ee": "A távoli gép nem válaszol. Újrakapcsolódás folyamatban.",

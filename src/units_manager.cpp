@@ -696,7 +696,7 @@ void UnitsManager_Popup_OnClick_PlaceMine(ButtonID bid, UnitInfo* unit) {
         UnitsManager_SetNewOrder(unit, ORDER_REQUEST_COMMAND, ORDER_LAY_MINE, ORDER_STATE_PLACING_MINES);
 
     } else {
-        MessageManager_DrawMessage(_(78a0), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x78a0), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
     }
 }
 
@@ -710,7 +710,7 @@ void UnitsManager_Popup_OnClick_RemoveMine(ButtonID bid, UnitInfo* unit) {
         UnitsManager_SetNewOrder(unit, ORDER_REQUEST_COMMAND, ORDER_LAY_MINE, ORDER_STATE_REMOVING_MINES);
 
     } else {
-        MessageManager_DrawMessage(_(63d6), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x63d6), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
     }
 }
 
@@ -883,11 +883,11 @@ void UnitsManager_Popup_PlaceNewUnit(ButtonID bid, UnitInfo* unit) {
 
     if (Access_FindReachableSpot(parent->GetUnitType(), parent, &grid_x, &grid_y, 1, 1, 0)) {
         parent->FollowUnit();
-        MessageManager_DrawMessage(_(87e9), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x87e9), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
         GameManager_EnableMainMenu(parent);
 
     } else {
-        MessageManager_DrawMessage(_(c710), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0xc710), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
         GameManager_EnableMainMenu(parent);
     }
 }
@@ -1143,7 +1143,7 @@ void UnitsManager_Popup_OnClick_StopRemove(ButtonID bid, UnitInfo* unit) {
                                        Point(unit->grid_x, unit->grid_y));
 
         } else {
-            MessageManager_DrawMessage(_(a615), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0xa615), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
         }
     }
 }
@@ -1230,10 +1230,10 @@ void UnitsManager_Popup_OnClick_StartMasterBuilder(ButtonID bid, UnitInfo* unit)
             UnitsManager_SpawnUnit(LRGTAPE, GameManager_PlayerTeam, unit->move_to_grid_x, unit->move_to_grid_y, unit);
 
     } else {
-        MessageManager_DrawMessage(_(5e0b), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x5e0b), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
     }
 
-    MessageManager_DrawMessage(_(bb70), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+    MessageManager_DrawMessage(Message(0xbb70), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 }
 
 bool UnitsManager_IsMasterBuilderPlaceable(UnitInfo* unit, int32_t grid_x, int32_t grid_y) {

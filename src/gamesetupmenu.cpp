@@ -353,13 +353,13 @@ void GameSetupMenu::DrawMissionDescription() {
 
 void GameSetupMenu::DrawSaveFileTitle(int32_t game_slot, int32_t color) {
     GameSetupMenuControlItem* control;
-    char text[200];
+    const std::string text = Text_Format(Message(0x7e1a)
+                                             .AddIndex("number", game_index_first_on_page + game_slot)
+                                             .AddText("title", mission_titles[game_slot]));
 
     control = &game_setup_menu_controls[game_slot];
 
-    sprintf(text, "%i. %s", game_index_first_on_page + game_slot, mission_titles[game_slot].c_str());
-
-    Text_TextBox(window->buffer, window->width, text, WindowManager_ScaleUlx(window, control->bounds.ulx),
+    Text_TextBox(window->buffer, window->width, text.c_str(), WindowManager_ScaleUlx(window, control->bounds.ulx),
                  WindowManager_ScaleUly(window, control->bounds.uly), control->bounds.lrx - control->bounds.ulx,
                  control->bounds.lry - control->bounds.uly, color, false, true);
 }

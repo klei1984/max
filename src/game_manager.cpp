@@ -564,10 +564,10 @@ void GameManager_TeamTurnConcurrent(int32_t& game_state) {
 
     if (GameManager_GameState == GAME_STATE_9_END_TURN && !GameManager_AreTeamsFinishedTurn()) {
         if (Remote_IsNetworkGame) {
-            MessageManager_DrawMessage(_(758a), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x758a), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
         } else {
-            MessageManager_DrawMessage(_(c977), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0xc977), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
         }
 
         while (GameManager_GameState == GAME_STATE_9_END_TURN && !GameManager_AreTeamsFinishedTurn()) {
@@ -588,7 +588,7 @@ void GameManager_TeamTurnConcurrent(int32_t& game_state) {
 
         if (Remote_IsNetworkGame) {
             if (ResourceManager_GetSettings()->GetNumericValue("log_file_debug")) {
-                MessageManager_DrawMessage(_(0d6b), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+                MessageManager_DrawMessage(Message(0x0d6b), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
                 Remote_AnalyzeDesync();
             }
         }
@@ -871,7 +871,6 @@ void GameManager_DrawUnitSelector(uint8_t* buffer, int32_t pitch, int32_t offset
 bool GameManager_RefreshOrders(uint16_t team, bool check_production) {
     CTInfo* team_info;
     bool is_player;
-    char message[200];
 
     team_info = &UnitsManager_TeamInfo[team];
 
@@ -889,9 +888,8 @@ bool GameManager_RefreshOrders(uint16_t team, bool check_production) {
         }
 
         if (ProductionManager_UpdateIndustryOrders(team, it->Get()) && is_player) {
-            sprintf(message, _(a9fd), (*it).GetId());
-
-            MessageManager_DrawMessage(message, MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS, false, true);
+            MessageManager_DrawMessage(Message(0xa9fd).AddIndex("complex", (*it).GetId()), MESSAGE_BOX_NOTICE,
+                                       MESSAGE_BOX_MODELESS, false, true);
         }
     }
 
@@ -1267,13 +1265,9 @@ void GameManager_RenderMap() {
 
 bool GameManager_CargoSelection(uint16_t team) {
     CargoMenu cargo_menu(team);
-    char message[200];
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
 
     if (GameManager_HumanPlayerCount) {
-        sprintf(message, _(df78), menu_team_names[team]);
-
-        MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL, true);
+        MessageManager_DrawMessage(Message(0xdf78).AddTeam("team", team), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL, true);
     }
 
     return cargo_menu.Run();
@@ -1356,14 +1350,7 @@ bool GameManager_PlayerMissionSetup(uint16_t team) {
 }
 
 void GameManager_DrawSelectSiteMessage(uint16_t team) {
-    SmartString string;
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
-
-    string = menu_team_names[team];
-    string += ":\n";
-    string += _(851c);
-
-    MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL, true);
+    MessageManager_DrawMessage(Message(0x851c).AddTeam("team", team), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL, true);
 }
 
 bool GameManager_SelectSite(uint16_t team) {
@@ -1380,7 +1367,7 @@ bool GameManager_SelectSite(uint16_t team) {
     if (proximity_alert_ack == 1) {
         flag = true;
 
-        MessageManager_DrawMessage(_(dfe1), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0xdfe1), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
         ResourceManager_GetSoundManager().PlayVoice(V_M278, V_F177);
 
     } else {
@@ -1455,7 +1442,7 @@ bool GameManager_SelectSite(uint16_t team) {
                     }
 
                 } else {
-                    MessageManager_DrawMessage(_(5cb4), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+                    MessageManager_DrawMessage(Message(0x5cb4), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
                     grid_x_overlap = starting_position_x;
                     grid_y_overlap = starting_position_y;
@@ -1467,7 +1454,7 @@ bool GameManager_SelectSite(uint16_t team) {
             } break;
 
             case 3: {
-                MessageManager_DrawMessage(_(3a97), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+                MessageManager_DrawMessage(Message(0x3a97), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
 
                 proximity_alert_ack = 1;
                 flag = true;
@@ -2346,8 +2333,6 @@ void GameManager_DrawDisplayPanel(int32_t control_id, const char* text, int32_t 
 
 void GameManager_UpdateGuiControl(uint16_t team) {
     WindowInfo* window;
-    char message[200];
-    const char* menu_team_names[] = {_(f394), _(a8a6), _(a3ee), _(319d), ""};
 
     GameManager_UpdateTurnTimer(false, 0);
     GameManager_MenuClickSurveyButton(false);
@@ -2388,9 +2373,7 @@ void GameManager_UpdateGuiControl(uint16_t team) {
 
     win_draw_rect(window->id, &window->window);
 
-    sprintf(message, _(c2eb), menu_team_names[team]);
-
-    MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL, true);
+    MessageManager_DrawMessage(Message(0xc2eb).AddTeam("team", team), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL, true);
 
     GameManager_PlayerTeam = team;
 
@@ -2472,7 +2455,7 @@ bool GameManager_CheckDesync() {
                 /* without an auto-save of its own the game has nothing to restart from */
                 GameManager_GameState = GAME_STATE_3_MAIN_MENU;
 
-                MessageManager_DrawMessage(_(df36), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
+                MessageManager_DrawMessage(Message(0xdf36), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
 
             } else if (DesyncMenu_Menu()) {
                 const auto mission = ResourceManager_GetMissionManager()->GetMission();
@@ -2483,7 +2466,7 @@ bool GameManager_CheckDesync() {
                     !GameManager_LoadGame(10, GameManager_MenuFadeOut())) {
                     GameManager_GameState = GAME_STATE_3_MAIN_MENU;
 
-                    MessageManager_DrawMessage(_(df36), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
+                    MessageManager_DrawMessage(Message(0xdf36), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
                 }
 
             } else {
@@ -2840,10 +2823,10 @@ void GameManager_ProcessCheatCodes() {
 
     if (is_multiplayer_game) {
         if (Remote_IsNetworkGame && GameManager_PlayMode != PLAY_MODE_TURN_BASED) {
-            MessageManager_DrawMessage(_(f47b), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0xf47b), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
 
         } else {
-            MessageManager_DrawMessage(_(abd7), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0xabd7), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
             GameManager_IsCheater = true;
             GameManager_CheaterTeam = GameManager_PlayerTeam;
         }
@@ -3405,7 +3388,7 @@ bool GameManager_LoadGame(int32_t save_slot, Color* palette_buffer) {
                     }
 
                     if (is_multiplayer_game) {
-                        MessageManager_DrawMessage(_(abd7), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+                        MessageManager_DrawMessage(Message(0xabd7), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
                     }
                 }
 
@@ -3948,7 +3931,7 @@ void GameManager_MenuClickChatGoalButton() {
         if (mission->GetDescription().length()) {
             const auto mission_goal = std::format("{}\n\n{}", mission->GetTitle(), mission->GetDescription());
 
-            MessageManager_DrawMessage(mission_goal.c_str(), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
+            MessageManager_DrawMessage(Message(mission_goal), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
         }
     }
 }
@@ -4105,7 +4088,7 @@ void GameManager_SaveLoadGame(bool save_load_mode) {
                     }
 
                     SaveLoadMenu_Save(file_name.c_str(), save_file_info.save_name.c_str(), true);
-                    MessageManager_DrawMessage(_(f640), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+                    MessageManager_DrawMessage(Message(0xf640), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 
                 } else {
                     Color* palette_buffer;
@@ -4634,40 +4617,40 @@ void GameManager_PathBuild(UnitInfo* unit) {
 void GameManager_ReloadUnit(UnitInfo* unit1, UnitInfo* unit2) {
     if (unit2->IsDisabled()) {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
-        MessageManager_DrawMessage(_(d984), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0xd984), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 
     } else if (!UnitsManager_IsValidPartner(unit1, unit2, ORDER_RELOAD)) {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
 
     } else if (unit1->storage) {
         if (UnitsManager_SetNewOrder(unit1, ORDER_REQUEST_COMMAND, ORDER_RELOAD, ORDER_STATE_INIT, {.parent = unit2})) {
-            MessageManager_DrawMessage(_(1fd7), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x1fd7), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
             ResourceManager_GetSoundManager().PlayVoice(V_M085, V_F085);
         }
 
     } else {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
-        MessageManager_DrawMessage(_(930a), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x930a), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
     }
 }
 
 void GameManager_RepairUnit(UnitInfo* unit1, UnitInfo* unit2) {
     if (unit2->IsDisabled()) {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
-        MessageManager_DrawMessage(_(7c90), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x7c90), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 
     } else if (!UnitsManager_IsValidPartner(unit1, unit2, ORDER_REPAIR)) {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
 
     } else if (unit1->storage) {
         if (UnitsManager_SetNewOrder(unit1, ORDER_REQUEST_COMMAND, ORDER_REPAIR, ORDER_STATE_INIT, {.parent = unit2})) {
-            MessageManager_DrawMessage(_(5ae3), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x5ae3), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
             ResourceManager_GetSoundManager().PlayVoice(V_M210, V_F210);
         }
 
     } else {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
-        MessageManager_DrawMessage(_(c65e), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0xc65e), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
     }
 }
 
@@ -4676,7 +4659,7 @@ void GameManager_TransferCargo(UnitInfo* unit1, UnitInfo* unit2) {
 
     if (unit2->IsDisabled()) {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
-        MessageManager_DrawMessage(_(42b7), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(Message(0x42b7), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 
     } else if (partner == nullptr) {
         ResourceManager_GetSoundManager().PlaySfx(NCANC0);
@@ -4689,7 +4672,7 @@ void GameManager_TransferCargo(UnitInfo* unit1, UnitInfo* unit2) {
         // the amount goes with a transfer that the unit takes
         if (cargo_transferred &&
             OrderGate_AdmitRequest(unit1, ORDER_REQUEST_COMMAND, ORDER_TRANSFER, ORDER_STATE_INIT)) {
-            char message[200];
+            uint32_t message_key{0};
 
             unit1->transfer_cargo = cargo_transferred;
 
@@ -4700,19 +4683,20 @@ void GameManager_TransferCargo(UnitInfo* unit1, UnitInfo* unit2) {
 
             switch (ResourceManager_GetUnit(unit1->GetUnitType()).GetCargoType()) {
                 case Unit::CargoType::CARGO_TYPE_RAW: {
-                    sprintf(message, _(ea89), cargo_transferred);
+                    message_key = 0xea89;
                 } break;
 
                 case Unit::CargoType::CARGO_TYPE_FUEL: {
-                    sprintf(message, _(311d), cargo_transferred);
+                    message_key = 0x311d;
                 } break;
 
                 case Unit::CargoType::CARGO_TYPE_GOLD: {
-                    sprintf(message, _(9880), cargo_transferred);
+                    message_key = 0x9880;
                 } break;
             }
 
-            MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(message_key).AddInteger("amount", cargo_transferred), MESSAGE_BOX_INFO,
+                                       MESSAGE_BOX_MODELESS);
 
             ResourceManager_GetSoundManager().PlayVoice(V_M224, V_F224);
         }
@@ -4724,7 +4708,7 @@ void GameManager_StealUnit(UnitInfo* unit1, UnitInfo* unit2) {
 
     if (unit2) {
         if (unit1->shots == 0) {
-            MessageManager_DrawMessage(_(f37a), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0xf37a), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
         } else if (OrderGate_AdmitRequest(unit1, ORDER_REQUEST_COMMAND, ORDER_AWAIT_STEAL_UNIT, ORDER_STATE_INIT)) {
             // the dice are rolled for a steal that the unit takes
@@ -4741,7 +4725,7 @@ void GameManager_DisableUnit(UnitInfo* unit1, UnitInfo* unit2) {
 
     if (unit2) {
         if (unit1->shots == 0) {
-            MessageManager_DrawMessage(_(3e56), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x3e56), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
         } else if (OrderGate_AdmitRequest(unit1, ORDER_REQUEST_COMMAND, ORDER_AWAIT_DISABLE_UNIT, ORDER_STATE_INIT)) {
             // the dice are rolled for a disable that the unit takes
@@ -5221,7 +5205,7 @@ void GameManager_ToggleTimerMode() {
     if (!Remote_IsNetworkGame) {
         GameManager_TimerMode = !GameManager_TimerMode;
 
-        MessageManager_DrawMessage(GameManager_TimerMode ? "Timer mode now ON." : "Timer mode now OFF.",
+        MessageManager_DrawMessage(Message(GameManager_TimerMode ? "Timer mode now ON." : "Timer mode now OFF."),
                                    MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
     }
 }
@@ -5415,7 +5399,8 @@ bool GameManager_ProcessTextInput(int32_t key) {
                 } break;
             }
 
-            MessageManager_DrawMessage(GameManager_TextInput.GetCStr(), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(GameManager_TextInput.GetCStr()), MESSAGE_BOX_INFO,
+                                       MESSAGE_BOX_MODELESS);
 
             result = true;
 
@@ -5625,7 +5610,7 @@ void GameManager_ProcessKey() {
         case GNW_KB_KEY_LALT_L: {
             if (GameManager_IsMainMenuEnabled) {
                 if (Remote_IsNetworkGame) {
-                    MessageManager_DrawMessage(_(5504), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
+                    MessageManager_DrawMessage(Message(0x5504), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODAL, true);
 
                 } else {
                     GameManager_SaveLoadGame(false);
@@ -5678,7 +5663,7 @@ void GameManager_ProcessKey() {
                     MessageManager_ClearMessageBox();
                     GameManager_MenuUnitSelect(&*GameManager_UnknownUnit3);
                 } else {
-                    MessageManager_DrawMessage(_(10eb), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+                    MessageManager_DrawMessage(Message(0x10eb), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
                 }
             }
         } break;
@@ -5714,7 +5699,7 @@ void GameManager_ProcessKey() {
                     !GameManager_DebugDelayedEndTurn(UnitsManager_StationaryUnits) &&
                     !GameManager_DebugDelayedEndTurn(UnitsManager_GroundCoverUnits) &&
                     !GameManager_DebugDelayedEndTurn(UnitsManager_ParticleUnits)) {
-                    MessageManager_DrawMessage("Turn end is NOT delayed by units.", MESSAGE_BOX_INFO,
+                    MessageManager_DrawMessage(Message("Turn end is NOT delayed by units."), MESSAGE_BOX_INFO,
                                                MESSAGE_BOX_MODELESS);
                 }
             }
@@ -5781,7 +5766,7 @@ void GameManager_ProcessKey() {
             team_info->screen_locations[key - GNW_KB_KEY_LALT_F5].x = GameManager_MapViewCenter.x;
             team_info->screen_locations[key - GNW_KB_KEY_LALT_F5].y = GameManager_MapViewCenter.y;
 
-            MessageManager_DrawMessage(_(7615), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x7615), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
         } break;
 
         case 1003: {
@@ -8101,8 +8086,9 @@ void GameManager_DrawUnitStatusMessage(UnitInfo* unit) {
     }
 
     if (mission_category == MISSION_CATEGORY_TRAINING) {
-        MessageManager_DrawMessage(ResourceManager_GetUnit(unit->GetUnitType()).GetTutorialDescription().data(),
-                                   MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+        MessageManager_DrawMessage(
+            Message(ResourceManager_GetUnit(unit->GetUnitType()).GetTutorialDescription().data()), MESSAGE_BOX_INFO,
+            MESSAGE_BOX_MODELESS);
     }
 
     if (unit->GetOrder() == ORDER_BUILD || unit->GetOrder() == ORDER_CLEAR || unit->GetOrder() == ORDER_CANCEL_BUILD ||

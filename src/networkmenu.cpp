@@ -22,7 +22,6 @@
 #include "networkmenu.hpp"
 
 #include <ctime>
-#include <format>
 
 #include "game_manager.hpp"
 #include "gameconfigmenu.hpp"
@@ -61,6 +60,10 @@
 #define MENU_CONTROL_HELP_BUTTON 21
 #define MENU_CONTROL_READY_BUTTON 22
 #define MENU_CONTROL_START_BUTTON 23
+
+std::string NetworkMenu_GetScenarioName(const int32_t number) {
+    return Text_Format(Message(0x2954).AddIndex("number", number));
+}
 
 bool NetworkMenu_MenuLoop(bool is_host_mode) {
     NetworkMenu network_menu;
@@ -425,7 +428,6 @@ void NetworkMenu::EventMapButton() {
 
     if (menu_planet_select_menu_loop()) {
         ini_world_index = ResourceManager_GetSettings()->GetNumericValue("world");
-        SDL_utf8strlcpy(world_name, menu_planet_names[ini_world_index], sizeof(world_name));
         ini_setting_victory_type = ResourceManager_GetSettings()->GetNumericValue("victory_type");
         ini_setting_victory_limit = ResourceManager_GetSettings()->GetNumericValue("victory_limit");
         ReadIniSettings(GAME_STATE_6_GAME_SETUP);
@@ -482,7 +484,7 @@ void NetworkMenu::EventScenarioButton() {
         multi_scenario_id = save_slot;
 
         if (SaveLoad_GetSaveFileInfo(MISSION_CATEGORY_MULTI_PLAYER_SCENARIO, save_slot, save_file_info, true)) {
-            save_file_info.save_name = std::format("{} #{}", _(2954), save_slot);
+            save_file_info.save_name = NetworkMenu_GetScenarioName(save_slot);
 
             ResourceManager_GetSettings()->SetNumericValue("play_mode", ini_play_mode);
             ResourceManager_GetSettings()->SetNumericValue("timer", ini_timer);
@@ -516,7 +518,7 @@ void NetworkMenu::EventSetJar() {
     button_index = key;
 
     if (is_incompatible_save_file) {
-        MessageManager_DrawMessage(_(cdfc), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
+        MessageManager_DrawMessage(Message(0xcdfc), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
 
         buttons[button_index]->SetRestState(false);
 
@@ -676,10 +678,6 @@ void NetworkMenu::ReadIniSettings(int32_t game_state) {
     ini_gold_resource = settings->GetNumericValue("gold_resource");
     ini_alien_derelicts = settings->GetNumericValue("alien_derelicts");
     ini_world_index = settings->GetNumericValue("world");
-
-    if (GameManager_GameState == GAME_STATE_6_GAME_SETUP) {
-        SDL_utf8strlcpy(world_name, menu_planet_names[ini_world_index], sizeof(world_name));
-    }
 }
 
 void NetworkMenu::DrawTextLine(int32_t line_index, const char* text, int32_t height, bool horizontal_align) {
@@ -818,7 +816,7 @@ int32_t NetworkMenu::SetupScenario(int32_t mode) {
     }
 
     if (is_incompatible_save_file) {
-        MessageManager_DrawMessage(_(4ba6), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
+        MessageManager_DrawMessage(Message(0x4ba6), MESSAGE_BOX_INFO, MESSAGE_BOX_MODAL);
 
         client_state = 0;
 
@@ -1025,7 +1023,7 @@ TextEdit* NetworkMenu::CreateTextEdit(int32_t index) {
 void NetworkMenu::DrawTextWindow() {
     const int32_t height = 10;
     const Message settings[] = {
-        Message(0xb764).AddText("map", is_multi_scenario ? menu_planet_names[ini_world_index] : world_name),
+        Message(0xb764).AddText("map", menu_planet_names[ini_world_index]),
         Message(0x6c04).AddText("file", is_multi_scenario ? world_name : ""),
         Message(0xaf71).AddText("mode", ini_play_mode == 0 ? _(ec45) : _(3d0b)),
         Message(0xfc1c).AddInteger("turntime", ini_timer).AddInteger("endturn", ini_endturn),

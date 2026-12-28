@@ -928,7 +928,7 @@ void MobileBuildMenu::Build() {
 
             if (build_rate == 1 &&
                 unit->storage < Cargo_GetRawConsumptionRate(unit->GetUnitType(), 1) * turns_to_build) {
-                MessageManager_DrawMessage(_(c529), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
+                MessageManager_DrawMessage(Message(0xc529), MESSAGE_BOX_WARNING, MESSAGE_BOX_MODELESS);
 
             } else if (OrderGate_AdmitRequest(unit, ORDER_REQUEST_COMMAND, ORDER_BUILD,
                                               is_site_selected ? ORDER_STATE_SELECT_SITE : ORDER_STATE_INIT)) {
@@ -952,7 +952,7 @@ void MobileBuildMenu::Build() {
                     GameManager_TempTape = UnitsManager_SpawnUnit((base_unit.GetFlags() & BUILDING) ? LRGTAPE : SMLTAPE,
                                                                   GameManager_PlayerTeam, grid_x, grid_y, unit);
 
-                    MessageManager_DrawMessage(_(06cb), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+                    MessageManager_DrawMessage(Message(0x06cb), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
                     if (mission_category == MISSION_CATEGORY_TRAINING) {
                         ResourceManager_GetSoundManager().PlayVoice(V_M049, V_F050);
