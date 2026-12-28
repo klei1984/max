@@ -5408,9 +5408,9 @@ bool UnitsManager_CheckReaction(UnitInfo* unit1, UnitInfo* unit2) {
             const Point position(unit1->grid_x, unit1->grid_y);
 
             MessageManager_DrawMessage(Message(0x1b93)
-                                           .AddNoun("unit", ResourceManager_GetUnit(unit1->GetUnitType()).GetId())
+                                           .AddUnit("unit", unit1->GetMessageUnit())
                                            .AddPoint("place", position)
-                                           .AddNoun("enemy", ResourceManager_GetUnit(unit2->GetUnitType()).GetId())
+                                           .AddUnit("enemy", unit2->GetMessageUnit())
                                            .AddPoint("enemyplace", Point(unit2->grid_x, unit2->grid_y)),
                                        MESSAGE_BOX_INFO, unit1, position);
         }

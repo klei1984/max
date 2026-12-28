@@ -572,7 +572,7 @@ TEST(LanguageNamesTest, EndInWhatTheyShow) {
  * Any other form would show the name as it is. */
 TEST_F(LanguageFilesTest, MessagesKnowTheGrammarOfTheirLanguage) {
     static const std::set<std::string> Nouns = {"noun", "unit", "team"};
-    static const std::set<std::string> Fields = {"", "gender", "serial", "mark", "named"};
+    static const std::set<std::string> Fields = {"", "gender", "type", "serial", "mark", "named"};
     const auto& arguments = objects.at("language").at("").data->at("arguments");
 
     for (const auto& [tag, content] : objects.at("language").at("").texts) {

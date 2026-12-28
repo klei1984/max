@@ -823,52 +823,18 @@ void UnitInfo::UpdateUnitDrawZones() {
     }
 }
 
-void UnitInfo::GetName(char* const text, const size_t size) const noexcept {
-    if (text && size > 0) {
-        if (name) {
-            SDL_utf8strlcpy(text, name, size);
-        } else {
-            const auto name_length{
-                snprintf(nullptr, 0, "%s %i", ResourceManager_GetUnit(unit_type).GetSingularName().data(), unit_id)};
-
-            if (name_length > 0) {
-                auto buffer{new (std::nothrow) char[name_length + sizeof(char)]};
-
-                snprintf(buffer, name_length + sizeof(char), "%s %i",
-                         ResourceManager_GetUnit(unit_type).GetSingularName().data(), unit_id);
-                SDL_utf8strlcpy(text, buffer, size);
-
-                delete[] buffer;
-
-            } else {
-                text[0] = '\0';
-            }
-        }
-    }
+void UnitInfo::GetName(char* const text, const size_t size) const {
+    // the pattern of plain text shows any argument as it is, for a unit its name
+    SDL_utf8strlcpy(text, Text_Format(Message(Message_TextKey).AddUnit("text", GetMessageUnit())).c_str(), size);
 }
 
-void UnitInfo::GetDisplayName(char* text, const size_t size) const noexcept {
-    if (text && size > 0) {
-        char unit_name[40];
-        char unit_mark[20];
+void UnitInfo::GetDisplayName(char* const text, const size_t size) const {
+    SDL_utf8strlcpy(text, Text_Format(Message(0x660b).AddUnit("unit", GetMessageUnit())).c_str(), size);
+}
 
-        GetName(unit_name, sizeof(unit_name));
-        GetVersion(unit_mark, sizeof(unit_mark), base_values->GetVersion());
-
-        const auto name_length{snprintf(nullptr, 0, "%s %s %s", _(660b), unit_mark, unit_name)};
-
-        if (name_length > 0) {
-            auto buffer{new (std::nothrow) char[name_length + sizeof(char)]};
-
-            snprintf(buffer, name_length + sizeof(char), "%s %s %s", _(660b), unit_mark, unit_name);
-            SDL_utf8strlcpy(text, buffer, size);
-
-            delete[] buffer;
-
-        } else {
-            text[0] = '\0';
-        }
-    }
+MessageUnit UnitInfo::GetMessageUnit() const {
+    return {ResourceManager_GetUnit(unit_type).GetId(), unit_id, static_cast<uint16_t>(base_values->GetVersion()),
+            name ? name : ""};
 }
 
 void UnitInfo::CalcRomanDigit(char* text, const size_t size, int32_t value, const char* digit1, const char* digit2,
@@ -1593,16 +1559,16 @@ void UnitInfo::GainExperience(int32_t experience_gain) {
             }
 
             if (is_upgraded) {
-                if (team == GameManager_PlayerTeam) {
-                    SmartString string;
-
-                    string.Sprintf(80, _(d6a7), ResourceManager_GetUnit(unit_type).GetSingularName().data(), grid_x + 1,
-                                   grid_y + 1);
-                    MessageManager_DrawMessage(string.GetCStr(), MESSAGE_BOX_INFO, this, Point(grid_x, grid_y));
-                }
-
                 base_values->UpdateVersion();
                 base_values->MarkAsInUse();
+
+                if (team == GameManager_PlayerTeam) {
+                    const Point position(grid_x, grid_y);
+
+                    MessageManager_DrawMessage(
+                        Message(0xd6a7).AddUnit("unit", GetMessageUnit()).AddPoint("place", position), MESSAGE_BOX_INFO,
+                        this, position);
+                }
 
                 if (Remote_IsNetworkGame) {
                     Remote_SendNetPacket_20(this);
@@ -1681,9 +1647,8 @@ void UnitInfo::AttackUnit(UnitInfo* enemy, uint16_t enemy_team, bool is_enemy_cr
         } else if (IsVisibleToTeam(GameManager_PlayerTeam) && hits == 0) {
             const Point position(grid_x, grid_y);
 
-            MessageManager_DrawMessage(
-                Message(0xe6d7).AddNoun("unit", ResourceManager_GetUnit(unit_type).GetId()).AddPoint("place", position),
-                MESSAGE_BOX_INFO, this, position);
+            MessageManager_DrawMessage(Message(0xe6d7).AddUnit("unit", GetMessageUnit()).AddPoint("place", position),
+                                       MESSAGE_BOX_INFO, this, position);
         }
 
         CheckIfDestroyed();
@@ -4771,16 +4736,9 @@ bool UnitInfo::Upgrade(UnitInfo* parent) {
             complex->Transfer(-materials_cost, 0, 0);
 
             if (GameManager_PlayerTeam == team && state != ORDER_STATE_EXECUTING_ORDER) {
-                char unit_mark[10];
-                SmartString message;
-
-                GetVersion(unit_mark, sizeof(unit_mark), parent->GetBaseValues()->GetVersion());
-
-                message.Sprintf(80, _(d23e), ResourceManager_GetUnit(parent->unit_type).GetSingularName().data(),
-                                unit_mark, materials_cost);
-
-                MessageManager_DrawMessage(message.GetCStr(), MESSAGE_BOX_INFO, parent,
-                                           Point(parent->grid_x, parent->grid_y));
+                MessageManager_DrawMessage(
+                    Message(0xd23e).AddUnit("unit", parent->GetMessageUnit()).AddInteger("amount", materials_cost),
+                    MESSAGE_BOX_INFO, parent, Point(parent->grid_x, parent->grid_y));
             }
 
             result = true;
@@ -5625,18 +5583,13 @@ void UnitInfo::ProcessLoading() {
         }
 
         if (parent) {
-            const Unit& base_unit = ResourceManager_GetUnit(parent->GetUnitType());
-
             if (GetTask()) {
                 GetTask()->EventUnitLoaded(*this, *parent);
             }
 
             if (GameManager_SelectedUnit == this) {
-                char message[400];
-
-                sprintf(message, _(c15c), base_unit.GetSingularName().data(), parent->unit_id);
-
-                MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+                MessageManager_DrawMessage(Message(0xc15c).AddUnit("unit", parent->GetMessageUnit()), MESSAGE_BOX_INFO,
+                                           MESSAGE_BOX_MODELESS);
             }
 
         } else {
@@ -5648,7 +5601,6 @@ void UnitInfo::ProcessLoading() {
 void UnitInfo::ProcessUnloading() {
     if (Take()) {
         SmartPointer<UnitInfo> parent = GetParent();
-        const Unit& base_unit = ResourceManager_GetUnit(parent->GetUnitType());
 
         // the drop ends, and the order beneath goes on; a transport at rest keeps no passenger as its partner
         RestoreOrders();
@@ -5662,11 +5614,8 @@ void UnitInfo::ProcessUnloading() {
         }
 
         if (GameManager_SelectedUnit == this) {
-            char message[400];
-
-            sprintf(message, _(60f3), base_unit.GetSingularName().data(), parent->unit_id);
-
-            MessageManager_DrawMessage(message, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0x60f3).AddUnit("unit", parent->GetMessageUnit()), MESSAGE_BOX_INFO,
+                                       MESSAGE_BOX_MODELESS);
         }
     }
 }

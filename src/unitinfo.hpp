@@ -38,6 +38,7 @@
 #define UNITINFO_MAX_POPUP_BUTTON_COUNT 10
 
 class NetPacket;
+struct MessageUnit;
 
 struct PopupButtons {
     uint8_t popup_count;
@@ -178,7 +179,7 @@ public:
      * \param text a plain char* buffer to hold the returned unit name
      * \param size buffer size in bytes
      */
-    void GetName(char* const text, const size_t size) const noexcept;
+    void GetName(char* const text, const size_t size) const;
 
     /**
      * Get UTF-8 encoded null terminated full name of unit.
@@ -186,7 +187,11 @@ public:
      * \param text a plain char* buffer to hold the returned unit name
      * \param size buffer size in bytes
      */
-    void GetDisplayName(char* const text, const size_t size) const noexcept;
+    void GetDisplayName(char* const text, const size_t size) const;
+
+    /* The unit as the argument of a message.
+     */
+    [[nodiscard]] MessageUnit GetMessageUnit() const;
 
     /**
      * Set UTF-8 encoded null terminated name of unit without mark segment.

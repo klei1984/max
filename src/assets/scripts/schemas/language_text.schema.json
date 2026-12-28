@@ -73,7 +73,7 @@
 						"type": "string",
 						"pattern": "^[a-z][a-z0-9_]*$",
 						"not": {
-							"pattern": "^(gender|serial|mark|named|cap)$|^serial_|_cap$"
+							"pattern": "^(gender|type|serial|mark|named|cap)$|^serial_|_cap$"
 						}
 					},
 					"additionalProperties": {
@@ -170,7 +170,7 @@
 				"type": "string",
 				"pattern": "^(%[a-z][a-z0-9_]*|%%[a-z][a-z0-9_-]*)$",
 				"not": {
-					"pattern": "^%(gender|serial|mark|named|cap)$|_cap$"
+					"pattern": "^%(gender|type|serial|mark|named|cap)$|_cap$"
 				}
 			},
 			"additionalProperties": {

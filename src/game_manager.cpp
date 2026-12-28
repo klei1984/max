@@ -3542,7 +3542,7 @@ void GameManager_NotifyEvent(UnitInfo* unit, int32_t event) {
         } break;
     }
 
-    message.AddNoun("unit", ResourceManager_GetUnit(unit->GetUnitType()).GetId());
+    message.AddUnit("unit", unit->GetMessageUnit());
 
     MessageManager_DrawMessage(message, MESSAGE_BOX_NOTICE, unit, GameManager_SpottedEnemyPosition);
 
@@ -5443,12 +5443,11 @@ bool GameManager_DebugDelayedEndTurn(SmartList<UnitInfo>& units) {
         if ((*it).GetOrder() == ORDER_FIRE || (*it).GetOrder() == ORDER_EXPLODE ||
             ((*it).GetOrder() == ORDER_MOVE && (*it).GetOrderState() != ORDER_STATE_EXECUTING_ORDER) ||
             ((*it).GetOrder() == ORDER_MOVE_TO_UNIT && (*it).GetOrderState() != ORDER_STATE_EXECUTING_ORDER)) {
-            char text[200];
-
-            sprintf(text, _(dcc6), ResourceManager_GetUnit((*it).GetUnitType()).GetSingularName().data(),
-                    (*it).grid_x + 1, (*it).grid_y + 1, GameManager_OrderStatusMessages[(*it).GetOrder()]);
-
-            MessageManager_DrawMessage(text, MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(0xdcc6)
+                                           .AddUnit("unit", (*it).GetMessageUnit())
+                                           .AddPoint("place", Point((*it).grid_x, (*it).grid_y))
+                                           .AddText("status", GameManager_OrderStatusMessages[(*it).GetOrder()]),
+                                       MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
             result = true;
             break;

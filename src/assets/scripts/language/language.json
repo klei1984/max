@@ -174,27 +174,31 @@
 			"total": "integer"
 		},
 		"fd20": {
-			"unit": "noun"
+			"unit": "unit"
 		},
 		"73cc": {
-			"unit": "noun"
+			"unit": "unit"
 		},
 		"2bb5": {
-			"unit": "noun"
+			"unit": "unit"
 		},
 		"3206": {
-			"unit": "noun"
+			"unit": "unit"
 		},
 		"20c3": {
-			"unit": "noun"
+			"unit": "unit"
 		},
 		"f900": {
-			"unit": "noun"
+			"unit": "unit"
 		},
 		"eb6c": {
-			"unit": "noun"
+			"unit": "unit"
 		},
-		"dcc6": {},
+		"dcc6": {
+			"unit": "unit",
+			"place": "point",
+			"status": "text"
+		},
 		"e285": {},
 		"470e": {},
 		"f640": {},
@@ -323,7 +327,7 @@
 			"count": "integer"
 		},
 		"a2a6": {
-			"unit": "noun"
+			"unit": "unit"
 		},
 		"f0d6": {},
 		"4bfa": {},
@@ -777,11 +781,19 @@
 		"dff1": {},
 		"e187": {},
 		"89a3": {},
-		"660b": {},
-		"d6a7": {},
-		"d23e": {},
+		"660b": {
+			"unit": "unit"
+		},
+		"d6a7": {
+			"unit": "unit",
+			"place": "point"
+		},
+		"d23e": {
+			"unit": "unit",
+			"amount": "integer"
+		},
 		"e6d7": {
-			"unit": "noun",
+			"unit": "unit",
 			"place": "point"
 		},
 		"a0ee": {
@@ -863,12 +875,16 @@
 		"ea13": {
 			"turns": "integer"
 		},
-		"c15c": {},
-		"60f3": {},
+		"c15c": {
+			"unit": "unit"
+		},
+		"60f3": {
+			"unit": "unit"
+		},
 		"1b93": {
-			"unit": "noun",
+			"unit": "unit",
 			"place": "point",
-			"enemy": "noun",
+			"enemy": "unit",
 			"enemyplace": "point"
 		},
 		"c366": {},
@@ -946,34 +962,34 @@
 			"note": "An Engineer or a Constructor has finished a building and has to leave the site. unit: the type of the building, builder: the type of the builder."
 		},
 		"1b93": {
-			"note": "A unit of the player fires at an enemy that has come into its range. unit: its type, place: where it stands, enemy: the type of the enemy, enemyplace: where the enemy stands."
+			"note": "A unit of the player fires at an enemy that has come into its range. unit: the unit, place: where it stands, enemy: the enemy, enemyplace: where the enemy stands."
 		},
 		"e6d7": {
-			"note": "The player sees an enemy unit destroyed. unit: its type, place: where it stood."
+			"note": "The player sees an enemy unit destroyed. unit: the unit, place: where it stood."
 		},
 		"a2a6": {
-			"note": "An enemy unit has come into sight. F1 shows the place. unit: its type."
+			"note": "An enemy unit has come into sight. F1 shows the place. unit: the unit."
 		},
 		"fd20": {
-			"note": "A unit of the player has taken a hit. F1 shows the place. unit: its type."
+			"note": "A unit of the player has taken a hit. F1 shows the place. unit: the unit."
 		},
 		"73cc": {
-			"note": "A unit of the player was destroyed outside the part of the map that the screen shows. unit: its type."
+			"note": "A unit of the player was destroyed outside the part of the map that the screen shows. unit: the unit."
 		},
 		"2bb5": {
-			"note": "A unit of the player was destroyed. F1 shows the place. unit: its type."
+			"note": "A unit of the player was destroyed. F1 shows the place. unit: the unit."
 		},
 		"3206": {
-			"note": "The enemy has captured a unit of the player. F1 shows the place. unit: its type."
+			"note": "The enemy has captured a unit of the player. F1 shows the place. unit: the unit."
 		},
 		"20c3": {
-			"note": "The enemy has disabled a unit of the player. F1 shows the place. unit: its type."
+			"note": "The enemy has disabled a unit of the player. F1 shows the place. unit: the unit."
 		},
 		"f900": {
-			"note": "The enemy has failed to capture a unit of the player. F1 shows the place. unit: its type."
+			"note": "The enemy has failed to capture a unit of the player. F1 shows the place. unit: the unit."
 		},
 		"eb6c": {
-			"note": "The enemy has failed to disable a unit of the player. F1 shows the place. unit: its type."
+			"note": "The enemy has failed to disable a unit of the player. F1 shows the place. unit: the unit."
 		},
 		"d7d0": {
 			"note": "Stands on the map over a finished unit until it leaves its factory or its site. unit: its type."
@@ -1022,6 +1038,24 @@
 		},
 		"1226": {
 			"note": "A line of the report on a complex that runs short (3226). amount: what its mines produce now in a turn."
+		},
+		"660b": {
+			"note": "The name of a unit with its mark, on the map and beside its picture. unit: the unit. The name has to stand at the end, as the player changes it in its place."
+		},
+		"d6a7": {
+			"note": "A unit of the player has gained better values by experience. unit: the unit, place: where it stands."
+		},
+		"d23e": {
+			"note": "A unit of the player was upgraded. unit: the unit with its new mark, amount: the raw material that it took."
+		},
+		"c15c": {
+			"note": "The air transport that the player has selected has loaded a unit. unit: the unit."
+		},
+		"60f3": {
+			"note": "The air transport that the player has selected has unloaded a unit. unit: the unit."
+		},
+		"dcc6": {
+			"note": "A command for the developers of the game names a unit that keeps the turn from ending. unit: the unit, place: where it stands, status: what it does, in the words of the status line."
 		}
 	},
 	"retired": [

@@ -56,6 +56,7 @@ enum : uint32_t {
     MESSAGE_CAPTURED = 0x0016,
     MESSAGE_TWO_NUMBERS = 0x0017,
     MESSAGE_OTHERS = 0x0018,
+    MESSAGE_IDENTITY = 0x0019,
     MESSAGE_BROKEN = 0x0020,
     MESSAGE_WRONG_FORM = 0x0021,
     MESSAGE_WRONG_CAPITAL = 0x0022,
@@ -91,6 +92,7 @@ static constexpr const char* MessagesTest_English = R"json({
             "0012": "Can't open 'x'",
             "0017": "{days, plural, one {# day} other {{units, plural, one {''#'' unit} other {# units}} in # days}}",
             "0018": "{count, plural, offset:1 =1 {you} one {you and # other of {count}} other {you and # others}}",
+            "0019": "{unit} is {unit_type} {unit_serial}.",
             "0020": "{count, plural, one {broken}",
             "0021": "{name_acc}",
             "0022": "{count_cap}",
@@ -367,6 +369,15 @@ TEST_F(MessagesTest, ShowsWhatTheArgumentsHold) {
     EXPECT_EQ(languages.Format(Message(MESSAGE_CONTACT).AddNoun("unit", "TANK")), "Enemy Tank in radar range.");
     EXPECT_EQ(languages.Format(Message(MESSAGE_CONTACT).AddText("unit", "{unit} ''")),
               "Enemy {unit} '' in radar range.");
+}
+
+/* The name that a player typed for a unit hides its type, which a message can still name. */
+TEST_F(MessagesTest, NamesTheTypeOfAUnit) {
+    const Message named = Message(MESSAGE_IDENTITY).AddUnit("unit", {"CORVETTE", 12, 1, "Bismarck"});
+    const Message unnamed = Message(MESSAGE_IDENTITY).AddUnit("unit", {"CORVETTE", 12, 1, ""});
+
+    EXPECT_EQ(languages.Format(named), "Bismarck is Corvette 12.");
+    EXPECT_EQ(languages.Format(unnamed), "Corvette 12 is Corvette 12.");
 }
 
 TEST_F(MessagesTest, WritesMarksAsRomanNumerals) {

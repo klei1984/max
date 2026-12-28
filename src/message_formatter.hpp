@@ -44,9 +44,9 @@
  * language goes to the formatter of the fallback, which shows all of it in its own language.
  *
  * A pattern shows the argument x at {x}. Other names come from the argument too: {x_gender} of a noun, unit, team or
- * list, {x_serial} and {x_mark} of a unit, {x_named} of a unit or team, "yes" if the player typed the name or else
- * "no", {x_count} of a list and {x_lines}, its items on lines of their own, and the forms of the noun of a noun, unit
- * or team, as {x_acc}, which are empty for a team with a typed name. A number, and the serial number of a unit, go
+ * list, {x_type}, {x_serial} and {x_mark} of a unit, {x_named} of a unit or team, "yes" if the player typed the name or
+ * else "no", {x_count} of a list and {x_lines}, its items on lines of their own, and the forms of the noun of a noun,
+ * unit or team, as {x_acc}, which are empty for a team with a typed name. A number, and the serial number of a unit, go
  * through the rule sets of the language, as {x_loc} and {x_serial_loc}. A name that ends in "_cap" starts with a
  * capital letter.
  *

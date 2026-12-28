@@ -494,6 +494,9 @@ std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const Message
                 if (suffix.empty()) {
                     result = GetUnitName(unit);
 
+                } else if (suffix == "type") {
+                    result = GetNoun(unit.noun, std::string());
+
                 } else if (suffix == "serial") {
                     result = std::to_string(unit.serial);
 
