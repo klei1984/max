@@ -21,6 +21,8 @@
 
 #include "cargomenu.hpp"
 
+#include <algorithm>
+
 #include "helpmenu.hpp"
 #include "menu.hpp"
 #include "resource_manager.hpp"
@@ -114,7 +116,6 @@ CargoMenu::CargoMenu(uint16_t team) : AbstractUpgradeMenu(team, CARGOPIC) {
     button_cargo_down = new (std::nothrow) Button(BLDDWN_U, BLDDWN_D, 433, 424);
     button_purchase_list_up = new (std::nothrow) Button(BLDUP__U, BLDUP__D, 327, 240);
     button_purchase_list_down = new (std::nothrow) Button(BLDDWN_U, BLDDWN_D, 348, 240);
-    button_buy_upgrade_toggle = new (std::nothrow) Button(CRGTOG_U, CRGTOG_D, 542, 446);
     button_delete = new (std::nothrow) Button(CRGDEL_U, CRGDEL_D, 412, 240);
     button_buy = new (std::nothrow) Button(CRGBUY_U, CRGBUY_D, 590, 386);
 
@@ -123,9 +124,17 @@ CargoMenu::CargoMenu(uint16_t team) : AbstractUpgradeMenu(team, CARGOPIC) {
     button_delete->SetCaption(_(4d73));
     button_buy->SetCaption(_(64e3));
 
-    button_buy_upgrade_toggle->SetCaption(_(834a), rect_init(&bounds3, 20, 0, 80, 15), Fonts_DarkOrageColor,
+    const int32_t buy_width = std::min(Text_GetWidth(_(834a)), 105);
+    const int32_t upgrades_width = std::min(Text_GetWidth(_(e02a)), 105);
+    const int32_t toggle_ulx = std::min(542, 609 - std::max(buy_width, upgrades_width));
+
+    button_buy_upgrade_toggle = new (std::nothrow) Button(toggle_ulx, 446, 630 - toggle_ulx, 32);
+    button_buy_upgrade_toggle->CopyUp(CRGTOG_U);
+    button_buy_upgrade_toggle->CopyDown(CRGTOG_D);
+    button_buy_upgrade_toggle->Copy(dialog_window.id);
+    button_buy_upgrade_toggle->SetCaption(_(834a), rect_init(&bounds3, 20, 0, 20 + buy_width, 15), Fonts_DarkOrageColor,
                                           Fonts_GoldColor);
-    button_buy_upgrade_toggle->SetCaption(_(e02a), rect_init(&bounds4, 20, 15, 80, 31));
+    button_buy_upgrade_toggle->SetCaption(_(e02a), rect_init(&bounds4, 20, 15, 20 + upgrades_width, 31));
 
     button_scroll_up->CopyUpDisabled(BLDUP__X);
     button_scroll_down->CopyUpDisabled(BLDDWN_X);

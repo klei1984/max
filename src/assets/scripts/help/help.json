@@ -909,7 +909,7 @@
 			},
 			"BUY_UNITS": {
 				"coordinates": {
-					"ux": 542,
+					"ux": 504,
 					"uy": 446,
 					"lx": 630,
 					"ly": 460
@@ -917,7 +917,7 @@
 			},
 			"UPGRADES": {
 				"coordinates": {
-					"ux": 542,
+					"ux": 504,
 					"uy": 460,
 					"lx": 630,
 					"ly": 479
