@@ -22,6 +22,7 @@
 #include "svga.h"
 
 #include "cursor.hpp"
+#include "frame.hpp"
 #include "gnw.h"
 #include "input.h"
 #include "resource_manager.hpp"
@@ -461,9 +462,13 @@ void Svga_BackgroundProcess(void) {
             SDL_Log("SDL_RenderTexture failed: %s.", SDL_GetError());
         }
 
+        Frame_BeginPresent();
+
         if (!SDL_RenderPresent(sdlRenderer)) {
             SDL_Log("SDL_RenderPresent failed: %s.", SDL_GetError());
         }
+
+        Frame_EndPresent();
     }
 }
 

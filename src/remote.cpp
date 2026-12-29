@@ -30,6 +30,7 @@
 #include "ai.hpp"
 #include "ailog.hpp"
 #include "cursor.hpp"
+#include "frame.hpp"
 #include "game_manager.hpp"
 #include "hash.hpp"
 #include "helpmenu.hpp"
@@ -1082,6 +1083,8 @@ bool Remote_UiProcessTick(bool mode) {
 
     if (!TickTimer_HaveTimeToThink(TIMER_FPS_TO_MS(24))) {
         Remote_Synchronize(mode);
+
+        Frame_CountTick();
 
         TickTimer_SetLastTimeStamp(timer_get());
 

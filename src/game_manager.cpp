@@ -38,6 +38,7 @@
 #include "cursor.hpp"
 #include "drawmap.hpp"
 #include "flicsmgr.hpp"
+#include "frame.hpp"
 #include "gfx.hpp"
 #include "hash.hpp"
 #include "headless.hpp"
@@ -1997,7 +1998,7 @@ void GameManager_GameSetup(int32_t game_state) {
     GameManager_LogGameStart();
 }
 
-/* Marks a new or loaded game in the AI log and starts its order log game.
+/* Marks a new or loaded game in the AI log, starts its order log game and its frame figures.
  */
 void GameManager_LogGameStart() {
 #if !defined(NDEBUG)
@@ -2008,6 +2009,7 @@ void GameManager_LogGameStart() {
 #endif /* !defined(NDEBUG) */
 
     ORDER_LOG_GAME_START();
+    Frame_StartGame();
 }
 
 void GameManager_GameLoopCleanup() {
@@ -5300,6 +5302,8 @@ bool GameManager_ProcessTick(bool render_screen) {
         if (Remote_IsNetworkGame) {
             Remote_Synchronize();
         }
+
+        Frame_CountTick();
 
         TickTimer_SetLastTimeStamp(time_stamp);
         TickTimer_RequestTimeLimitUpdate();
