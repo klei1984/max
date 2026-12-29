@@ -362,8 +362,9 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
 
             const uint32_t credits_spent = UnitsManager_TeamInfo[team].stats_gold_spent_on_upgrades;
 
-            Text_TypeWriter_TextBox(window, Text_Format(Message(0xbd00).AddInteger("count", credits_spent)).c_str(),
-                                    ulx, 326, lrx - ulx, 2);
+            Text_TypeWriter_TextBoxMultiLineWrapText(
+                window, Text_Format(Message(0xbd00).AddInteger("count", credits_spent)).c_str(), ulx, 317, lrx - ulx,
+                34, 2);
         }
     }
 
