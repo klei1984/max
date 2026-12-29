@@ -879,9 +879,6 @@
 		"4bf8": {},
 		"dea8": {},
 		"8a2c": {},
-		"2954": {
-			"number": "index"
-		},
 		"7e1a": {
 			"number": "index",
 			"title": "text"
@@ -1374,9 +1371,6 @@
 		"3889": {
 			"note": "A line of the log file of the game. error: what the operating system reports."
 		},
-		"2954": {
-			"note": "A line of the settings in the lobby of a network game (6c04): the name of a scenario. number: its place in the list of scenarios."
-		},
 		"35ca": {
 			"note": "What another player of a network game has written, on the map and in the log of messages. team: the team of that player, text: what the player wrote."
 		},
@@ -1488,6 +1482,7 @@
 		"2693",
 		"27ca",
 		"282f",
+		"2954",
 		"2962",
 		"29b9",
 		"2a9f",

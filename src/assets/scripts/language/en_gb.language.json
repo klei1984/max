@@ -50,7 +50,6 @@
 		"4053": "Unable to initialise network transport layer.",
 		"a592": "Armour",
 		"61ef": "Wrong save version – can’t load.",
-		"2954": "Scenario {number}",
 		"49d1": "Armour",
 		"438a": "Failed to initialise SDL library.",
 		"3889": "Cannot create saved game backup: “{error}”.",

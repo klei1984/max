@@ -63,7 +63,9 @@
 #define MENU_CONTROL_START_BUTTON 23
 
 std::string NetworkMenu_GetScenarioName(const int32_t number) {
-    return Text_Format(Message(0x2954).AddIndex("number", number));
+    const auto& missions = ResourceManager_GetMissionManager()->GetMissions(MISSION_CATEGORY_MULTI_PLAYER_SCENARIO);
+
+    return missions[number - 1]->GetTitle();
 }
 
 std::string NetworkMenu_GetPlayerLabel(const std::string& name) { return utf8_is_blank(name) ? _(0cb7) : name; }
