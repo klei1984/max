@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "BLOCK",
 	"gender": "masculine",
-	"name": "Bloc de Béton",
+	"name": "Bloc de béton",
 	"forms": {
-		"pl": "Blocs de Béton"
+		"pl": "blocs de béton",
+		"def": "le bloc de béton",
+		"ind": "un bloc de béton"
 	},
-	"description": "Bloc renforcé et blindé pour bloquer les mouvements de l'ennemi."
+	"description": "Bloc renforcé et blindé qui barre le passage à l’ennemi."
 }

@@ -6,10 +6,12 @@
 	"tag": "fr_fr",
 	"id": "GOLDSM",
 	"gender": "masculine",
-	"name": "Coffre d'or",
+	"name": "Coffre d’or",
 	"forms": {
-		"pl": "Coffres d'or"
+		"pl": "coffres d’or",
+		"def": "le coffre d’or",
+		"ind": "un coffre d’or"
 	},
-	"description": "Contient du minerai d'or non raffiné. Les stations minières produisent de l'or à chaque tour, si elles ont de l'or en sous-sol. Pour stocker le minerai, une station minière doit être reliée à un coffre d'or.",
-	"tutorial_description": "Contient du minerai d'or non raffiné. Les stations minières produisent de l'or à chaque tour, si elles ont de l'or en sous-sol. Pour stocker le minerai, une station minière doit être reliée à un coffre d'or."
+	"description": "Contient du minerai d’or non raffiné. Les stations minières produisent de l’or à chaque tour si leur sous-sol contient du minerai d’or. Pour stocker cet or, une station minière doit être reliée à un coffre d’or.",
+	"tutorial_description": "Contient du minerai d’or non raffiné. Les stations minières produisent de l’or à chaque tour si leur sous-sol contient du minerai d’or. Pour stocker cet or, une station minière doit être reliée à un coffre d’or."
 }

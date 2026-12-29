@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "REPAIR",
 	"gender": "feminine",
-	"name": "Unité Réparation",
+	"name": "Unité de réparation",
 	"forms": {
-		"pl": "Unités Réparation"
+		"pl": "unités de réparation",
+		"def": "l’unité de réparation",
+		"ind": "une unité de réparation"
 	},
-	"description": "Véhicule léger qui peut rapidement réparer les unités au sol et les bâtiments. Les réparations exigent des minerais. Plus les dégâts sont importants, plus la réparation exigera de minerai. Dépôts, quais,  hangars et casernes peuvent aussi réparer les unités."
+	"description": "Véhicule léger qui répare rapidement les unités terrestres et les installations. Les réparations exigent du minerai\u00a0: plus les dégâts sont importants, plus il en faut. Les dépôts, les docks, les hangars et les casernes peuvent aussi réparer des unités."
 }

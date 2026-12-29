@@ -5,10 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SP_FLAK",
-	"gender": "masculine",
-	"name": "D.C.A. Mobile",
+	"gender": "feminine",
+	"name": "DCA mobile",
 	"forms": {
-		"pl": "D.C.A. Mobiles"
+		"pl": "DCA mobiles",
+		"def": "la DCA mobile",
+		"ind": "une DCA mobile"
 	},
-	"description": "Véhicule léger et rapide avec un canon à tir rapide pour descendre les appareils ennemis. Les DCA mobiles sont généralement des unités  défensives, car elles ne sont pas aussi rapides que les avions  et ne peuvent se déplacer en tirant. Utilisez les pour protéger une zone une fois que vos chasseurs ont débarrassé le ciel des bombardiers ennemis."
+	"description": "Véhicule léger et rapide doté d’un canon à tir rapide pour abattre les avions ennemis. Les DCA mobiles sont en général des unités défensives, car elles ne sont pas aussi rapides que les avions et ne peuvent pas tirer en se déplaçant. Utilisez-les pour protéger une zone une fois que vos chasseurs en ont éloigné les avions d’attaque au sol ennemis."
 }

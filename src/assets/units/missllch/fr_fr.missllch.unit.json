@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Porte-missiles",
 	"forms": {
-		"pl": "Porte-missiles"
+		"pl": "porte-missiles",
+		"def": "le porte-missiles",
+		"ind": "un porte-missiles"
 	},
-	"description": "Lance-missile avec chassis à blindage léger. Ce lanceur mobile est légèrement moins robuste que la version fixe, et exige plus de matériaux pour sa construction. Cependant, sa capacité à se déplacer le rend plus souple."
+	"description": "Lance-missiles monté sur un châssis à blindage léger. Cette version mobile est légèrement moins robuste que la version fixe et exige plus de minerai pour sa construction. Cependant, sa capacité à se déplacer la rend beaucoup plus souple d’emploi."
 }

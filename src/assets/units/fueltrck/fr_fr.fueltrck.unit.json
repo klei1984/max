@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "FUELTRCK",
 	"gender": "masculine",
-	"name": "Camion Carburant",
+	"name": "Camion de carburant",
 	"forms": {
-		"pl": "Camions Carburant"
+		"pl": "camions de carburant",
+		"def": "le camion de carburant",
+		"ind": "un camion de carburant"
 	},
-	"description": "Camion de transport de carburant."
+	"description": "Camion qui transporte du carburant."
 }

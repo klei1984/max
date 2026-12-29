@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "BOMBER",
 	"gender": "masculine",
-	"name": "Avion Attaque sol",
+	"name": "Avion d’attaque au sol",
 	"forms": {
-		"pl": "Avions Attaque sol"
+		"pl": "avions d’attaque au sol",
+		"def": "l’avion d’attaque au sol",
+		"ind": "un avion d’attaque au sol"
 	},
-	"description": "Appareil plus lourd qui transporte une batterie complète de missiles air-sol. Coûteux, mais possédant la vitesse et la capacité d'attaquer impunément tout, sauf les chasseurs ou la DCA. Cela en vaut la peine."
+	"description": "Appareil plus lourd qui transporte une charge complète de missiles air-sol. Les avions d’attaque au sol sont coûteux, mais leurs avantages en valent le prix. Leur grande vitesse leur permet d’atteindre rapidement n’importe quel point menacé et, une fois sur place, ils n’ont à craindre que les chasseurs et la DCA."
 }

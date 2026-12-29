@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "ANTIMSSL",
 	"gender": "masculine",
-	"name": "Lance-Missiles",
+	"name": "Lance-missiles",
 	"forms": {
-		"pl": "Lance-Missiles"
+		"pl": "lance-missiles",
+		"def": "le lance-missiles",
+		"ind": "un lance-missiles"
 	},
-	"description": "Lance-Missiles à longue portée sur bâti. Excellente portée et grande puissance de tir, mais blindage à peine plus important que la version mobile. Il vaut mieux les entourer de tourelles à canon et de D.C.A."
+	"description": "Lance-missiles à longue portée monté sur une base fixe. Portée et puissance de feu excellentes, mais blindage à peine supérieur à celui de la version mobile. Il vaut mieux l’entourer de tourelles à canon et de DCA."
 }

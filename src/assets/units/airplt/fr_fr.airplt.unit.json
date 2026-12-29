@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "AIRPLT",
 	"gender": "feminine",
-	"name": "Usine Unités Aériennes",
+	"name": "Usine d’unités aériennes",
 	"forms": {
-		"pl": "Usines Unités Aériennes"
+		"pl": "usines d’unités aériennes",
+		"def": "l’usine d’unités aériennes",
+		"ind": "une usine d’unités aériennes"
 	},
-	"description": "Construit des chasseurs, des avions d'attaque au sol, et des transporteurs aériens. Une usine lourde a besoin de trois unités de minerai par tour pour fonctionner, et de l'énergie d'un générateur ou d'une centrale."
+	"description": "Produit des chasseurs, des avions d’attaque au sol et des transports aériens. Pour fonctionner, une usine d’unités aériennes a besoin de trois unités de minerai par tour et de l’énergie d’un générateur ou d’une centrale."
 }

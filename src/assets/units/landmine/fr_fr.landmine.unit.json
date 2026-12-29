@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Mine explosive",
 	"forms": {
-		"pl": "Mines explosives"
+		"pl": "mines explosives",
+		"def": "la mine explosive",
+		"ind": "une mine explosive"
 	},
-	"description": "Système explosif petit et difficile à détecter. Seuls les sondeurs, les poseurs de mine  et les infiltrateurs peuvent déceler les mines. Une fois décelée, n'importe quel dégât la fera sauter."
+	"description": "Petit engin explosif difficile à détecter. Seuls les sondeurs, les poseurs de mines et les commandos peuvent repérer les mines. Une fois repérée, une mine est détruite par presque n’importe quel dégât."
 }

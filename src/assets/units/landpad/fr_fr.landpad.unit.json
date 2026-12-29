@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "LANDPAD",
 	"gender": "feminine",
-	"name": "Aire d'atterrissage",
+	"name": "Aire d’atterrissage",
 	"forms": {
-		"pl": "Aires d'atterrissage"
+		"pl": "aires d’atterrissage",
+		"def": "l’aire d’atterrissage",
+		"ind": "une aire d’atterrissage"
 	},
-	"description": "Installation pour l'atterrissage des avions. Pas de  réparation, réapprovisionnement ou remplissage en carburant des avions. Pour réapprovisionner un avion sur une aire d'atterrissage, utiliser un camion à proximité ou une unité de stockage."
+	"description": "Installation d’atterrissage pour les avions. Elle ne les répare pas et ne leur fournit ni munitions ni carburant. Pour réapprovisionner un avion sur une aire d’atterrissage, utilisez un camion ou une unité de stockage à proximité."
 }

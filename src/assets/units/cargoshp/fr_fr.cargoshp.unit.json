@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Cargo",
 	"forms": {
-		"pl": "Cargo"
+		"pl": "cargos",
+		"def": "le cargo",
+		"ind": "un cargo"
 	},
-	"description": "Navires pour transporter le minerai. Utile pour réapprovisionner les engins du génie et les unités de combat avec de nouvelles munitions."
+	"description": "Navire qui transporte du minerai. Utile pour réapprovisionner les engins du génie et pour fournir de nouvelles munitions aux unités navales de combat."
 }

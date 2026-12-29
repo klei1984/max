@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Hangar",
 	"forms": {
-		"pl": "Hangars"
+		"pl": "hangars",
+		"def": "le hangar",
+		"ind": "un hangar"
 	},
-	"description": "Un hangar peut réparer des dégâts, fabriquer des munitions, et modifier les avions avec la toute dernière technologie. Toutes ces opérations nécessitent des matières premières. Les dépôts doivent donc être reliés aux matériaux stockés."
+	"description": "Un hangar peut réparer les dégâts, fabriquer des munitions et doter les avions de la technologie la plus récente. Toutes ces opérations exigent du minerai\u00a0: les hangars doivent donc être reliés à une réserve de minerai."
 }

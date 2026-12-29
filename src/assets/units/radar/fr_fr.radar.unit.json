@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Radar",
 	"forms": {
-		"pl": "Radars"
+		"pl": "radars",
+		"def": "le radar",
+		"ind": "un radar"
 	},
-	"description": "Radar fixe à longue portée. Les unités à plus longue portée comme les lance-missiles et l'artillerie ne peuvent pas tirer sur ce qu'elles ne voient pas. Il est donc important d'avoir un scanner ou un radar à proximité."
+	"description": "Radar fixe à longue portée. Les unités à plus longue portée, comme les lance-missiles et l’artillerie, ne peuvent pas tirer sur ce qu’elles ne voient pas\u00a0: il est donc important d’avoir un scanner ou un radar à proximité."
 }

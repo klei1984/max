@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Caserne",
 	"forms": {
-		"pl": "Casernes"
+		"pl": "casernes",
+		"def": "la caserne",
+		"ind": "une caserne"
 	},
-	"description": "Une caserne contient des infiltrateurs et des unités d'infanterie. A l'intérieur de la caserne il y a un atelier pour la réparation et le perfectionnement des équipements de combat et la fabrication des munitions. La caserne a besoin de minerai pour réparer, perfectionner, ou réapprovisionner, donc elle devrait être raccordée à une unité de stockage ou à une exploitation minière."
+	"description": "Une caserne abrite des commandos et des fantassins. Elle contient un atelier mécanique pour réparer et améliorer les armures de combat et pour fabriquer des munitions. La caserne a besoin de minerai pour réparer, mettre à jour ou réapprovisionner\u00a0: elle doit donc être reliée à une unité de stockage ou à une station minière."
 }

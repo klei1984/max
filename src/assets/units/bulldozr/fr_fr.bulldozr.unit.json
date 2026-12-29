@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Bulldozer",
 	"forms": {
-		"pl": "Bulldozers"
+		"pl": "bulldozers",
+		"def": "le bulldozer",
+		"ind": "un bulldozer"
 	},
-	"description": "Véhicule pour enlever les décombres et démolir les installations. Les Bulldozers peuvent récupérer le minerai des débris."
+	"description": "Véhicule qui enlève les décombres et démolit les installations. Les bulldozers peuvent récupérer du minerai dans les décombres."
 }

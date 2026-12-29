@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "BATTLSHP",
 	"gender": "feminine",
-	"name": "Vedette",
+	"name": "Canonnière",
 	"forms": {
-		"pl": "Vedettes"
+		"pl": "canonnières",
+		"def": "la canonnière",
+		"ind": "une canonnière"
 	},
-	"description": "Navire à blindage lourd avec un canon de gros calibre à moyenne portée. Excellent pour détruire les autres navires et bombarder les cibles côtières."
+	"description": "Navire lourdement blindé armé d’un canon de gros calibre à moyenne portée. Excellent pour détruire les autres navires et bombarder les cibles côtières."
 }

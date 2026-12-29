@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "SEAMINE",
 	"gender": "feminine",
-	"name": "Mine Flottante",
+	"name": "Mine flottante",
 	"forms": {
-		"pl": "Mines Flottantes"
+		"pl": "mines flottantes",
+		"def": "la mine flottante",
+		"ind": "une mine flottante"
 	},
-	"description": "Système explosif petit et difficile à détecter. Seuls les sondeurs, les poseurs de mine  et les infiltrateurs peuvent déceler les mines. Une fois décelée, n'importe quel dégât la fera sauter."
+	"description": "Petit engin explosif difficile à détecter. Seuls les sondeurs, les poseurs de mines et les commandos peuvent repérer les mines. Une fois repérée, une mine est détruite par presque n’importe quel dégât."
 }

@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Lance-roquettes",
 	"forms": {
-		"pl": "Lance-roquettes"
+		"pl": "lance-roquettes",
+		"def": "le lance-roquettes",
+		"ind": "un lance-roquettes"
 	},
-	"description": "Véhicule à blindage léger tirant des roquettes à moyenne portée qui atteignent toutes les unités situées  à deux cases ou moins de la cible. Le plus efficace contre les groupes  d'unités ennemies."
+	"description": "Véhicule à blindage léger qui tire des roquettes à moyenne portée. Celles-ci touchent toutes les unités situées à 2 cases ou moins de la cible. Très efficace contre les groupes d’unités ennemies."
 }

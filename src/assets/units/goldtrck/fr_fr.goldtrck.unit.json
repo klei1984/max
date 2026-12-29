@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "GOLDTRCK",
 	"gender": "masculine",
-	"name": "Camion d'Or",
+	"name": "Camion d’or",
 	"forms": {
-		"pl": "Camions d'Or"
+		"pl": "camions d’or",
+		"def": "le camion d’or",
+		"ind": "un camion d’or"
 	},
-	"description": "Unité pour transporter du minerai d'or d'un endroit à un autre"
+	"description": "Unité qui transporte du minerai d’or d’un endroit à un autre."
 }

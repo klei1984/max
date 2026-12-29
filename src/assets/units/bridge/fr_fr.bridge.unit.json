@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Pont",
 	"forms": {
-		"pl": "Ponts"
+		"pl": "ponts",
+		"def": "le pont",
+		"ind": "un pont"
 	},
-	"description": "Pont de bateaux pour franchir la mer. Contrairement aux plateformes, les ponts ne bloquent pas le mouvement des vaisseaux."
+	"description": "Pont flottant pour franchir l’eau. Contrairement aux plates-formes aquatiques, les ponts ne gênent pas le passage des navires."
 }

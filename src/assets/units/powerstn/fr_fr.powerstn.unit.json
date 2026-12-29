@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "POWERSTN",
 	"gender": "feminine",
-	"name": "Centrale d'Energie",
+	"name": "Centrale d’énergie",
 	"forms": {
-		"pl": "Centrales d'Energie"
+		"pl": "centrales d’énergie",
+		"def": "la centrale d’énergie",
+		"ind": "une centrale d’énergie"
 	},
-	"description": "Un générateur d'énergie consomme 8 volumes de carburant à chaque tour, et fournit assez d'énergie pour six usines ou stations minières.\n\nConstruire une centrale d'énergie prend plus de temps que construire un générateur d'énergie, mais cela est aussi plus efficace."
+	"description": "Une centrale d’énergie consomme six unités de carburant par tour et fournit assez d’énergie pour six usines ou stations minières."
 }

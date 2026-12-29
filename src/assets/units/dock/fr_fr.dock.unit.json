@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Dock",
 	"forms": {
-		"pl": "Docks"
+		"pl": "docks",
+		"def": "le dock",
+		"ind": "un dock"
 	},
-	"description": "Un dock peut réparer des dégâts, fabriquer des munitions, et modifier les bateaux avec la toute dernière technologie. Toutes ces opérations nécessitent des matières premières. Les dépôts doivent donc être reliés aux matériaux stockés."
+	"description": "Un dock peut réparer les dégâts, fabriquer des munitions et doter les navires de la technologie la plus récente. Toutes ces opérations exigent du minerai\u00a0: les docks doivent donc être reliés à une réserve de minerai."
 }

@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "ALNPLANE",
 	"gender": "masculine",
-	"name": "Avion d'Attaque Alien",
+	"name": "Avion d’attaque alien",
 	"forms": {
-		"pl": "Avions d'Attaque Alien"
+		"pl": "avions d’attaque aliens",
+		"def": "l’avion d’attaque alien",
+		"ind": "un avion d’attaque alien"
 	},
-	"description": "Chasseur-bombardier alien. Bien que l'avion d'attaque alienait été créé à l'origine pour attaquer des cibles au sol, il peutaussi envoyer des missiles sur d'autres avions. Bien que puissant, l'aviond'attaque alien reste vulnérable à la D.C.A. Comme les autres unités alien, les avions d'attaque alien se réparent eux-mêmes et améliorentleurs capacités avec l'expérience."
+	"description": "Chasseur-bombardier alien. Conçu avant tout pour attaquer des cibles au sol, l’avion d’attaque alien peut aussi tirer ses missiles sur d’autres avions. Bien que puissant, il reste vulnérable aux tirs de la DCA. Comme les autres unités aliens, il se répare lui-même et améliore ses capacités avec l’expérience."
 }

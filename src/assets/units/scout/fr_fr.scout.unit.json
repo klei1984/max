@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Scout",
 	"forms": {
-		"pl": "Scouts"
+		"pl": "scouts",
+		"def": "le scout",
+		"ind": "un scout"
 	},
-	"description": "Véhicule de reconnaissance à grande vitesse pour la recherche et le repérage des unités ennemies. Peut traverser les eaux sans pont, mais est plus rapide sur terre.\n\nTrès rapide et avec une bonne portée radar, mais beaucoup plus vulnérable que la plupart des unités de combat.",
-	"tutorial_description": "Un scout peut voir à longue distance et est très rapide. Il a aussi un petit canon pour harceler l'ennemi. Pour déplacer le scout, cliquez sur lui puis cliquez à l'endroit où vous voulez aller. Pour attaquer un ennemi, approchez-vous à trois cases au moins puis cliquez sur lui."
+	"description": "Véhicule de reconnaissance à grande vitesse pour explorer et repérer les unités ennemies. Peut traverser l’eau sans pont, mais est plus rapide sur terre.\n\nTrès rapide, avec une bonne portée du scanner, mais beaucoup plus faible que la plupart des unités de combat.",
+	"tutorial_description": "Un scout voit loin et est très rapide. Il a aussi un petit canon pour harceler l’ennemi. Pour déplacer le scout, cliquez sur lui, puis cliquez à l’endroit où vous voulez aller. Pour attaquer un ennemi, approchez-vous à 3 cases ou moins, puis cliquez sur lui."
 }

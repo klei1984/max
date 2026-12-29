@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Chasseur",
 	"forms": {
-		"pl": "Chasseurs"
+		"pl": "chasseurs",
+		"def": "le chasseur",
+		"ind": "un chasseur"
 	},
-	"description": "Appareil rapide mais fragile qui transporte un nombre limité de missiles air pour unité air. Les chasseurs constituent le meilleur moyen d'éloigner les avions ennemis d'une zone donnée et de défendre une force en déplacement. Au sol, la DCA est un meilleur choix pour assurer la défense d'une zone donnée."
+	"description": "Appareil rapide mais fragile qui transporte un nombre limité de missiles air-air. Les chasseurs sont le meilleur moyen de chasser les avions ennemis d’une zone et de défendre une force en mouvement. Pour défendre une zone fixe, la DCA au sol est un meilleur choix."
 }

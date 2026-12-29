@@ -5,10 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "WTRPLTFM",
-	"gender": "masculine",
-	"name": "Plateau d'Eau",
+	"gender": "feminine",
+	"name": "Plate-forme aquatique",
 	"forms": {
-		"pl": "Plateaux d'Eau"
+		"pl": "plates-formes aquatiques",
+		"def": "la plate-forme aquatique",
+		"ind": "une plate-forme aquatique"
 	},
-	"description": "Procure une surface au dessus de l'eau sur laquelle construire d'autres bâtiments.  Les engins du génie peuvent construire des plateformes  aquatiques sur la plage ou en pleine mer. Les plateformes sont particulièrement importantes dans les archipels ou lorsqu'un dépôt de minerai de valeur se trouve sous l'eau."
+	"description": "Offre une surface sur l’eau où construire d’autres installations. Les engins du génie peuvent construire des plates-formes aquatiques sur le rivage comme en pleine mer. Elles sont particulièrement importantes sur les cartes d’îles ou quand un gisement de valeur se trouve sous l’eau."
 }

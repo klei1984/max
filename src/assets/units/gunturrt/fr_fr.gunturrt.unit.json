@@ -6,10 +6,12 @@
 	"tag": "fr_fr",
 	"id": "GUNTURRT",
 	"gender": "feminine",
-	"name": "Tourelle à Canon",
+	"name": "Tourelle à canon",
 	"forms": {
-		"pl": "Tourelles à Canon"
+		"pl": "tourelles à canon",
+		"def": "la tourelle à canon",
+		"ind": "une tourelle à canon"
 	},
-	"description": "Tourelle à canon fixe et à blindage lourd.  Les tourelles à canon possèdent une forte puissance de feu, un blindage lourd et une portée moyenne. Parce qu'elles ne demandent que peu de temps pour être construites, elles sont une option judicieuse quand on a un besoin urgent de défense.",
-	"tutorial_description": "Les tourelles à canon tirent automatiquement sur les unités ennemies. Bien sûr, elles ne peuvent tirer sur ce qu'elles ne voient pas. Il est donc important d'avoir un scout, un scanner, ou un radar à proximité."
+	"description": "Tourelle fixe lourdement blindée. Les tourelles à canon ont une bonne puissance de feu, un blindage lourd et une portée moyenne. Comme leur construction prend peu de temps, elles sont un bon choix quand vous avez un besoin urgent de défense.",
+	"tutorial_description": "Les tourelles à canon tirent automatiquement sur les unités ennemies. Bien sûr, elles ne peuvent pas tirer sur ce qu’elles ne voient pas\u00a0: il est donc important d’avoir un scout, un scanner ou un radar à proximité."
 }

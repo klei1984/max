@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Habitation",
 	"forms": {
-		"pl": "Habitations"
+		"pl": "habitations",
+		"def": "l’habitation",
+		"ind": "une habitation"
 	},
-	"description": "Les habitats abritent des colons. Chaque habitat loge des colons pour faire fonctionner trois centres de recherche, des halls d'entraînement, ou des éco-sphères. Les bâtiments des colons doivent être raccordés à l'habitat pour pouvoir fonctionner."
+	"description": "Les habitations logent les colons. Chaque habitation loge assez de colons pour faire fonctionner trois centres de recherche, halls d’entraînement ou éco-sphères. Les installations des colons ne fonctionnent que si elles sont reliées à une habitation."
 }

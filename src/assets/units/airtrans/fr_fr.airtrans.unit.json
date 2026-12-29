@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Transport aérien",
 	"forms": {
-		"pl": "Transports aériens"
+		"pl": "transports aériens",
+		"def": "le transport aérien",
+		"ind": "un transport aérien"
 	},
-	"description": "Appareil lourd capable de transporter jusqu'à trois unités au sol."
+	"description": "Appareil lourd capable de transporter jusqu’à trois unités terrestres."
 }

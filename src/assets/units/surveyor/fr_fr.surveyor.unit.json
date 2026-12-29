@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Sondeur",
 	"forms": {
-		"pl": "Sondeurs"
+		"pl": "sondeurs",
+		"def": "le sondeur",
+		"ind": "un sondeur"
 	},
-	"description": "Véhicules amphibies légers dotés de senseurs sophistiqués  pour la détection des minéraux souterrains et des mines ennemies. Contrairement à la plupart des unités amphibies, les sondeurs sont aussi rapides sur mer que sur terre.",
-	"tutorial_description": "Les sondeurs détectent le minerai en sous-sol. Pour trouver un bon emplacement pour une station minière, déplacez le sondeur jusqu'à ce que vous trouviez une case avec un symbole blanc 'Minerai'.  Cela peut prendre plusieurs tours."
+	"description": "Véhicule amphibie léger équipé de capteurs perfectionnés pour détecter les gisements souterrains et les mines ennemies. Contrairement à la plupart des unités amphibies, les sondeurs sont aussi rapides sur l’eau que sur terre.",
+	"tutorial_description": "Les sondeurs repèrent les gisements dans le sous-sol. Pour trouver un bon emplacement pour une station minière, déplacez le sondeur jusqu’à ce que vous trouviez une case marquée du symbole blanc «\u00a0Minerai\u00a0». Cela peut prendre plusieurs tours."
 }

@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "ALNTANK",
 	"gender": "masculine",
-	"name": "Tank Alien",
+	"name": "Tank alien",
 	"forms": {
-		"pl": "Tanks Alien"
+		"pl": "tanks aliens",
+		"def": "le tank alien",
+		"ind": "un tank alien"
 	},
-	"description": "Tank à blindage lourd de conception alien. Les tanks aliensont à utiliser de préférence sur la ligne de front d'une attaque pour absorber le tir ennemi.Toutes les unités alien se réparent elles-mêmes, et améliorent leurs capacités avec l'expérience."
+	"description": "Tank lourdement blindé de conception alien. Il vaut mieux placer les tanks aliens en première ligne d’une attaque pour absorber le feu ennemi. Toutes les unités aliens se réparent elles-mêmes et améliorent leurs capacités avec l’expérience."
 }

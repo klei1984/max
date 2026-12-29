@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "COMMTWR",
 	"gender": "feminine",
-	"name": "Raffinerie d'Or",
+	"name": "Raffinerie d’or",
 	"forms": {
-		"pl": "Raffineries d'Or"
+		"pl": "raffineries d’or",
+		"def": "la raffinerie d’or",
+		"ind": "une raffinerie d’or"
 	},
-	"description": "Une raffinerie pour transformer l'or en crédit. Des crédits sont exigés pour acheter des améliorations d'unités. Pour fonctionner, une raffinerie d'or a besoin d'une source d'énergie et d'une source de minerai d'or. Une mine peut produire du minerai d'or si l'un de ses quatre carrés comprend un carré avec de l'or en sous-sol."
+	"description": "Raffinerie qui transforme l’or en crédits. Les crédits servent à acheter des mises à jour pour les unités. Pour fonctionner, une raffinerie d’or a besoin d’une source d’énergie et d’une source de minerai d’or. Une station minière peut produire du minerai d’or si l’une de ses quatre cases recouvre une case dont le sous-sol contient de l’or."
 }

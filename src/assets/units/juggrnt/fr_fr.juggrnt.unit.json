@@ -5,10 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "JUGGRNT",
-	"gender": "masculine",
-	"name": "Vedette Alien",
+	"gender": "feminine",
+	"name": "Canonnière alien",
 	"forms": {
-		"pl": "Vedettes Alien"
+		"pl": "canonnières aliens",
+		"def": "la canonnière alien",
+		"ind": "une canonnière alien"
 	},
-	"description": "Navire de guerre à blindage et à armement lourdsde conception alien. Comme la vedette humaine, la vedette alien excelle dansla destruction d'autres navires et de cibles côtières. Toutes les unitésaliens se réparent elles-mêmes et améliorent leur capacité avec l'expérience."
+	"description": "Navire de guerre de conception alien, lourdement blindé et armé. Comme la canonnière humaine, la canonnière alien excelle à détruire les autres navires et les cibles terrestres proches de la côte. Toutes les unités aliens se réparent elles-mêmes et améliorent leurs capacités avec l’expérience."
 }

@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Route",
 	"forms": {
-		"pl": "Routes"
+		"pl": "routes",
+		"def": "la route",
+		"ind": "une route"
 	},
-	"description": "Les unités bougent deux fois plus vite sur des cases route."
+	"description": "Les unités se déplacent deux fois plus vite sur les cases de route."
 }

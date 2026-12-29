@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Dépôt",
 	"forms": {
-		"pl": "Dépôts"
+		"pl": "dépôts",
+		"def": "le dépôt",
+		"ind": "un dépôt"
 	},
-	"description": "Un dépôt peut réparer des dégâts, fabriquer des munitions, et modifier les unités terrestres avec la toute dernière technologie. Toutes ces opérations nécessitent des matières premières. Les dépôts doivent donc être reliés aux matériaux stockés.",
-	"tutorial_description": "Les dépôts exécutent des réparations et fournissent des munitions. Pour diriger une unité vers le dépôt, cliquez sur 'Chargement' puis sur l'unité. Pour regarder à l'intérieur du dépôt, cliquer sur Activer."
+	"description": "Un dépôt peut réparer les dégâts, fabriquer des munitions et doter les unités terrestres de la technologie la plus récente. Toutes ces opérations exigent du minerai\u00a0: les dépôts doivent donc être reliés à une réserve de minerai.",
+	"tutorial_description": "Les dépôts effectuent les réparations et fournissent les munitions. Pour faire entrer une unité dans le dépôt, cliquez sur «\u00a0Charger\u00a0», puis sur l’unité. Pour voir l’intérieur du dépôt, cliquez sur «\u00a0Activer\u00a0»."
 }

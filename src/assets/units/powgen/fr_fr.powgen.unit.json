@@ -6,10 +6,12 @@
 	"tag": "fr_fr",
 	"id": "POWGEN",
 	"gender": "masculine",
-	"name": "Générateur Energie",
+	"name": "Générateur d’énergie",
 	"forms": {
-		"pl": "Générateurs Energie"
+		"pl": "générateurs d’énergie",
+		"def": "le générateur d’énergie",
+		"ind": "un générateur d’énergie"
 	},
-	"description": "Un générateur d'énergie consomme 2 volumes de carburant à chaque tour, et fournit assez d'énergie pour une station minière ou une usine. Le générateur d'énergie doit être relié à la source de carburant (le plus souvent une station minière) et à l'installation qui a besoin d'énergie.",
-	"tutorial_description": "Un générateur d'énergie consomme 2 volumes de carburant à chaque tour, et fournit assez d'énergie pour une station minière ou une usine. Le générateur d'énergie doit être relié à la source de carburant (le plus souvent une station minière) et à l'installation qui a besoin d'énergie."
+	"description": "Un générateur d’énergie consomme deux unités de carburant par tour et fournit assez d’énergie pour une station minière ou une usine. Il doit être relié à la source de carburant (le plus souvent une station minière) et à l’installation qui a besoin d’énergie.",
+	"tutorial_description": "Un générateur d’énergie consomme deux unités de carburant par tour et fournit assez d’énergie pour une station minière ou une usine. Il doit être relié à la source de carburant (le plus souvent une station minière) et à l’installation qui a besoin d’énergie."
 }

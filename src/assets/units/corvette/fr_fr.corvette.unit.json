@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Corvette",
 	"forms": {
-		"pl": "Corvettes"
+		"pl": "corvettes",
+		"def": "la corvette",
+		"ind": "une corvette"
 	},
-	"description": "Bateau à vitesse rapide avec lance-torpilles et sonar. Les corvettes  peuvent attaquer n'importe qu'elle unité marine mais leur force réelle réside dans leur capacité à repérer et à attaquer les sous-marins."
+	"description": "Navire rapide équipé de tubes lance-torpilles et d’un sonar. Les corvettes peuvent attaquer n’importe quelle unité navale, mais leur véritable force est leur capacité à repérer et à attaquer les sous-marins."
 }

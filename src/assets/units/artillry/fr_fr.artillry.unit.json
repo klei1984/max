@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "ARTILLRY",
 	"gender": "masculine",
-	"name": "Canon d'Assaut",
+	"name": "Canon d’assaut",
 	"forms": {
-		"pl": "Canons d'Assaut"
+		"pl": "canons d’assaut",
+		"def": "le canon d’assaut",
+		"ind": "un canon d’assaut"
 	},
-	"description": "Véhicule à blindage léger avec canon à longue portée tirant des obus à fort pouvoir explosif. Rapide et efficace en cas d'attaque, mais vulnérable."
+	"description": "Véhicule à blindage léger doté d’un canon à longue portée qui tire des obus à fort pouvoir explosif. Rapide et efficace à l’attaque, mais fragile."
 }

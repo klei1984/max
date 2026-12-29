@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "GREENHSE",
 	"gender": "feminine",
-	"name": "Eco-sphère",
+	"name": "Éco-sphère",
 	"forms": {
-		"pl": "Eco-sphères"
+		"pl": "éco-sphères",
+		"def": "l’éco-sphère",
+		"ind": "une éco-sphère"
 	},
-	"description": "Un dôme contenant un environnement terrestre.  Votre ultime objectif est de fournir à vos colons le plus grand nombre possible de ces dômes. Chaque tour pendant lequel une éco-sphère fonctionne augmente le taux de votre colonie. Si elle est détruite, vous perdez toutes les améliorations que votre éco-sphère a apporté à votre taux. Les éco-sphères ont besoin d'énergie et de colons venant d'un habitat."
+	"description": "Installation sous dôme dont l’environnement est semblable à celui de la Terre. Votre but ultime est d’en fournir le plus possible à vos colons. À chaque tour où elle fonctionne, une éco-sphère augmente le score de votre colonie. Si elle est détruite, vous perdez tous les points qu’elle a apportés. Elle a besoin d’énergie et de colons venant d’une habitation."
 }

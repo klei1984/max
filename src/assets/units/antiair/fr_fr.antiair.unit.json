@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "ANTIAIR",
 	"gender": "feminine",
-	"name": "D.C.A.",
+	"name": "DCA",
 	"forms": {
-		"pl": "D.C.A."
+		"pl": "DCA",
+		"def": "la DCA",
+		"ind": "une DCA"
 	},
-	"description": "Canon anti-aérien de faible calibre et à haute cadence de tir. La D.C.A. ne fait qu'une bouchée des avions, mais ne peut pas attaquer les unités terrestres."
+	"description": "Canon antiaérien de petit calibre à haute cadence de tir. La DCA ne fait qu’une bouchée des avions, mais elle ne peut pas attaquer les unités terrestres."
 }

@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "ALNASGUN",
 	"gender": "masculine",
-	"name": "Canon d'Attaque Alien",
+	"name": "Canon d’assaut alien",
 	"forms": {
-		"pl": "Canons d'Attaque Alien"
+		"pl": "canons d’assaut aliens",
+		"def": "le canon d’assaut alien",
+		"ind": "un canon d’assaut alien"
 	},
-	"description": "Arme de plasma puissante montée sur châssis à blindage moyen. Bien que moins fragiles que les canons d'Attaque humains,les canons d'Attaque alien devront si possible éviter le feu ennemi.Toutes les unités alien se réparent elles-mêmes, et améliorent leurscapacités avec l'expérience."
+	"description": "Puissante arme à plasma montée sur un châssis rapide à blindage moyen. Bien que moins fragile que les canons d’assaut humains, le canon d’assaut alien doit lui aussi éviter autant que possible le feu ennemi. Toutes les unités aliens se réparent elles-mêmes et améliorent leurs capacités avec l’expérience."
 }

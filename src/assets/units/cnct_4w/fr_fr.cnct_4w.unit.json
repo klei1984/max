@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Connecteur",
 	"forms": {
-		"pl": "Connecteurs"
+		"pl": "connecteurs",
+		"def": "le connecteur",
+		"ind": "un connecteur"
 	},
-	"description": "Les installations doivent être connectées pour échanger de l'énergie, du carburant, du minerai et de l'or. Vous pouvez connecter les installations en les plaçant les unes à côté des autres ou en construisant des connecteurs d'une installation à l'autre.",
-	"tutorial_description": "Les installations doivent être connectées pour échanger de l'énergie, du carburant, du minerai et de l'or. Vous pouvez connecter les installations en les plaçant les unes à côté des autres ou en construisant des connecteurs d'une installation à l'autre."
+	"description": "Les installations doivent être reliées pour partager l’énergie, le carburant, le minerai et l’or. Vous pouvez relier des installations en les plaçant les unes à côté des autres ou en construisant des connecteurs entre elles.",
+	"tutorial_description": "Les installations doivent être reliées pour partager l’énergie, le carburant, le minerai et l’or. Vous pouvez relier des installations en les plaçant les unes à côté des autres ou en construisant des connecteurs entre elles."
 }

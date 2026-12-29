@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Escorteur",
 	"forms": {
-		"pl": "Escorteurs"
+		"pl": "escorteurs",
+		"def": "l’escorteur",
+		"ind": "un escorteur"
 	},
-	"description": "Bateau à vitesse rapide équipé d'un bon radar et de canon anti-aérien à tir rapide. Les escorteurs sont les yeux de la flotte et la protègent des avions."
+	"description": "Navire rapide équipé d’un bon radar et d’un canon antiaérien à tir rapide. Les escorteurs sont les yeux d’une flotte et la protègent des avions."
 }

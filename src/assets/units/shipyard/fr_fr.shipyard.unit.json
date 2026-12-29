@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Chantier naval",
 	"forms": {
-		"pl": "Chantiers navals"
+		"pl": "chantiers navals",
+		"def": "le chantier naval",
+		"ind": "un chantier naval"
 	},
-	"description": "Les chantiers navals fabriquent des vaisseaux, notamment des sous-marins, des transports et des lance-missiles. Un chantier naval exige pour fonctionner trois minerais par tour et l'énergie d'un générateur d'énergie ou d'une centrale d'énergie."
+	"description": "Les chantiers navals produisent des navires, tels que les sous-marins, les transports marins et les croiseurs lance-missiles. Pour fonctionner, un chantier naval a besoin de trois unités de minerai par tour et de l’énergie d’un générateur ou d’une centrale."
 }

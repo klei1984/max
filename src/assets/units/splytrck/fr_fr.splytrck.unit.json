@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "SPLYTRCK",
 	"gender": "masculine",
-	"name": "Camion Appros",
+	"name": "Camion de ravitaillement",
 	"forms": {
-		"pl": "Camions Appros"
+		"pl": "camions de ravitaillement",
+		"def": "le camion de ravitaillement",
+		"ind": "un camion de ravitaillement"
 	},
-	"description": "Camion pour transporter le minerai. Utile pour réapprovisionner les Engins du Génie et  les constructeurs, et pour approvisionner les unités de combat avec de nouvelles munitions."
+	"description": "Camion qui transporte du minerai. Utile pour réapprovisionner les engins du génie et les constructeurs, et pour fournir de nouvelles munitions aux unités de combat."
 }

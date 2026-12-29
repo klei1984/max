@@ -6,10 +6,12 @@
 	"tag": "fr_fr",
 	"id": "MININGST",
 	"gender": "feminine",
-	"name": "Station Minière",
+	"name": "Station minière",
 	"forms": {
-		"pl": "Stations Minières"
+		"pl": "stations minières",
+		"def": "la station minière",
+		"ind": "une station minière"
 	},
-	"description": "Extrait du minerai, du carburant et de l'or du sol à chaque tour. Les installations doivent être reliées à une mine pour utiliser les éléments que celle-ci produit. S'il n'y a pas d'entrepôts, de cuves à carburant ou de coffres d'or pour stocker le minerai, le carburant ou l'or excédentaires, ceux-ci seront perdus.",
-	"tutorial_description": "Une station minière produit du minerai, du carburant et de l'or à chaque tour. Les installations doivent être reliées  à une mine pour utiliser les éléments que celle-ci produit."
+	"description": "Extrait du sol du minerai, du carburant et de l’or à chaque tour. Les installations doivent être reliées à une mine pour utiliser les ressources qu’elle produit. S’il n’y a pas d’unités de stockage, de cuves de carburant ou de coffres d’or pour stocker les excédents, ceux-ci sont perdus.",
+	"tutorial_description": "Une station minière produit du minerai, du carburant et de l’or à chaque tour. Les installations doivent être reliées à la mine pour utiliser les ressources qu’elle produit."
 }

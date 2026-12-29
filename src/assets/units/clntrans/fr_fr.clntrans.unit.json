@@ -6,9 +6,11 @@
 	"tag": "fr_fr",
 	"id": "CLNTRANS",
 	"gender": "masculine",
-	"name": "Transport Troupes",
+	"name": "Transport de troupes",
 	"forms": {
-		"pl": "Transports Troupes"
+		"pl": "transports de troupes",
+		"def": "le transport de troupes",
+		"ind": "un transport de troupes"
 	},
-	"description": "Blindés rapides pour transporter l'infanterie et les infiltrateurs.  L'APC peut se déplacer lentement sous l'eau ou sur le sol. Seules les  corvettes ennemies peuvent détecter un APC en déplacement sous l'eau."
+	"description": "Véhicule blindé rapide qui transporte des fantassins et des commandos. Le transport de troupes peut se déplacer sur terre et, lentement, sous l’eau. Seules les corvettes ennemies peuvent détecter un transport de troupes sous l’eau."
 }

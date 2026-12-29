@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Croiseur lance-missiles",
 	"forms": {
-		"pl": "Croiseurs lance-missiles"
+		"pl": "croiseurs lance-missiles",
+		"def": "le croiseur lance-missiles",
+		"ind": "un croiseur lance-missiles"
 	},
-	"description": "Lance-missiles monté sur un navire. Une excellente portée, une grande force d'attaque et un blindage moyen en font une unité puissante."
+	"description": "Lance-missiles monté sur un navire. Une excellente portée, une grande puissance d’attaque et un blindage moyen en font une unité redoutable."
 }

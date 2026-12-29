@@ -5,6 +5,6 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "training0014",
-	"title": "En Rechargement",
-	"description": "Objectif: Réapprovisionner en munitions tous les tanks qui n'ont pas leur pleine capacité de tir.\n\nNotez que vos tanks 3, 6 et 7 ne sont pas pleins en munitions. Pour trouver les tanks, cliquez sur l'affichage \"Noms\" sur le panneau gauche qui affichera les numéros d'identité de toutes les unités le long de leurs noms.\n\nVous pouvez réapprovisionner vos tanks au dépôt ou avec le camion d'approvisionnement. Pour le dépôt, appuyez sur \"Remplir tous\" puis \"Activer tous\" et vos blindés sont de retour sur le terrain.\n\nLe camion d'approvisionnement remplira toutes les unités tant qu'il a encore du stock. Notez que les munitions sont comptabilisées en minerais.\n\n"
+	"title": "Rechargement",
+	"description": "Objectif\u00a0: Recharger tous les tanks qui n’ont pas leur nombre maximal de tirs\n\nNotez que vos tanks 3, 6 et 7 n’ont pas toutes leurs munitions. Pour trouver les tanks, cliquez sur le bouton «\u00a0Noms\u00a0» du panneau de gauche, qui affichera les numéros de toutes les unités avec leurs noms.\n\nVous pouvez les recharger soit dans le dépôt, soit avec le camion de ravitaillement. Faites entrer les tanks dans le dépôt. Sélectionnez le dépôt et cliquez sur le bouton «\u00a0activer\u00a0» pour afficher l’intérieur du dépôt. Dans ce menu, vous pouvez cliquer sur «\u00a0Tout recharg.\u00a0» ou recharger les tanks un par un. Cliquez ensuite sur «\u00a0Tout activer\u00a0», et les voilà de retour sur le terrain.\n\nLe camion de ravitaillement recharge toutes les unités voisines tant qu’il lui reste du minerai. Notez que chaque unité rechargée coûte 1 unité de minerai, dans le dépôt comme avec le camion.\n\n"
 }

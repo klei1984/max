@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "MASTER",
-	"name": "Maître-Construct",
+	"gender": "masculine",
+	"name": "Maître-constructeur",
 	"forms": {
-		"pl": "Maîtres-Construct"
+		"pl": "maîtres-constructeurs",
+		"def": "le maître-constructeur",
+		"ind": "un maître-constructeur"
 	},
-	"description": "Véhicule spécialisé qui peut se transformer en nouvelle station minière."
+	"description": "Véhicule spécialisé qui se transforme en une nouvelle station minière."
 }

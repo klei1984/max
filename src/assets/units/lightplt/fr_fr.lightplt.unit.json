@@ -6,10 +6,12 @@
 	"tag": "fr_fr",
 	"id": "LIGHTPLT",
 	"gender": "feminine",
-	"name": "Usine de Véhicules Légers",
+	"name": "Usine de véhicules légers",
 	"forms": {
-		"pl": "Usines de Véhicules Légers"
+		"pl": "usines de véhicules légers",
+		"def": "l’usine de véhicules légers",
+		"ind": "une usine de véhicules légers"
 	},
-	"description": "Construit des véhicules légers: mobiles du génie, camions, unités mobiles de réparation, scouts, et unités mobiles antiaériennes. Un  véhicule léger a besoin de trois unités de minerai par tour pour être opérationnel, et d'énergie fournie par un générateur d'énergie.  ou par une centrale d'énergie.",
-	"tutorial_description": "Cliquez sur l'usine de véhicules légers pour afficher le bouton Construction. Les usines ont besoin d'être reliées à l'énergie et à une source de minerais (le plus souvent une station minière) pour fonctionner."
+	"description": "Produit des véhicules légers\u00a0: engins du génie, camions, unités de réparation, scouts et DCA mobiles. Pour fonctionner, une usine de véhicules légers a besoin de trois unités de minerai par tour et de l’énergie d’un générateur ou d’une centrale.",
+	"tutorial_description": "Cliquez sur l’usine de véhicules légers pour afficher le bouton «\u00a0Construire\u00a0». Pour fonctionner, les usines doivent être reliées à une source d’énergie et à une source de minerai (le plus souvent une station minière)."
 }

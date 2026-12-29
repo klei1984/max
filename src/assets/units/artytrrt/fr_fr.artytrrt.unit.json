@@ -8,7 +8,9 @@
 	"gender": "feminine",
 	"name": "Artillerie",
 	"forms": {
-		"pl": "Artilleries"
+		"pl": "pièces d’artillerie",
+		"def": "la pièce d’artillerie",
+		"ind": "une pièce d’artillerie"
 	},
-	"description": "Canon fixe très puissant. L'artillerie est un compromis entre la robuste tourelle à canons bon marché et la  tourelle à missiles longue-portée coûteuse."
+	"description": "Canon fixe de grande puissance. L’artillerie est un compromis entre la tourelle à canon, robuste et bon marché, et le lance-missiles, coûteux et à longue portée."
 }

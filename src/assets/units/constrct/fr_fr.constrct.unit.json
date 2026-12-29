@@ -8,8 +8,10 @@
 	"gender": "masculine",
 	"name": "Constructeur",
 	"forms": {
-		"pl": "Constructeurs"
+		"pl": "constructeurs",
+		"def": "le constructeur",
+		"ind": "un constructeur"
 	},
-	"description": "Grand véhicule de construction pour créer des grands bâtiments tels que des exploitations minières et des usines. Un constructeur  consomme deux minerais par tour quand il fonctionne.",
-	"tutorial_description": "Les constructeurs bâtissent de vastes installations telles que les usines. Cliquez une fois sur le constructeur pour le sélectionner, cliquez une seconde fois pour afficher le bouton Construction."
+	"description": "Grand véhicule de construction qui bâtit les grandes installations, telles que les mines et les usines. Un constructeur consomme deux unités de minerai par tour quand il travaille.",
+	"tutorial_description": "Les constructeurs bâtissent les grandes installations comme les usines. Cliquez une fois sur le constructeur pour le sélectionner et une deuxième fois pour afficher le bouton «\u00a0Construire\u00a0»."
 }

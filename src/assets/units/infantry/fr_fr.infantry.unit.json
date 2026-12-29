@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Fantassin",
 	"forms": {
-		"pl": "Fantassins"
+		"pl": "fantassins",
+		"def": "le fantassin",
+		"ind": "un fantassin"
 	},
-	"description": "Soldats humains équipés d'engins légers contre les tanks.  Les fantassins peuvent repérer les commandos ennemis."
+	"description": "Soldats humains équipés d’armes antichars légères tirées à l’épaule. Les fantassins peuvent repérer les commandos ennemis."
 }

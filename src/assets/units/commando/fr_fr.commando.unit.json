@@ -8,7 +8,9 @@
 	"gender": "masculine",
 	"name": "Commando",
 	"forms": {
-		"pl": "Commandos"
+		"pl": "commandos",
+		"def": "le commando",
+		"ind": "un commando"
 	},
-	"description": "Commando entraîné à l'art du camouflage et de la guerre électronique.  Les Commandos peuvent neutraliser ou capturer les unités ennemies.  Les Commandos sont normalement invisibles à moins qu'ils ne commettent une erreur en essayant de capturer les unités ennemies, ou qu'ils ne soient repérés par l'infanterie ou les commandos."
+	"description": "Soldat d’élite formé à l’art du camouflage et à la guerre électronique. Les commandos peuvent neutraliser ou capturer des unités ennemies. Ils sont normalement invisibles, sauf s’ils commettent une erreur en essayant de capturer une unité ennemie ou s’ils sont repérés par des fantassins ou d’autres commandos."
 }

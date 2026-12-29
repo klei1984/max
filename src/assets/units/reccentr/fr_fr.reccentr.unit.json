@@ -5,8 +5,11 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "RECCENTR",
-	"name": "Centre de Loisirs",
+	"gender": "masculine",
+	"name": "Centre de loisirs",
 	"forms": {
-		"pl": "Centres de Loisirs"
+		"pl": "centres de loisirs",
+		"def": "le centre de loisirs",
+		"ind": "un centre de loisirs"
 	}
 }

@@ -5,9 +5,12 @@
 	"license": "All rights reserved",
 	"tag": "fr_fr",
 	"id": "SHIELDGN",
-	"name": "Mine Monopole",
+	"gender": "feminine",
+	"name": "Mine de monopôles",
 	"forms": {
-		"pl": "Mines Monopoles"
+		"pl": "mines de monopôles",
+		"def": "la mine de monopôles",
+		"ind": "une mine de monopôles"
 	},
-	"description": "Station minière spécialisée dans l'extraction de monopoles magnétiques."
+	"description": "Station minière spécialisée dans l’extraction de monopôles magnétiques."
 }
