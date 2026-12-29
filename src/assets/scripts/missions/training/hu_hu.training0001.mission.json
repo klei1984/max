@@ -5,6 +5,6 @@
 	"license": "MIT",
 	"tag": "hu_hu",
 	"id": "training0001",
-	"title": "Kitermelés és tárolás",
-	"description": "Cél: Szerezz 1 egység nyersanyagot és 1 egység üzemanyagot\n\nÉpíts a mérnökjárművel 1 raktáregységet és 1 üzemanyagtartályt. Ügyelj arra, hogy a tárolóépületek össze legyenek kötve a bányászállomással, különben nem telnek meg.\n\n"
+	"title": "Bányászat és tárolás",
+	"description": "Cél: Szerezz 1 egység nyersanyagot és 1 egység üzemanyagot\n\nÉpíts a mérnökjárművel egy raktáregységet és egy üzemanyagtartályt. Ügyelj arra, hogy a tárolóépületek össze legyenek kötve a bányászállomással, különben nem telnek meg.\n\n"
 }

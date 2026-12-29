@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "BOMBER",
 	"name": "Vadászbombázó",
+	"forms": {
+		"nom": "vadászbombázó",
+		"def": "a vadászbombázó"
+	},
 	"description": "Nehezebb repülőgép, amely teljes rakomány levegő-föld rakétát hordoz. A vadászbombázók drágák, de előnyeik megérik az árukat. Nagy sebességük révén gyorsan elérnek bármely válságos pontot, és ha odaértek, csak vadászrepülőkkel és légvédelmi ágyúkkal lehet védekezni ellenük."
 }

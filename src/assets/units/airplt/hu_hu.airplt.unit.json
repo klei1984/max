@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "AIRPLT",
 	"name": "Légijármű-üzem",
+	"forms": {
+		"nom": "légijármű-üzem",
+		"def": "a légijármű-üzem"
+	},
 	"description": "Vadászrepülőket, vadászbombázókat és szállítórepülőket gyárt. A légijármű-üzem működéséhez körönként három egység nyersanyag, valamint egy generátor vagy erőmű energiája szükséges."
 }

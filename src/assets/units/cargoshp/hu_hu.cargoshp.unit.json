@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "CARGOSHP",
 	"name": "Teherhajó",
+	"forms": {
+		"nom": "teherhajó",
+		"def": "a teherhajó"
+	},
 	"description": "Nyersanyagot szállító hajó. Mérnökjárművek utánpótlására és tengeri harci egységek lőszerrel való ellátására használható."
 }

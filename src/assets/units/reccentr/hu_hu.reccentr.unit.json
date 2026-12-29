@@ -5,5 +5,9 @@
 	"license": "MIT",
 	"tag": "hu_hu",
 	"id": "RECCENTR",
-	"name": "Szabadidőközpont"
+	"name": "Szabadidőközpont",
+	"forms": {
+		"nom": "szabadidőközpont",
+		"def": "a szabadidőközpont"
+	}
 }

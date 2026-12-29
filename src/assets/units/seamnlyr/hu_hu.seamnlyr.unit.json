@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "SEAMNLYR",
 	"name": "Aknászhajó",
+	"forms": {
+		"nom": "aknászhajó",
+		"def": "az aknászhajó"
+	},
 	"description": "Az aknász tengeri változata. Szárazföldi megfelelőjéhez hasonlóan az aknászhajó is tud aknákat készíteni, észlelni és nyersanyaggá visszaalakítani."
 }

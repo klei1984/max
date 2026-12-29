@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "RESEARCH",
 	"name": "Kutatóközpont",
+	"forms": {
+		"nom": "kutatóközpont",
+		"def": "a kutatóközpont"
+	},
 	"description": "A kutatóközpontok egységeid tökéletesítésének módjait keresik. A finomított arannyal vásárolt fejlesztésekkel ellentétben a kutatás időbe telik, és csak kis javulást hoz. Viszont nem egyetlen típusra, hanem minden egységedre kihat, és aranyérc sem kell hozzá. A kutatóközpont működéséhez egy lakóegység telepesei és energia szükségesek."
 }

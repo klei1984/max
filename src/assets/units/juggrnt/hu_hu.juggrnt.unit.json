@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "JUGGRNT",
 	"name": "Idegen csatahajó",
+	"forms": {
+		"nom": "idegen csatahajó",
+		"def": "az idegen csatahajó"
+	},
 	"description": "Idegen tervezésű, erősen páncélozott és felfegyverzett hadihajó. Az emberek csatahajójához hasonlóan az idegen csatahajó is kitűnően alkalmas más hajók és a parthoz közeli szárazföldi célpontok megsemmisítésére. Minden idegen egység megjavítja önmagát, és a tapasztalattal egyre jobb képességekre tesz szert."
 }

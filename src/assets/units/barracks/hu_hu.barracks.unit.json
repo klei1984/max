@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "BARRACKS",
 	"name": "Laktanya",
+	"forms": {
+		"nom": "laktanya",
+		"def": "a laktanya"
+	},
 	"description": "A laktanya beszivárgó és gyalogsági egységeket fogad be. Gépműhelyében a motoros páncélruhákat javítják és fejlesztik, valamint lőszert gyártanak. A javításhoz, a fejlesztéshez és a feltöltéshez nyersanyag kell, ezért a laktanyát össze kell kötni egy raktáregységgel vagy bányászállomással."
 }

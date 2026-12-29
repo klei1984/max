@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "HANGAR",
 	"name": "Hangár",
+	"forms": {
+		"nom": "hangár",
+		"def": "a hangár"
+	},
 	"description": "A hangár kijavítja a sérüléseket, lőszert gyárt, és a legújabb technikával szereli fel a repülőgépeket. Mindehhez nyersanyag szükséges, ezért a hangárokat össze kell kötni a nyersanyagkészlettel."
 }

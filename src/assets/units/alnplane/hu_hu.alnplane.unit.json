@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ALNPLANE",
 	"name": "Idegen csatarepülő",
-	"description": "Az idegenek vadászbombázó repülőgépe. Az idegen csatarepülőt elsősorban földi célpontok támadására tervezték, de rakétáit más repülőgépekre is kilőheti. Bármilyen erős, a légvédelmi tűz ezt a gépet is sebezheti. A többi idegen egységhez hasonlóan megjavítja önmagát, és a tapasztalattal egyre jobb képességekre tesz szert."
+	"forms": {
+		"nom": "idegen csatarepülő",
+		"def": "az idegen csatarepülő"
+	},
+	"description": "Az idegenek vadászbombázó repülőgépe. Az idegen csatarepülőt elsősorban földi célpontok támadására tervezték, de rakétáit más repülőgépekre is kilőheti. Bármilyen erős is, a légvédelmi tűzzel szemben ez a gép is sebezhető. A többi idegen egységhez hasonlóan megjavítja önmagát, és a tapasztalattal egyre jobb képességekre tesz szert."
 }

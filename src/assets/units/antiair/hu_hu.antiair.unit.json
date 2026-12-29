@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ANTIAIR",
 	"name": "Légvédelmi ágyú",
+	"forms": {
+		"nom": "légvédelmi ágyú",
+		"def": "a légvédelmi ágyú"
+	},
 	"description": "Kis kaliberű, gyorstüzelő légvédelmi löveg. A légvédelmi ágyú hamar végez a repülőgépekkel, de földi egységeket nem támadhat."
 }

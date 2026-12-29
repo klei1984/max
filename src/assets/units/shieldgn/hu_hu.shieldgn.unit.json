@@ -5,6 +5,10 @@
 	"license": "MIT",
 	"tag": "hu_hu",
 	"id": "SHIELDGN",
-	"name": "Monopólus bánya",
+	"name": "Monopólusbánya",
+	"forms": {
+		"nom": "monopólusbánya",
+		"def": "a monopólusbánya"
+	},
 	"description": "Mágneses monopólusok kitermelésére szolgáló, különleges bányászállomás."
 }

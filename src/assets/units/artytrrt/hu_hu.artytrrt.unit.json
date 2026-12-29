@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ARTYTRRT",
 	"name": "Tüzérségi torony",
+	"forms": {
+		"nom": "tüzérségi torony",
+		"def": "a tüzérségi torony"
+	},
 	"description": "Nagy erejű, helyhez kötött löveg. A tüzérségi torony középút az olcsó, szívós ágyútorony és a drága, nagy lőtávolságú rakétavető torony között."
 }

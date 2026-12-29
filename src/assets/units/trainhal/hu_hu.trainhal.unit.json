@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "TRAINHAL",
 	"name": "Kiképzőcsarnok",
+	"forms": {
+		"nom": "kiképzőcsarnok",
+		"def": "a kiképzőcsarnok"
+	},
 	"description": "Beszivárgó egységeket képez ki, amelyek megbéníthatják vagy zsákmányul ejthetik az ellenséges egységeket, valamint gyalogságot a beszivárgó egységek elleni védelemre. A beszivárgó egységeket csak a gyalogság és más beszivárgó egységek észlelhetik. A kiképzőcsarnok működéséhez egy lakóegység telepesei és energia szükségesek."
 }

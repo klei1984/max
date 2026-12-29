@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "CONSTRCT",
 	"name": "Építőjármű",
+	"forms": {
+		"nom": "építőjármű",
+		"def": "az építőjármű"
+	},
 	"description": "Nagy munkagép nagy épületek, például bányászállomások és gyárak építéséhez. Az építőjármű munka közben körönként két egység nyersanyagot használ fel.",
-	"tutorial_description": "Az építőjárművek nagy épületeket építenek, például gyárakat. Kattints egyszer az építőjárműre a kijelöléséhez, majd még egyszer, hogy megjelenjen az „Építés” gomb."
+	"tutorial_description": "Az építőjárművek nagy épületeket építenek, például gyárakat. Kattints egyszer az építőjárműre a kiválasztásához, majd még egyszer, hogy megjelenjen az „Építés” gomb."
 }

@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "AWAC",
 	"name": "Légtérellenőrző repülő",
+	"forms": {
+		"nom": "légtérellenőrző repülő",
+		"def": "a légtérellenőrző repülő"
+	},
 	"description": "Légtérellenőrző és irányító repülőgép. Lényegében repülő radarantenna: nélkülözhetetlen ahhoz, hogy felderítsd az ellenség légvédelmi ágyúit, mielőtt repülőgépeid a lőtávolságukon belülre érnének."
 }

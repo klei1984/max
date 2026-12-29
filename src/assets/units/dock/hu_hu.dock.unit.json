@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "DOCK",
 	"name": "Kikötő",
+	"forms": {
+		"nom": "kikötő",
+		"def": "a kikötő"
+	},
 	"description": "A kikötő kijavítja a sérüléseket, lőszert gyárt, és a legújabb technikával szereli fel a hajókat. Mindehhez nyersanyag szükséges, ezért a kikötőket össze kell kötni a nyersanyagkészlettel."
 }

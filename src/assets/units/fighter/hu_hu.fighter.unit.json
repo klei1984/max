@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "FIGHTER",
 	"name": "Vadászrepülő",
+	"forms": {
+		"nom": "vadászrepülő",
+		"def": "a vadászrepülő"
+	},
 	"description": "Gyors, de sérülékeny repülőgép, amely korlátozott számú levegő-levegő rakétát hordoz. A vadászrepülők a legalkalmasabbak arra, hogy elűzzék az ellenséges repülőgépeket egy területről, és megvédjék a mozgásban lévő erőket. Egy állandó terület védelmére jobb választás a földi légvédelmi ágyú."
 }

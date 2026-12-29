@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "INFANTRY",
 	"name": "Gyalogsági egység",
+	"forms": {
+		"nom": "gyalogsági egység",
+		"def": "a gyalogsági egység"
+	},
 	"description": "Könnyű, vállról indítható páncéltörő fegyverekkel felszerelt emberi katonák. A gyalogság észreveszi az ellenség beszivárgó egységeit."
 }

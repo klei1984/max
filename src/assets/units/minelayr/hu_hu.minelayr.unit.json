@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "MINELAYR",
 	"name": "Aknász",
+	"forms": {
+		"nom": "aknász",
+		"def": "az aknász"
+	},
 	"description": "Az aknászok aknákat telepítő, észlelő és felszedő, különleges munkagépek. A rajtuk lévő nyersanyagot aknákká alakítják. Később fel is szedhetik ezeket az aknákat, és visszaalakíthatják őket nyersanyaggá. Az ellenség aknamezőit nem tudják felszedni – azokat ágyútűzzel és rakétákkal kell felrobbantani."
 }

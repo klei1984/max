@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "TANK",
 	"name": "Harckocsi",
-	"description": "Erősen páncélozott harcjármű. Leginkább az első vonalban érdemes bevetni, hogy az ellenséges egységek ne érhessék el a könnyen páncélozott támogató egységeket, például a rohamlövegeket és a rakétavetőket.",
-	"tutorial_description": "A harckocsik nagyok és szívósak, de nem olyan gyorsak, mint a felderítők. Mint a legtöbb egység, a harckocsi is mozoghat vagy tüzelhet, de a kettőt nem mindig teheti meg egyszerre. Ha nem mozdítod el, körönként kétszer tüzelhet. Ha rövid utat tesz meg, egyszer tüzelhet. Ha hosszú utat tesz meg, egyáltalán nem tüzelhet."
+	"forms": {
+		"nom": "harckocsi",
+		"def": "a harckocsi"
+	},
+	"description": "Erősen páncélozott harcjármű. Leginkább az első vonalban érdemes bevetni, hogy az ellenséges egységek ne érhessék el a könnyű páncélzatú támogató egységeket, például a rohamlövegeket és a rakétavetőket.",
+	"tutorial_description": "A harckocsik nagyok és szívósak, de nem olyan gyorsak, mint a felderítők. Mint a legtöbb egység, a harckocsi is mozoghat vagy tüzelhet, de nem mindig teheti meg mindkettőt. Ha nem mozdítod el, körönként kétszer tüzelhet. Ha rövid utat tesz meg, egyszer tüzelhet. Ha hosszú utat tesz meg, egyáltalán nem tüzelhet."
 }

@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "COMMANDO",
 	"name": "Beszivárgó egység",
+	"forms": {
+		"nom": "beszivárgó egység",
+		"def": "a beszivárgó egység"
+	},
 	"description": "A rejtőzködés és az elektronikus hadviselés mesterségére kiképzett kommandós. A beszivárgó egységek megbéníthatják vagy zsákmányul ejthetik az ellenséges egységeket. Rendszerint láthatatlanok, amíg zsákmányolás közben hibát nem követnek el, vagy amíg a gyalogság vagy egy másik beszivárgó egység észre nem veszi őket."
 }

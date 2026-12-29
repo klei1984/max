@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "LANDPLT",
 	"name": "Nehézjármű-üzem",
+	"forms": {
+		"nom": "nehézjármű-üzem",
+		"def": "a nehézjármű-üzem"
+	},
 	"description": "Építőjárműveket, szkennereket és nehéz harci egységeket gyárt: harckocsikat, rohamlövegeket, rakétavetőket és lánctalpas rakétavetőket. A nehézjármű-üzem működéséhez körönként három egység nyersanyag, valamint egy generátor vagy erőmű energiája szükséges.",
 	"tutorial_description": "Kattints a nehézjármű-üzemre, és megjelenik az „Építés” gomb. A gyárak csak akkor működnek, ha össze vannak kötve energiaforrással és nyersanyagforrással (rendszerint egy bányászállomással)."
 }

@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "GREENHSE",
 	"name": "Ökoszféra",
-	"description": "Kupolás épület, amely földszerű környezetet zár magába. Végső célod, hogy minél több ilyet építs telepeseidnek. Az ökoszféra minden körben, amikor üzemel, növeli kolóniád értékét. Ha megsemmisül, elveszíted mindazt, amivel az értékedet növelte. Az ökoszféra működéséhez egy lakóegység telepesei és energia szükségesek."
+	"forms": {
+		"nom": "ökoszféra",
+		"def": "az ökoszféra"
+	},
+	"description": "Kupolás épület, amely földszerű környezetet zár magába. Végső célod, hogy minél több ilyet építs telepeseidnek. Az ökoszféra minden körben, amikor üzemel, növeli kolóniád értékét. Ha megsemmisül, elveszíted mindazt, amivel a kolóniád értékét növelte. Az ökoszféra működéséhez egy lakóegység telepesei és energia szükségesek."
 }

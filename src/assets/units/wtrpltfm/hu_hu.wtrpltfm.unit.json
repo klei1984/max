@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "WTRPLTFM",
 	"name": "Vízi platform",
+	"forms": {
+		"nom": "vízi platform",
+		"def": "a vízi platform"
+	},
 	"description": "A víz fölött olyan felületet ad, amelyre más épületek építhetők. A mérnökjárművek a part mentén és a nyílt vízen egyaránt építhetnek vízi platformot. A vízi platform különösen fontos a szigetekből álló térképeken, vagy ha egy értékes lelőhely víz alatt van."
 }

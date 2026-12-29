@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ARTILLRY",
 	"name": "Rohamlöveg",
-	"description": "Könnyen páncélozott jármű nagy lőtávolságú löveggel, amely repeszromboló gránátokat lő ki. Támadásban gyors és hatásos, de sérülékeny."
+	"forms": {
+		"nom": "rohamlöveg",
+		"def": "a rohamlöveg"
+	},
+	"description": "Könnyű páncélzatú jármű nagy lőtávolságú löveggel, amely nagy robbanóerejű gránátokat lő ki. Támadásban gyors és hatásos, de sérülékeny."
 }

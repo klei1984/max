@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "SPLYTRCK",
 	"name": "Ellátó teherautó",
+	"forms": {
+		"nom": "ellátó teherautó",
+		"def": "az ellátó teherautó"
+	},
 	"description": "Nyersanyagot szállító teherautó. Mérnökjárművek és építőjárművek utánpótlására, valamint harci egységek lőszerrel való ellátására használható."
 }

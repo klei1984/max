@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "BATTLSHP",
 	"name": "Csatahajó",
-	"description": "Erősen páncélozott hajó nagy kaliberű, közepes lőtávolságú ágyúval. Kitűnően alkalmas más hajók megsemmisítésére és parti célpontok lövésére."
+	"forms": {
+		"nom": "csatahajó",
+		"def": "a csatahajó"
+	},
+	"description": "Erősen páncélozott hajó nagy kaliberű, közepes lőtávolságú ágyúval. Kitűnően alkalmas más hajók megsemmisítésére és parti célpontok ágyúzására."
 }

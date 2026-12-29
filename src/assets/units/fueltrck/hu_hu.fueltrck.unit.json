@@ -5,6 +5,10 @@
 	"license": "MIT",
 	"tag": "hu_hu",
 	"id": "FUELTRCK",
-	"name": "Üzemanyagszállító teherautó",
+	"name": "Üzemanyag-szállító teherautó",
+	"forms": {
+		"nom": "üzemanyag-szállító teherautó",
+		"def": "az üzemanyag-szállító teherautó"
+	},
 	"description": "Üzemanyagot szállító teherautó."
 }

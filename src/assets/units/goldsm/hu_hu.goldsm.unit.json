@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "GOLDSM",
 	"name": "Aranytároló",
+	"forms": {
+		"nom": "aranytároló",
+		"def": "az aranytároló"
+	},
 	"description": "Finomítatlan aranyércet tárol. A bányászállomások minden körben aranyat termelnek, ha aranyérc van alattuk. Az érc tárolásához a bányászállomást össze kell kötni egy aranytárolóval.",
 	"tutorial_description": "Finomítatlan aranyércet tárol. A bányászállomások minden körben aranyat termelnek, ha aranyérc van alattuk. Az érc tárolásához a bányászállomást össze kell kötni egy aranytárolóval."
 }

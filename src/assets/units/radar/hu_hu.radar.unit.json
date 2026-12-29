@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "RADAR",
 	"name": "Radar",
+	"forms": {
+		"nom": "radar",
+		"def": "a radar"
+	},
 	"description": "Helyhez kötött, nagy hatótávolságú radar. A nagyobb lőtávolságú egységek, például a rakétavető tornyok és a tüzérségi tornyok nem tüzelhetnek arra, amit nem látnak, ezért fontos, hogy legyen a közelben szkenner vagy radar."
 }

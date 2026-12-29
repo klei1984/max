@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "ENGINEER",
 	"name": "Mérnökjármű",
+	"forms": {
+		"nom": "mérnökjármű",
+		"def": "a mérnökjármű"
+	},
 	"description": "Kis munkagép kis épületek és helyhez kötött fegyverek építéséhez.",
-	"tutorial_description": "Egy mérnökjármű van kijelölve. Kattints rá újra, hogy megjelenjen az „Építés” gomb. Ha bármely más egységre kattintasz, azt az egységet jelölöd ki."
+	"tutorial_description": "Egy mérnökjármű van kiválasztva. Kattints rá újra, hogy megjelenjen az „Építés” gomb. Ha bármely más egységre kattintasz, azt az egységet választod ki."
 }

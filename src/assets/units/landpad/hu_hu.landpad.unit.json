@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "LANDPAD",
 	"name": "Leszállóhely",
+	"forms": {
+		"nom": "leszállóhely",
+		"def": "a leszállóhely"
+	},
 	"description": "Repülőgépek leszállására szolgáló létesítmény. Nem javítja, nem tölti fel lőszerrel és nem látja el üzemanyaggal a repülőgépeket. A leszállóhelyen álló repülőgép feltöltéséhez használj egy közeli teherautót vagy raktáregységet."
 }

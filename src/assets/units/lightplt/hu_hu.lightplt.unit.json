@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "LIGHTPLT",
 	"name": "Könnyűjármű-üzem",
+	"forms": {
+		"nom": "könnyűjármű-üzem",
+		"def": "a könnyűjármű-üzem"
+	},
 	"description": "Könnyű járműveket gyárt: mérnökjárműveket, teherautókat, javítóegységeket, felderítőket és mobil légvédelmi ágyúkat. A könnyűjármű-üzem működéséhez körönként három egység nyersanyag, valamint egy generátor vagy erőmű energiája szükséges.",
 	"tutorial_description": "Kattints a könnyűjármű-üzemre, és megjelenik az „Építés” gomb. A gyárak csak akkor működnek, ha össze vannak kötve energiaforrással és nyersanyagforrással (rendszerint egy bányászállomással)."
 }

@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ANTIMSSL",
 	"name": "Rakétavető torony",
+	"forms": {
+		"nom": "rakétavető torony",
+		"def": "a rakétavető torony"
+	},
 	"description": "Nagy lőtávolságú rakétavető rögzített talapzaton. Lőtávolsága és tűzereje kiváló, de páncélzata alig vastagabb a mozgó változaténál. Legjobb ágyútornyokkal és légvédelmi ágyúkkal körülvenni."
 }

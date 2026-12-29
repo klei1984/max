@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "MISSLLCH",
 	"name": "Lánctalpas rakétavető",
-	"description": "Rakétavető könnyen páncélozott alvázon. Ez a mozgó rakétavető valamivel kevésbé ellenálló, mint a helyhez kötött változat, és a megépítéséhez is több nyersanyag kell. Mozgékonysága azonban sokkal sokoldalúbbá teszi."
+	"forms": {
+		"nom": "lánctalpas rakétavető",
+		"def": "a lánctalpas rakétavető"
+	},
+	"description": "Rakétavető könnyű páncélzatú alvázon. Ez a mozgó rakétavető valamivel kevésbé ellenálló, mint a helyhez kötött változat, és a megépítéséhez is több nyersanyag kell. Mozgékonysága azonban sokkal sokoldalúbbá teszi."
 }

@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "AIRTRANS",
 	"name": "Szállítórepülő",
+	"forms": {
+		"nom": "szállítórepülő",
+		"def": "a szállítórepülő"
+	},
 	"description": "Nehéz repülőgép, amely legfeljebb három földi egységet szállíthat."
 }

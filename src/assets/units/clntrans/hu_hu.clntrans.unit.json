@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "CLNTRANS",
 	"name": "Személyszállító",
+	"forms": {
+		"nom": "személyszállító",
+		"def": "a személyszállító"
+	},
 	"description": "Gyors, páncélozott jármű a gyalogság és a beszivárgó egységek szállítására. A személyszállító a szárazföldön kívül a víz alatt is tud haladni, de ott csak lassan. A víz alatt haladó személyszállítót csak az ellenség korvettjei észlelhetik."
 }

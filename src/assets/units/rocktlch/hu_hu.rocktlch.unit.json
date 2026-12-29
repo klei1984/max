@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ROCKTLCH",
 	"name": "Rakétavető",
-	"description": "Könnyen páncélozott jármű, amely közepes lőtávolságú rakétákat lő ki. Ezek a célpont 2 mezőnyi körzetében minden egységre hatnak. Ellenséges egységek csoportjai ellen a leghatásosabb."
+	"forms": {
+		"nom": "rakétavető",
+		"def": "a rakétavető"
+	},
+	"description": "Könnyű páncélzatú jármű, amely közepes lőtávolságú rakétákat lő ki. Ezek a célpont 2 mezőnyi körzetében minden egységre hatnak. Ellenséges egységek csoportjai ellen a leghatásosabb."
 }

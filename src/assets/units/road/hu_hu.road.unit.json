@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ROAD",
 	"name": "Út",
+	"forms": {
+		"nom": "út",
+		"def": "az út"
+	},
 	"description": "Az egységek az úttal fedett mezőkön kétszer olyan gyorsan haladnak."
 }

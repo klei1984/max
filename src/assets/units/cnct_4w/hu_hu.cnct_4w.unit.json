@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "CNCT_4W",
 	"name": "Összekötő",
+	"forms": {
+		"nom": "összekötő",
+		"def": "az összekötő"
+	},
 	"description": "Az épületeket össze kell kötni, hogy megosszák egymással az energiát, az üzemanyagot, a nyersanyagot és az aranyat. Az épületek összekapcsolódnak, ha egymás mellé kerülnek, vagy ha összekötőket építesz az egyik épülettől a másikig.",
 	"tutorial_description": "Az épületeket össze kell kötni, hogy megosszák egymással az energiát, az üzemanyagot, a nyersanyagot és az aranyat. Az épületek összekapcsolódnak, ha egymás mellé kerülnek, vagy ha összekötőket építesz az egyik épülettől a másikig."
 }

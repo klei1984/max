@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "CORVETTE",
 	"name": "Korvett",
+	"forms": {
+		"nom": "korvett",
+		"def": "a korvett"
+	},
 	"description": "Nagy sebességű hajó torpedóvető csövekkel és szonárral. A korvettek bármely tengeri egységet megtámadhatnak, de igazi erősségük az, hogy észlelik és megtámadják a tengeralattjárókat."
 }

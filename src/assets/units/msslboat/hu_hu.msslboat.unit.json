@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "MSSLBOAT",
 	"name": "Rakétás cirkáló",
+	"forms": {
+		"nom": "rakétás cirkáló",
+		"def": "a rakétás cirkáló"
+	},
 	"description": "Hajóra szerelt rakétavető. Kiváló lőtávolsága, nagy tűzereje és közepes páncélzata igen erős egységgé teszi."
 }

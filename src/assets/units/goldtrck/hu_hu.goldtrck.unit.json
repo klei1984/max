@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "GOLDTRCK",
 	"name": "Aranyszállító teherautó",
+	"forms": {
+		"nom": "aranyszállító teherautó",
+		"def": "az aranyszállító teherautó"
+	},
 	"description": "Aranyércet szállít egyik helyről a másikra."
 }

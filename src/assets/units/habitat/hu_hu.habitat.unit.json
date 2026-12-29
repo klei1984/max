@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "HABITAT",
 	"name": "Lakóegység",
+	"forms": {
+		"nom": "lakóegység",
+		"def": "a lakóegység"
+	},
 	"description": "A lakóegységekben telepesek laknak. Egy lakóegységben annyi telepes él, amennyi három kutatóközpont, kiképzőcsarnok vagy ökoszféra működtetéséhez elegendő. A telepesek által működtetett épületek csak akkor üzemelnek, ha össze vannak kötve a lakóegységgel."
 }

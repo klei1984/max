@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "POWERSTN",
 	"name": "Erőmű",
-	"description": "Az erőmű körönként hat egység üzemanyagot fogyaszt, és hat gyár vagy bányászállomás számára termel elegendő energiát.\n"
+	"forms": {
+		"nom": "erőmű",
+		"def": "az erőmű"
+	},
+	"description": "Az erőmű körönként hat egység üzemanyagot fogyaszt, és hat gyár vagy bányászállomás számára termel elegendő energiát."
 }

@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "SURVEYOR",
 	"name": "Felmérő",
+	"forms": {
+		"nom": "felmérő",
+		"def": "a felmérő"
+	},
 	"description": "Könnyű, kétéltű jármű kifinomult érzékelőkkel a föld alatti ásványok és az ellenséges aknák észlelésére. A legtöbb kétéltű egységgel ellentétben a felmérő a vízen ugyanolyan gyors, mint a szárazföldön.",
 	"tutorial_description": "A felmérők a föld alatti ásványokat derítik fel. Ha jó helyet keresel egy bányászállomásnak, járd be a környéket a felmérővel, amíg nem találsz egy mezőt a nyersanyag fehér jelével. Ez több körig is eltarthat."
 }

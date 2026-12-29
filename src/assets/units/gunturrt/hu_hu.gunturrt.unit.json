@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "GUNTURRT",
 	"name": "Ágyútorony",
+	"forms": {
+		"nom": "ágyútorony",
+		"def": "az ágyútorony"
+	},
 	"description": "Erősen páncélozott, helyhez kötött lövegtorony. Az ágyútornyok tűzereje jó, páncélzata vastag, lőtávolsága közepes. Mivel hamar felépülnek, jó választás, ha sürgősen védelemre van szükséged.",
 	"tutorial_description": "Az ágyútornyok maguktól tüzelnek az ellenséges egységekre. Arra persze nem tüzelhetnek, amit nem látnak, ezért fontos, hogy legyen a közelben felderítő, szkenner vagy radar."
 }

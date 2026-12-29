@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "ADUMP",
 	"name": "Raktáregység",
+	"forms": {
+		"nom": "raktáregység",
+		"def": "a raktáregység"
+	},
 	"description": "Nyersanyagot tárol. A bányászállomások minden körben nyersanyagot termelnek. A fölösleges nyersanyag megőrzéséhez a bányászállomást össze kell kötni egy raktáregységgel.",
 	"tutorial_description": "A raktáregységek a hozzájuk kapcsolt bányászállomások által termelt nyersanyagot tárolják. Egy szomszédos mérnökjármű vagy építőjármű feltöltéséhez kattints az „Átrakás” gombra, majd a mérnökjárműre vagy az építőjárműre."
 }

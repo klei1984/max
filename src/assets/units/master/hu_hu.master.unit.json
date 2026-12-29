@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "MASTER",
 	"name": "Mesterépítő",
+	"forms": {
+		"nom": "mesterépítő",
+		"def": "a mesterépítő"
+	},
 	"description": "Különleges jármű, amely új bányászállomássá alakul át."
 }

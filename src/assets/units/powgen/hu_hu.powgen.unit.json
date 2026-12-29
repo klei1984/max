@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "POWGEN",
 	"name": "Generátor",
+	"forms": {
+		"nom": "generátor",
+		"def": "a generátor"
+	},
 	"description": "A generátor körönként két egység üzemanyagot fogyaszt, és egy bányászállomás vagy gyár számára termel elegendő energiát. A generátort össze kell kötni az üzemanyagforrással (rendszerint egy bányászállomással) és az energiát igénylő épülettel.",
 	"tutorial_description": "A generátor körönként két egység üzemanyagot fogyaszt, és egy bányászállomás vagy gyár számára termel elegendő energiát. A generátort össze kell kötni az üzemanyagforrással (rendszerint egy bányászállomással) és az energiát igénylő épülettel."
 }

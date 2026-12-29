@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "REPAIR",
 	"name": "Javítóegység",
+	"forms": {
+		"nom": "javítóegység",
+		"def": "a javítóegység"
+	},
 	"description": "Könnyű jármű, amely gyorsan kijavítja a földi egységeket és az épületeket. A javításhoz nyersanyag kell. Minél nagyobb a sérülés, annál több nyersanyagot igényel a javítás. A depók, a kikötők, a hangárok és a laktanyák is javítanak egységeket."
 }

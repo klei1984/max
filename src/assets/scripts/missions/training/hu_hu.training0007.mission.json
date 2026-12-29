@@ -5,6 +5,6 @@
 	"license": "MIT",
 	"tag": "hu_hu",
 	"id": "training0007",
-	"title": "A kitermelés elosztása",
-	"description": "Cél: Növeld az üzemanyag-tartalékot a termelés leállítása nélkül.\n\nKomplexumodban jelenleg 2 járműgyár és egy bányászállomás üzemel. Ez azt jelenti, hogy a jelenlegi energiaigényed körönként 3 egység. Ezért 3 generátorod is működik. Minden generátornak 2 egység üzemanyag kell 1 egység energia termeléséhez, vagyis a teljes üzemanyagigényed körönként 6 egység.\n\nMost kattints kétszer a bányászállomásodra, majd kattints az „Elosztás” gombra az elosztási ablak megnyitásához. Itt láthatod, hogy a jelenlegi üzemanyag-kitermelésed éppen megegyezik a fogyasztásoddal, így semmi sem jut a tartalékba. Csökkentsd 2 egységgel a nyersanyag-kitermelést, így ugyanennyivel növelheted az üzemanyag-termelést. A következő körben győznöd kell.\n\n"
+	"title": "Bányászati kapacitások elosztása",
+	"description": "Cél: Növeld az üzemanyag-tartalékot a termelés leállítása nélkül.\n\nKomplexumodban jelenleg két járműgyár és egy bányászállomás üzemel. Ez azt jelenti, hogy a jelenlegi energiaigényed körönként 3 egység. Ezért három generátorod is működik. Minden generátornak 2 egység üzemanyag kell 1 egység energia termeléséhez, vagyis a teljes üzemanyagigényed körönként 6 egység.\n\nMost kattints kétszer a bányászállomásodra, majd kattints az „Elosztás” gombra az elosztási ablak megnyitásához. Itt láthatod, hogy a jelenlegi üzemanyag-kitermelésed éppen megegyezik a fogyasztásoddal, így semmi sem jut a tartalékba. Csökkentsd 2 egységgel a nyersanyag-kitermelést, így ugyanennyivel növelheted az üzemanyag-termelést. A következő körben győznöd kell.\n\n"
 }

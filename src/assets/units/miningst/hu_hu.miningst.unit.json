@@ -6,6 +6,10 @@
 	"tag": "hu_hu",
 	"id": "MININGST",
 	"name": "Bányászállomás",
+	"forms": {
+		"nom": "bányászállomás",
+		"def": "a bányászállomás"
+	},
 	"description": "Minden körben nyersanyagot, üzemanyagot és aranyat termel ki a földből. Az épületek csak akkor használhatják fel, amit a bányászállomás termel, ha össze vannak kötve vele. Ha nincs raktáregység, üzemanyagtartály vagy aranytároló a fölösleges nyersanyag, üzemanyag vagy arany tárolására, a fölösleg elvész.",
 	"tutorial_description": "A bányászállomás minden körben nyersanyagot, üzemanyagot és aranyat termel. Az épületek csak akkor használhatják fel, amit a bányászállomás termel, ha össze vannak kötve vele."
 }

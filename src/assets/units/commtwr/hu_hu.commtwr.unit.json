@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "COMMTWR",
 	"name": "Aranyfinomító",
-	"description": "Finomító, amely az aranyércet hitelkeretre váltja át. A hitelkeretből az egységek fejlesztései vásárolhatók meg. Az aranyfinomító működéséhez energiaforrás és aranyércforrás szükséges. A bányászállomás akkor termel aranyércet, ha négy mezőjének egyike föld alatti aranyat rejtő mezőn áll."
+	"forms": {
+		"nom": "aranyfinomító",
+		"def": "az aranyfinomító"
+	},
+	"description": "Finomító, amely az aranyat kreditre váltja. Az egységek fejlesztéseit kreditért lehet megvásárolni. Az aranyfinomító működéséhez energiaforrás és aranyércforrás szükséges. A bányászállomás akkor termel aranyércet, ha négy mezőjének egyike föld alatti aranyat rejtő mezőn áll."
 }

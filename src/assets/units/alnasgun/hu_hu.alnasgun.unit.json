@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "ALNASGUN",
 	"name": "Idegen rohamlöveg",
+	"forms": {
+		"nom": "idegen rohamlöveg",
+		"def": "az idegen rohamlöveg"
+	},
 	"description": "Nagy erejű plazmafegyver gyors, közepesen páncélozott alvázon. Az idegen rohamlöveg nem olyan sérülékeny, mint az emberek rohamlövegei, de ha csak lehet, kerülnie kell az ellenség tüzét. Minden idegen egység megjavítja önmagát, és a tapasztalattal egyre jobb képességekre tesz szert."
 }

@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "SEATRANS",
 	"name": "Szállítóhajó",
-	"description": "Erősen páncélozott hajó, amelyen legfeljebb hat földi egység fér el. A szállítóhajók sokkal lassúbbak a szállítórepülőknél, de sokkal nagyobb eséllyel élik túl az ellenség támadását."
+	"forms": {
+		"nom": "szállítóhajó",
+		"def": "a szállítóhajó"
+	},
+	"description": "Erősen páncélozott hajó, amelyen legfeljebb hat földi egység fér el. A szállítóhajók sokkal lassabbak a szállítórepülőknél, de sokkal nagyobb eséllyel élik túl az ellenség támadását."
 }

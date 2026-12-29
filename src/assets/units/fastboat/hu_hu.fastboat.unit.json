@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "FASTBOAT",
 	"name": "Kísérőhajó",
+	"forms": {
+		"nom": "kísérőhajó",
+		"def": "a kísérőhajó"
+	},
 	"description": "Nagy sebességű hajó jó radarral és gyorstüzelő légvédelmi ágyúval. A kísérőhajók a flotta szemei, és a repülőgépektől is megvédik a flottát."
 }

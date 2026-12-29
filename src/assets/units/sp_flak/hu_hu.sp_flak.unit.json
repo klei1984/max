@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "SP_FLAK",
 	"name": "Mobil légvédelmi ágyú",
+	"forms": {
+		"nom": "mobil légvédelmi ágyú",
+		"def": "a mobil légvédelmi ágyú"
+	},
 	"description": "Könnyű, gyors jármű gyorstüzelő ágyúval az ellenséges repülőgépek lelövésére. A mobil légvédelmi ágyú általában védelmi egység, mert nem olyan gyors, mint a repülőgépek, és tüzelés közben nem tud mozogni. Egy terület védelmére használd, miután vadászrepülőid elűzték az ellenség vadászbombázóit."
 }

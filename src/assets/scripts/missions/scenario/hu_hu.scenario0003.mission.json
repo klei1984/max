@@ -5,6 +5,6 @@
 	"license": "MIT",
 	"tag": "hu_hu",
 	"id": "scenario0003",
-	"title": "A hosszú rövidebb út",
-	"description": "Cél: Győzz 20 kör alatt\n\nBolygó: Pörölyfej\nKlán: Ayer Keze\n\nMegjegyzés: Az a fél győz, amelynek a 20. körre a legtöbb pontja van. A számítógép irányította zöld csapatnak 2 ökoszférája és több működő járműgyára van. Az emberi félnek csak egy működő ökoszférája van, termelni pedig nem tud.\n\nA játékot a már meglévő erőkkel kell megnyerni. A vörös csapatnak van viszont négy aranyfinomítója és finomított aranyból származó jelentős hitelkerete, amelyet azonnali fejlesztésekre fordíthat. Úgy tűnik, a 20. körre csak úgy lehet több pontot szerezni, ha megsemmisíted az ellenség 2 ökoszféráját. A kérdés csak az, hogy a zöld csapat félelmetes védelmét tekintve hogyan?\n\n"
+	"title": "A leghosszabb rövid út",
+	"description": "Cél: Győzz 20 kör alatt\n\nBolygó: Pörölyfej\nKlán: Ayer Keze\n\nMegjegyzés: Az a fél győz, amelynek a 20. körre a legtöbb pontja van. A számítógép irányította zöld csapatnak két ökoszférája és több működő járműgyára van. Az emberi félnek csak egy működő ökoszférája van, termelni pedig nem tud.\n\nA játékot a már meglévő erőkkel kell megnyerni. A vörös csapatnak van viszont négy aranyfinomítója és finomított aranyból származó, jelentős mennyiségű kreditje, amelyet azonnali fejlesztésekre fordíthat. Úgy tűnik, a 20. körre csak úgy lehet több pontot szerezni, ha megsemmisíted az ellenség két ökoszféráját. A kérdés csak az, hogy a zöld csapat félelmetes védelmét tekintve hogyan?\n\n"
 }

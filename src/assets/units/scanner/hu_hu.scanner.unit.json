@@ -6,5 +6,9 @@
 	"tag": "hu_hu",
 	"id": "SCANNER",
 	"name": "Szkenner",
-	"description": "Mozgó radarállomás. Lassúbb és drágább a felderítőnél, de nagyobb a látótávolsága. A szkenner kitűnően alkalmas arra, hogy célpontokat derítsen fel a nagyon nagy lőtávolságú egységeknek, például a lánctalpas rakétavetőknek."
+	"forms": {
+		"nom": "szkenner",
+		"def": "a szkenner"
+	},
+	"description": "Mozgó radarállomás. Lassabb és drágább a felderítőnél, de nagyobb a látótávolsága. A szkenner kitűnően alkalmas arra, hogy célpontokat derítsen fel a nagyon nagy lőtávolságú egységeknek, például a lánctalpas rakétavetőknek."
 }
