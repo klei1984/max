@@ -23,6 +23,7 @@
 
 #include <SDL3/SDL.h>
 
+#include <algorithm>
 #include <ctime>
 #include <filesystem>
 #include <vector>
@@ -119,10 +120,12 @@ Button* SaveLoadMenu_CreateButton(WinID wid, ResourceID up, ResourceID down, int
     return button;
 }
 
+/* The kind of a game stands in the middle of its field, whose border is two pixels wide. */
 void SaveLoadMenu_DrawSaveSlotResource(uint8_t* image, int32_t width, ResourceID id, const char* title,
                                        int32_t font_num) {
     struct ImageSimpleHeader* image_header;
     int32_t buffer_position;
+    int32_t margin = 5;
 
     Text_SetFont(font_num);
 
@@ -136,17 +139,10 @@ void SaveLoadMenu_DrawSaveSlotResource(uint8_t* image, int32_t width, ResourceID
     buffer_position += ((image_header->height - Text_GetHeight()) / 2) * width;
 
     if (font_num == GNW_TEXT_FONT_2) {
-        int32_t offset = (image_header->width - Text_GetWidth(title)) / 2;
-        if (offset > 5) {
-            buffer_position += offset;
-        } else {
-            buffer_position += 5;
-        }
-    } else {
-        buffer_position += 5;
+        margin = std::max<int32_t>(2, (image_header->width - Text_GetWidth(title)) / 2);
     }
 
-    Text_Blit(&image[buffer_position], title, image_header->width - 10, width, COLOR_GREEN);
+    Text_Blit(&image[buffer_position + margin], title, image_header->width - 2 * margin, width, COLOR_GREEN);
 
     delete[] image_header;
 }
