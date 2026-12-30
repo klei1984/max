@@ -23,9 +23,10 @@
 
 #include <ft2build.h>
 #include FT_FREETYPE_H
+#include <unicode/utf8.h>
 
 #include <algorithm>
-#include <map>
+#include <array>
 #include <set>
 
 #include "language.hpp"
@@ -40,6 +41,7 @@
 #define TEXT_DEFAULT_GLYPH {nullptr, 0, 0, 0, 0, 0, 0}
 #define TEXT_GLYPH_METRICS_SCALE (64)
 #define TEXT_REPLACEMENT_GLYPH (U'?')
+#define TEXT_GLYPH_PAGE_SIZE 256
 
 typedef void (*text_font_func)(int32_t);
 
@@ -68,7 +70,10 @@ static int32_t Text_GetSpacingTTF(void);
 static int32_t Text_GetSizeTTF(const char* str);
 static bool Text_FitBounds(Rect* output, Rect* bounds1, Rect* bounds2);
 static bool Text_IsFitting(Rect* bounds1, Rect* bounds2);
+static void Text_AddGlyph(struct Font& font, Uint32 key, const struct FontGlyph& glyph);
+static inline const struct FontGlyph* Text_FindGlyph(const struct Font& font, Uint32 key);
 static inline const struct FontGlyph& Text_GetGlyph(Uint32 key);
+static inline Uint32 Text_GetNextCodePoint(const char* str, int32_t& position);
 
 struct FontGlyph {
     uint8_t* buffer;
@@ -85,11 +90,20 @@ struct FontMeta {
     int32_t height;
 };
 
+/* The numbers of the glyphs of 256 code points in a row, 0 for those that the font lacks.
+ */
+using FontGlyphPage = std::array<uint16_t, TEXT_GLYPH_PAGE_SIZE>;
+
+/* The first glyph of a font draws nothing and stands for the missing ones, and its first page holds no glyphs. The page
+ * index has the number of the page for every 256 code points.
+ */
 struct Font {
     int32_t ascender;
     int32_t max_width;
     int32_t max_height;
-    std::map<Uint32, struct FontGlyph> glyphs;
+    std::vector<struct FontGlyph> glyphs;
+    std::vector<FontGlyphPage> pages;
+    std::vector<uint16_t> page_index;
 };
 
 const struct FontMeta Text_FontMetas[] = {
@@ -164,6 +178,8 @@ int32_t Text_Init(void) {
 void Text_Exit(void) {
     for (int32_t i = GNW_TEXT_FONT_0; i < GNW_TEXT_FONT_COUNT; ++i) {
         Text_Fonts[i].glyphs.clear();
+        Text_Fonts[i].pages.clear();
+        Text_Fonts[i].page_index.clear();
     }
 }
 
@@ -234,7 +250,7 @@ void Text_LoadFontTTF(int32_t n, FT_Library library, struct Font& font) {
                             font.max_height = std::max<int32_t>(font.max_height, font_glyph.height);
                         }
 
-                        font.glyphs.insert({char_code, font_glyph});
+                        Text_AddGlyph(font, char_code, font_glyph);
                     }
 
                     char_code = FT_Get_Next_Char(font_face, char_code, &glyph_index);
@@ -244,17 +260,10 @@ void Text_LoadFontTTF(int32_t n, FT_Library library, struct Font& font) {
 
             } else {
                 FT_Done_Face(font_face);
-                font.glyphs.clear();
             }
-
-        } else {
-            font.glyphs.clear();
         }
 
         delete[] file_base;
-
-    } else {
-        font.glyphs.clear();
     }
 }
 
@@ -356,15 +365,63 @@ int32_t Text_FontExistsTTF(int32_t font_num, FontMgrPtr* mgr) {
     return result;
 }
 
+void Text_AddGlyph(struct Font& font, const Uint32 key, const struct FontGlyph& glyph) {
+    const size_t page = key / TEXT_GLYPH_PAGE_SIZE;
+
+    if (font.glyphs.empty()) {
+        font.glyphs.push_back(TEXT_DEFAULT_GLYPH);
+        font.pages.push_back({});
+    }
+
+    if (page >= font.page_index.size()) {
+        font.page_index.resize(page + 1, 0);
+    }
+
+    if (font.page_index[page] == 0) {
+        font.page_index[page] = static_cast<uint16_t>(font.pages.size());
+        font.pages.push_back({});
+    }
+
+    font.pages[font.page_index[page]][key % TEXT_GLYPH_PAGE_SIZE] = static_cast<uint16_t>(font.glyphs.size());
+    font.glyphs.push_back(glyph);
+}
+
+/* The glyph of the font for the code point, null if the font lacks it.
+ */
+const struct FontGlyph* Text_FindGlyph(const struct Font& font, const Uint32 key) {
+    const size_t page = key / TEXT_GLYPH_PAGE_SIZE;
+    const struct FontGlyph* result{nullptr};
+
+    if (page < font.page_index.size()) {
+        const uint16_t number = font.pages[font.page_index[page]][key % TEXT_GLYPH_PAGE_SIZE];
+
+        if (number > 0) {
+            result = &font.glyphs[number];
+        }
+    }
+
+    return result;
+}
+
+/* The code point at the position of the text, U+FFFD for an ill-formed sequence. The position moves behind it. The text
+ * has an end mark, so ICU gets no length.
+ */
+Uint32 Text_GetNextCodePoint(const char* const str, int32_t& position) {
+    const auto data = reinterpret_cast<const uint8_t*>(str);
+    UChar32 result;
+
+    U8_NEXT_OR_FFFD(data, position, -1, result);
+
+    return static_cast<Uint32>(result);
+}
+
 /* The glyph of the current font for the code point. A visible character that the font lacks draws as a question mark,
  * an invisible one as nothing.
  */
 const struct FontGlyph& Text_GetGlyph(const Uint32 key) {
-    static const struct FontGlyph missing_glyph = TEXT_DEFAULT_GLYPH;
-    auto glyph = Text_CurrentFont->glyphs.find(key);
-    const struct FontGlyph* result{&missing_glyph};
+    const struct FontGlyph* result = Text_FindGlyph(*Text_CurrentFont, key);
 
-    if (glyph == Text_CurrentFont->glyphs.end() && !utf8_is_invisible(key)) {
+    if (!result && !utf8_is_invisible(key)) {
 #if !defined(NDEBUG)
         static std::set<Uint32> reported_keys;
 
@@ -376,24 +433,23 @@ const struct FontGlyph& Text_GetGlyph(const Uint32 key) {
         }
 #endif
 
-        glyph = Text_CurrentFont->glyphs.find(TEXT_REPLACEMENT_GLYPH);
+        result = Text_FindGlyph(*Text_CurrentFont, TEXT_REPLACEMENT_GLYPH);
     }
 
-    if (glyph != Text_CurrentFont->glyphs.end()) {
-        result = &glyph->second;
-    }
-
-    return *result;
+    return result ? *result : Text_CurrentFont->glyphs.front();
 }
 
 /* Whether every loaded font has a glyph for each code point of the text. An ill-formed sequence counts as U+FFFD.
  */
 bool Text_HasGlyphs(const char* const text) {
+    int32_t position{0};
     bool result{true};
 
-    for (const char32_t code_point : utf8_decode(text)) {
+    while (text[position]) {
+        const Uint32 code_point = Text_GetNextCodePoint(text, position);
+
         for (const struct Font& font : Text_Fonts) {
-            if (!font.glyphs.empty() && !font.glyphs.contains(code_point)) {
+            if (!font.glyphs.empty() && !Text_FindGlyph(font, code_point)) {
                 result = false;
             }
         }
@@ -408,6 +464,7 @@ void Text_BlitTTF(uint8_t* buf, const char* str, int32_t swidth, int32_t fullw, 
     uint8_t* data;
     uint8_t* bstart;
     uint8_t* bnext;
+    int32_t position = 0;
 
     bstart = buf;
 
@@ -416,8 +473,8 @@ void Text_BlitTTF(uint8_t* buf, const char* str, int32_t swidth, int32_t fullw, 
         Text_Blit(&buf[fullw + 1], str, swidth, fullw, (color & (~GNW_TEXT_COLOR_MASK)) | Color_RGB2Color(0));
     }
 
-    for (const char32_t code_point : utf8_decode(str)) {
-        const struct FontGlyph& glyph = Text_GetGlyph(code_point);
+    while (str[position]) {
+        const struct FontGlyph& glyph = Text_GetGlyph(Text_GetNextCodePoint(str, position));
         const int32_t offset = fullw * glyph.uly + glyph.ulx;
 
         bnext = &buf[glyph.advance];
@@ -464,10 +521,11 @@ void Text_BlitTTF(uint8_t* buf, const char* str, int32_t swidth, int32_t fullw, 
 int32_t Text_GetHeightTTF(void) { return Text_CurrentFont->max_height; }
 
 int32_t Text_GetWidthTTF(const char* str) {
+    int32_t position = 0;
     int32_t width = 0;
 
-    for (const char32_t code_point : utf8_decode(str)) {
-        width += Text_GetGlyph(code_point).advance;
+    while (str[position]) {
+        width += Text_GetGlyph(Text_GetNextCodePoint(str, position)).advance;
     }
 
     return width;
@@ -480,9 +538,7 @@ int32_t Text_GetGlyphWidthTTF(Uint32 glyph) {
 }
 
 int32_t Text_GetMonospaceWidthTTF(const char* str) {
-    const auto count = static_cast<int32_t>(utf8_decode(str).size());
-
-    return count * Text_CurrentFont->max_width;
+    return static_cast<int32_t>(utf8_count_code_points(str)) * Text_CurrentFont->max_width;
 }
 
 int32_t Text_GetSpacingTTF(void) { return 0; }

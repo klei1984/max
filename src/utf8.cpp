@@ -289,26 +289,6 @@ std::string utf8_nfc(const std::string& input) {
     return result;
 }
 
-/* The code points of the text, one U+FFFD for each ill-formed sequence.
- */
-std::u32string utf8_decode(const std::string_view input) {
-    const auto data = reinterpret_cast<const uint8_t*>(input.data());
-    const int32_t length = (input.size() <= INT32_MAX) ? static_cast<int32_t>(input.size()) : 0;
-    std::u32string result;
-
-    result.reserve(static_cast<size_t>(length));
-
-    for (int32_t i = 0; i < length;) {
-        UChar32 code_point;
-
-        U8_NEXT_OR_FFFD(data, i, length, code_point);
-
-        result.push_back(static_cast<char32_t>(code_point));
-    }
-
-    return result;
-}
-
 /* Whether the code point has no visible form: a control character or a default ignorable code point.
  */
 bool utf8_is_invisible(const char32_t code_point) {

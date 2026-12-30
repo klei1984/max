@@ -35,7 +35,6 @@ size_t utf8_count_code_points(std::string_view input);
 void utf8_truncate(std::string& text, size_t max_bytes);
 void utf8_truncate_code_points(std::string& text, size_t max_code_points);
 std::string utf8_nfc(const std::string& input);
-std::u32string utf8_decode(std::string_view input);
 bool utf8_is_invisible(char32_t code_point);
 
 #endif /* UTF8_HPP */

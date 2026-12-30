@@ -245,7 +245,9 @@ TEST(Utf8Test, CountsCodePoints) {
     EXPECT_EQ(utf8_count_code_points("a\xE2\x82"
                                      "b"),
               3u);
+    EXPECT_EQ(utf8_count_code_points("a\xF0\x9F"), 2u);
     EXPECT_EQ(utf8_count_code_points("\xC0\x80"), 2u);
+    EXPECT_EQ(utf8_count_code_points("\xED\xA0\x80"), 3u);
 }
 
 static std::string Utf8Test_TruncateCodePoints(std::string text, const size_t max_code_points) {
@@ -314,24 +316,6 @@ TEST(Utf8Test, KeepsInvalidBytesInNfc) {
     EXPECT_EQ(utf8_nfc("a\xFF"
                        "e\u0301"),
               "a\xFF\u00E9");
-}
-
-TEST(Utf8Test, DecodesCodePoints) {
-    EXPECT_EQ(utf8_decode(""), U"");
-    EXPECT_EQ(utf8_decode("a\u00E9\u20AC\U0001F600"), U"a\u00E9\u20AC\U0001F600");
-}
-
-TEST(Utf8Test, DecodesInvalidBytesAsReplacementCharacters) {
-    /* one U+FFFD for each maximal subpart */
-    EXPECT_EQ(utf8_decode("a\xFF"
-                          "b"),
-              U"a\uFFFDb");
-    EXPECT_EQ(utf8_decode("a\xE2\x82"
-                          "b"),
-              U"a\uFFFDb");
-    EXPECT_EQ(utf8_decode("a\xF0\x9F"), U"a\uFFFD");
-    EXPECT_EQ(utf8_decode("\xC0\x80"), U"\uFFFD\uFFFD");
-    EXPECT_EQ(utf8_decode("\xED\xA0\x80"), U"\uFFFD\uFFFD\uFFFD");
 }
 
 TEST(Utf8Test, FindsInvisibleCodePoints) {
