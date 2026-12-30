@@ -432,7 +432,7 @@ static void GameManager_StealUnit(UnitInfo* unit1, UnitInfo* unit2);
 static void GameManager_DisableUnit(UnitInfo* unit1, UnitInfo* unit2);
 static void GameManager_FindValidStartingPosition(Point* position);
 static void GameManager_PopulateMapWithResources();
-static void GameManager_FindSpot(Point* point);
+static bool GameManager_FindSpot(Point* point);
 static void GameManager_SpawnAlienDerelicts(Point point, int32_t alien_unit_value);
 static void GameManager_PopulateMapWithAlienUnits(int32_t alien_seperation, int32_t alien_unit_value);
 static void GameManager_ProcessTeamMissionSupplyUnits(uint16_t team);
@@ -4846,8 +4846,13 @@ void GameManager_PopulateMapWithResources() {
     ResourceAllocator::SettleMinimumResourceLevels(ResourceManager_GetSettings()->GetNumericValue("min_resources"));
 }
 
-void GameManager_FindSpot(Point* point) {
-    for (int32_t range = 2;; range += 2) {
+/* Moves the point to the nearest place for a group of alien ruins. Returns false if the map has none.
+ */
+bool GameManager_FindSpot(Point* point) {
+    const int32_t farthest_edge = std::max<int32_t>(
+        {point->x, ResourceManager_MapSize.x - point->x, point->y, ResourceManager_MapSize.y - point->y});
+
+    for (int32_t range = 2; range <= 2 * farthest_edge; range += 2) {
         --point->x;
         ++point->y;
 
@@ -4880,12 +4885,14 @@ void GameManager_FindSpot(Point* point) {
                     }
 
                     if (is_found) {
-                        return;
+                        return true;
                     }
                 }
             }
         }
     }
+
+    return false;
 }
 
 void GameManager_SpawnAlienDerelicts(Point point, int32_t alien_unit_value) {
@@ -4895,8 +4902,6 @@ void GameManager_SpawnAlienDerelicts(Point point, int32_t alien_unit_value) {
     int32_t surface_type;
 
     rect_init(&bounds, 0, 0, ResourceManager_MapSize.x, ResourceManager_MapSize.y);
-
-    GameManager_FindSpot(&point);
 
     unit = UnitsManager_DeployUnit(LRGSLAB, PLAYER_TEAM_ALIEN, nullptr, point.x, point.y, 0, false, true);
 
@@ -5042,7 +5047,9 @@ void GameManager_PopulateMapWithAlienUnits(int32_t alien_seperation, int32_t ali
                 point2.y = Randomizer_Generate(((alien_seperation / 5) - ((-alien_seperation) / 5)) + 1) +
                            ((-alien_seperation) / 5) + j;
 
-                GameManager_SpawnAlienDerelicts(point2, alien_unit_value);
+                if (GameManager_FindSpot(&point2)) {
+                    GameManager_SpawnAlienDerelicts(point2, alien_unit_value);
+                }
             }
 
             flag = !flag;
