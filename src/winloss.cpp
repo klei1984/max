@@ -117,3 +117,19 @@ WinLoss_Status WinLoss_EvaluateStatus(const int32_t turn_counter) {
 
     return status;
 }
+
+bool WinLoss_IsLimitReached(const int32_t turn_counter) {
+    bool result{false};
+
+    if (ini_setting_victory_type == VICTORY_TYPE_DURATION) {
+        result = turn_counter >= ini_setting_victory_limit;
+
+    } else if (ini_setting_victory_type == VICTORY_TYPE_SCORE) {
+        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
+            result |= UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE &&
+                      static_cast<int32_t>(UnitsManager_TeamInfo[team].team_points) >= ini_setting_victory_limit;
+        }
+    }
+
+    return result;
+}

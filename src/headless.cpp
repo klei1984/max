@@ -954,24 +954,6 @@ static std::string Headless_DescribeTasks(const int32_t turn, const uint16_t tea
     return result;
 }
 
-/* Whether the turn or the score that the game was set up for is reached.
- */
-static bool Headless_IsVictoryLimitReached(const int32_t turn) {
-    bool result{false};
-
-    if (ini_setting_victory_type == VICTORY_TYPE_DURATION) {
-        result = turn >= ini_setting_victory_limit;
-
-    } else if (ini_setting_victory_type == VICTORY_TYPE_SCORE) {
-        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
-            result |= UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE &&
-                      static_cast<int32_t>(UnitsManager_TeamInfo[team].team_points) >= ini_setting_victory_limit;
-        }
-    }
-
-    return result;
-}
-
 bool Headless_FinishTurn(const int32_t turn) {
     const WinLoss_Status status = WinLoss_EvaluateStatus(turn);
     std::string text;
@@ -1013,7 +995,7 @@ bool Headless_FinishTurn(const int32_t turn) {
     } else if (status.teams_in_play == 1 && status.teams_total > 1) {
         Headless_EndReason = "WON";
 
-    } else if (Headless_IsVictoryLimitReached(turn)) {
+    } else if (WinLoss_IsLimitReached(turn)) {
         Headless_EndReason = "GAME LIMIT";
 
     } else if (Headless_TurnLimit > 0 && turn - Headless_FirstTurn + 1 >= Headless_TurnLimit) {

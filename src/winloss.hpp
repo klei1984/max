@@ -39,4 +39,8 @@ struct WinLoss_Status {
 
 WinLoss_Status WinLoss_EvaluateStatus(const int32_t turn_counter);
 
+/* Whether the turn or the score that the game was set up for is reached.
+ */
+bool WinLoss_IsLimitReached(const int32_t turn_counter);
+
 #endif /* WINLOSS_HPP */

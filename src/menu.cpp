@@ -540,47 +540,38 @@ bool menu_check_end_game_conditions(int32_t turn_counter, int32_t turn_counter_s
 
     WinLoss_Status status = WinLoss_EvaluateStatus(turn_counter);
 
-    for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
-        if (team == PLAYER_TEAM_ALIEN || UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_NONE) {
-            continue;
-        }
+    int32_t demo_turn_limit = std::min(ResourceManager_GetSettings()->GetNumericValue("demo_turns", 5), 5);
 
-        int32_t demo_turn_limit = std::min(ResourceManager_GetSettings()->GetNumericValue("demo_turns", 5), 5);
+    if (is_demo_mode && (turn_counter - turn_counter_session_start >= demo_turn_limit)) {
+        GameManager_GameState = GAME_STATE_3_MAIN_MENU;
+        return true;
 
-        if (is_demo_mode && (turn_counter - turn_counter_session_start >= demo_turn_limit)) {
-            GameManager_GameState = GAME_STATE_3_MAIN_MENU;
-            return true;
+    } else if (
+        /* are single player scenario victory conditions met? */
+        status.team_status[GameManager_PlayerTeam] == VICTORY_STATE_WON ||
 
-        } else if (
-            /* are single player scenario victory conditions met? */
-            status.team_status[GameManager_PlayerTeam] == VICTORY_STATE_WON ||
+        /* are single player scenario defeat conditions met? */
+        status.team_status[GameManager_PlayerTeam] == VICTORY_STATE_LOST ||
 
-            /* are single player scenario defeat conditions met? */
-            status.team_status[GameManager_PlayerTeam] == VICTORY_STATE_LOST ||
+        /* is last team standing in general single player mission? */
+        (status.team_status[GameManager_PlayerTeam] != VICTORY_STATE_PENDING && status.teams_in_play == 1 &&
+         status.teams_total > 1) ||
 
-            /* is last team standing in general single player mission? */
-            (status.team_status[GameManager_PlayerTeam] != VICTORY_STATE_PENDING && status.teams_in_play == 1 &&
-             status.teams_total > 1) ||
+        /* is no team standing? */
+        (status.teams_in_play == 0) ||
 
-            /* is no team standing? */
-            (status.teams_in_play == 0) ||
+        /* are all teams that were humans defeated? */
+        (status.teams_humans_in_play == 0 && status.teams_non_computers > 0) ||
 
-            /* are all teams that were humans defeated? */
-            (status.teams_humans_in_play == 0 && status.teams_non_computers > 0) ||
+        /* is the turn or the score limit reached? */
+        WinLoss_IsLimitReached(turn_counter)) {
+        menu_wrap_up_game(status, turn_counter, true);
 
-            /* is turns limit reached? */
-            ((ini_setting_victory_type == VICTORY_TYPE_DURATION) && (ini_setting_victory_limit <= turn_counter)) ||
+        return true;
+    }
 
-            /*is team score limit reached? */
-            ((ini_setting_victory_type == VICTORY_TYPE_SCORE) &&
-             (UnitsManager_TeamInfo[team].team_type != TEAM_TYPE_NONE) &&
-             (static_cast<int32_t>(UnitsManager_TeamInfo[team].team_points) >= ini_setting_victory_limit))) {
-            menu_wrap_up_game(status, turn_counter, true);
-
-            return true;
-        }
-
-        if (status.team_status[GameManager_PlayerTeam] == VICTORY_STATE_GENERIC) {
+    if (status.team_status[GameManager_PlayerTeam] == VICTORY_STATE_GENERIC) {
+        for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
             if (UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_PLAYER &&
                 status.team_status[team] == VICTORY_STATE_LOST) {
                 game_state = GameManager_GameState;
