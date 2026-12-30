@@ -141,6 +141,10 @@ void UnitsManager_UpdateConnectors(UnitInfo* unit);
  */
 void UnitsManager_RemoveCoveredConnectors();
 
+/* Takes back the links of buildings to neighbors that are not there, as one mission starts with such a link.
+ */
+void UnitsManager_RemoveDeadConnections();
+
 void UnitsManager_RecountBuiltStatistics();
 bool UnitsManager_IsLiving(const UnitInfo* unit);
 void UnitsManager_LetGo(UnitInfo* unit);

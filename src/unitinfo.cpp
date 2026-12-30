@@ -2309,6 +2309,14 @@ void UnitInfo::DetachComplex() {
     }
 }
 
+void UnitInfo::RemoveDeadConnections() {
+    for (uint32_t connector = CONNECTOR_NORTH_LEFT; connector <= CONNECTOR_WEST_BOTTOM; connector <<= 1) {
+        if ((connectors & connector) && !GetConnectedBuilding(connector)) {
+            connectors &= ~connector;
+        }
+    }
+}
+
 void UnitInfo::FileLoad(SmartFileReader& file) noexcept {
     file.Read(unit_type);
 

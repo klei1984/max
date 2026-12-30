@@ -2526,6 +2526,13 @@ void UnitsManager_RemoveCoveredConnectors() {
     }
 }
 
+void UnitsManager_RemoveDeadConnections() {
+    for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
+         ++it) {
+        (*it).RemoveDeadConnections();
+    }
+}
+
 void UnitsManager_UpdateConnectors(UnitInfo* unit) {
     unit->RefreshScreen();
 

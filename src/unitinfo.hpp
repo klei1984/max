@@ -462,6 +462,10 @@ public:
     void MoveToFrontInUnitList();
     void AttachToPrimaryComplex();
     void DetachComplex();
+
+    /* Takes back the links to neighbors that are not there.
+     */
+    void RemoveDeadConnections();
     void UpdateTurretAngle(int32_t turret_angle, bool redraw = false);
     std::vector<AreaTarget> GetAreaAttackTargets(int32_t grid_x, int32_t grid_y);
     void Attack(int32_t grid_x, int32_t grid_y, uint16_t firing_team);
