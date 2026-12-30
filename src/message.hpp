@@ -134,4 +134,8 @@ public:
     [[nodiscard]] const std::vector<MessageArgument>& GetArguments() const;
 };
 
+/* The mark of a unit as every language writes it.
+ */
+[[nodiscard]] std::string Message_GetRomanNumeral(uint16_t number);
+
 #endif /* MESSAGE_HPP */

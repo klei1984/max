@@ -134,7 +134,7 @@ void UnitInfo_BuildList_FileSave(SmartObjectArray<ResourceID>* build_list, Smart
 }
 
 UnitInfo::UnitInfo()
-    : name(nullptr),
+    : name(),
       sound(Unit::SFX_TYPE_INVALID),
       unit_type(INVALID_ID),
       popup(nullptr),
@@ -222,7 +222,7 @@ UnitInfo::UnitInfo()
       emergency_stop_queued(false) {}
 
 UnitInfo::UnitInfo(ResourceID unit_type, uint16_t team, uint32_t id, uint8_t angle)
-    : name(nullptr),
+    : name(),
       sound(Unit::SFX_TYPE_INVALID),
       unit_type(unit_type),
       popup(nullptr),
@@ -457,7 +457,7 @@ UnitInfo::UnitInfo(const UnitInfo& other)
       live_attack(0),
       tasks_enabled(other.tasks_enabled),
       laying_state(other.laying_state),
-      name(nullptr),
+      name(),
       sprite_bounds(other.sprite_bounds),
       shadow_bounds(other.shadow_bounds),
       image_index(other.image_index),
@@ -469,7 +469,7 @@ UnitInfo::UnitInfo(const UnitInfo& other)
     memcpy(spotted_by_team, other.spotted_by_team, sizeof(spotted_by_team));
 }
 
-UnitInfo::~UnitInfo() { delete[] name; }
+UnitInfo::~UnitInfo() {}
 
 FileObject* UnitInfo::Allocate() noexcept { return new (std::nothrow) UnitInfo(); }
 
@@ -831,30 +831,7 @@ std::string UnitInfo::GetDisplayName() const { return Text_Format(Message(0x660b
 
 MessageUnit UnitInfo::GetMessageUnit() const {
     return {ResourceManager_GetUnit(unit_type).GetId(), unit_id, static_cast<uint16_t>(base_values->GetVersion()),
-            name ? name : ""};
-}
-
-void UnitInfo::CalcRomanDigit(char* text, const size_t size, int32_t value, const char* digit1, const char* digit2,
-                              const char* digit3) {
-    if (value == 9) {
-        Text_AppendUtf8(text, digit1, size);
-        Text_AppendUtf8(text, digit3, size);
-    } else {
-        if (value >= 5) {
-            Text_AppendUtf8(text, digit2, size);
-            value -= 5;
-        }
-
-        if (value >= 4) {
-            Text_AppendUtf8(text, digit1, size);
-            Text_AppendUtf8(text, digit2, size);
-            value -= 4;
-        }
-
-        for (int32_t i = 0; i < value; ++i) {
-            Text_AppendUtf8(text, digit1, size);
-        }
-    }
+            name};
 }
 
 Complex* UnitInfo::CreateComplex(uint16_t team) { return UnitsManager_TeamInfo[team].team_units->CreateComplex(); }
@@ -944,34 +921,7 @@ void UnitInfo::DrawSpriteTurretFrame(uint16_t turret_image_index) {
     }
 }
 
-void UnitInfo::GetVersion(char* text, const size_t size, int32_t version) {
-    text[0] = '\0';
-
-    CalcRomanDigit(text, size, version / 100, "C", "D", "M");
-    version %= 100;
-
-    CalcRomanDigit(text, size, version / 10, "X", "L", "C");
-    version %= 10;
-
-    CalcRomanDigit(text, size, version, "I", "V", "X");
-}
-
-void UnitInfo::SetName(const char* const text) noexcept {
-    delete[] name;
-
-    if (text && strlen(text)) {
-        const size_t size = strlen(text) + 1;
-
-        name = new (std::nothrow) char[size];
-
-        if (name) {
-            SDL_utf8strlcpy(name, text, size);
-        }
-
-    } else {
-        name = nullptr;
-    }
-}
+void UnitInfo::SetName(const std::string& text) { name = text; }
 
 int32_t UnitInfo::GetRaw() {
     int32_t result;
@@ -2384,22 +2334,13 @@ void UnitInfo::FileLoad(SmartFileReader& file) noexcept {
     SDL_assert(grid_x >= 0 && grid_x < ResourceManager_MapSize.x);
     SDL_assert(grid_y >= 0 && grid_y < ResourceManager_MapSize.y);
 
-    delete[] name;
-
     uint16_t name_length;
 
     file.Read(name_length);
 
-    if (name_length) {
-        name = new (std::nothrow) char[name_length + 1];
+    name.resize(name_length);
 
-        file.Read(name, name_length);
-
-        name[name_length] = '\0';
-
-    } else {
-        name = nullptr;
-    }
+    file.Read(name.data(), name_length);
 
     file.Read(shadow_offset);
     file.Read(team);
@@ -2703,17 +2644,8 @@ void UnitInfo::FileSave(SmartFileWriter& file) noexcept {
     file.Write(grid_x);
     file.Write(grid_y);
 
-    if (name) {
-        uint16_t name_length = strlen(name);
-
-        file.Write(name_length);
-        file.Write(name, name_length);
-
-    } else {
-        uint16_t name_length = 0;
-
-        file.Write(name_length);
-    }
+    file.Write(static_cast<uint16_t>(name.size()));
+    file.Write(name.data(), name.size());
 
     file.Write(shadow_offset);
     file.Write(team);

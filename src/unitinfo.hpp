@@ -79,8 +79,6 @@ private:
     void AttackAreaTargets(int32_t grid_x, int32_t grid_y, uint16_t firing_team, bool is_credited);
     void RadarPing();
     void UpgradeInt();
-    static void CalcRomanDigit(char* text, const size_t size, int32_t value, const char* digit1, const char* digit2,
-                               const char* digit3);
     void Regenerate();
     void StepMoveUnit(Point position);
     void PrepareConstructionSite(ResourceID unit_type);
@@ -94,7 +92,7 @@ private:
     static const uint8_t ExpResearchTopics[];
 
     SmartPointer<UnitInfo> parent_unit;
-    char* name;
+    std::string name;
     Unit::SfxType sound;
     ResourceID unit_type;
     UnitOrderType orders;
@@ -186,12 +184,9 @@ public:
      */
     [[nodiscard]] MessageUnit GetMessageUnit() const;
 
-    /**
-     * Set UTF-8 encoded null terminated name of unit without mark segment.
-     *
-     * \param text a plain char* buffer that holds the name to set
+    /* Sets the name that a player typed, without the mark. An empty one brings the name by the type back.
      */
-    void SetName(const char* const text) noexcept;
+    void SetName(const std::string& text);
 
     /**
      * Get sound effect type being played by the sound manager for the unit.
@@ -490,7 +485,6 @@ public:
     void DrawStealth(uint16_t team);
     void StopMovement();
     void SpotByTeam(uint16_t team);
-    static void GetVersion(char* text, const size_t size, int32_t version);
     int32_t GetRaw();
     int32_t GetRawFreeCapacity();
     void TransferRaw(int32_t amount);

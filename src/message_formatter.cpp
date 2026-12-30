@@ -44,7 +44,6 @@ static icu::UnicodeString MessageFormatter_PlaceTexts(const icu::MessagePattern&
 static std::string MessageFormatter_ToUtf8(const icu::UnicodeString& text);
 static std::string MessageFormatter_FormatInteger(const icu::number::LocalizedNumberFormatter& format,
                                                   const int64_t number);
-static std::string MessageFormatter_GetRomanNumeral(uint16_t number);
 
 /* Throws an error if ICU reports one.
  */
@@ -105,24 +104,6 @@ std::string MessageFormatter_FormatInteger(const icu::number::LocalizedNumberFor
     const std::string result = MessageFormatter_ToUtf8(format.formatInt(number, status).toString(status));
 
     MessageFormatter_Check(status);
-
-    return result;
-}
-
-std::string MessageFormatter_GetRomanNumeral(uint16_t number) {
-    static constexpr struct {
-        uint16_t value;
-        const char* digits;
-    } Numerals[] = {{1000, "M"}, {900, "CM"}, {500, "D"}, {400, "CD"}, {100, "C"}, {90, "XC"}, {50, "L"},
-                    {40, "XL"},  {10, "X"},   {9, "IX"},  {5, "V"},    {4, "IV"},  {1, "I"}};
-    std::string result;
-
-    for (const auto& numeral : Numerals) {
-        while (number >= numeral.value) {
-            number -= numeral.value;
-            result += numeral.digits;
-        }
-    }
 
     return result;
 }
@@ -512,7 +493,7 @@ std::optional<MessageFormatter::Value> MessageFormatter::FindValue(const Message
                     result = std::to_string(unit.serial);
 
                 } else if (suffix == "mark") {
-                    result = MessageFormatter_GetRomanNumeral(unit.mark);
+                    result = Message_GetRomanNumeral(unit.mark);
 
                 } else if (suffix == "named") {
                     result = unit.name.empty() ? "no" : "yes";

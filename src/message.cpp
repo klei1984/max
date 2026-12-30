@@ -226,3 +226,21 @@ Message& Message::AddList(const std::string& name, const std::vector<Message>& i
 uint32_t Message::GetKey() const { return m_key; }
 
 const std::vector<MessageArgument>& Message::GetArguments() const { return m_arguments; }
+
+std::string Message_GetRomanNumeral(uint16_t number) {
+    static constexpr struct {
+        uint16_t value;
+        const char* digits;
+    } Numerals[] = {{1000, "M"}, {900, "CM"}, {500, "D"}, {400, "CD"}, {100, "C"}, {90, "XC"}, {50, "L"},
+                    {40, "XL"},  {10, "X"},   {9, "IX"},  {5, "V"},    {4, "IV"},  {1, "I"}};
+    std::string result;
+
+    for (const auto& numeral : Numerals) {
+        while (number >= numeral.value) {
+            number -= numeral.value;
+            result += numeral.digits;
+        }
+    }
+
+    return result;
+}

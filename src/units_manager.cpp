@@ -446,7 +446,6 @@ void UnitsManager_Popup_OnClick_UpgradeAll(ButtonID bid, UnitInfo* unit) {
     SmartArray<Complex> complexes;
     ObjectArray<int16_t> costs;
     int64_t index;
-    char mark_level[20];
 
     GameManager_DeinitPopupButtons(true);
 
@@ -489,19 +488,17 @@ void UnitsManager_Popup_OnClick_UpgradeAll(ButtonID bid, UnitInfo* unit) {
         }
     }
 
-    UnitInfo::GetVersion(
-        mark_level, sizeof(mark_level),
-        UnitsManager_GetCurrentUnitValues(&UnitsManager_TeamInfo[unit->team], unit->GetUnitType())->GetVersion());
-
     if (unit_count <= 0) {
         MessageManager_DrawMessage(Message(0xa0ee).AddInteger("amount", unit->GetUpgradeCost()), MESSAGE_BOX_WARNING,
                                    MESSAGE_BOX_MODELESS);
 
     } else {
+        CTInfo* const team_info = &UnitsManager_TeamInfo[unit->team];
+        const int32_t mark = UnitsManager_GetCurrentUnitValues(team_info, unit->GetUnitType())->GetVersion();
         const Message message = Message(0x8967)
                                     .AddInteger("count", unit_count)
                                     .AddNoun("unit", ResourceManager_GetUnit(unit->GetUnitType()).GetId())
-                                    .AddText("mark", mark_level)
+                                    .AddText("mark", Message_GetRomanNumeral(mark))
                                     .AddInteger("amount", material_cost);
 
         if (unit_count == 1) {
