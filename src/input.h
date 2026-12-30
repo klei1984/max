@@ -442,6 +442,7 @@ void get_input_position(int32_t* x, int32_t* y);
 void process_bk(void);
 void GNW_add_input_buffer(int32_t input);
 void flush_input_buffer(void);
+int32_t input_key_to_upper(int32_t key);
 void GNW_do_bk_process(void);
 void add_bk_process(BackgroundProcess f);
 void remove_bk_process(BackgroundProcess f);

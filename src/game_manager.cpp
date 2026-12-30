@@ -24,7 +24,6 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
-#include <cctype>
 #include <ctime>
 #include <format>
 #include <vector>
@@ -2704,14 +2703,14 @@ bool GameManager_ProcessPopupMenuInput(int32_t key) {
         if (GameManager_PopupButtons.popup_count) {
             int32_t button_index;
 
-            key = toupper(key);
+            key = input_key_to_upper(key);
 
             for (button_index = 0; button_index < GameManager_PopupButtons.popup_count; ++button_index) {
-                if (toupper(GameManager_PopupButtons.position[button_index]) == key) {
+                if (input_key_to_upper(GameManager_PopupButtons.position[button_index]) == key) {
                     break;
                 }
 
-                if (toupper(GameManager_PopupButtons.caption[button_index][0]) == key) {
+                if (input_key_to_upper(GameManager_PopupButtons.caption[button_index][0]) == key) {
                     break;
                 }
             }
@@ -5437,7 +5436,7 @@ bool GameManager_ProcessTextInput(int32_t key) {
                 } break;
 
                 default: {
-                    GameManager_TextInput += static_cast<char>(toupper(key));
+                    GameManager_TextInput += static_cast<char>(input_key_to_upper(key));
                 } break;
             }
 

@@ -422,6 +422,13 @@ void flush_input_buffer(void) {
     input_get = -1;
 }
 
+/* Turns the key of a small letter into that of its capital. Every other key stays as it is, most of them are no
+ * characters.
+ */
+int32_t input_key_to_upper(int32_t key) {
+    return (key >= GNW_KB_KEY_A && key <= GNW_KB_KEY_Z) ? key - GNW_KB_KEY_A + GNW_KB_KEY_SHIFT_A : key;
+}
+
 void GNW_do_bk_process(void) {
     FuncPtr fp;
     FuncPtr next;

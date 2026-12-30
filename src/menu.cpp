@@ -22,7 +22,6 @@
 #include "menu.hpp"
 
 #include <algorithm>
-#include <cctype>
 #include <ctime>
 #include <memory>
 #include <string>
@@ -2194,7 +2193,7 @@ int32_t menu_new_game_menu_loop() {
         is_tips_window_active = false;
 
         while (!exit_loop) {
-            key = toupper(get_input());
+            key = input_key_to_upper(get_input());
 
             if (key > 0 && key < GNW_INPUT_PRESS) {
                 event_release = false;
@@ -2256,7 +2255,7 @@ int32_t menu_new_game_menu_loop() {
                 case GNW_KB_KEY_SHIFT_I: {
                     is_tips_window_active = !is_tips_window_active;
 
-                    SDL_assert(menu_button_items_count >= 5);
+                    SDL_assert(menu_button_items_count > 5);
 
                     menu_button_items[5].button->PlaySound();
 
@@ -2385,7 +2384,7 @@ int32_t menu_multiplayer_menu_loop() {
         exit_loop = false;
 
         while (!exit_loop) {
-            key = toupper(get_input());
+            key = input_key_to_upper(get_input());
 
             if (key > 0 && key < GNW_INPUT_PRESS) {
                 event_release = false;
@@ -2584,7 +2583,7 @@ void main_menu() {
                     last_mouse_y = mouse_y;
                 }
 
-                key = toupper(key);
+                key = input_key_to_upper(key);
 
                 if (key > 0 && key < GNW_INPUT_PRESS) {
                     event_release = false;
