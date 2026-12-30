@@ -49,7 +49,6 @@
 #include "resource_manager.hpp"
 #include "saveloadmenu.hpp"
 #include "settings.hpp"
-#include "smartstring.hpp"
 #include "sound_manager.hpp"
 #include "text.hpp"
 #include "unit.hpp"
@@ -84,6 +83,7 @@ struct CreditsLine {
 
 #define CREDITS_TEXT(text) {(0x04), (text)}
 
+static void menu_draw_game_over_number(WindowInfo* window, int64_t number, int32_t ulx, int32_t uly, int32_t width);
 static void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_places, int32_t turn_counter,
                                        bool mode, int32_t victory_status);
 static void menu_wrap_up_game(const WinLoss_Status& status, const int32_t turn_counter, bool mode);
@@ -165,6 +165,14 @@ void menu_draw_menu_portrait(WindowInfo* window, ResourceID portrait, bool draw_
     }
 }
 
+/* A number in the middle of a team's column, written as the language does.
+ */
+void menu_draw_game_over_number(WindowInfo* window, int64_t number, int32_t ulx, int32_t uly, int32_t width) {
+    const std::string text = ResourceManager_GetLanguages().FormatNumber(number, width, Text_GetWidth);
+
+    Text_TypeWriter_TextBox(window, text.c_str(), ulx, uly, width, 2);
+}
+
 void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_places, int32_t turn_counter, bool mode,
                                 int32_t victory_status) {
     int32_t ulx;
@@ -186,8 +194,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
             ++visible_team;
             lrx = ulx + 90;
 
-            Text_TextLine(window, SmartString().Sprintf(3, "%i", visible_team).GetCStr(), ulx, 44, 90, true,
-                          team_fonts[team]);
+            Text_TextLine(window, std::to_string(visible_team).c_str(), ulx, 44, 90, true, team_fonts[team]);
 
             Text_TextBox(window, Text_Format(Message(0xd226).AddTeam("team", team)).c_str(), ulx, 61, lrx - ulx, 55,
                          true, true, Fonts_BrightSilverColor);
@@ -208,9 +215,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
             lrx = ulx + 90;
 
             if (victory_status == VICTORY_STATE_GENERIC) {
-                Text_TypeWriter_TextBox(
-                    window, SmartString().Sprintf(12, "%i", UnitsManager_TeamInfo[team].team_points).GetCStr(), ulx,
-                    116, lrx - ulx, 2);
+                menu_draw_game_over_number(window, UnitsManager_TeamInfo[team].team_points, ulx, 116, lrx - ulx);
 
                 if (mode || team_places[team] == 0) {
                     Text_TypeWriter_TextBox(window, menu_game_over_screen_places[team_places[team]], ulx, 132,
@@ -235,9 +240,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
             ++visible_team;
             lrx = ulx + 90;
 
-            Text_TypeWriter_TextBox(
-                window, SmartString().Sprintf(12, "%i", UnitsManager_TeamInfo[team].stats_factories_built).GetCStr(),
-                ulx, 166, lrx - ulx, 2);
+            menu_draw_game_over_number(window, UnitsManager_TeamInfo[team].stats_factories_built, ulx, 166, lrx - ulx);
         }
     }
 
@@ -252,9 +255,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
             ++visible_team;
             lrx = ulx + 90;
 
-            Text_TypeWriter_TextBox(
-                window, SmartString().Sprintf(12, "%i", UnitsManager_TeamInfo[team].stats_mines_built).GetCStr(), ulx,
-                198, lrx - ulx, 2);
+            menu_draw_game_over_number(window, UnitsManager_TeamInfo[team].stats_mines_built, ulx, 198, lrx - ulx);
         }
     }
 
@@ -269,9 +270,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
             ++visible_team;
             lrx = ulx + 90;
 
-            Text_TypeWriter_TextBox(
-                window, SmartString().Sprintf(12, "%i", UnitsManager_TeamInfo[team].stats_buildings_built).GetCStr(),
-                ulx, 230, lrx - ulx, 2);
+            menu_draw_game_over_number(window, UnitsManager_TeamInfo[team].stats_buildings_built, ulx, 230, lrx - ulx);
         }
     }
 
@@ -298,8 +297,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
                 }
             }
 
-            Text_TypeWriter_TextBox(window, SmartString().Sprintf(12, "%u", casualties).GetCStr(), ulx, 246, lrx - ulx,
-                                    2);
+            menu_draw_game_over_number(window, casualties, ulx, 246, lrx - ulx);
         }
     }
 
@@ -314,9 +312,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
             ++visible_team;
             lrx = ulx + 90;
 
-            Text_TypeWriter_TextBox(
-                window, SmartString().Sprintf(12, "%i", UnitsManager_TeamInfo[team].stats_units_built).GetCStr(), ulx,
-                278, lrx - ulx, 2);
+            menu_draw_game_over_number(window, UnitsManager_TeamInfo[team].stats_units_built, ulx, 278, lrx - ulx);
         }
     }
 
@@ -345,8 +341,7 @@ void menu_draw_game_over_screen(WindowInfo* window, const int32_t* const team_pl
                 }
             }
 
-            Text_TypeWriter_TextBox(window, SmartString().Sprintf(12, "%u", casualties).GetCStr(), ulx, 294, lrx - ulx,
-                                    2);
+            menu_draw_game_over_number(window, casualties, ulx, 294, lrx - ulx);
         }
     }
 

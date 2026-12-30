@@ -21,6 +21,7 @@
 
 #include "reportmenu.hpp"
 
+#include <format>
 #include <string>
 #include <utility>
 #include <vector>
@@ -710,8 +711,8 @@ void ReportMenu::DrawUnits() {
         Text_SetFont(GNW_TEXT_FONT_5);
 
         Text_TextBox(window.buffer, window.width,
-                     SmartString().Sprintf(10, "%i,%i", units[i].grid_x + 1, units[i].grid_y + 1).GetCStr(),
-                     window_ulx + 265, window_uly, 40, 50, 0xA2, true);
+                     std::format("{},{}", units[i].grid_x + 1, units[i].grid_y + 1).c_str(), window_ulx + 265,
+                     window_uly, 40, 50, 0xA2, true);
 
         UpdateSelectedUnitStatus(&units[i], &window, window_ulx + 310, window_uly,
                                  report_screen_image->GetWidth() - 310, 50);
@@ -1017,11 +1018,9 @@ void ReportMenu::DrawMessages() {
             if (message2->GetUnit()) {
                 Point position = message2->GetPosition();
                 UnitInfo* unit = message2->GetUnit();
-                SmartString string;
+                const std::string place = std::format("{},{}", position.x + 1, position.y + 1);
 
-                string.Sprintf(10, "%i,%i", position.x + 1, position.y + 1);
-
-                Text_TextBox(window.buffer, window.width, string.GetCStr(), window_ulx + 40, window_uly, 40, 32,
+                Text_TextBox(window.buffer, window.width, place.c_str(), window_ulx + 40, window_uly, 40, 32,
                              ReportMenu_TeamColors[unit->team], true);
 
                 ReportStats_DrawListItemIcon(window.buffer, window.width, unit->GetUnitType(), unit->team,
