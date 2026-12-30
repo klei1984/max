@@ -37,13 +37,13 @@ add_executable(
     smartfile.cpp
     ../src/smartfile.cpp
     smartobjectarray.cpp
-    smartstring.cpp
     utf8.cpp
     ../src/utf8.cpp
     textcase.cpp
     ../src/textcase.cpp
     textwrap.cpp
     ../src/textwrap.cpp
+    text_buffers.cpp
     icu.cpp
     ../src/icu_data.cpp
     language.cpp
@@ -73,6 +73,8 @@ target_include_directories(max_tests PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src
 	${GAME_INCLUDES}
 )
+
+target_compile_definitions(max_tests PRIVATE MAX_TESTS_SOURCES="${CMAKE_SOURCE_DIR}/src")
 
 target_link_libraries(max_tests PRIVATE gtest)
 

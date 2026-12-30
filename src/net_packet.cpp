@@ -169,20 +169,6 @@ NetPacket::~NetPacket() noexcept { delete[] buffer; }
 
 [[nodiscard]] int32_t NetPacket::GetDataSize() const noexcept { return buffer_write_position - buffer_read_position; }
 
-NetPacket& operator<<(NetPacket& packet, SmartString& string) noexcept {
-    uint16_t length = string.GetLength() + sizeof('\0');
-    packet.Write(&length, sizeof(length));
-    packet.Write(string.GetCStr(), length);
-    return packet;
-}
-
-NetPacket& operator<<(NetPacket& packet, const SmartString& string) noexcept {
-    uint16_t length = string.GetLength() + sizeof('\0');
-    packet.Write(&length, sizeof(length));
-    packet.Write(string.GetCStr(), length);
-    return packet;
-}
-
 NetPacket& operator<<(NetPacket& packet, std::string& string) noexcept {
     uint32_t length = string.size();
     packet.Write(&length, sizeof(length));
@@ -218,37 +204,6 @@ void NetPacket::AddAddress(NetAddress& address) noexcept {
 [[nodiscard]] uint16_t NetPacket::GetAddressCount() const noexcept { return address_count; }
 
 void NetPacket::ClearAddressTable() noexcept { address_count = 0; }
-
-NetPacket& operator>>(NetPacket& packet, SmartString& string) noexcept {
-    uint16_t length{0};
-
-    packet.Read(&length, sizeof(length));
-
-    string = "";
-
-    if (length == 0 || length > NetPacket::MaximumStringLength || !packet.CanRead(length)) {
-        packet.SetMalformed();
-
-        return packet;
-    }
-
-    char* text_buffer = new (std::nothrow) char[static_cast<size_t>(length) + 1];
-
-    if (!text_buffer) {
-        packet.SetMalformed();
-
-        return packet;
-    }
-
-    packet.Read(text_buffer, length);
-    text_buffer[length] = '\0';
-
-    string = text_buffer;
-
-    delete[] text_buffer;
-
-    return packet;
-}
 
 NetPacket& operator>>(NetPacket& packet, std::string& string) noexcept {
     uint32_t length{0};

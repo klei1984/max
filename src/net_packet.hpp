@@ -28,7 +28,6 @@
 #include <vector>
 
 #include "net_address.hpp"
-#include "smartstring.hpp"
 
 class NetPacket {
     std::array<NetAddress, NetAddress_MaximumCount> addresses;
@@ -75,10 +74,6 @@ public:
     [[nodiscard]] NetAddress& GetAddress(uint16_t index) noexcept;
     [[nodiscard]] uint16_t GetAddressCount() const noexcept;
     void ClearAddressTable() noexcept;
-
-    friend NetPacket& operator<<(NetPacket& packet, const SmartString& string) noexcept;
-    friend NetPacket& operator<<(NetPacket& packet, SmartString& string) noexcept;
-    friend NetPacket& operator>>(NetPacket& packet, SmartString& string) noexcept;
 
     friend NetPacket& operator<<(NetPacket& packet, const std::string& string) noexcept;
     friend NetPacket& operator<<(NetPacket& packet, std::string& string) noexcept;

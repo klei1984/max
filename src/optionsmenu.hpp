@@ -25,7 +25,6 @@
 #include <string>
 
 #include "button.hpp"
-#include "smartstring.hpp"
 #include "textedit.hpp"
 #include "window.hpp"
 

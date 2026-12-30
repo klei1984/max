@@ -3,7 +3,6 @@ set print elements 0
 skip -rfunction '^std::'
 skip -file smartpointer.hpp
 skip -file smartobjectarray.hpp
-skip -file smartstring.hpp
 skip -file sortedarray.hpp
 skip -file smartarray.hpp
 skip -file fileobject.hpp
@@ -64,22 +63,6 @@ class PrinterSmartPointer:
 
     def to_string(self):
         return f"SmartPointer<{self.val['object_pointer'].type.target()}> containing {self.val['object_pointer'].dynamic_type}"
-
-@type_printer("StringObject")
-class PrinterStringObject:
-    def __init__(self, val):
-        self.val = val
-
-    def to_string(self):
-        return f"{self.val.address} \"{self.val['buffer'].string(length = self.val['length'])}\""
-
-@type_printer("SmartString")
-class PrinterSmartString:
-    def __init__(self, val):
-        self.val = val
-
-    def to_string(self):
-        return self.val['object_pointer'].dereference()
 
 class PlotterBase:
     """

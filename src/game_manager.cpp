@@ -233,7 +233,7 @@ static bool GameManager_AutoSaveWritten;
 Button* Gamemanager_FlicButton;
 
 uint8_t GameManager_CheaterTeam;
-SmartString GameManager_TextInput;
+std::string GameManager_TextInput;
 
 uint8_t GameManager_PlayerTeam;
 uint8_t GameManager_GameState;
@@ -2795,7 +2795,7 @@ void GameManager_ProcessCheatCodes() {
     bool is_multiplayer_game;
 
     for (cheat_index = 0; cheat_index < CHEAT_CODE_COUNT; ++cheat_index) {
-        if (GameManager_TextInput.IsEqual(GameManager_CheatCodes[cheat_index])) {
+        if (GameManager_TextInput == GameManager_CheatCodes[cheat_index]) {
             break;
         }
     }
@@ -5418,36 +5418,35 @@ void GameManager_DisableMainMenu() {
 bool GameManager_ProcessTextInput(int32_t key) {
     bool result;
 
-    if (GameManager_TextInput.GetLength() && key >= 0 && key <= 255) {
-        if (GameManager_TextInput.GetLength() < 30) {
+    if (!GameManager_TextInput.empty() && key >= 0 && key <= 255) {
+        if (GameManager_TextInput.size() < 30) {
             switch (key) {
                 case GNW_KB_KEY_BACKSPACE: {
-                    GameManager_TextInput = GameManager_TextInput.Substr(0, GameManager_TextInput.GetLength() - 1);
+                    GameManager_TextInput.pop_back();
                 } break;
 
                 case GNW_KB_KEY_RETURN: {
                     MessageManager_ClearMessageBox();
                     GameManager_ProcessCheatCodes();
-                    GameManager_TextInput = "";
+                    GameManager_TextInput.clear();
                 } break;
 
                 case GNW_KB_KEY_ESCAPE: {
                     MessageManager_ClearMessageBox();
-                    GameManager_TextInput = "";
+                    GameManager_TextInput.clear();
                 } break;
 
                 default: {
-                    GameManager_TextInput += toupper(key);
+                    GameManager_TextInput += static_cast<char>(toupper(key));
                 } break;
             }
 
-            MessageManager_DrawMessage(Message(GameManager_TextInput.GetCStr()), MESSAGE_BOX_INFO,
-                                       MESSAGE_BOX_MODELESS);
+            MessageManager_DrawMessage(Message(GameManager_TextInput), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
 
             result = true;
 
         } else {
-            GameManager_TextInput = "";
+            GameManager_TextInput.clear();
 
             result = false;
         }

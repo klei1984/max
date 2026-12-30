@@ -33,7 +33,6 @@
 #include "mvelib32.h"
 #include "resource_manager.hpp"
 #include "settings.hpp"
-#include "smartstring.hpp"
 #include "sound_manager.hpp"
 #include "window_manager.hpp"
 

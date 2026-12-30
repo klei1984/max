@@ -26,7 +26,6 @@
 
 #include "button.hpp"
 #include "flicsmgr.hpp"
-#include "smartstring.hpp"
 #include "unitinfo.hpp"
 
 void GameManager_GameLoop(int32_t game_state);
