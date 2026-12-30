@@ -267,6 +267,8 @@
 		"5cb4": "Avis\u00a0: les zones de proximité se chevauchent\u202f! Faites un nouveau choix ou\ncliquez à l’intérieur du cercle rouge pour rester à l’emplacement actuel.",
 		"dfe1": "Choisissez un emplacement de départ.",
 		"21a3": "Aucun emplacement de départ sûr n’a été trouvé.",
+		"3b8c": "Aucune équipe n’a trouvé d’emplacement de départ. La partie ne peut pas commencer.",
+		"df14": "{landed, plural, =0 {Aucun ordinateur n’a trouvé d’emplacement de départ.} one {{landed} ordinateur sur {total} a trouvé un emplacement de départ.} many {{landed} ordinateurs sur {total} ont trouvé un emplacement de départ.} other {{landed} ordinateurs sur {total} ont trouvé un emplacement de départ.}}",
 		"c2eb": "{team_color}\u00a0:\nDébut du tour.",
 		"df36": "Fichier d’enregistrement automatique introuvable. Impossible de continuer cette partie.",
 		"263f": "Auto-enregistré {turn}",

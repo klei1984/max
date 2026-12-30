@@ -287,6 +287,8 @@
 		"5cb4": "Figyelem: a közelségi övezetek átfedik egymást! Válassz újra, vagy\nkattints a vörös körön belülre, ha a jelenlegi helyen akarsz maradni.",
 		"dfe1": "Válassz kiindulási helyet.",
 		"21a3": "Nem található biztonságos kiindulási hely.",
+		"3b8c": "Egy csapat sem talált kiindulási helyet. A játék nem kezdhető el.",
+		"df14": "{landed, plural, =0 {Egy számítógép sem talált kiindulási helyet.} one {{total} számítógépből {landed} talált kiindulási helyet.} other {{total} számítógépből {landed} talált kiindulási helyet.}}",
 		"c2eb": "{team_color}:\nKezdődik a köröd.",
 		"df36": "Az automatikus mentés fájlja nem található. Ez a játék nem folytatható.",
 		"263f": "Autom. mentés: {turn}",

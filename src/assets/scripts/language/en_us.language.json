@@ -227,6 +227,8 @@
 		"5cb4": "Notice: Proximity zones overlap! Select again or\nclick inside red circle to remain at current location.",
 		"dfe1": "Select starting location.",
 		"21a3": "No safe starting location found.",
+		"3b8c": "No team found a starting location. The game cannot begin.",
+		"df14": "{landed, plural, =0 {No computer team found a starting location.} one {{landed} of {total} computer teams found a starting location.} other {{landed} of {total} computer teams found a starting location.}}",
 		"c2eb": "{team_color}:\nBegin turn.",
 		"df36": "Auto-save file not found. Unable to continue with this game.",
 		"263f": "Auto-saved turn {turn}",

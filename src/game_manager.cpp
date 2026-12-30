@@ -319,6 +319,10 @@ static Point GameManager_SiteCell;
 static int32_t GameManager_SiteExclusionRadius;
 static int32_t GameManager_SiteProximityRadius;
 
+/* the computers of a new game and those of them that have found a landing site */
+static int32_t GameManager_ComputerCount;
+static int32_t GameManager_LandedComputerCount;
+
 static uint64_t GameManager_ScrollTimeStamp;
 static float GameManager_ScrollRateLimit = 1.0f;
 static float GameManager_ScrollRate;
@@ -3044,6 +3048,8 @@ void GameManager_InitUnitsAndGameState() {
     TacticalOverlay_Init();
 
     GameManager_HumanPlayerCount = 0;
+    GameManager_ComputerCount = 0;
+    GameManager_LandedComputerCount = 0;
     GameManager_RequestMenuExit = false;
 
     GameManager_SiteSelectReleaseEvent = false;
@@ -3132,7 +3138,7 @@ bool GameManager_InitGame() {
 
     for (int32_t i = PLAYER_TEAM_RED; i < PLAYER_TEAM_MAX - 1; ++i) {
         if (UnitsManager_TeamInfo[i].team_type == TEAM_TYPE_COMPUTER) {
-            if (GameManager_PlayerTeam == PLAYER_TEAM_ALIEN) {
+            if (UnitsManager_TeamInfo[GameManager_PlayerTeam].team_type == TEAM_TYPE_NONE) {
                 GameManager_PlayerTeam = i;
             }
 
@@ -3140,12 +3146,22 @@ bool GameManager_InitGame() {
                 GameManager_InitMap();
             }
 
+            ++GameManager_ComputerCount;
+
             if (Ai_SetupStrategy(i)) {
+                ++GameManager_LandedComputerCount;
+
                 if (Remote_IsNetworkGame) {
                     Remote_SendNetPacket_12(i);
                 }
             }
         }
+    }
+
+    if (UnitsManager_TeamInfo[GameManager_PlayerTeam].team_type == TEAM_TYPE_NONE) {
+        DialogMenu_Menu(_(3b8c));
+
+        return false;
     }
 
     GameManager_PopulateMapWithResources();
@@ -8225,6 +8241,13 @@ void GameManager_ProgressBuildState(uint16_t team) {
 
     if (UnitsManager_TeamInfo[team].team_type == TEAM_TYPE_PLAYER || GameManager_PlayerTeam == team) {
         GameManager_ReportNewUnitsMessage(unit_counters);
+
+        if (GameManager_TurnCounter == 1 && GameManager_LandedComputerCount < GameManager_ComputerCount) {
+            MessageManager_DrawMessage(Message(0xdf14)
+                                           .AddInteger("landed", GameManager_LandedComputerCount)
+                                           .AddInteger("total", GameManager_ComputerCount),
+                                       MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS, false, true);
+        }
     }
 
     const auto& complexes = UnitsManager_TeamInfo[team].team_units->GetComplexes();

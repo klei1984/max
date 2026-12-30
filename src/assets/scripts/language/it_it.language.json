@@ -264,6 +264,8 @@
 		"5cb4": "Avviso: le zone di prossimità si sovrappongono! Scegli di nuovo o\nclicca all’interno del cerchio rosso per rimanere nella posizione attuale.",
 		"dfe1": "Scegli la posizione di partenza.",
 		"21a3": "Non è stata trovata nessuna posizione di partenza sicura.",
+		"3b8c": "Nessuna squadra ha trovato una posizione di partenza. Il gioco non può iniziare.",
+		"df14": "{landed, plural, =0 {Nessun computer ha trovato una posizione di partenza.} one {{landed} computer su {total} ha trovato una posizione di partenza.} many {{landed} computer su {total} hanno trovato una posizione di partenza.} other {{landed} computer su {total} hanno trovato una posizione di partenza.}}",
 		"c2eb": "{team_color}:\nInizia il turno.",
 		"df36": "File del salvataggio automatico non trovato. Impossibile proseguire con questo gioco.",
 		"263f": "Autosalvataggio {turn}",

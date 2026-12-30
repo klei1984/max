@@ -257,6 +257,11 @@
 		"5cb4": {},
 		"dfe1": {},
 		"21a3": {},
+		"3b8c": {},
+		"df14": {
+			"landed": "integer",
+			"total": "integer"
+		},
 		"c2eb": {
 			"team": "team"
 		},
@@ -1437,6 +1442,12 @@
 		},
 		"21a3": {
 			"note": "The player lets the game choose the starting location with Enter, and no place on the map is far enough away from the other players."
+		},
+		"3b8c": {
+			"note": "The map has no room for any team. The main menu comes back after this message."
+		},
+		"df14": {
+			"note": "Shown in the first turn when computers have left the game, as they found no place to land. landed: how many of them landed, total: how many the game had, always more than landed."
 		}
 	},
 	"retired": [
