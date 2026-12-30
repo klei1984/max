@@ -409,8 +409,9 @@ static void Settings_RelaxAdditionalProperties(json& schema) {
 
     std::ofstream outfile(m_filepath.string());
 
+    /* The name of another player may hold bytes that are no UTF-8. */
     if (outfile) {
-        outfile << jscript.dump(1, '\t') << std::endl;
+        outfile << jscript.dump(1, '\t', false, json::error_handler_t::replace) << std::endl;
 
         return true;
 
