@@ -106,7 +106,7 @@ Point Continent::GetCenter() const { return Point((bounds.lrx + bounds.ulx) / 2,
 
 bool Continent::IsIsolated() const { return is_isolated; }
 
-uint16_t Continent::GetContinentSize() const { return continent_size; }
+int32_t Continent::GetContinentSize() const { return continent_size; }
 
 uint16_t Continent::GetFiller() const { return filler; }
 

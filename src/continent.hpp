@@ -30,7 +30,7 @@
 class Continent : public SmartObject {
     bool is_isolated;
     uint16_t filler;
-    uint16_t continent_size;
+    int32_t continent_size;
     Rect bounds;
     Point point;
     AccessMap& map;
@@ -46,7 +46,7 @@ public:
     void GetBounds(Rect& bounds) const;
     Point GetCenter() const;
     bool IsIsolated() const;
-    uint16_t GetContinentSize() const;
+    int32_t GetContinentSize() const;
     uint16_t GetFiller() const;
 
     bool IsCloseProximity() const;
