@@ -21,6 +21,8 @@
 
 #include "chatmenu.hpp"
 
+#include <string>
+
 #include "button.hpp"
 #include "cursor.hpp"
 #include "game_manager.hpp"
@@ -34,6 +36,9 @@
 #include "window.hpp"
 #include "window_manager.hpp"
 
+/* The longest line in characters. */
+static constexpr int32_t ChatMenu_TextLimit = 59;
+
 class ChatMenu : public Window {
     WindowInfo window;
     Button* button_cancel;
@@ -44,7 +49,7 @@ class ChatMenu : public Window {
     uint16_t team;
     bool event_click_done_cancel;
     bool event_release;
-    char text[60];
+    std::string text;
 
     bool ProcessKey(int32_t key);
     void DrawMessage();
@@ -109,11 +114,9 @@ ChatMenu::ChatMenu(uint16_t team) : Window(CHATWNDO, GameManager_GetDialogWindow
         }
     }
 
-    text[0] = '\0';
-    text_edit = new (std::nothrow) TextEdit(&window, text, sizeof(text), 25, 87, 380, 25, 0xA2, GNW_TEXT_FONT_5);
+    text_edit = new (std::nothrow) TextEdit(&window, text, ChatMenu_TextLimit, 25, 87, 380, 25, 0xA2, GNW_TEXT_FONT_5);
     text_edit->SetMode(0);
     text_edit->LoadBgImage();
-    text_edit->SetEditedText(text);
     text_edit->DrawFullText();
     text_edit->EnterTextEditField();
 
@@ -151,7 +154,7 @@ bool ChatMenu::ProcessKey(int32_t key) {
                 GameManager_MultiChatTargets[i] = win_button_down(button_team[i]->GetId());
 
                 if (GameManager_MultiChatTargets[i]) {
-                    Remote_SendNetPacket_18(team, i, text);
+                    Remote_SendNetPacket_18(team, i, text.c_str());
                 }
             }
 

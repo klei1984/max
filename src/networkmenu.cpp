@@ -63,6 +63,9 @@
 #define MENU_CONTROL_READY_BUTTON 22
 #define MENU_CONTROL_START_BUTTON 23
 
+/* The longest line of chat in characters. */
+static constexpr int32_t NetworkMenu_ChatLimit = 119;
+
 std::string NetworkMenu_GetScenarioName(const int32_t number) {
     const auto& missions = ResourceManager_GetMissionManager()->GetMissions(MISSION_CATEGORY_MULTI_PLAYER_SCENARIO);
 
@@ -332,11 +335,8 @@ void NetworkMenu::Init() {
         default_team_names[i][0] = '\0';
     }
 
-    chat_input_buffer[0] = '\0';
-    chat_message_buffer[0] = '\0';
-
-    text_edit1 = CreateTextEdit(0);
-    text_edit2 = CreateTextEdit(18);
+    text_edit1 = CreateTextEdit(MENU_CONTROL_NAME_FIELD, player_name, TextEdit::NameLimit);
+    text_edit2 = CreateTextEdit(MENU_CONTROL_CHAT_BAR_TWO, chat_input, NetworkMenu_ChatLimit);
     text_edit3 = nullptr;
 
     if (is_host_mode) {
@@ -384,10 +384,8 @@ void NetworkMenu::Deinit() {
 }
 
 void NetworkMenu::EventEditPlayerName() {
-    SDL_utf8strlcpy(text_buffer, player_name.c_str(), sizeof(text_buffer));
-
     text_edit3 = text_edit1;
-    text_edit3->SetEditedText(text_buffer);
+    text_edit3->SetEditedText(player_name);
     text_edit3->DrawFullText();
     text_edit3->EnterTextEditField();
 }
@@ -554,10 +552,8 @@ void NetworkMenu::EventChat() {
         return;
     }
 
-    SDL_utf8strlcpy(text_buffer, chat_input_buffer, sizeof(text_buffer));
-
     text_edit3 = text_edit2;
-    text_edit3->SetEditedText(text_buffer);
+    text_edit3->SetEditedText(chat_input);
     text_edit3->DrawFullText();
     text_edit3->EnterTextEditField();
 
@@ -1000,15 +996,14 @@ void NetworkMenu::Reinit(int32_t palette_from_image) {
     mouse_show();
 }
 
-TextEdit* NetworkMenu::CreateTextEdit(int32_t index) {
+TextEdit* NetworkMenu::CreateTextEdit(int32_t index, std::string& text, int32_t limit) {
     NetworkMenuControlItem* control;
     TextEdit* text_edit;
 
     control = &network_menu_controls[index];
 
-    text_buffer[0] = '\0';
     text_edit = new (std::nothrow)
-        TextEdit(window, text_buffer, index == 18 ? 120 : 30, WindowManager_ScaleUlx(window, control->bounds.ulx),
+        TextEdit(window, text, limit, WindowManager_ScaleUlx(window, control->bounds.ulx),
                  WindowManager_ScaleUly(window, control->bounds.uly), control->bounds.lrx - control->bounds.ulx + 1,
                  control->bounds.lry - control->bounds.uly + 1, 0xA2, GNW_TEXT_FONT_5);
     text_edit->LoadBgImage();
@@ -1130,13 +1125,13 @@ void NetworkMenu::DrawJars() {
 
     images[7]->Write(window);
 
-    network_menu_titles[MENU_ITEM_CHAT_BAR_ONE].title = chat_input_buffer;
+    network_menu_titles[MENU_ITEM_CHAT_BAR_ONE].title = chat_input;
 
     menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_CHAT_BAR_ONE], 0xA2, true);
 
     images[8]->Write(window);
 
-    network_menu_titles[MENU_ITEM_CHAT_BAR_TWO].title = chat_message_buffer;
+    network_menu_titles[MENU_ITEM_CHAT_BAR_TWO].title = chat_message;
 
     menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_CHAT_BAR_TWO], 0x2);
 
@@ -1205,8 +1200,8 @@ void NetworkMenu::InitJoinScreen() {
         images[i]->Write(window);
     }
 
-    chat_input_buffer[0] = '\0';
-    chat_message_buffer[0] = '\0';
+    chat_input.clear();
+    chat_message.clear();
     minimap_world_index = -1;
 }
 
@@ -1216,8 +1211,6 @@ void NetworkMenu::LeaveEditField() {
         text_edit3->LeaveTextEditField();
 
         if (text_edit1 == text_edit3) {
-            player_name = text_buffer;
-
             images[1]->Write(window);
 
             network_menu_titles[MENU_ITEM_NAME_FIELD].title = NetworkMenu_GetPlayerLabel(player_name);
@@ -1239,13 +1232,12 @@ void NetworkMenu::LeaveEditField() {
 
         } else {
             if (key == GNW_KB_KEY_ESCAPE) {
-                text_buffer[0] = '\0';
+                chat_input.clear();
             }
 
             images[7]->Write(window);
-            SDL_utf8strlcpy(chat_input_buffer, text_buffer, sizeof(chat_input_buffer));
 
-            network_menu_titles[MENU_ITEM_CHAT_BAR_ONE].title = chat_input_buffer;
+            network_menu_titles[MENU_ITEM_CHAT_BAR_ONE].title = chat_input;
 
             menu_draw_menu_title(window, &network_menu_titles[MENU_ITEM_CHAT_BAR_ONE], 0xA2, true);
 

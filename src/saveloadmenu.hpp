@@ -23,6 +23,7 @@
 #define SAVELOADMENU_HPP
 
 #include <cstdint>
+#include <string>
 
 #include "mission.hpp"
 #include "saveload.hpp"
@@ -47,6 +48,7 @@ inline constexpr int32_t SaveLoadMenu_LastSaveSlot = SaveLoadMenu_SaveSlotLimit 
 
 void SaveLoadMenu_CreateBackup(const char* file_name);
 int32_t SaveLoadMenu_MenuLoop(const MissionCategory mission_category, const bool is_saving_allowed);
-void SaveLoadMenu_Save(const char* file_name, const char* save_name, bool play_voice, bool is_auto_save = false);
+void SaveLoadMenu_Save(const std::string& file_name, const std::string& save_name, bool play_voice,
+                       bool is_auto_save = false);
 
 #endif /* SAVELOADMENU_HPP */

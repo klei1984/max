@@ -21,13 +21,13 @@
 
 #include "textedit.hpp"
 
+#include <algorithm>
 #include <cctype>
-#include <cstring>
 #include <new>
-#include <string>
 
 #include "input.h"
 #include "text.hpp"
+#include "textwrap.hpp"
 #include "utf8.hpp"
 
 /* Active TextEdit instance for UTF-8 input routing */
@@ -54,12 +54,13 @@ static size_t TextEdit_GetChangedOffset(const std::string& original, const std::
     return result;
 }
 
-TextEdit::TextEdit(WindowInfo* window, char* text, int32_t buffer_size, int32_t ulx, int32_t uly, int32_t width,
+TextEdit::TextEdit(WindowInfo* window, std::string& text, int32_t limit, int32_t ulx, int32_t uly, int32_t width,
                    int32_t height, uint16_t color, int32_t font_num)
     : font_num(font_num),
       window(*window),
-      buffer_size(buffer_size),
+      limit(limit),
       approved_text(text),
+      edited_text(text),
       is_being_edited(false),
       cursor_blink(false),
       color(color),
@@ -79,11 +80,6 @@ TextEdit::TextEdit(WindowInfo* window, char* text, int32_t buffer_size, int32_t 
     this->window.window.lrx = this->window.window.ulx + width;
     this->window.window.lry = this->window.window.uly + Text_GetHeight();
 
-    edited_text = new (std::nothrow) char[buffer_size];
-    text_before_cursor = new (std::nothrow) char[buffer_size];
-
-    SDL_utf8strlcpy(edited_text, text, buffer_size);
-
     bg_image = new (std::nothrow) Image(0, 0, width, Text_GetHeight());
 }
 
@@ -91,11 +87,22 @@ TextEdit::~TextEdit() {
     LeaveTextEditField();
 
     delete bg_image;
-    delete[] edited_text;
-    delete[] text_before_cursor;
 }
 
-void TextEdit::SetEditedText(const char* text) { SDL_utf8strlcpy(edited_text, text, buffer_size); }
+/* The start of a text that has room in the field in front of the cursor and is within the limit.
+ */
+std::string TextEdit::FitText(const std::string& text) const {
+    std::string result = text;
+
+    Text_SetFont(font_num);
+
+    utf8_truncate_code_points(result, limit);
+    TextWrap_CutToWidth(result, window.window.lrx - window.window.ulx - Text_GetWidth("|"), Text_GetGlyphWidth);
+
+    return result;
+}
+
+void TextEdit::SetEditedText(const std::string& text) { edited_text = text; }
 
 void TextEdit::LoadBgImage() { bg_image->Copy(&window); }
 
@@ -113,7 +120,8 @@ void TextEdit::EnterTextEditField() {
 
     cursor_blink = false;
     is_selected = true;
-    cursor_position = strlen(edited_text);
+    edited_text = FitText(edited_text);
+    cursor_position = edited_text.size();
 
     DrawFullText();
 }
@@ -150,7 +158,7 @@ void TextEdit::UpdateWindow(WindowInfo* window) {
 void TextEdit::Clear() {
     cursor_position = 0;
     bg_image->Write(&window);
-    edited_text[0] = '\0';
+    edited_text.clear();
 
     win_draw_rect(window.id, &window.window);
 }
@@ -169,26 +177,31 @@ void TextEdit::DrawFullText(int32_t refresh_screen) {
         color = this->color;
     }
 
-    Text_Blit(window.buffer, edited_text, window.window.lrx - window.window.ulx, window.width, color);
+    Text_Blit(window.buffer, edited_text.c_str(), window.window.lrx - window.window.ulx, window.width, color);
 
     if (refresh_screen) {
         win_draw_rect(window.id, &window.window);
     }
 }
 
-void TextEdit::AcceptEditedText() { SDL_utf8strlcpy(approved_text, edited_text, buffer_size); }
+/* A text that the player has left as it was stays whole, even if the field had room only for its start.
+ */
+void TextEdit::AcceptEditedText() {
+    if (edited_text == FitText(approved_text)) {
+        edited_text = approved_text;
+
+    } else {
+        approved_text = edited_text;
+    }
+}
 
 void TextEdit::DrawTillCursor() {
     if (cursor_blink) {
         Rect bounds;
 
-        SDL_utf8strlcpy(text_before_cursor, edited_text, cursor_position + 1);
-
-        text_before_cursor[cursor_position] = '\0';
-
         Text_SetFont(font_num);
 
-        bounds.ulx = Text_GetWidth(text_before_cursor);
+        bounds.ulx = Text_GetWidth(edited_text.substr(0, cursor_position).c_str());
         bounds.lrx = bounds.ulx + Text_GetWidth("|");
         bounds.uly = 0;
         bounds.lry = Text_GetHeight();
@@ -206,24 +219,13 @@ void TextEdit::DrawTillCursor() {
     }
 }
 
-void TextEdit::SetCursorPosition(int32_t position) {
+void TextEdit::SetCursorPosition(size_t position) {
     is_selected = false;
     cursor_blink = false;
 
     DrawTillCursor();
 
-    if (position < 0) {
-        position = 0;
-    }
-
-    /* Note: cursor_position is stored as byte offset, not codepoint index */
-    size_t text_byte_size = strlen(edited_text);
-
-    if (static_cast<size_t>(position) > text_byte_size) {
-        position = text_byte_size;
-    }
-
-    cursor_position = position;
+    cursor_position = std::min(position, edited_text.size());
     cursor_blink = true;
 
     DrawTillCursor();
@@ -233,30 +235,16 @@ void TextEdit::Delete() {
     if (is_selected) {
         Clear();
 
-    } else {
-        size_t text_size = strlen(edited_text);
+    } else if (cursor_position < edited_text.size()) {
+        const size_t next_char_offset = utf8_next_char_offset(edited_text.c_str(), cursor_position);
 
-        if (cursor_position < text_size) {
-            cursor_blink = false;
+        edited_text.erase(cursor_position, next_char_offset - cursor_position);
 
-            DrawTillCursor();
+        DrawFullText();
 
-            size_t next_char_offset = utf8_next_char_offset(edited_text, cursor_position);
+        cursor_blink = true;
 
-            SDL_utf8strlcpy(text_before_cursor, edited_text, cursor_position + 1);
-
-            text_before_cursor[cursor_position] = '\0';
-
-            Text_AppendUtf8(text_before_cursor, &edited_text[next_char_offset], buffer_size);
-
-            SDL_utf8strlcpy(edited_text, text_before_cursor, buffer_size);
-
-            DrawFullText();
-
-            cursor_blink = true;
-
-            DrawTillCursor();
-        }
+        DrawTillCursor();
     }
 }
 
@@ -265,55 +253,16 @@ void TextEdit::Backspace() {
         Clear();
 
     } else if (cursor_position) {
-        cursor_position = utf8_prev_char_offset(edited_text, cursor_position);
+        cursor_position = utf8_prev_char_offset(edited_text.c_str(), cursor_position);
 
         Delete();
     }
 }
 
-void TextEdit::InsertCharacter(char character) {
-    if (is_selected) {
-        Clear();
-
-        is_selected = false;
-    }
-
-    if ((mode != TEXTEDIT_MODE_INT || isdigit(character)) && (mode != TEXTEDIT_MODE_HEX || isxdigit(character))) {
-        if (strlen(edited_text) < static_cast<uint32_t>(buffer_size - 1)) {
-            cursor_blink = false;
-
-            DrawTillCursor();
-
-            SDL_utf8strlcpy(text_before_cursor, edited_text, cursor_position + 1);
-
-            text_before_cursor[cursor_position] = character;
-            text_before_cursor[cursor_position + 1] = '\0';
-
-            Text_AppendUtf8(text_before_cursor, &edited_text[cursor_position], buffer_size);
-
-            if ((Text_GetWidth(text_before_cursor) + Text_GetWidth("|")) <= (window.window.lrx - window.window.ulx)) {
-                SDL_utf8strlcpy(edited_text, text_before_cursor, buffer_size);
-
-                DrawFullText();
-
-                ++cursor_position;
-
-                cursor_blink = false;
-
-                DrawTillCursor();
-            }
-        }
-    }
-}
-
-void TextEdit::InsertUTF8Text(const char* utf8_text) {
-    if (!utf8_text || !*utf8_text) {
-        return;
-    }
-
+void TextEdit::InsertText(const std::string& text) {
     /* A combining mark joins the character before the cursor; every font must draw what the insertion changes. */
-    const std::string old_text_before(edited_text, is_selected ? 0 : cursor_position);
-    const std::string new_text_before = utf8_nfc(old_text_before + utf8_text);
+    const std::string old_text_before = edited_text.substr(0, is_selected ? 0 : cursor_position);
+    const std::string new_text_before = utf8_nfc(old_text_before + text);
 
     if (Text_HasGlyphs(&new_text_before[TextEdit_GetChangedOffset(old_text_before, new_text_before)])) {
         if (is_selected) {
@@ -321,27 +270,16 @@ void TextEdit::InsertUTF8Text(const char* utf8_text) {
             is_selected = false;
         }
 
-        /* Check if we have space (accounting for null terminator) */
-        if (new_text_before.size() + strlen(&edited_text[cursor_position]) < static_cast<size_t>(buffer_size - 1)) {
-            cursor_blink = false;
-            DrawTillCursor();
+        const std::string new_text = new_text_before + edited_text.substr(cursor_position);
 
-            /* Build new string: normalized text before cursor + text after cursor */
-            SDL_utf8strlcpy(text_before_cursor, new_text_before.c_str(), buffer_size);
-            Text_AppendUtf8(text_before_cursor, &edited_text[cursor_position], buffer_size);
-
-            /* Check if text fits in visible area */
-            if ((Text_GetWidth(text_before_cursor) + Text_GetWidth("|")) <= (window.window.lrx - window.window.ulx)) {
-                SDL_utf8strlcpy(edited_text, text_before_cursor, buffer_size);
-                DrawFullText();
-
-                /* Move cursor past the inserted UTF-8 text */
-                cursor_position = static_cast<uint16_t>(new_text_before.size());
-
-                cursor_blink = false;
-                DrawTillCursor();
-            }
+        if (FitText(new_text) == new_text) {
+            edited_text = new_text;
+            cursor_position = new_text_before.size();
         }
+
+        cursor_blink = false;
+
+        DrawTillCursor();
     }
 }
 
@@ -368,7 +306,7 @@ int32_t TextEdit::ProcessKeyPress(int32_t key) {
 
             case GNW_KB_KEY_END:
             case GNW_KB_KEY_PAGEDOWN: {
-                SetCursorPosition(strlen(edited_text));
+                SetCursorPosition(edited_text.size());
 
                 result = true;
 
@@ -376,7 +314,7 @@ int32_t TextEdit::ProcessKeyPress(int32_t key) {
 
             case GNW_KB_KEY_RIGHT:
             case GNW_KB_KEY_DOWN: {
-                size_t next_pos = utf8_next_char_offset(edited_text, cursor_position);
+                size_t next_pos = utf8_next_char_offset(edited_text.c_str(), cursor_position);
 
                 SetCursorPosition(next_pos);
 
@@ -398,7 +336,7 @@ int32_t TextEdit::ProcessKeyPress(int32_t key) {
 
             case GNW_KB_KEY_LEFT:
             case GNW_KB_KEY_UP: {
-                size_t prev_pos = utf8_prev_char_offset(edited_text, cursor_position);
+                size_t prev_pos = utf8_prev_char_offset(edited_text.c_str(), cursor_position);
 
                 SetCursorPosition(prev_pos);
 
@@ -414,7 +352,7 @@ int32_t TextEdit::ProcessKeyPress(int32_t key) {
             } break;
 
             case GNW_KB_KEY_ESCAPE: {
-                SDL_utf8strlcpy(edited_text, approved_text, buffer_size);
+                edited_text = approved_text;
                 LeaveTextEditField();
 
                 result = true;
@@ -429,7 +367,7 @@ int32_t TextEdit::ProcessKeyPress(int32_t key) {
             } break;
 
             case GNW_KB_KEY_RETURN: {
-                SDL_utf8strlcpy(approved_text, edited_text, buffer_size);
+                AcceptEditedText();
                 LeaveTextEditField();
 
                 result = true;
@@ -464,21 +402,14 @@ int32_t TextEdit::ProcessUTF8Input(const char* utf8_text) {
             time_stamp = timer_get();
         }
 
-        if (mode == TEXTEDIT_MODE_STR) {
-            InsertUTF8Text(utf8_text);
+        const bool is_single = utf8_text[1] == '\0';
+        const auto character = static_cast<uint8_t>(utf8_text[0]);
+
+        if (mode == TEXTEDIT_MODE_STR || (mode == TEXTEDIT_MODE_INT && is_single && isdigit(character)) ||
+            (mode == TEXTEDIT_MODE_HEX && is_single && isxdigit(character))) {
+            InsertText(utf8_text);
 
             result = true;
-
-        } else if (mode == TEXTEDIT_MODE_INT || mode == TEXTEDIT_MODE_HEX) {
-            if (strlen(utf8_text) == 1) {
-                char ch = utf8_text[0];
-
-                if ((mode == TEXTEDIT_MODE_INT && isdigit(ch)) || (mode == TEXTEDIT_MODE_HEX && isxdigit(ch))) {
-                    InsertCharacter(ch);
-
-                    result = true;
-                }
-            }
         }
     }
 

@@ -65,8 +65,8 @@ public:
     uint8_t* image_up;
     uint8_t* image_down;
     ButtonID bid;
-    char file_name[15];
-    char save_name[30];
+    std::string file_name;
+    std::string save_name;
     char in_use;
     uint32_t save_file_type;
     TextEdit* text_edit;
@@ -89,8 +89,6 @@ static int32_t SaveLoadMenu_FirstSaveSlotOnPage = SaveLoadMenu_FirstSaveSlot;
 int32_t SaveLoadMenu_SaveSlot;
 uint8_t SaveLoadMenu_GameState;
 uint16_t SaveLoadMenu_TurnTimer;
-
-static char SaveLoadMenu_SaveSlotTextEditBuffer[30];
 
 static void SaveLoadMenu_DrawSaveSlotResource(uint8_t* image, int32_t width, ResourceID id, const char* title,
                                               int32_t font_num);
@@ -178,18 +176,15 @@ void SaveLoadMenu_Init(const MissionCategory mission_category, SaveSlot* slots, 
         if (SaveLoad_GetSaveFileInfo(save_file_category, first_slot_on_page + i, save_file_info) &&
             SaveLoad_IsSaveFileFormatSupported(save_file_info.version)) {
             slots[i].in_use = true;
-            SDL_utf8strlcpy(slots[i].file_name, save_file_info.file_name.c_str(), sizeof(slots[i].file_name));
-            SDL_utf8strlcpy(slots[i].save_name, save_file_info.save_name.c_str(), sizeof(slots[i].save_name));
+            slots[i].file_name = save_file_info.file_name;
+            slots[i].save_name = save_file_info.save_name;
             slots[i].save_file_type = save_file_info.save_file_category;
 
         } else {
-            std::string file_name;
-
-            (void)SaveLoad_GetFilePath(save_file_category, first_slot_on_page + i, &file_name);
+            (void)SaveLoad_GetFilePath(save_file_category, first_slot_on_page + i, &slots[i].file_name);
 
             slots[i].in_use = false;
-            SDL_utf8strlcpy(slots[i].file_name, file_name.c_str(), sizeof(slots[i].file_name));
-            slots[i].save_name[0] = '\0';
+            slots[i].save_name.clear();
             slots[i].save_file_type = mission_category;
         }
 
@@ -286,8 +281,8 @@ void SaveLoadMenu_EventLoadSlotClick(SaveSlot* slots, int32_t* save_slot_index, 
     slots[*save_slot_index].SetImageDownForTextEdit();
 
     if (is_saving_allowed) {
-        if (!strlen(slots[*save_slot_index].save_name)) {
-            slots[*save_slot_index].text_edit->SetEditedText(SaveLoadMenu_SaveSlotTextEditBuffer);
+        if (slots[*save_slot_index].save_name.empty()) {
+            slots[*save_slot_index].text_edit->SetEditedText("");
         }
 
         slots[*save_slot_index].text_edit->EnterTextEditField();
@@ -317,8 +312,6 @@ int32_t SaveLoadMenu_MenuLoop(const MissionCategory mission_category, const bool
     result = 0;
     flc = nullptr;
     save_slot_index = -1;
-
-    SaveLoadMenu_SaveSlotTextEditBuffer[0] = '\0';
 
     SaveLoadMenu_Init(mission_category, slots, slot_count, buttons, &flc, is_saving_allowed,
                       SaveLoadMenu_FirstSaveSlotOnPage, true);
@@ -408,7 +401,8 @@ int32_t SaveLoadMenu_MenuLoop(const MissionCategory mission_category, const bool
                         slots[save_slot_index].AcceptEditedText();
 
                         if (Remote_IsNetworkGame) {
-                            Remote_SendNetPacket_16(slots[save_slot_index].file_name, slots[save_slot_index].save_name);
+                            Remote_SendNetPacket_16(slots[save_slot_index].file_name.c_str(),
+                                                    slots[save_slot_index].save_name.c_str());
                         }
 
                         SaveLoadMenu_Save(slots[save_slot_index].file_name, slots[save_slot_index].save_name, true);
@@ -527,15 +521,14 @@ int32_t SaveLoadMenu_MenuLoop(const MissionCategory mission_category, const bool
 /* Writes the game to a save file. A build site selection under way ends first, as a save holds no player's input. An
  * automatic save has no title, and the ones before it are kept as backups.
  */
-void SaveLoadMenu_Save(const char* file_name, const char* save_name, bool play_voice, bool is_auto_save) {
-    SmartString filename{file_name};
+void SaveLoadMenu_Save(const std::string& file_name, const std::string& save_name, bool play_voice, bool is_auto_save) {
     std::filesystem::path filepath;
     char team_types[PLAYER_TEAM_MAX - 1];
     uint32_t rng_seed;
 
     GameManager_ManagePlayerAction();
 
-    filepath = (ResourceManager_FilePathGamePref / filename.GetCStr()).lexically_normal();
+    filepath = (ResourceManager_FilePathGamePref / file_name).lexically_normal();
 
     if (is_auto_save) {
         SaveLoadMenu_CreateBackup(filepath.string().c_str());
@@ -554,8 +547,8 @@ void SaveLoadMenu_Save(const char* file_name, const char* save_name, bool play_v
         rng_seed = time(nullptr);
     }
 
-    for (int32_t i = 0, limit = strlen(file_name); i < limit; ++i) {
-        rng_seed += file_name[i];
+    for (const char character : file_name) {
+        rng_seed += character;
     }
 
     if (SaveLoad_Save(filepath, save_name, is_auto_save, rng_seed)) {
@@ -578,8 +571,6 @@ SaveSlot::SaveSlot() {
     image_up = nullptr;
     image_down = nullptr;
     bid = -1;
-    file_name[0] = '\0';
-    save_name[0] = '\0';
     in_use = false;
     save_file_type = 0;
     text_edit = nullptr;
@@ -621,7 +612,7 @@ void SaveSlot::InitTextEdit(WinID wid) {
     window.window.lry = uly + height;
 
     text_edit =
-        new (std::nothrow) TextEdit(&window, save_name, sizeof(save_name), 45, 39, 143, 17, 0x01, GNW_TEXT_FONT_5);
+        new (std::nothrow) TextEdit(&window, save_name, TextEdit::NameLimit, 45, 39, 143, 17, 0x01, GNW_TEXT_FONT_5);
     text_edit->LoadBgImage();
     text_edit->DrawFullText(false);
 }
@@ -656,7 +647,7 @@ void SaveSlot::DrawSaveSlot(int32_t game_file_type) {
     const char* filetype;
 
     if (in_use) {
-        filename = file_name;
+        filename = file_name.c_str();
         filetype = SaveLoadMenu_SaveTypeTitles[game_file_type];
     } else {
         filename = "";
@@ -666,7 +657,7 @@ void SaveSlot::DrawSaveSlot(int32_t game_file_type) {
     SaveLoadMenu_DrawSaveSlotResource(image_up, width, FNAME_UP, filename, GNW_TEXT_FONT_5);
     SaveLoadMenu_DrawSaveSlotResource(image_up, width, FTYPE_UP, filetype, GNW_TEXT_FONT_2);
 
-    SaveLoadMenu_DrawSaveSlotResource(image_down, width, FNAME_DN, file_name, GNW_TEXT_FONT_5);
+    SaveLoadMenu_DrawSaveSlotResource(image_down, width, FNAME_DN, file_name.c_str(), GNW_TEXT_FONT_5);
     SaveLoadMenu_DrawSaveSlotResource(image_down, width, FTYPE_DN, SaveLoadMenu_SaveTypeTitles[game_file_type],
                                       GNW_TEXT_FONT_2);
 }

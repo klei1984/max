@@ -22,6 +22,8 @@
 #ifndef GAMECONFIGMENU_HPP
 #define GAMECONFIGMENU_HPP
 
+#include <string>
+
 #include "button.hpp"
 #include "menu.hpp"
 #include "textedit.hpp"
@@ -177,7 +179,7 @@ public:
     Button* buttons[GAME_CONFIG_MENU_ITEM_COUNT];
     TextEdit* text_edit;
     Image* bg_panels[6];
-    char victory_limit_text[30];
+    std::string victory_limit_text;
     uint32_t active_text_edit_index;
     uint8_t ini_play_mode;
     uint16_t ini_timer;

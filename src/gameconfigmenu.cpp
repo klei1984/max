@@ -71,7 +71,6 @@ void GameConfigMenu::Init() {
     event_click_done = false;
     event_click_cancel = false;
 
-    victory_limit_text[0] = '\0';
     text_edit = nullptr;
     active_text_edit_index = 0;
 
@@ -250,18 +249,17 @@ void GameConfigMenu::EventVictoryConditionPrefs() {
         victory_limit = 0;
     }
 
-    snprintf(victory_limit_text, 30, "%d", victory_limit);
+    victory_limit_text = std::to_string(victory_limit);
 
     control = &game_config_menu_controls[active_text_edit_index];
 
     text_edit = new (std::nothrow)
-        TextEdit(window, victory_limit_text, 5, WindowManager_ScaleUlx(window, control->bounds.ulx + 10),
+        TextEdit(window, victory_limit_text, 4, WindowManager_ScaleUlx(window, control->bounds.ulx + 10),
                  WindowManager_ScaleUly(window, control->bounds.uly), control->bounds.lrx - control->bounds.ulx - 20,
                  control->bounds.lry - control->bounds.uly, 0xA2, GNW_TEXT_FONT_5);
 
     text_edit->SetMode(1);
     text_edit->LoadBgImage();
-    text_edit->SetEditedText(victory_limit_text);
     text_edit->DrawFullText();
     text_edit->EnterTextEditField();
 }
@@ -514,7 +512,8 @@ void GameConfigMenu::UpdateTextEdit(int32_t mode) {
     if (text_edit) {
         if (mode) {
             ResourceManager_GetSettings()->SetNumericValue("victory_type", active_text_edit_index - 46);
-            ResourceManager_GetSettings()->SetNumericValue("victory_limit", strtol(victory_limit_text, nullptr, 10));
+            ResourceManager_GetSettings()->SetNumericValue("victory_limit",
+                                                           strtol(victory_limit_text.c_str(), nullptr, 10));
         }
 
         text_edit->LeaveTextEditField();

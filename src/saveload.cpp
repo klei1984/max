@@ -436,7 +436,7 @@ bool SaveLoad_LoadSlotMission(const MissionCategory save_file_category, const in
     return result;
 }
 
-bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save_name, const bool is_auto_save,
+bool SaveLoad_Save(const std::filesystem::path& filepath, const std::string& save_name, const bool is_auto_save,
                    const uint32_t rng_seed) {
     bool result{false};
     const auto mission = ResourceManager_GetMissionManager().get()->GetMission();
@@ -472,9 +472,7 @@ bool SaveLoad_Save(const std::filesystem::path& filepath, const char* const save
 
         // save file title
         {
-            std::string local_save_name = save_name;
-
-            error |= !file.Write(local_save_name);
+            error |= !file.Write(save_name);
         }
 
         // whether the game saved itself, and in which turn

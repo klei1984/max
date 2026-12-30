@@ -22,6 +22,8 @@
 #ifndef TEXTEDIT_HPP
 #define TEXTEDIT_HPP
 
+#include <string>
+
 #include "image.hpp"
 
 enum {
@@ -30,14 +32,16 @@ enum {
     TEXTEDIT_MODE_HEX,
 };
 
+/* A field in which the player types. The text belongs to the caller and changes only when the player accepts another
+ * one.
+ */
 class TextEdit {
     WindowInfo window;
     Image* bg_image;
-    char* approved_text;
-    char* edited_text;
-    char* text_before_cursor;
-    uint16_t cursor_position;
-    uint16_t buffer_size;
+    std::string& approved_text;
+    std::string edited_text;
+    size_t cursor_position;  // in bytes
+    int32_t limit;           // in characters
     uint16_t color;
     bool cursor_blink;
     bool is_selected;
@@ -48,19 +52,23 @@ class TextEdit {
 
     void DrawTillCursor();
     void Clear();
-    void SetCursorPosition(int32_t position);
+    void SetCursorPosition(size_t position);
     void Delete();
     void Backspace();
-    void InsertCharacter(char character);
-    void InsertUTF8Text(const char* utf8_text);
+    void InsertText(const std::string& text);
+    [[nodiscard]] std::string FitText(const std::string& text) const;
 
 public:
-    TextEdit(WindowInfo* window, char* text, int32_t buffer_size, int32_t ulx, int32_t uly, int32_t width,
+    /* The longest name of a team, a unit or a saved game in characters.
+     */
+    static constexpr int32_t NameLimit{29};
+
+    TextEdit(WindowInfo* window, std::string& text, int32_t limit, int32_t ulx, int32_t uly, int32_t width,
              int32_t height, uint16_t color, int32_t font_num);
     ~TextEdit();
 
     void SetMode(int32_t mode);
-    void SetEditedText(const char* text);
+    void SetEditedText(const std::string& text);
     void LoadBgImage();
     void EnterTextEditField();
     void LeaveTextEditField();

@@ -22,6 +22,8 @@
 #ifndef NETWORKMENU_HPP
 #define NETWORKMENU_HPP
 
+#include <string>
+
 #include "button.hpp"
 #include "menu.hpp"
 #include "saveloadmenu.hpp"
@@ -115,7 +117,7 @@ class NetworkMenu {
     int32_t IsAllowedToStartGame();
     void NetSync(int32_t player_team);
     void NetSync(struct SaveFileInfo& save_file_info);
-    TextEdit* CreateTextEdit(int32_t index);
+    TextEdit* CreateTextEdit(int32_t index, std::string& text, int32_t limit);
     void DrawTextWindow();
     [[nodiscard]] std::string GetSeatLabel(const int32_t team) const;
     void DrawJars();
@@ -167,9 +169,8 @@ public:
     char team_in_save_file[TRANSPORT_MAX_TEAM_COUNT];
     char default_team_names[TRANSPORT_MAX_TEAM_COUNT][30];  // the names that players typed, in the saved game
     char team_names[TRANSPORT_MAX_TEAM_COUNT][30];          // the names that players typed
-    char text_buffer[150];
-    char chat_input_buffer[150];
-    char chat_message_buffer[150];
+    std::string chat_input;
+    std::string chat_message;
 
     void Init();
     void Deinit();

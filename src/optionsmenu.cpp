@@ -42,6 +42,9 @@
 
 static constexpr int32_t OPTIONS_AUDIO_TYPE_NONE = -1;
 
+/* A number of so many digits always fits an int32_t. */
+static constexpr int32_t OPTIONS_DIGIT_LIMIT = 9;
+
 /* The value of the help button. It is no key code, so that the button is told from a typed question mark. */
 static constexpr int32_t OPTIONS_MENU_HELP = 999;
 
@@ -66,9 +69,6 @@ OptionsMenu::OptionsMenu(uint16_t team, ResourceID variant)
       is_slider_active(false),
       button_count(sizeof(options_menu_buttons) / sizeof(struct OptionsButton)) {
     const int32_t uly = 383;
-
-    text_buffer[0] = '\0';
-    text_buffer_key = 0;
 
     Cursor_SetCursor(CURSOR_HAND);
     Text_SetFont(GNW_TEXT_FONT_5);
@@ -418,8 +418,6 @@ int32_t OptionsMenu::ProcessTextEditKeyPress(int32_t key) {
         delete text_edit;
         text_edit = nullptr;
 
-        options_menu_buttons[text_buffer_key].ini_string_value = text_buffer;
-
         if (button->type == OPTIONS_TYPE_EDIT_INT) {
             int32_t value;
             int32_t max;
@@ -764,15 +762,14 @@ int32_t OptionsMenu::ProcessKeyPress(int32_t key) {
                             win_draw_rect(window.id, &window.window);
 
                         } else {
+                            const bool is_text = options_menu_buttons[key].type == OPTIONS_TYPE_EDIT_STR;
+
                             control_id = key;
                             options_menu_buttons[key].image->Write(&window);
 
-                            SDL_utf8strlcpy(text_buffer, options_menu_buttons[key].ini_string_value.c_str(),
-                                            sizeof(text_buffer));
-                            text_buffer_key = key;
-
                             text_edit = new (std::nothrow)
-                                TextEdit(&window, text_buffer, sizeof(text_buffer),
+                                TextEdit(&window, options_menu_buttons[key].ini_string_value,
+                                         is_text ? options_menu_buttons[key].range_max : OPTIONS_DIGIT_LIMIT,
                                          options_menu_buttons[key].image->GetULX() + 5,
                                          options_menu_buttons[key].image->GetULY(),
                                          options_menu_buttons[key].image->GetWidth() - 5,
@@ -793,7 +790,6 @@ int32_t OptionsMenu::ProcessKeyPress(int32_t key) {
                             }
 
                             text_edit->LoadBgImage();
-                            text_edit->SetEditedText(options_menu_buttons[key].ini_string_value.c_str());
                             text_edit->DrawFullText();
                             text_edit->EnterTextEditField();
                         }

@@ -3244,14 +3244,14 @@ void Remote_ReceiveNetPacket_32(NetPacket& packet) {
 }
 
 void Remote_SendNetPacket_33() {
-    if (strlen(Remote_NetworkMenu->chat_input_buffer)) {
+    if (!Remote_NetworkMenu->chat_input.empty()) {
         NetPacket packet;
 
         packet << static_cast<uint8_t>(REMOTE_PACKET_33);
         packet << static_cast<uint16_t>(Remote_NetworkMenu->host_node);
 
         const std::string string =
-            NetworkMenu_GetPlayerLabel(Remote_NetworkMenu->player_name) + ": " + Remote_NetworkMenu->chat_input_buffer;
+            NetworkMenu_GetPlayerLabel(Remote_NetworkMenu->player_name) + ": " + Remote_NetworkMenu->chat_input;
 
         packet << string;
 
@@ -3265,12 +3265,7 @@ void Remote_ReceiveNetPacket_33(NetPacket& packet) {
     packet >> entity_id;
 
     if (Remote_GameState == 1 && Remote_NetworkMenu && Remote_NetworkMenu->host_node == entity_id) {
-        std::string string;
-
-        packet >> string;
-
-        SDL_utf8strlcpy(Remote_NetworkMenu->chat_message_buffer, string.c_str(),
-                        sizeof(Remote_NetworkMenu->chat_message_buffer));
+        packet >> Remote_NetworkMenu->chat_message;
 
         Remote_NetworkMenu->is_gui_update_needed = true;
     }

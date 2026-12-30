@@ -80,9 +80,9 @@ class OptionsMenu : public Window {
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(a007), "disable_movie", 210, 0, 1),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(64fb), "auto_save", 25, 0, 1),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_LANGUAGE, nullptr, "language", 210, 0, 0),
-        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_STR, _(a001), "host_address", 25, 0, 0),
+        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_STR, _(a001), "host_address", 25, 0, 63),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_INT, _(a002), "host_port", 25, 1024, 65535),
-        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_STR, _(f11f), "player_name", 25, 0, 0),
+        OPTIONS_BUTTON_DEF(OPTIONS_TYPE_EDIT_STR, _(f11f), "player_name", 25, 0, TextEdit::NameLimit),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_SECTION, nullptr, "preferences", 0, 0, 0),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(238c), "effects", 25, 0, 1),
         OPTIONS_BUTTON_DEF(OPTIONS_TYPE_CHECKBOX, _(bf3b), "click_scroll", 210, 0, 1),
@@ -116,8 +116,6 @@ class OptionsMenu : public Window {
      * background resource.
      */
     ResourceID variant;
-    char text_buffer[64];
-    int32_t text_buffer_key;
     TextEdit* text_edit;
     uint16_t control_id;
     uint16_t button_count;

@@ -310,7 +310,7 @@ struct PopupButtons GameManager_PopupButtons;
 static uint64_t GameManager_NotifyTimeout;
 static struct MenuFlic GameManager_Flic;
 static TextEdit* GameManager_TextEditUnitName;
-static char GameManager_UnitName[30];
+static std::string GameManager_UnitName;
 static bool GameManager_UpdateFlag;
 static uint64_t GameManager_MarkerColorUpdateTimestamp = 0;
 static bool GameManager_IsSurveyorSelected;
@@ -2577,7 +2577,7 @@ void GameManager_UpdateGui(uint16_t team, int32_t game_state, bool enable_autosa
             ResourceManager_GetSettings()->GetNumericValue("auto_save")) {
             const auto file_name = SaveLoad_GetSaveFileName(SaveLoad_GetSaveFileCategory(mission_category), 10);
 
-            SaveLoadMenu_Save(file_name.c_str(), "", false, true);
+            SaveLoadMenu_Save(file_name, "", false, true);
 
             GameManager_AutoSaveWritten = true;
         }
@@ -4081,27 +4081,26 @@ void GameManager_FlicButtonRFunction(ButtonID bid, intptr_t value) {
         UnitsManager_TeamInfo[GameManager_PlayerTeam].team_type == TEAM_TYPE_PLAYER) {
         WindowInfo* window;
         Rect bounds;
-        const std::string name = GameManager_SelectedUnit->GetName();
         const std::string display_name = GameManager_SelectedUnit->GetDisplayName();
 
         window = WindowManager_GetWindow(WINDOW_CORNER_FLIC);
-        SDL_utf8strlcpy(GameManager_UnitName, name.c_str(), sizeof(GameManager_UnitName));
+        GameManager_UnitName = GameManager_SelectedUnit->GetName();
 
         Text_SetFont(GNW_TEXT_FONT_2);
 
-        bounds.ulx = Text_GetWidth(display_name.c_str()) - Text_GetWidth(name.c_str());
+        bounds.ulx = Text_GetWidth(display_name.c_str()) - Text_GetWidth(GameManager_UnitName.c_str());
         bounds.uly = 0;
         bounds.lrx = window->window.lrx - window->window.ulx;
         bounds.lry = Text_GetHeight();
 
         GameManager_MenuDisplayControls[MENU_DISPLAY_CONTROL_CORNER_FLIC].image->Write(window, &bounds);
         GameManager_TextEditUnitName =
-            new (std::nothrow) TextEdit(window, GameManager_UnitName, 30, bounds.ulx, 0, bounds.lrx - bounds.ulx,
-                                        Text_GetHeight(), 2, GNW_TEXT_FONT_2);
+            new (std::nothrow) TextEdit(window, GameManager_UnitName, TextEdit::NameLimit, bounds.ulx, 0,
+                                        bounds.lrx - bounds.ulx, Text_GetHeight(), 2, GNW_TEXT_FONT_2);
 
         GameManager_TextEditUnitName->LoadBgImage();
 
-        Text_Blit(&window->buffer[bounds.ulx], GameManager_UnitName, bounds.lrx - bounds.ulx, window->width,
+        Text_Blit(&window->buffer[bounds.ulx], GameManager_UnitName.c_str(), bounds.lrx - bounds.ulx, window->width,
                   COLOR_GREEN);
 
         GameManager_TextEditUnitName->EnterTextEditField();
@@ -4139,7 +4138,7 @@ void GameManager_SaveLoadGame(bool save_load_mode) {
                         Remote_SendNetPacket_16(file_name.c_str(), save_file_info.save_name.c_str());
                     }
 
-                    SaveLoadMenu_Save(file_name.c_str(), save_file_info.save_name.c_str(), true);
+                    SaveLoadMenu_Save(file_name, save_file_info.save_name, true);
                     MessageManager_DrawMessage(Message(0xf640), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 
                 } else {
@@ -5494,14 +5493,17 @@ void GameManager_ProcessKey() {
 
     if (GameManager_TextEditUnitName && GameManager_TextEditUnitName->ProcessKeyPress(key)) {
         if (key == GNW_KB_KEY_RETURN) {
-            GameManager_SelectedUnit->SetName(GameManager_UnitName);
+            /* a unit whose name the player has left as it was still has none of its own, and so follows the language */
+            if (GameManager_UnitName != GameManager_SelectedUnit->GetName()) {
+                GameManager_SelectedUnit->SetName(GameManager_UnitName);
+
+                if (Remote_IsNetworkGame) {
+                    Remote_SendNetPacket_43(&*GameManager_SelectedUnit, GameManager_UnitName.c_str());
+                }
+            }
 
             delete GameManager_TextEditUnitName;
             GameManager_TextEditUnitName = nullptr;
-
-            if (Remote_IsNetworkGame) {
-                Remote_SendNetPacket_43(&*GameManager_SelectedUnit, GameManager_UnitName);
-            }
         }
 
         key = -1;
