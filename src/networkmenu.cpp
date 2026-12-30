@@ -1011,7 +1011,9 @@ TextEdit* NetworkMenu::CreateTextEdit(int32_t index, std::string& text, int32_t 
     return text_edit;
 }
 
-/* Lists the settings of the game. A setting that is too long for its row goes on in the next one. */
+/* Lists the settings of the game. A setting that is too long for its row goes on in the next one. The spaces at the end
+ * of a setting without a value go, as they would hide the line feed that follows.
+ */
 void NetworkMenu::DrawTextWindow() {
     const Rect& bounds = network_menu_titles[MENU_ITEM_JOIN_TEXT_WINDOW].bounds;
     const int32_t ulx = bounds.ulx + 5;
@@ -1031,7 +1033,9 @@ void NetworkMenu::DrawTextWindow() {
     std::string text;
 
     for (const Message& setting : settings) {
-        text += "\n" + Text_Format(setting);
+        const std::string row = Text_Format(setting);
+
+        text += "\n" + row.substr(0, row.find_last_not_of(' ') + 1);
     }
 
     images[2]->Write(window);
