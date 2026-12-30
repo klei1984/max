@@ -3154,6 +3154,9 @@ bool GameManager_InitGame() {
                 if (Remote_IsNetworkGame) {
                     Remote_SendNetPacket_12(i);
                 }
+
+            } else {
+                ResourceManager_GetSettings()->SetNumericValue(menu_team_player_setting[i], TEAM_TYPE_NONE);
             }
         }
     }
