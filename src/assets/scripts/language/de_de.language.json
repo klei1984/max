@@ -258,6 +258,7 @@
 		"3a97": "Warnung: Die Sperrzonen überschneiden sich! Wählen Sie erneut.",
 		"5cb4": "Achtung: Die Nachbarzonen überschneiden sich! Wählen Sie erneut oder\nklicken Sie in den roten Kreis, um an der jetzigen Position zu bleiben.",
 		"dfe1": "Wählen Sie die Startposition.",
+		"21a3": "Es wurde keine sichere Startposition gefunden.",
 		"c2eb": "{team_color}:\nBeginnen Sie die Runde.",
 		"df36": "Die automatisch gespeicherte Datei wurde nicht gefunden. Dieses Spiel kann nicht fortgesetzt werden.",
 		"263f": "Auto-Speichern {turn}",

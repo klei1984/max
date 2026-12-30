@@ -22,6 +22,7 @@
 #include "ai.hpp"
 
 #include <algorithm>
+#include <vector>
 
 #include "access.hpp"
 #include "ailog.hpp"
@@ -142,15 +143,23 @@ bool Ai_IsSafeStartingPosition(int32_t grid_x, int32_t grid_y, uint16_t team) {
     }
 }
 
-void Ai_SelectStartingPosition(uint16_t team) {
+bool Ai_SelectStartingPosition(uint16_t team) {
+    std::vector<Point> positions;
     Point position;
 
-    do {
-        position.x = Randomizer_Generate(ResourceManager_MapSize.x - 6) + 3;
-        position.y = Randomizer_Generate(ResourceManager_MapSize.y - 6) + 3;
-    } while (!Ai_IsSafeStartingPosition(position.x, position.y, team));
+    for (position.x = 3; position.x < ResourceManager_MapSize.x - 3; ++position.x) {
+        for (position.y = 3; position.y < ResourceManager_MapSize.y - 3; ++position.y) {
+            if (Ai_IsSafeStartingPosition(position.x, position.y, team)) {
+                positions.push_back(position);
+            }
+        }
+    }
 
-    UnitsManager_TeamMissionSupplies[team].starting_position = position;
+    if (!positions.empty()) {
+        UnitsManager_TeamMissionSupplies[team].starting_position = positions[Randomizer_Generate(positions.size())];
+    }
+
+    return !positions.empty();
 }
 
 bool Ai_SetupStrategy(uint16_t team) { return AiPlayer_Teams[team].SelectStrategy(); }

@@ -72,7 +72,11 @@ void Ai_LogTurnTimeout();
 
 void Ai_FileLoad(SmartFileReader& file);
 void Ai_FileSave(SmartFileWriter& file);
-void Ai_SelectStartingPosition(uint16_t team);
+
+/* Draws the team's landing site from all safe ones. Without a safe one the team keeps the site that it has.
+ */
+bool Ai_SelectStartingPosition(uint16_t team);
+
 void Ai_AddUnitToTrackerList(UnitInfo* unit);
 void Ai_EnableAutoSurvey(UnitInfo* unit);
 bool Ai_IsDangerousLocation(UnitInfo* unit, Point destination, int32_t caution_level);

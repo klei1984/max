@@ -226,6 +226,7 @@
 		"3a97": "Warning: Exclusion zones overlap! Select again.",
 		"5cb4": "Notice: Proximity zones overlap! Select again or\nclick inside red circle to remain at current location.",
 		"dfe1": "Select starting location.",
+		"21a3": "No safe starting location found.",
 		"c2eb": "{team_color}:\nBegin turn.",
 		"df36": "Auto-save file not found. Unable to continue with this game.",
 		"263f": "Auto-saved turn {turn}",

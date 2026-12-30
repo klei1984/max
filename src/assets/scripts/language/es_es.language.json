@@ -266,6 +266,7 @@
 		"3a97": "¡Atención! Las zonas de exclusión se superponen. Repite la selección.",
 		"5cb4": "¡Aviso! Las zonas de proximidad se superponen. Repite la selección o\nhaz clic dentro del círculo rojo para permanecer en la posición actual.",
 		"dfe1": "Elige un lugar para comenzar.",
+		"21a3": "No se ha encontrado ningún lugar seguro para comenzar.",
 		"c2eb": "{team_color}:\nComienza el turno.",
 		"df36": "No se ha encontrado el archivo de autoguardado. Imposible continuar con esta partida.",
 		"263f": "Autoguardado {turn}",

@@ -256,6 +256,7 @@
 		"3a97": {},
 		"5cb4": {},
 		"dfe1": {},
+		"21a3": {},
 		"c2eb": {
 			"team": "team"
 		},
@@ -1433,6 +1434,9 @@
 		},
 		"cb13": {
 			"note": "What a topic of research has gained so far, in a field of 40 pixels of the research window. percent: the gain, in steps of 10."
+		},
+		"21a3": {
+			"note": "The player lets the game choose the starting location with Enter, and no place on the map is far enough away from the other players."
 		}
 	},
 	"retired": [

@@ -5546,19 +5546,22 @@ void GameManager_ProcessKey() {
             if (GameManager_GameState == GAME_STATE_7_SITE_SELECT) {
                 MessageManager_ClearMessageBox();
 
-                Ai_SelectStartingPosition(GameManager_ActiveTurnTeam);
+                if (Ai_SelectStartingPosition(GameManager_ActiveTurnTeam)) {
+                    GameManager_MapViewCenter.x =
+                        UnitsManager_TeamMissionSupplies[GameManager_ActiveTurnTeam].starting_position.x;
+                    GameManager_MapViewCenter.y =
+                        UnitsManager_TeamMissionSupplies[GameManager_ActiveTurnTeam].starting_position.y;
 
-                GameManager_MapViewCenter.x =
-                    UnitsManager_TeamMissionSupplies[GameManager_ActiveTurnTeam].starting_position.x;
-                GameManager_MapViewCenter.y =
-                    UnitsManager_TeamMissionSupplies[GameManager_ActiveTurnTeam].starting_position.y;
+                    UnitsManager_TeamInfo[GameManager_ActiveTurnTeam].camera_position.x = GameManager_MapViewCenter.x;
+                    UnitsManager_TeamInfo[GameManager_ActiveTurnTeam].camera_position.y = GameManager_MapViewCenter.y;
 
-                UnitsManager_TeamInfo[GameManager_ActiveTurnTeam].camera_position.x = GameManager_MapViewCenter.x;
-                UnitsManager_TeamInfo[GameManager_ActiveTurnTeam].camera_position.y = GameManager_MapViewCenter.y;
+                    UnitsManager_TeamInfo[GameManager_ActiveTurnTeam].zoom_level = 64;
 
-                UnitsManager_TeamInfo[GameManager_ActiveTurnTeam].zoom_level = 64;
+                    GameManager_GameState = GAME_STATE_13_SITE_SELECTED;
 
-                GameManager_GameState = GAME_STATE_13_SITE_SELECTED;
+                } else {
+                    MessageManager_DrawMessage(Message(0x21a3), MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+                }
 
             } else if (GameManager_DemoMode) {
                 GameManager_GameState = GAME_STATE_3_MAIN_MENU;
