@@ -1940,6 +1940,7 @@ void GameManager_GameSetup(int32_t game_state) {
 
             GameManager_UpdateMainMapView(MAP_VIEW_ZOOM, zoom_level, 0, false);
             GameManager_ProcessTick(false);
+            process_bk();
 
             while ((timer_get() - timestamp) < TIMER_FPS_TO_MS(48)) {
                 SDL_Delay(1);

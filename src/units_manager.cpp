@@ -258,6 +258,7 @@ bool UnitsManager_SelfDestructActiveMenu(WindowInfo* window) {
         WindowManager_LoadSimpleImage(static_cast<ResourceID>(id), 13, 11, false, window);
         win_draw(window->id);
         GameManager_ProcessState(true);
+        process_bk();
 
         while (timer_get() - time_Stamp < TIMER_FPS_TO_MS(48)) {
             SDL_Delay(1);
