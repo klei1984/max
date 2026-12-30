@@ -196,6 +196,9 @@ bool GameRulesHandler::GetMissionLoadout(const uint16_t team, const std::string&
                                          TeamMissionSupplies& supplies) {
     bool result = false;
 
+    supplies.unit_count = 0;
+    supplies.loadout_cargos.clear();
+
     SDL_assert(m_interpreter);
 
     if (m_interpreter) {
@@ -218,7 +221,10 @@ bool GameRulesHandler::GetMissionLoadout(const uint16_t team, const std::string&
                 for (const auto& value : cargos_table) {
                     const uint16_t cargo = static_cast<uint16_t>(std::get<int64_t>(value));
                     supplies.cargos.PushBack(&cargo);
+                    supplies.loadout_cargos.push_back(cargo);
                 }
+
+                supplies.unit_count = units_table.size();
 
                 result = true;
             }

@@ -2346,6 +2346,12 @@ void Remote_SendNetPacket_12(int32_t team) {
         packet << *supplies->cargos[i];
     }
 
+    packet << supplies->unit_count;
+
+    for (const uint16_t cargo : supplies->loadout_cargos) {
+        packet << cargo;
+    }
+
     Remote_TransmitPacket(packet, REMOTE_MULTICAST);
 }
 
@@ -2382,6 +2388,14 @@ void Remote_ReceiveNetPacket_12(NetPacket& packet) {
 
         packet >> cargo;
         supplies->cargos.PushBack(&cargo);
+    }
+
+    packet >> supplies->unit_count;
+
+    supplies->loadout_cargos.resize(supplies->unit_count);
+
+    for (uint16_t& cargo : supplies->loadout_cargos) {
+        packet >> cargo;
     }
 }
 

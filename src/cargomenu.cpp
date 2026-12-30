@@ -75,21 +75,13 @@ CargoMenu::CargoMenu(uint16_t team) : AbstractUpgradeMenu(team, CARGOPIC) {
         team_gold = start_gold;
         unit_count = 0;
 
-        UnitsManager_TeamMissionSupplies[team].loadout_cargos.clear();
-
         auto mission_manager = ResourceManager_GetMissionManager();
         if (mission_manager && mission_manager->GetGameRulesHandler()) {
             if (mission_manager->GetGameRulesHandler()->GetMissionLoadout(team, clan_id,
                                                                           UnitsManager_TeamMissionSupplies[team])) {
-                unit_count = UnitsManager_TeamMissionSupplies[team].units.GetCount();
-
-                for (uint32_t i = 0; i < unit_count; ++i) {
-                    UnitsManager_TeamMissionSupplies[team].loadout_cargos.push_back(*cargos[i]);
-                }
+                unit_count = UnitsManager_TeamMissionSupplies[team].unit_count;
             }
         }
-
-        UnitsManager_TeamMissionSupplies[team].unit_count = unit_count;
     }
 
     stats_background = new (std::nothrow) Image(11, 293, 250, 174);

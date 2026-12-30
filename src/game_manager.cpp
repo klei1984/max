@@ -435,6 +435,7 @@ static void GameManager_PopulateMapWithResources();
 static bool GameManager_FindSpot(Point* point);
 static void GameManager_SpawnAlienDerelicts(Point point, int32_t alien_unit_value);
 static void GameManager_PopulateMapWithAlienUnits(int32_t alien_seperation, int32_t alien_unit_value);
+static int32_t GameManager_GetStartUnitPrice(uint16_t team, uint32_t index);
 static void GameManager_ProcessTeamMissionSupplyUnits(uint16_t team);
 static void GameManager_FlicButtonRFunction(ButtonID bid, intptr_t value);
 static void GameManager_DrawBuilderUnitStatusMessage(UnitInfo* unit);
@@ -5057,10 +5058,30 @@ void GameManager_PopulateMapWithAlienUnits(int32_t alien_seperation, int32_t ali
     }
 }
 
+/* What a team has paid for one of its start units and the cargo of it. The mission loadout and its own cargo are free.
+ */
+int32_t GameManager_GetStartUnitPrice(uint16_t team, uint32_t index) {
+    TeamMissionSupplies* supplies = &UnitsManager_TeamMissionSupplies[team];
+    int32_t cargo = *supplies->cargos[index];
+    int32_t result;
+
+    if (index < supplies->unit_count) {
+        cargo = std::max(cargo - supplies->loadout_cargos[index], 0);
+        result = 0;
+
+    } else {
+        result = Ai_GetNormalRateBuildCost(*supplies->units[index], team);
+    }
+
+    return result + cargo / 5;
+}
+
 void GameManager_ProcessTeamMissionSupplyUnits(uint16_t team) {
     TeamMissionSupplies* supplies = &UnitsManager_TeamMissionSupplies[team];
+    TeamUnits* team_units = UnitsManager_TeamInfo[team].team_units;
     SmartObjectArray<ResourceID> units(supplies->units);
     SmartObjectArray<uint16_t> cargos(supplies->cargos);
+    const int32_t range = std::max(ResourceManager_MapSize.x, ResourceManager_MapSize.y);
     SmartPointer<UnitInfo> mining_station;
     SmartPointer<UnitInfo> power_generator;
     SmartPointer<UnitInfo> team_unit;
@@ -5073,8 +5094,7 @@ void GameManager_ProcessTeamMissionSupplyUnits(uint16_t team) {
 
     GameManager_GameState = GAME_STATE_12_DEPLOYING_UNITS;
 
-    UnitsManager_TeamInfo[team].team_units->SetGold(supplies->team_gold);
-    UnitsManager_TeamInfo[team].stats_units_built += units.GetCount();
+    team_units->SetGold(supplies->team_gold);
 
     mining_station_location = GameManager_GetStartPositionMiningStation(team);
 
@@ -5116,11 +5136,16 @@ void GameManager_ProcessTeamMissionSupplyUnits(uint16_t team) {
         grid_x = mining_station_location.x;
         grid_y = mining_station_location.y;
 
-        Access_FindReachableSpot(unit_type, &unit, &grid_x, &grid_y, ResourceManager_MapSize.x, 0, 0);
+        if (Access_FindReachableSpot(unit_type, &unit, &grid_x, &grid_y, range, 0, 0)) {
+            team_unit = UnitsManager_DeployUnit(unit_type, team, nullptr, grid_x, grid_y, 0);
 
-        team_unit = UnitsManager_DeployUnit(unit_type, team, nullptr, grid_x, grid_y, 0);
+            team_unit->storage = *cargos[i];
 
-        team_unit->storage = *cargos[i];
+            ++UnitsManager_TeamInfo[team].stats_units_built;
+
+        } else {
+            team_units->SetGold(team_units->GetGold() + GameManager_GetStartUnitPrice(team, i));
+        }
     }
 
     GameManager_GameState = GAME_STATE_7_SITE_SELECT;
