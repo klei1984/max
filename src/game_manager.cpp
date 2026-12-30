@@ -5500,9 +5500,10 @@ void GameManager_ProcessKey() {
                     Remote_SendNetPacket_43(&*GameManager_SelectedUnit, GameManager_UnitName);
                 }
             }
+        }
 
-            delete GameManager_TextEditUnitName;
-            GameManager_TextEditUnitName = nullptr;
+        if (key == GNW_KB_KEY_RETURN || key == GNW_KB_KEY_ESCAPE) {
+            GameManager_CloseUnitNameField();
         }
 
         key = -1;
@@ -7275,10 +7276,7 @@ void GameManager_MenuUnitSelect(UnitInfo* unit) {
 
         Gamemanager_FlicButton->Enable(unit && unit->team == GameManager_PlayerTeam);
 
-        if (GameManager_TextEditUnitName) {
-            delete GameManager_TextEditUnitName;
-            GameManager_TextEditUnitName = nullptr;
-        }
+        GameManager_CloseUnitNameField();
 
         if (unit) {
             WindowInfo* window;
@@ -7960,10 +7958,19 @@ void GameManager_MenuInitButtons(bool mode) {
 }
 
 void GameManager_MenuDeinitButtons() {
+    GameManager_CloseUnitNameField();
+
     for (uint32_t i = 0; i < sizeof(GameManager_MenuItems) / sizeof(struct MenuGuiItem); ++i) {
         delete GameManager_MenuItems[i].button;
         GameManager_MenuItems[i].button = nullptr;
     }
+}
+
+/* Closes the field in which the player types the name of the selected unit. It ends with the selection at the latest.
+ */
+void GameManager_CloseUnitNameField() {
+    delete GameManager_TextEditUnitName;
+    GameManager_TextEditUnitName = nullptr;
 }
 
 void GameManager_DrawBuilderUnitStatusMessage(UnitInfo* unit) {

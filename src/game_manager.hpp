@@ -48,6 +48,7 @@ void GameManager_ManagePlayerAction();
 void GameManager_EnableMainMenu(UnitInfo* unit);
 void GameManager_DisableMainMenu();
 void GameManager_MenuDeleteFlic();
+void GameManager_CloseUnitNameField();
 void GameManager_GetScaledMessageBoxBounds(Rect* bounds);
 void GameManager_MenuUnitSelect(UnitInfo* unit);
 void GameManager_MarkRangeIndicatorsDirty(UnitInfo* unit);

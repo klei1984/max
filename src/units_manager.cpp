@@ -2835,6 +2835,7 @@ void UnitsManager_DestroyUnit(UnitInfo* unit, bool count_casualty) {
 
     if (unit_to_destroy == GameManager_SelectedUnit) {
         ResourceManager_GetSoundManager().PlaySfx(unit, Unit::SFX_TYPE_INVALID);
+        GameManager_CloseUnitNameField();
         GameManager_SelectedUnit = nullptr;
 
         if (GameManager_IsMainMenuEnabled) {
