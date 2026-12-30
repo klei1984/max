@@ -51,6 +51,7 @@ static int32_t mve_cb_read(FILE* handle, void* buf, size_t count);
 static int32_t mve_cb_ctl(void);
 static void movie_cb_show_frame(uint8_t* buffer, int32_t bufw, int32_t bufh, int32_t sx, int32_t sy, int32_t w,
                                 int32_t h, int32_t dstx, int32_t dsty);
+static void movie_draw_frame(void);
 static void movie_cb_set_palette(uint8_t* p, int32_t start, int32_t count);
 static void movie_init_palette(void);
 static int32_t movie_get_track_for_language(void);
@@ -59,6 +60,7 @@ static int32_t movie_run(ResourceID resource_id, int32_t track = Track_English, 
 static uint32_t movie_sound_volume;
 
 static uint8_t* gfx_buf;
+static SDL_Rect movie_frame_bounds;
 static std::unique_ptr<MovieSubtitle> movie_subtitle;
 static int32_t movie_frame_index;
 
@@ -99,25 +101,35 @@ void movie_cb_show_frame(uint8_t* buffer, int32_t bufw, int32_t bufh, int32_t sx
     frame_width = std::min(frame_width, window_width);
     frame_height = std::min(frame_height, window_height);
 
-    const int32_t frame_offset_x = (window_width - frame_width) / 2;
-    const int32_t frame_offset_y = (window_height - frame_height) / 2;
-
     cscale(buffer, bufw, bufh, bufw, gfx_buf, frame_width, frame_height, window_width);
 
-    // Blit indexed surface to RGB surface
-    Svga_BlitIndex8ToRGB(gfx_buf, window_width, window_height, 0, 0, frame_width, frame_height, frame_offset_x,
-                         frame_offset_y);
+    movie_frame_bounds = {(window_width - frame_width) / 2, (window_height - frame_height) / 2, frame_width,
+                          frame_height};
+}
 
-    if (movie_subtitle && movie_subtitle->RenderSubtitle(frame_width, frame_height, movie_frame_index)) {
-        // Overlay RGBA subtitle onto RGB surface, then finalize the full frame
-        Svga_BlitRGBA(movie_subtitle->GetCacheBuffer(), movie_subtitle->GetCacheWidth(),
-                      movie_subtitle->GetCacheHeight(), 0, 0, movie_subtitle->GetCopyWidth(),
-                      movie_subtitle->GetCopyHeight(), frame_offset_x + movie_subtitle->GetDestX(),
-                      frame_offset_y + movie_subtitle->GetDestY(), frame_offset_x, frame_offset_y, frame_width,
-                      frame_height);
-    } else {
-        // No subtitle - just finalize
-        Svga_BlitFinalize(frame_offset_x, frame_offset_y, frame_width, frame_height);
+/* Draws the frame that the last step has brought, if any. New colors follow behind their frame, so it is drawn after
+ * the step, and the captions go over the converted picture.
+ */
+void movie_draw_frame(void) {
+    const SDL_Rect bounds = movie_frame_bounds;
+
+    if (bounds.w > 0) {
+        // Blit indexed surface to RGB surface
+        Svga_BlitIndex8ToRGB(gfx_buf, Svga_GetScreenWidth(), Svga_GetScreenHeight(), 0, 0, bounds.w, bounds.h, bounds.x,
+                             bounds.y);
+
+        if (movie_subtitle && movie_subtitle->RenderSubtitle(bounds.w, bounds.h, movie_frame_index)) {
+            // Overlay RGBA subtitle onto RGB surface, then finalize the full frame
+            Svga_BlitRGBA(movie_subtitle->GetCacheBuffer(), movie_subtitle->GetCacheWidth(),
+                          movie_subtitle->GetCacheHeight(), 0, 0, movie_subtitle->GetCopyWidth(),
+                          movie_subtitle->GetCopyHeight(), bounds.x + movie_subtitle->GetDestX(),
+                          bounds.y + movie_subtitle->GetDestY(), bounds.x, bounds.y, bounds.w, bounds.h);
+        } else {
+            // No subtitle - just finalize
+            Svga_BlitFinalize(bounds.x, bounds.y, bounds.w, bounds.h);
+        }
+
+        movie_frame_bounds = {};
     }
 }
 
@@ -244,6 +256,8 @@ int32_t movie_run(ResourceID resource_id, int32_t track, ResourceID subtitle_id)
             int32_t aborted = 0;
 
             for (; (result = MVE_rmStepMovie()) == 0 && !aborted;) {
+                movie_draw_frame();
+
                 if (mve_cb_ctl()) {
                     aborted = 1;
                     result = 1;
@@ -259,6 +273,7 @@ int32_t movie_run(ResourceID resource_id, int32_t track, ResourceID subtitle_id)
         gfx_buf = NULL;
         movie_subtitle.reset();
         movie_frame_index = 0;
+        movie_frame_bounds = {};
 
         MVE_ReleaseMem();
 

@@ -52,7 +52,6 @@ void Svga_BackgroundProcess(void);
 bool Svga_RestoreRenderer(bool device_lost);
 int32_t Svga_WarpMouse(int32_t window_x, int32_t window_y);
 void Svga_SetPaletteColor(int32_t index, SDL_Color* color);
-void Svga_SetPalette(SDL_Palette* palette);
 SDL_Palette* Svga_GetPalette(void);
 int32_t Svga_GetScreenWidth(void);
 int32_t Svga_GetScreenHeight(void);

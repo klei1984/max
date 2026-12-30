@@ -36,11 +36,10 @@ Color Color_RGB2Color(ColorRGB c) { return Color_RgbIndexTable[c]; }
 Color Color_ColorIntensity(int32_t intensity, Color color) { return Color_IntensityColorTable[color][intensity / 512]; }
 
 void Color_FadeSystemPalette(uint8_t* src, uint8_t* dest, int32_t time_limit) {
+    const uint64_t time_stamp = timer_get();
     uint8_t palette[PALETTE_STRIDE * PALETTE_SIZE];
 
-    for (int32_t time_spent{0}, measured_time{1}; time_spent < time_limit; time_spent += measured_time) {
-        const uint64_t time_stamp = timer_get();
-
+    for (int32_t time_spent{0}; time_spent < time_limit; time_spent = timer_elapsed_time(time_stamp)) {
         for (uint32_t j = 0; j < sizeof(palette); ++j) {
             const int32_t d = src[j] - dest[j];
 
@@ -52,10 +51,6 @@ void Color_FadeSystemPalette(uint8_t* src, uint8_t* dest, int32_t time_limit) {
         }
 
         Color_SetSystemPalette(palette);
-
-        measured_time = timer_elapsed_time(time_stamp);
-        measured_time = std::min<int32_t>(measured_time, time_limit);
-        measured_time = std::max<int32_t>(measured_time, 1);
     }
 
     Color_SetSystemPalette(dest);

@@ -36,7 +36,7 @@ static Uint32 Svga_SetupDisplayMode(SDL_Rect* bounds);
 static void Svga_CorrectAspectRatio(SDL_DisplayMode* display_mode);
 static bool Svga_CreateRenderer(void);
 static bool Svga_CreateTexture(void);
-static void Svga_RefreshSystemPalette(bool force);
+static void Svga_ConvertPicture(void);
 
 /* the frame code reads and writes 32 bit 0xAARRGGBB pixels */
 static const SDL_PixelFormat SVGA_FRAME_PIXEL_FORMAT = SDL_PIXELFORMAT_ARGB8888;
@@ -46,9 +46,8 @@ static SDL_Renderer* sdlRenderer;
 static SDL_Surface* sdlWindowSurface;
 static SDL_Surface* sdlPaletteSurface;
 static SDL_Texture* sdlTexture;
-static uint64_t Svga_RenderTimer;
 static int32_t sdl_win_init_flag;
-static bool Svga_PaletteChanged;
+static bool Svga_NeedsConversion;
 
 static int32_t Svga_ScreenWidth;
 static int32_t Svga_ScreenHeight;
@@ -342,17 +341,8 @@ static inline void svga_stage_index8_to_palette(uint8_t* srcBuf, uint32_t srcW, 
                sdlPaletteSurface->pitch);
 }
 
-// Stage 2: Convert palette surface to RGB surface. Bounds may be extended if palette changed.
-static inline void svga_stage_palette_to_rgb(SDL_Rect* bounds) {
-    if (Svga_PaletteChanged) {
-        Svga_PaletteChanged = false;
-
-        bounds->x = 0;
-        bounds->y = 0;
-        bounds->w = sdlPaletteSurface->w;
-        bounds->h = sdlPaletteSurface->h;
-    }
-
+// Stage 2: Convert palette surface to RGB surface.
+static inline void svga_stage_palette_to_rgb(const SDL_Rect* bounds) {
     if (!SDL_BlitSurfaceUnchecked(sdlPaletteSurface, bounds, sdlWindowSurface, bounds)) {
         SDL_Log("SDL_BlitSurface failed: %s.", SDL_GetError());
     }
@@ -378,29 +368,52 @@ static inline void svga_stage_rgb_to_texture(const SDL_Rect* bounds) {
     }
 }
 
+/* Gives the whole picture the present palette.
+ */
+void Svga_ConvertPicture(void) {
+    const SDL_Rect bounds = {0, 0, sdlPaletteSurface->w, sdlPaletteSurface->h};
+
+    svga_stage_palette_to_rgb(&bounds);
+    svga_stage_rgb_to_texture(&bounds);
+
+    Svga_NeedsConversion = false;
+}
+
+/* While the whole picture waits for its conversion, which comes right before the next present, an area need not be
+ * converted on its own.
+ */
 void Svga_Blit(uint8_t* srcBuf, uint32_t srcW, uint32_t srcH, uint32_t subX, uint32_t subY, uint32_t subW,
                uint32_t subH, uint32_t dstX, uint32_t dstY) {
     SDL_assert(sdlPaletteSurface && SDL_BYTESPERPIXEL(sdlPaletteSurface->format) == sizeof(uint8_t));
 
     svga_stage_index8_to_palette(srcBuf, srcW, srcH, subX, subY, subW, subH, dstX, dstY);
 
-    SDL_Rect bounds = {static_cast<int32_t>(dstX), static_cast<int32_t>(dstY), static_cast<int32_t>(subW),
-                       static_cast<int32_t>(subH)};
+    if (!Svga_NeedsConversion) {
+        const SDL_Rect bounds = {static_cast<int32_t>(dstX), static_cast<int32_t>(dstY), static_cast<int32_t>(subW),
+                                 static_cast<int32_t>(subH)};
 
-    svga_stage_palette_to_rgb(&bounds);
-    svga_stage_rgb_to_texture(&bounds);
+        svga_stage_palette_to_rgb(&bounds);
+        svga_stage_rgb_to_texture(&bounds);
+    }
 }
 
+/* Converts at once, because the caller draws over the converted picture.
+ */
 void Svga_BlitIndex8ToRGB(uint8_t* srcBuf, uint32_t srcW, uint32_t srcH, uint32_t subX, uint32_t subY, uint32_t subW,
                           uint32_t subH, uint32_t dstX, uint32_t dstY) {
     SDL_assert(sdlPaletteSurface && SDL_BYTESPERPIXEL(sdlPaletteSurface->format) == sizeof(uint8_t));
 
     svga_stage_index8_to_palette(srcBuf, srcW, srcH, subX, subY, subW, subH, dstX, dstY);
 
-    SDL_Rect bounds = {static_cast<int32_t>(dstX), static_cast<int32_t>(dstY), static_cast<int32_t>(subW),
-                       static_cast<int32_t>(subH)};
+    if (Svga_NeedsConversion) {
+        Svga_ConvertPicture();
 
-    svga_stage_palette_to_rgb(&bounds);
+    } else {
+        const SDL_Rect bounds = {static_cast<int32_t>(dstX), static_cast<int32_t>(dstY), static_cast<int32_t>(subW),
+                                 static_cast<int32_t>(subH)};
+
+        svga_stage_palette_to_rgb(&bounds);
+    }
 }
 
 void Svga_BlitRGBA(uint32_t* srcBuf, uint32_t srcW, uint32_t srcH, uint32_t subX, uint32_t subY, uint32_t subW,
@@ -444,6 +457,10 @@ void Svga_BlitFinalize(uint32_t dstX, uint32_t dstY, uint32_t width, uint32_t he
  */
 void Svga_BackgroundProcess(void) {
     if (Frame_BeginPicture()) {
+        if (Svga_NeedsConversion) {
+            Svga_ConvertPicture();
+        }
+
         // a present leaves the window's buffer invalid, and the clear also blacks the borders beside the picture
         if (!SDL_RenderClear(sdlRenderer)) {
             SDL_Log("SDL_RenderClear failed: %s.", SDL_GetError());
@@ -523,17 +540,8 @@ int32_t Svga_WarpMouse(int32_t logical_x, int32_t logical_y) {
     return result;
 }
 
-void Svga_RefreshSystemPalette(bool force) {
-    if (force || (timer_elapsed_time(Svga_RenderTimer) >= TIMER_FPS_TO_MS(Svga_DisplayRefreshRate))) {
-        Svga_RenderTimer = timer_get();
-        Svga_PaletteChanged = true;
-
-        uint8_t srcBuf;
-
-        Svga_Blit(&srcBuf, 0, 0, 0, 0, 0, 0, 0, 0);
-    }
-}
-
+/* The picture takes changed colors on as a whole, right before the next present.
+ */
 void Svga_SetPaletteColor(int32_t index, SDL_Color* color) {
     auto palette = SDL_GetSurfacePalette(sdlPaletteSurface);
 
@@ -541,15 +549,7 @@ void Svga_SetPaletteColor(int32_t index, SDL_Color* color) {
         SDL_Log("SDL_SetPaletteColors failed: %s.", SDL_GetError());
     }
 
-    Svga_RefreshSystemPalette(index == PALETTE_SIZE - 1);
-}
-
-void Svga_SetPalette(SDL_Palette* palette) {
-    if (!SDL_SetSurfacePalette(sdlPaletteSurface, palette)) {
-        SDL_Log("SDL_SetSurfacePalette failed: %s.", SDL_GetError());
-    }
-
-    Svga_RefreshSystemPalette(true);
+    Svga_NeedsConversion = true;
 }
 
 SDL_Palette* Svga_GetPalette(void) { return SDL_GetSurfacePalette(sdlPaletteSurface); }
@@ -728,6 +728,6 @@ void Svga_ToggleFullscreen(void) {
         Cursor_UpdateScale();
 
         // Force a full screen refresh to ensure proper display
-        Svga_RefreshSystemPalette(true);
+        Svga_NeedsConversion = true;
     }
 }
