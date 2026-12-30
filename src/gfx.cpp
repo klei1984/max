@@ -449,8 +449,8 @@ uint8_t* Gfx_RescaleSprite(uint8_t* buffer, uint32_t* data_size, int32_t mode, i
     struct SpriteMeta* frames;
     uint16_t frame_width;
     uint16_t frame_height;
-    uint16_t frame_hotx;
-    uint16_t frame_hoty;
+    int16_t frame_hotx;
+    int16_t frame_hoty;
     int32_t row_index;
     uint8_t* decoded_image_buffer;
     uint8_t* decoded_image_frame;
@@ -476,8 +476,8 @@ uint8_t* Gfx_RescaleSprite(uint8_t* buffer, uint32_t* data_size, int32_t mode, i
 
         frame_width = reinterpret_cast<uint16_t*>(image_frame)[0];
         frame_height = reinterpret_cast<uint16_t*>(image_frame)[1];
-        frame_hotx = reinterpret_cast<uint16_t*>(image_frame)[2];
-        frame_hoty = reinterpret_cast<uint16_t*>(image_frame)[3];
+        frame_hotx = reinterpret_cast<int16_t*>(image_frame)[2];
+        frame_hoty = reinterpret_cast<int16_t*>(image_frame)[3];
 
         frames[i].width = (frame_width + scaling_factor - 1) / scaling_factor;
         frames[i].height = (frame_height + scaling_factor - 1) / scaling_factor;
