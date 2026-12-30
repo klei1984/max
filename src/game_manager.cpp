@@ -391,6 +391,7 @@ static int32_t GameManager_GetMapViewEnd(int32_t start, int32_t map_pixels, int3
 static bool GameManager_ScrollMainMapView(int32_t& offset_x, int32_t& offset_y);
 static bool GameManager_CenterMainMapView(int32_t ulx, int32_t uly);
 static void GameManager_UpdateZoomSlider();
+static void GameManager_SetPanelButtonState(int32_t item, bool rest_state);
 static void GameManager_MenuClickLockButton(bool rest_state);
 static void GameManager_MenuClickReportButton();
 static void GameManager_MenuClickStatusButton(bool rest_state);
@@ -3803,11 +3804,21 @@ void GameManager_UpdatePanelButtons(uint16_t team) {
     GameManager_MenuClickLockButton(GameManager_DisplayButtonLock);
 }
 
+/* Sets the state of a button of the main panel. While the landing site is chosen the panel does not exist yet, its
+ * buttons get their states when it appears.
+ */
+void GameManager_SetPanelButtonState(int32_t item, bool rest_state) {
+    GameManager_MenuItems[item].disabled = rest_state;
+
+    if (GameManager_DisplayControlsInitialized) {
+        GameManager_MenuItems[item].button->SetRestState(rest_state);
+    }
+}
+
 void GameManager_MenuClickLockButton(bool rest_state) {
     GameManager_DisplayButtonLock = rest_state;
 
-    GameManager_MenuItems[MENU_GUI_ITEM_LOCK_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_LOCK_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_LOCK_BUTTON, rest_state);
 
     if (rest_state && GameManager_SelectedUnit != nullptr && GameManager_SelectedUnit->team != GameManager_PlayerTeam &&
         GameManager_LockedUnits.Find(*GameManager_SelectedUnit) == GameManager_LockedUnits.End()) {
@@ -3823,7 +3834,7 @@ void GameManager_MenuClickLockButton(bool rest_state) {
 }
 
 void GameManager_MenuClickReportButton() {
-    GameManager_MenuItems[MENU_GUI_ITEM_REPORTS_BUTTON].button->SetRestState(false);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_REPORTS_BUTTON, false);
     GameManager_DisableMainMenu();
     ReportMenu_Menu();
     Text_SetFont(GNW_TEXT_FONT_5);
@@ -3832,57 +3843,49 @@ void GameManager_MenuClickReportButton() {
 
 void GameManager_MenuClickStatusButton(bool rest_state) {
     GameManager_DisplayButtonStatus = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_STATUS_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_STATUS_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_STATUS_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickRangeButton(bool rest_state) {
     GameManager_DisplayButtonRange = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_RANGE_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_RANGE_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_RANGE_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickColorsButton(bool rest_state) {
     GameManager_DisplayButtonColors = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_COLORS_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_COLORS_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_COLORS_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickHitsButton(bool rest_state) {
     GameManager_DisplayButtonHits = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_HITS_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_HITS_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_HITS_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickNamesButton(bool rest_state) {
     GameManager_DisplayButtonNames = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_NAMES_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_NAMES_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_NAMES_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickAmmoButton(bool rest_state) {
     GameManager_DisplayButtonAmmo = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_AMMO_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_AMMO_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_AMMO_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickMinimap2xButton(bool rest_state) {
     GameManager_DisplayButtonMinimap2x = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_2X_MINIMAP_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_2X_MINIMAP_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_2X_MINIMAP_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickMinimapTntButton(bool rest_state) {
     GameManager_DisplayButtonMinimapTnt = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_TNT_MINIMAP_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_TNT_MINIMAP_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_TNT_MINIMAP_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
@@ -3890,7 +3893,7 @@ void GameManager_MenuClickHelpButton() {
     if (GameManager_GameState == GAME_STATE_7_SITE_SELECT) {
         HelpMenu_Menu("SITE_SELECT_SETUP", WINDOW_MAIN_MAP);
     } else {
-        GameManager_MenuItems[MENU_GUI_ITEM_HELP_BUTTON].button->SetRestState(false);
+        GameManager_SetPanelButtonState(MENU_GUI_ITEM_HELP_BUTTON, false);
 
         HelpMenu_Menu("GAME_SCREEN_SETUP", WINDOW_MAIN_MAP);
     }
@@ -3898,16 +3901,16 @@ void GameManager_MenuClickHelpButton() {
 
 void GameManager_MenuClickPlayFlicButton() {
     GameManager_PlayFlic = true;
-    GameManager_MenuItems[MENU_GUI_ITEM_PLAY_BUTTON].button->SetRestState(false);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_PLAY_BUTTON, false);
 }
 
 void GameManager_MenuClickPauseFlicButton() {
     GameManager_PlayFlic = false;
-    GameManager_MenuItems[MENU_GUI_ITEM_PAUSE_BUTTON].button->SetRestState(false);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_PAUSE_BUTTON, false);
 }
 
 void GameManager_MenuClickFindButton() {
-    GameManager_MenuItems[MENU_GUI_ITEM_CENTER_BUTTON].button->SetRestState(false);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_CENTER_BUTTON, false);
 
     if (GameManager_SelectedUnit != nullptr) {
         GameManager_UpdateMainMapView(MAP_VIEW_CENTER, GameManager_SelectedUnit->grid_x,
@@ -3923,13 +3926,12 @@ void GameManager_MenuClickFindButton() {
 
 void GameManager_MenuClickScanButton(bool rest_state) {
     GameManager_DisplayButtonScan = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_SCAN_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_SCAN_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_SCAN_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
 void GameManager_MenuClickChatGoalButton() {
-    GameManager_MenuItems[MENU_GUI_ITEM_CHAT_BUTTON].button->SetRestState(false);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_CHAT_BUTTON, false);
 
     if (Remote_IsNetworkGame) {
         GameManager_DisableMainMenu();
@@ -3968,7 +3970,7 @@ void GameManager_UpdateLanguage() {
 void GameManager_MenuClickPreferencesButton() {
     const std::string language = ResourceManager_GetLanguages().GetLanguage();
 
-    GameManager_MenuItems[MENU_GUI_ITEM_PREFS_BUTTON].button->SetRestState(false);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_PREFS_BUTTON, false);
 
     GameManager_DisableMainMenu();
 
@@ -4023,7 +4025,7 @@ void GameManager_MenuClickFileButton(bool is_saving_allowed) {
     GameManager_DeinitPopupButtons(false);
     GameManager_ManagePlayerAction();
 
-    GameManager_MenuItems[MENU_GUI_ITEM_FILES_BUTTON].button->SetRestState(false);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_FILES_BUTTON, false);
 
     auto palette_buffer = GameManager_MenuFadeOut();
 
@@ -4038,8 +4040,7 @@ void GameManager_MenuClickFileButton(bool is_saving_allowed) {
 
 void GameManager_MenuClickGridButton(bool rest_state) {
     GameManager_DisplayButtonGrid = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_GRID_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_GRID_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_GRID_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
@@ -4070,8 +4071,7 @@ void GameManager_MenuClickEndTurnButton(bool rest_state) {
 
 void GameManager_MenuClickSurveyButton(bool rest_state) {
     GameManager_DisplayButtonSurvey = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_SURVEY_BUTTON].disabled = rest_state;
-    GameManager_MenuItems[MENU_GUI_ITEM_SURVEY_BUTTON].button->SetRestState(rest_state);
+    GameManager_SetPanelButtonState(MENU_GUI_ITEM_SURVEY_BUTTON, rest_state);
     GameManager_UpdateDrawBounds();
 }
 
@@ -5841,13 +5841,13 @@ void GameManager_ProcessKey() {
         } break;
 
         case 1016: {
-            GameManager_MenuItems[MENU_GUI_ITEM_PREV_BUTTON].button->SetRestState(false);
+            GameManager_SetPanelButtonState(MENU_GUI_ITEM_PREV_BUTTON, false);
             GameManager_SelectNextUnit(0);
             GameManager_MenuClickFindButton();
         } break;
 
         case 1017: {
-            GameManager_MenuItems[MENU_GUI_ITEM_DONE_BUTTON].button->SetRestState(false);
+            GameManager_SetPanelButtonState(MENU_GUI_ITEM_DONE_BUTTON, false);
 
             // the units go on with their orders in the player's turn only, the selected unit if it takes the order
             if (GameManager_IsShiftKeyPressed &&
@@ -5871,7 +5871,7 @@ void GameManager_ProcessKey() {
         } break;
 
         case 1018: {
-            GameManager_MenuItems[MENU_GUI_ITEM_NEXT_BUTTON].button->SetRestState(false);
+            GameManager_SetPanelButtonState(MENU_GUI_ITEM_NEXT_BUTTON, false);
             GameManager_SelectNextUnit(1);
             GameManager_MenuClickFindButton();
         } break;
