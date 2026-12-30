@@ -51,6 +51,10 @@ public:
     /* Whether a tick is due. A yes moves the schedule on, so a loop asks once per round.
      */
     [[nodiscard]] bool IsTickDue(const uint64_t now);
+
+    /* When the next tick is due, the end of all time for a loop that runs no ticks.
+     */
+    [[nodiscard]] uint64_t GetNextTick() const;
 };
 
 /* A frame limiter or a forced vsync holds the call that hands a picture to the display until its next slot, and the
@@ -81,9 +85,15 @@ public:
 
     [[nodiscard]] bool IsPictureDue(const uint64_t now) const;
 
+    [[nodiscard]] uint64_t GetNextPicture() const;
+
     /* Takes in when the drawing of a picture and the call that handed it over began, and when that call returned.
      */
     void AddPicture(const uint64_t start, const uint64_t call_start, const uint64_t call_end);
+
+    /* Leaves out the picture that was due.
+     */
+    void SkipPicture(const uint64_t now);
 };
 
 #endif /* PACING_HPP */

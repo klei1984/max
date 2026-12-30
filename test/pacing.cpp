@@ -140,14 +140,26 @@ TEST_F(TickScheduleTest, GoesOnAfterAShortMenu) {
     }
 }
 
+/* Only a loop that runs ticks rests until the next one.
+ */
+TEST_F(TickScheduleTest, TellsTheNextTick) {
+    const uint64_t start = now;
+
+    RunGame(PacingTest_Millisecond);
+    EXPECT_EQ(schedule.GetNextTick(), start + TickSchedule::Period);
+
+    RunMenu(2 * PacingTest_Millisecond);
+    EXPECT_EQ(schedule.GetNextTick(), UINT64_MAX);
+}
+
 /* A display that takes the next picture after a while only and holds each call that comes before, as a frame limiter
  * does.
  */
 class PictureScheduleTest : public ::testing::Test {
 protected:
-    static constexpr uint64_t Round{PacingTest_Millisecond / 50};
     static constexpr uint64_t DrawingTime{PacingTest_Millisecond / 5};
 
+    uint64_t round{PacingTest_Millisecond / 50};
     uint64_t now{5 * PacingTest_Second};
     uint64_t limit_interval{0};
     uint64_t next_slot{0};
@@ -189,7 +201,7 @@ protected:
                 ++pictures;
             }
 
-            now += Round;
+            now += round;
         }
 
         return static_cast<double>(pictures) * PacingTest_Second / duration;
@@ -198,6 +210,18 @@ protected:
 
 TEST_F(PictureScheduleTest, KeepsTheRateOfTheDisplay) {
     for (const int32_t rate : {24, 60, 144, 240}) {
+        PictureSchedule schedule(PacingTest_Second / rate);
+
+        EXPECT_NEAR(Run(schedule, 10 * PacingTest_Second), rate, rate * 0.01);
+    }
+}
+
+/* A loop that rests for a millisecond sees most pictures late.
+ */
+TEST_F(PictureScheduleTest, IsNotMovedByALatePicture) {
+    round = PacingTest_Millisecond;
+
+    for (const int32_t rate : {24, 60, 144}) {
         PictureSchedule schedule(PacingTest_Second / rate);
 
         EXPECT_NEAR(Run(schedule, 10 * PacingTest_Second), rate, rate * 0.01);
@@ -243,6 +267,16 @@ TEST_F(PictureScheduleTest, LearnsNothingFromTicks) {
         EXPECT_LT(Run(schedule, 5 * PacingTest_Second, 30 * PacingTest_Millisecond), rate);
         EXPECT_NEAR(Run(schedule, 5 * PacingTest_Second), rate, 1);
     }
+}
+
+TEST_F(PictureScheduleTest, SkipsAPicture) {
+    PictureSchedule schedule(PacingTest_Second / 60);
+
+    EXPECT_TRUE(schedule.IsPictureDue(now));
+
+    schedule.SkipPicture(now);
+    EXPECT_FALSE(schedule.IsPictureDue(now));
+    EXPECT_EQ(schedule.GetNextPicture(), now + PacingTest_Second / 60);
 }
 
 /* A loop with slow steps shows each of them. The gaps are long, but the calls only took a while by themselves.

@@ -5270,6 +5270,8 @@ bool GameManager_IsTickDue() {
         if (result) {
             Frame_RestartTicks();
         }
+
+        Frame_SkipRest();
     }
 #endif /* !defined(NDEBUG) */
 

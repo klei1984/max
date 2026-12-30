@@ -49,6 +49,8 @@ bool TickSchedule::IsTickDue(const uint64_t now) {
     return result;
 }
 
+uint64_t TickSchedule::GetNextTick() const { return m_is_asked ? m_next_tick : UINT64_MAX; }
+
 PictureSchedule::PictureSchedule(const uint64_t shortest_interval)
     : m_shortest_interval(shortest_interval), m_interval(shortest_interval) {
     m_gaps.fill(shortest_interval);
@@ -56,12 +58,15 @@ PictureSchedule::PictureSchedule(const uint64_t shortest_interval)
 
 bool PictureSchedule::IsPictureDue(const uint64_t now) const { return now >= m_next_picture; }
 
-/* Pictures come early as long as one of the last calls was held. Now and then a picture comes at the shortest interval,
- * so that a limit which is gone gets noticed.
+uint64_t PictureSchedule::GetNextPicture() const { return m_next_picture; }
+
+/* Pictures come early as long as one of the last calls was held, otherwise one that starts late does not move the
+ * schedule. Now and then a picture comes at the shortest interval, so that a limit which is gone gets noticed.
  */
 void PictureSchedule::AddPicture(const uint64_t start, const uint64_t call_start, const uint64_t call_end) {
     const uint64_t gap = call_end - m_last_call_end;
     const bool is_late = start - std::max(m_next_picture, m_last_call_end) > HeadStart;
+    const uint64_t delay = start - m_next_picture;
 
     m_last_call_end = call_end;
     m_gaps[m_gap_index] = gap;
@@ -82,7 +87,7 @@ void PictureSchedule::AddPicture(const uint64_t start, const uint64_t call_start
         m_next_picture = call_end + m_interval - (call_start - start) - HeadStart;
 
     } else {
-        m_next_picture = start + m_interval;
+        m_next_picture = start + m_interval - (delay < m_interval ? delay : 0);
     }
 
     if (call_end >= m_next_probe) {
@@ -90,3 +95,5 @@ void PictureSchedule::AddPicture(const uint64_t start, const uint64_t call_start
         m_next_picture = std::min(m_next_picture, start + m_shortest_interval);
     }
 }
+
+void PictureSchedule::SkipPicture(const uint64_t now) { m_next_picture = now + m_shortest_interval; }

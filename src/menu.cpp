@@ -1231,6 +1231,7 @@ void tips_on_click_up(WindowInfo* window) {
             process_bk();
 
             while ((timer_get() - time_stamp) < TIMER_FPS_TO_MS(96)) {
+                SDL_Delay(1);
             }
         } while (menu_tips_current_row_index != page_offset);
     }
@@ -1250,6 +1251,7 @@ void tips_on_click_down(WindowInfo* window) {
             process_bk();
 
             while ((timer_get() - time_stamp) < TIMER_FPS_TO_MS(96)) {
+                SDL_Delay(1);
             }
         } while (menu_tips_current_row_index != page_offset);
     }

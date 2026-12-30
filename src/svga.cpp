@@ -495,6 +495,8 @@ void Svga_BackgroundProcess(void) {
         if (SDL_GetWindowFlags(sdlWindow) & SVGA_UNSEEN_WINDOW_FLAGS) {
             Svga_NeedsConversion = true;
 
+            Frame_SkipPicture();
+
         } else {
             Svga_ShowPicture();
         }

@@ -26,9 +26,15 @@
  * may use a time or a figure of this module.
  */
 
-/* Begins a round of a loop that waits for input. The time of a loop that runs no ticks is not made up.
+/* Begins a round of a loop that waits for input. If neither a tick nor a picture is due the loop rests first, but for
+ * no longer than a millisecond, because paths, network packets and the clocks of other loops cannot end the rest. The
+ * time of a loop that runs no ticks is not made up.
  */
 void Frame_BeginRound();
+
+/* Lets the next round begin without a rest, for the debug mode without timer.
+ */
+void Frame_SkipRest();
 
 /* Whether the next of the 24 ticks per second is due. A yes moves their schedule on, so a loop asks once per round.
  */
@@ -45,6 +51,10 @@ void Frame_StartPictures(const float rate);
 /* Whether it is time for the next picture, whose drawing then begins.
  */
 [[nodiscard]] bool Frame_BeginPicture();
+
+/* Leaves out the picture that was due, as nobody can see it.
+ */
+void Frame_SkipPicture();
 
 /* Stand around the call that hands a picture to the display. A frame limiter or a forced vsync holds that call, and the
  * schedule of the pictures learns from the time that it takes.

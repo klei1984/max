@@ -23,10 +23,11 @@
 
 #include <SDL3/SDL.h>
 
+#include <algorithm>
+
 #include "pacing.hpp"
 
 #if !defined(NDEBUG)
-#include <algorithm>
 #include <cstdint>
 #include <format>
 #include <string>
@@ -40,6 +41,7 @@ static TickSchedule Frame_TickSchedule;
 static PictureSchedule Frame_PictureSchedule{0};
 static uint64_t Frame_PictureStart;
 static uint64_t Frame_PresentStart;
+static bool Frame_IsRestSkipped;
 
 #if !defined(NDEBUG)
 
@@ -110,7 +112,19 @@ void Frame_CountTick() {
 
 #endif /* !defined(NDEBUG) */
 
-void Frame_BeginRound() { Frame_TickSchedule.BeginRound(SDL_GetTicksNS()); }
+void Frame_BeginRound() {
+    const uint64_t now = SDL_GetTicksNS();
+    const uint64_t next_work = std::min(Frame_TickSchedule.GetNextTick(), Frame_PictureSchedule.GetNextPicture());
+
+    if (next_work > now && !Frame_IsRestSkipped) {
+        SDL_DelayNS(std::min<uint64_t>(next_work - now, SDL_NS_PER_MS));
+    }
+
+    Frame_IsRestSkipped = false;
+    Frame_TickSchedule.BeginRound(SDL_GetTicksNS());
+}
+
+void Frame_SkipRest() { Frame_IsRestSkipped = true; }
 
 bool Frame_IsTickDue() { return Frame_TickSchedule.IsTickDue(SDL_GetTicksNS()); }
 
@@ -125,6 +139,8 @@ bool Frame_BeginPicture() {
 
     return Frame_PictureSchedule.IsPictureDue(Frame_PictureStart);
 }
+
+void Frame_SkipPicture() { Frame_PictureSchedule.SkipPicture(Frame_PictureStart); }
 
 void Frame_BeginPresent() { Frame_PresentStart = SDL_GetTicksNS(); }
 
