@@ -37,6 +37,7 @@
 
 static std::string utf8_map(const std::string& input, UChar32 (*mapping)(UChar32));
 static std::unique_ptr<icu::BreakIterator> utf8_grapheme_iterator(UText* text, UErrorCode& status);
+static bool utf8_stands_alone(UChar32 codepoint);
 
 /* The input with each code point mapped on its own, or the input unchanged if it is not valid UTF-8.
  */
@@ -90,6 +91,13 @@ std::unique_ptr<icu::BreakIterator> utf8_grapheme_iterator(UText* text, UErrorCo
     }
 
     return result;
+}
+
+/* Whether the code point joins none of its neighbours to a user-perceived character (grapheme cluster) by itself.
+ * Between two such code points there is always a boundary.
+ */
+bool utf8_stands_alone(const UChar32 codepoint) {
+    return codepoint >= 0 && u_getIntPropertyValue(codepoint, UCHAR_GRAPHEME_CLUSTER_BREAK) == U_GCB_OTHER;
 }
 
 /* Simple case mappings, one code point for one, the same in every language: file names are looked up with them.
@@ -154,6 +162,50 @@ size_t utf8_next_char_offset(const char* str, size_t byte_offset) {
     return result;
 }
 
+/* Byte offset of the start of the user-perceived character (grapheme cluster) that starts at or spans the byte offset,
+ * of the code point if ICU fails.
+ */
+size_t utf8_char_start_offset(const std::string_view text, const size_t byte_offset) {
+    size_t result{0};
+
+    if (byte_offset >= text.size()) {
+        result = text.size();
+
+    } else if (text.size() <= INT32_MAX) {
+        const auto data = reinterpret_cast<const uint8_t*>(text.data());
+        const auto length = static_cast<int32_t>(text.size());
+        int32_t position = static_cast<int32_t>(byte_offset);
+
+        U8_SET_CP_START(data, 0, position);
+
+        if (position > 0) {
+            int32_t before{position};
+            int32_t after{position};
+            UChar32 previous;
+            UChar32 next;
+
+            U8_PREV(data, 0, before, previous);
+            U8_NEXT(data, after, length, next);
+
+            if (!utf8_stands_alone(previous) || !utf8_stands_alone(next)) {
+                UErrorCode status{U_ZERO_ERROR};
+                icu::LocalUTextPointer utext(utext_openUTF8(nullptr, text.data(), length, &status));
+                const auto iterator = utf8_grapheme_iterator(utext.getAlias(), status);
+
+                if (iterator && !iterator->isBoundary(position)) {
+                    position = iterator->preceding(position);
+                }
+            }
+        }
+
+        if (position > 0) {
+            result = static_cast<size_t>(position);
+        }
+    }
+
+    return result;
+}
+
 /* True if the text shows nothing: only spaces, separators, controls and format characters. Invalid UTF-8 is not blank.
  */
 bool utf8_is_blank(const std::string& input) {
@@ -172,34 +224,42 @@ bool utf8_is_blank(const std::string& input) {
     return result;
 }
 
+/* The number of code points, one for each ill-formed sequence. In Normalization Form C this is the number of glyphs.
+ */
+size_t utf8_count_code_points(const std::string_view input) {
+    const auto data = reinterpret_cast<const uint8_t*>(input.data());
+    const int32_t length = (input.size() <= INT32_MAX) ? static_cast<int32_t>(input.size()) : 0;
+    size_t result{0};
+
+    for (int32_t i = 0; i < length; ++result) {
+        U8_FWD_1(data, i, length);
+    }
+
+    return result;
+}
+
 /* Cuts the text to at most max_bytes bytes, between two user-perceived characters (grapheme clusters), between two code
  * points if ICU fails.
  */
 void utf8_truncate(std::string& text, const size_t max_bytes) {
     if (text.size() > max_bytes) {
-        size_t end{0};
-
-        if (text.size() <= INT32_MAX) {
-            const auto data = reinterpret_cast<const uint8_t*>(text.data());
-            UErrorCode status{U_ZERO_ERROR};
-            icu::LocalUTextPointer utext(
-                utext_openUTF8(nullptr, text.data(), static_cast<int64_t>(text.size()), &status));
-            const auto iterator = utf8_grapheme_iterator(utext.getAlias(), status);
-            int32_t position = static_cast<int32_t>(max_bytes);
-
-            U8_SET_CP_START(data, 0, position);
-
-            if (iterator && !iterator->isBoundary(position)) {
-                position = iterator->preceding(position);
-            }
-
-            if (position > 0) {
-                end = static_cast<size_t>(position);
-            }
-        }
-
-        text.resize(end);
+        text.resize(utf8_char_start_offset(text, max_bytes));
     }
+}
+
+/* Cuts the text to at most max_code_points code points, between two user-perceived characters (grapheme clusters),
+ * between two code points if ICU fails.
+ */
+void utf8_truncate_code_points(std::string& text, const size_t max_code_points) {
+    const auto data = reinterpret_cast<const uint8_t*>(text.data());
+    const int32_t length = (text.size() <= INT32_MAX) ? static_cast<int32_t>(text.size()) : 0;
+    int32_t position{0};
+
+    for (size_t i = 0; i < max_code_points && position < length; ++i) {
+        U8_FWD_1(data, position, length);
+    }
+
+    utf8_truncate(text, static_cast<size_t>(position));
 }
 
 /* The text in Unicode Normalization Form C, or the text unchanged if ICU fails. Ill-formed bytes stay as they are.

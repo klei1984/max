@@ -108,7 +108,6 @@ class MessageFormatter {
     [[nodiscard]] std::string GetListGender(const std::vector<Message>& items) const;
     [[nodiscard]] std::string JoinList(const std::vector<Message>& items);
     [[nodiscard]] std::string JoinLines(const std::vector<Message>& items);
-    [[nodiscard]] std::string Capitalize(const std::string& text) const;
 
     [[nodiscard]] std::optional<Value> FormatByRule(const int64_t number, const std::string& rule);
     [[nodiscard]] std::optional<Value> FindValue(const MessageArgument& argument, const std::string& suffix);

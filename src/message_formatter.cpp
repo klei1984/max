@@ -22,15 +22,14 @@
 #include "message_formatter.hpp"
 
 #include <SDL3/SDL.h>
-#include <unicode/bytestream.h>
-#include <unicode/casemap.h>
 #include <unicode/gender.h>
 #include <unicode/messagepattern.h>
-#include <unicode/stringoptions.h>
 
 #include <format>
 #include <stdexcept>
 #include <string_view>
+
+#include "textcase.hpp"
 
 /* The pattern of the name of a unit that the player has not named.
  */
@@ -417,21 +416,6 @@ std::string MessageFormatter::JoinLines(const std::vector<Message>& items) {
     return result;
 }
 
-/* The text with a capital first letter by the rules of the language.
- */
-std::string MessageFormatter::Capitalize(const std::string& text) const {
-    std::string result;
-    icu::StringByteSink<std::string> sink(&result);
-    UErrorCode status{U_ZERO_ERROR};
-
-    icu::CaseMap::utf8ToTitle(m_locale.getName(), U_TITLECASE_WHOLE_STRING | U_TITLECASE_NO_LOWERCASE, nullptr, text,
-                              sink, nullptr, status);
-
-    MessageFormatter_Check(status);
-
-    return result;
-}
-
 /* What a rule set makes of a number, nothing if neither the language nor its fallbacks have the rule set.
  */
 std::optional<MessageFormatter::Value> MessageFormatter::FormatByRule(const int64_t number, const std::string& rule) {
@@ -605,7 +589,7 @@ MessageFormatter::Value MessageFormatter::GetValue(const Name& name, const Messa
     }
 
     if (name.is_capital) {
-        result = Capitalize(std::get<std::string>(*result));
+        result = TextCase_Capitalize(std::get<std::string>(*result), m_language.GetTag());
     }
 
     return std::move(*result);

@@ -61,6 +61,7 @@
 #include "taskstealthmanager.hpp"
 #include "tasksurvey.hpp"
 #include "taskupdateterrain.hpp"
+#include "textcase.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 #include "world.hpp"
@@ -4309,7 +4310,7 @@ bool AiPlayer::SelectStrategy() {
                         sizeof(strategy_string));
         if (strategy_string[0] != '\0') {
             for (int32_t i = 0; i < AI_STRATEGY_MAX; ++i) {
-                if (!SDL_strcasecmp(strategy_string, strategy_strings[i])) {
+                if (TextCase_IsEqual(strategy_string, strategy_strings[i])) {
                     if (strategy_scores[i] == 0) {
                         strategy = AI_STRATEGY_RANDOM;
 

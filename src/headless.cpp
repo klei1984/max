@@ -90,6 +90,7 @@
 #include "settings.hpp"
 #include "task_manager.hpp"
 #include "taskcreate.hpp"
+#include "textcase.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
 #include "window_manager.hpp"
@@ -326,7 +327,7 @@ static std::string Headless_GetSettingValue(const Headless_Option& option, const
         for (size_t i = 0; i < option.value_names.size(); ++i) {
             names += std::format("{}{}", i == 0 ? "" : ", ", option.value_names[i]);
 
-            if (SDL_strcasecmp(value.c_str(), option.value_names[i].data()) == 0) {
+            if (TextCase_IsEqual(value, option.value_names[i])) {
                 index = i;
             }
         }

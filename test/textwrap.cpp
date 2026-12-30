@@ -119,6 +119,28 @@ TEST(TextWrapTest, RowsAreWholeCharacters) {
     }
 }
 
+static std::string TextWrapTest_Cut(std::string text, const int32_t width) {
+    TextWrap_CutToWidth(text, width, &TextWrapTest_GlyphWidth);
+
+    return text;
+}
+
+TEST(TextWrapTest, CutsToAWidth) {
+    EXPECT_EQ(TextWrapTest_Cut("Tank", 5), "Tank");
+    EXPECT_EQ(TextWrapTest_Cut("Tank", 4), "Tank");
+    EXPECT_EQ(TextWrapTest_Cut("Tank", 3), "Tan");
+    EXPECT_EQ(TextWrapTest_Cut("Tank", 0), "");
+    EXPECT_EQ(TextWrapTest_Cut("", 0), "");
+    EXPECT_EQ(TextWrapTest_Cut("Завод", 3), "Зав");
+
+    /* q and a combining acute accent, which takes no room */
+    EXPECT_EQ(TextWrapTest_Cut("aq\u0301b", 2), "aq\u0301");
+    EXPECT_EQ(TextWrapTest_Cut("aq\u0301b", 1), "a");
+
+    /* two flags of two regional indicators each */
+    EXPECT_EQ(TextWrapTest_Cut("\U0001F1ED\U0001F1FA\U0001F1E9\U0001F1EA", 3), "\U0001F1ED\U0001F1FA");
+}
+
 TEST(TextWrapTest, SplitsInTwoNearTheMiddle) {
     std::string first_row;
     std::string second_row;

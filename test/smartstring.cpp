@@ -74,15 +74,6 @@ TEST(SmartStringTest, UTF8) {
 
     EXPECT_EQ(string1.GetLength(), 32);
     EXPECT_EQ(string2.GetLength(), 39);
-
-    string1.Toupper();
-
-    EXPECT_TRUE(string1.IsEqual(reinterpret_cast<const char*>(u8"MECHANIZED ASSAULT & EXPLORATION")));
-
-    /// \todo non single byte UTF8 encoded case conversions are not supported yet, would require ICU library
-    // string2.Toupper();
-    //
-    // EXPECT_TRUE(string2.IsEqual(reinterpret_cast<const char*>(u8"GÉPESÍTETT TÁMADÁS ÉS FELDERÍTÉS")));
 }
 
 TEST(SmartStringTest, SubString) {
@@ -160,31 +151,19 @@ TEST(SmartStringTest, StrStr) {
     EXPECT_EQ(string1.StrStr("M.A.X."), nullptr);
 }
 
-TEST(SmartStringTest, AsciiMisc) {
+TEST(SmartStringTest, Clear) {
     SmartString string1("Mechanized Assault & Exploration");
     SmartString string2;
-    SmartString string3;
-    SmartString string4;
 
-    string2 = string1.Toupper();
-    string3 = string1.Tolower();
+    EXPECT_EQ(string1.Strcmp("Mechanized Assault & Exploration"), 0);
 
-    EXPECT_STREQ(string2.GetCStr(), "MECHANIZED ASSAULT & EXPLORATION");
-    EXPECT_EQ(string2.Strcmp("MECHANIZED ASSAULT & EXPLORATION"), 0);
-    EXPECT_EQ(string2.Strcmp("mechanized assault & exploration", false), 0);
-
-    EXPECT_STREQ(string3.GetCStr(), "mechanized assault & exploration");
-    EXPECT_EQ(string2.Strcmp("MECHANIZED ASSAULT & exploration", false), 0);
-
-    string1.Tolower().Toupper().Clear().Tolower().Toupper();
+    string1.Clear();
+    string2.Clear();
 
     EXPECT_STREQ(string1.GetCStr(), "");
     EXPECT_EQ(string1.GetLength(), 0);
-
-    string4.Clear();
-
-    EXPECT_STREQ(string4.GetCStr(), "");
-    EXPECT_EQ(string4.GetLength(), 0);
+    EXPECT_STREQ(string2.GetCStr(), "");
+    EXPECT_EQ(string2.GetLength(), 0);
 }
 
 TEST(SmartStringTest, Sprintf) {

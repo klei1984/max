@@ -40,6 +40,8 @@ add_executable(
     smartstring.cpp
     utf8.cpp
     ../src/utf8.cpp
+    textcase.cpp
+    ../src/textcase.cpp
     textwrap.cpp
     ../src/textwrap.cpp
     icu.cpp

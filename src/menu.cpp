@@ -22,6 +22,7 @@
 #include "menu.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <ctime>
 #include <memory>
 

@@ -24,7 +24,6 @@
 
 #include <SDL3/SDL.h>
 
-#include <cctype>
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
@@ -249,24 +248,6 @@ public:
         return *this;
     }
 
-    inline SmartString& Toupper() noexcept {
-        Copy();
-
-        for (char* cstring = GetCStr(); *cstring; ++cstring) {
-            *cstring = static_cast<char>(toupper(*cstring));
-        }
-
-        return *this;
-    }
-
-    inline SmartString& Tolower() noexcept {
-        Copy();
-        for (char* cstring = GetCStr(); *cstring; ++cstring) {
-            *cstring = static_cast<char>(tolower(*cstring));
-        }
-        return *this;
-    }
-
     inline SmartString& Sprintf(const size_t size, const char* const format, ...) noexcept {
         va_list args;
         va_start(args, format);
@@ -305,17 +286,8 @@ public:
         return *this;
     }
 
-    [[nodiscard]] inline int32_t Strcmp(const char* const cstring, const bool case_sensitive = true) const noexcept {
-        int32_t result;
-
-        if (case_sensitive) {
-            result = SDL_strcmp(GetCStr(), cstring);
-
-        } else {
-            result = SDL_strcasecmp(GetCStr(), cstring);
-        }
-
-        return result;
+    [[nodiscard]] inline int32_t Strcmp(const char* const cstring) const noexcept {
+        return SDL_strcmp(GetCStr(), cstring);
     }
 
     inline SmartString& operator=(const SmartString& rhs) noexcept {

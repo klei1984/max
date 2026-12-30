@@ -22,7 +22,11 @@
 #include "utf8.hpp"
 
 #include <gtest/gtest.h>
+#include <unicode/brkiter.h>
 #include <unicode/locid.h>
+#include <unicode/utext.h>
+
+#include <memory>
 
 TEST(Utf8Test, CaseMapping) {
     EXPECT_EQ(utf8_tolower_str("MAXINT.MVE"), "maxint.mve");
@@ -187,6 +191,88 @@ TEST(Utf8Test, TruncatesBetweenGraphemeClusters) {
 
     /* a carriage return and a line feed */
     EXPECT_EQ(Utf8Test_Truncate("a\r\nb", 2), "a");
+}
+
+/* The short way for characters that join nothing cuts where the grapheme cluster iterator does. */
+TEST(Utf8Test, CutsWhereTheIteratorHasABoundary) {
+    const std::string texts[] = {
+        "Builds fighters, ground attack planes, and air transports.",
+        "Завод воздушной техники построен на 45,67",
+        "e\u0301a\u0308\u0323o\u0301\u0301x",
+        "a\U0001F468\u200D\U0001F469\u200D\U0001F467b\U0001F44D\U0001F3FDc",
+        "\U0001F1ED\U0001F1FA\U0001F1E9\U0001F1EAx",
+        "\u1112\u1161\u11AB\uD55C\uAE00",
+        "\u0915\u094D\u0937\u093F\u0924\u094D",
+        "\u0600a\u0E33\u0E40",
+        "a\r\nb\n",
+        "ab\xC3\x28\xE2\x82zz\xF0\x9F\x98",
+    };
+
+    for (const std::string& text : texts) {
+        UErrorCode status = U_ZERO_ERROR;
+        icu::LocalUTextPointer utext(utext_openUTF8(nullptr, text.data(), static_cast<int64_t>(text.size()), &status));
+        const std::unique_ptr<icu::BreakIterator> iterator(
+            icu::BreakIterator::createCharacterInstance(icu::Locale::getRoot(), status));
+
+        ASSERT_TRUE(U_SUCCESS(status)) << u_errorName(status);
+
+        iterator->setText(utext.getAlias(), status);
+
+        size_t boundary{0};
+
+        for (size_t offset = 0; offset <= text.size(); ++offset) {
+            if (iterator->isBoundary(static_cast<int32_t>(offset))) {
+                boundary = offset;
+            }
+
+            EXPECT_EQ(utf8_char_start_offset(text, offset), boundary) << text << " at " << offset;
+        }
+
+        EXPECT_EQ(utf8_char_start_offset(text, text.size() + 1), text.size());
+    }
+}
+
+TEST(Utf8Test, CountsCodePoints) {
+    EXPECT_EQ(utf8_count_code_points(""), 0u);
+    EXPECT_EQ(utf8_count_code_points("abc"), 3u);
+    EXPECT_EQ(utf8_count_code_points("\u00E9\u043F\u20AC\U0001F600"), 4u);
+
+    /* e and a combining acute accent */
+    EXPECT_EQ(utf8_count_code_points("e\u0301"), 2u);
+    EXPECT_EQ(utf8_count_code_points(utf8_nfc("e\u0301")), 1u);
+
+    /* one for each maximal subpart */
+    EXPECT_EQ(utf8_count_code_points("a\xE2\x82"
+                                     "b"),
+              3u);
+    EXPECT_EQ(utf8_count_code_points("\xC0\x80"), 2u);
+}
+
+static std::string Utf8Test_TruncateCodePoints(std::string text, const size_t max_code_points) {
+    utf8_truncate_code_points(text, max_code_points);
+
+    return text;
+}
+
+TEST(Utf8Test, TruncatesByCodePoints) {
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("abc", 4), "abc");
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("abc", 3), "abc");
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("abc", 2), "ab");
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("abc", 0), "");
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("", 0), "");
+
+    /* letters of one, two, three and four bytes count the same */
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("ддд", 2), "дд");
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("a\u00E9\u20AC\U0001F600z", 4), "a\u00E9\u20AC\U0001F600");
+
+    /* e and a combining acute accent that have no code point of their own stay together */
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("q\u0301q\u0301", 3), "q\u0301");
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("q\u0301q\u0301", 1), "");
+
+    /* man, woman and girl joined by zero width joiners */
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("a\U0001F468\u200D\U0001F469\u200D\U0001F467b", 5), "a");
+    EXPECT_EQ(Utf8Test_TruncateCodePoints("a\U0001F468\u200D\U0001F469\u200D\U0001F467b", 6),
+              "a\U0001F468\u200D\U0001F469\u200D\U0001F467");
 }
 
 TEST(Utf8Test, TruncatesInvalidBytesAsCharacters) {

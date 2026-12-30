@@ -33,6 +33,7 @@
 #include "resource_manager.hpp"
 #include "settings.hpp"
 #include "text.hpp"
+#include "textcase.hpp"
 #include "utf8.hpp"
 #include "window_manager.hpp"
 
@@ -939,8 +940,7 @@ void NetworkMenu::NetSync(int32_t team) {
 
         if (is_multi_scenario && !utf8_is_blank(player_name)) {
             for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
-                if (team_in_save_file[i] && !team_nodes[i] &&
-                    !SDL_strcasecmp(player_name.c_str(), default_team_names[i])) {
+                if (team_in_save_file[i] && !team_nodes[i] && TextCase_IsEqual(player_name, default_team_names[i])) {
                     index = i;
                     break;
                 }

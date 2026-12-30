@@ -30,6 +30,8 @@
 std::vector<std::string> TextWrap_SplitText(const char* text, const std::string& language, int32_t max_row_count,
                                             int32_t width, text_char_width_func glyph_width);
 
+void TextWrap_CutToWidth(std::string& text, int32_t width, text_char_width_func glyph_width);
+
 bool TextWrap_SplitInTwo(const std::string& text, const std::string& language, text_char_width_func glyph_width,
                          std::string& first_row, std::string& second_row);
 

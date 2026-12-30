@@ -33,6 +33,8 @@
 #include <cstring>
 #include <memory>
 
+#include "utf8.hpp"
+
 struct TextWrapSegment {
     int32_t start;
     int32_t end;
@@ -337,6 +339,30 @@ std::vector<std::string> TextWrap_SplitText(const char* const text, const std::s
     }
 
     return layout.rows;
+}
+
+/* Cuts the text after the last user-perceived character (grapheme cluster) that fits in the width.
+ */
+void TextWrap_CutToWidth(std::string& text, const int32_t width, const text_char_width_func glyph_width) {
+    const auto data = reinterpret_cast<const uint8_t*>(text.data());
+    const int32_t length = (text.size() <= INT32_MAX) ? static_cast<int32_t>(text.size()) : 0;
+    int32_t text_width{0};
+    int32_t position{0};
+    int32_t fitting{0};
+
+    while (position < length && text_width <= width) {
+        UChar32 code_point;
+
+        U8_NEXT_OR_FFFD(data, position, length, code_point);
+
+        text_width += glyph_width(static_cast<uint32_t>(code_point));
+
+        if (text_width <= width) {
+            fitting = position;
+        }
+    }
+
+    utf8_truncate(text, static_cast<size_t>(fitting));
 }
 
 /* Splits a text in two rows at the break opportunity that gives them the most even widths. False if it has none.
