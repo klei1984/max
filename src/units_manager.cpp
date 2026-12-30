@@ -2512,6 +2512,20 @@ void UnitsManager_RecountBuiltStatistics() {
     }
 }
 
+void UnitsManager_RemoveCoveredConnectors() {
+    for (auto it = UnitsManager_StationaryUnits.Begin(), it_end = UnitsManager_StationaryUnits.End(); it != it_end;
+         ++it) {
+        if ((*it).flags & CONNECTOR_UNIT) {
+            const UnitInfo* building = Access_GetTeamBuilding((*it).team, (*it).grid_x, (*it).grid_y);
+
+            if (building && building != it->Get()) {
+                (*it).DetachComplex();
+                UnitsManager_DestroyUnit(it->Get());
+            }
+        }
+    }
+}
+
 void UnitsManager_UpdateConnectors(UnitInfo* unit) {
     unit->RefreshScreen();
 

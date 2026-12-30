@@ -1958,6 +1958,7 @@ void GameManager_GameSetup(int32_t game_state) {
             if (ResourceManager_GetMissionManager()->IsMissionStart()) {
                 ResourceManager_GetMissionManager()->SetMissionStart(false);
 
+                UnitsManager_RemoveCoveredConnectors();
                 UnitsManager_RecountBuiltStatistics();
             }
 

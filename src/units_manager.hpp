@@ -135,6 +135,12 @@ ResourceID UnitsManager_GetMineType(ResourceID unit_type);
 ResourceID UnitsManager_GetMineLayerType(ResourceID mine_type);
 
 void UnitsManager_UpdateConnectors(UnitInfo* unit);
+
+/* Removes the connectors that lie beneath a building, as some missions start with a few of them. The building has the
+ * same links, so those of the neighbors stay.
+ */
+void UnitsManager_RemoveCoveredConnectors();
+
 void UnitsManager_RecountBuiltStatistics();
 bool UnitsManager_IsLiving(const UnitInfo* unit);
 void UnitsManager_LetGo(UnitInfo* unit);
