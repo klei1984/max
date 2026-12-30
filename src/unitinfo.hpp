@@ -506,6 +506,9 @@ public:
     void SetBuildList(const SmartObjectArray<ResourceID>& units);
     ResourceID GetConstructedUnitType() const;
     void CancelBuilding();
+
+    /* Whether an upgrade makes the unit better. A lower price alone does not, but the upgrade would cost material.
+     */
     bool HasUpgradeableAttributes() const;
     bool IsUpgradeAvailable();
     void DeployConstructionSiteUtilities(ResourceID unit_type);

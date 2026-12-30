@@ -1394,7 +1394,6 @@ bool UnitInfo::HasUpgradeableAttributes() const {
         return false;
     }
 
-    // Check if ANY attribute can be improved (including ATTRIB_TURNS where lower is better)
     return (base_values->GetAttribute(ATTRIB_HITS) < current_values->GetAttribute(ATTRIB_HITS)) ||
            (base_values->GetAttribute(ATTRIB_ATTACK) < current_values->GetAttribute(ATTRIB_ATTACK)) ||
            (base_values->GetAttribute(ATTRIB_ARMOR) < current_values->GetAttribute(ATTRIB_ARMOR)) ||
@@ -1402,9 +1401,7 @@ bool UnitInfo::HasUpgradeableAttributes() const {
            (base_values->GetAttribute(ATTRIB_RANGE) < current_values->GetAttribute(ATTRIB_RANGE)) ||
            (base_values->GetAttribute(ATTRIB_ROUNDS) < current_values->GetAttribute(ATTRIB_ROUNDS)) ||
            (base_values->GetAttribute(ATTRIB_SCAN) < current_values->GetAttribute(ATTRIB_SCAN)) ||
-           (base_values->GetAttribute(ATTRIB_AMMO) < current_values->GetAttribute(ATTRIB_AMMO)) ||
-           (base_values->GetAttribute(ATTRIB_TURNS) > current_values->GetAttribute(ATTRIB_TURNS) &&
-            current_values->GetAttribute(ATTRIB_TURNS) >= 1);
+           (base_values->GetAttribute(ATTRIB_AMMO) < current_values->GetAttribute(ATTRIB_AMMO));
 }
 
 bool UnitInfo::IsUpgradeAvailable() {
