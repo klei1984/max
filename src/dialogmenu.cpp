@@ -38,7 +38,7 @@ void DialogMenu::DrawText() {
     canvas->Write(&window);
 
     buffer = &window.buffer[window.width * 14 + 20];
-    height = Text_GetHeight() * row_count;
+    height = Text_GetHeight() * std::ssize(rows);
 
     if (height < 175) {
         buffer += window.width * ((175 - height) / 2);
@@ -46,15 +46,15 @@ void DialogMenu::DrawText() {
 
     num_rows = max_row_count + row_offset;
 
-    if (num_rows > row_count) {
-        num_rows = row_count;
+    if (num_rows > std::ssize(rows)) {
+        num_rows = std::ssize(rows);
     }
 
     row_width = 0;
 
     for (int32_t i = row_offset; i < num_rows; ++i) {
         if (center_align_text) {
-            row_width = Text_GetWidth(strings[i].GetCStr());
+            row_width = Text_GetWidth(rows[i].c_str());
 
             if (row_width > 265) {
                 row_width = 265;
@@ -63,7 +63,7 @@ void DialogMenu::DrawText() {
             row_width = (265 - row_width) / 2;
         }
 
-        Text_Blit(&buffer[row_width + ((i - row_offset) * Text_GetHeight()) * window.width], strings[i].GetCStr(), 265,
+        Text_Blit(&buffer[row_width + ((i - row_offset) * Text_GetHeight()) * window.width], rows[i].c_str(), 265,
                   window.width, GNW_TEXT_OUTLINE | 0xFF);
     }
 
@@ -71,7 +71,7 @@ void DialogMenu::DrawText() {
 }
 
 /* only a text of more than one page gets the two page buttons */
-bool DialogMenu::HasPages() const { return row_count > max_row_count; }
+bool DialogMenu::HasPages() const { return std::ssize(rows) > max_row_count; }
 
 bool DialogMenu::ProcessKey(int32_t key) {
     if (key > 0 && key < GNW_INPUT_PRESS) {
@@ -111,7 +111,7 @@ bool DialogMenu::ProcessKey(int32_t key) {
 
         case GNW_KB_KEY_PAGEDOWN:
         case 1001: {
-            if ((max_row_count + row_offset) < row_count) {
+            if ((max_row_count + row_offset) < std::ssize(rows)) {
                 int32_t num_rows;
 
                 num_rows = row_offset + max_row_count;
@@ -153,7 +153,6 @@ bool DialogMenu::ProcessKey(int32_t key) {
 DialogMenu::DialogMenu(const char* caption, bool mode)
     : Window(HELPFRAM, GameManager_GetDialogWindowCenterMode()),
       is_ingame(GameManager_GameState > GAME_STATE_3_MAIN_MENU),
-      strings(nullptr),
       row_offset(0),
       button_up(nullptr),
       button_down(nullptr),
@@ -178,7 +177,7 @@ DialogMenu::DialogMenu(const char* caption, bool mode)
 
     max_row_count = 175 / Text_GetHeight();
 
-    strings = Text_SplitText(caption, max_row_count * 3, 265, &row_count);
+    rows = Text_SplitText(caption, max_row_count * 3, 265);
 
     if (HasPages()) {
         button_up = new (std::nothrow) Button(BLDUP__U, BLDUP__D, 20, 197);
@@ -201,7 +200,6 @@ DialogMenu::~DialogMenu() {
     delete button_ok;
     delete button_up;
     delete button_down;
-    delete[] strings;
     delete canvas;
 }
 

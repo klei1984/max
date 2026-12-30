@@ -93,7 +93,6 @@ void GameSetupMenu::Init(int32_t palette_from_image) {
     game_file_number = ResourceManager_GetSettings()->GetNumericValue("game_file_number");
     game_index_first_on_page =
         ((game_file_number - 1) / GAME_SETUP_MENU_MISSION_COUNT) * GAME_SETUP_MENU_MISSION_COUNT + 1;
-    strings = nullptr;
     string_row_index = 0;
 
     mouse_hide();
@@ -144,8 +143,6 @@ void GameSetupMenu::Deinit() {
     for (int32_t i = 0; i < GAME_SETUP_MENU_ITEM_COUNT; ++i) {
         delete buttons[i];
     }
-
-    delete[] strings;
 }
 
 void GameSetupMenu::EventSelectItem() {
@@ -210,7 +207,7 @@ void GameSetupMenu::EventBriefingButton() {
         }
 
     } else {
-        if (string_row_index + rows_per_page < string_row_count) {
+        if (string_row_index + rows_per_page < std::ssize(rows)) {
             int32_t row_index;
             uint64_t time_stamp;
 
@@ -298,12 +295,8 @@ void GameSetupMenu::DrawMissionList() {
 }
 
 void GameSetupMenu::LoadMissionDescription() {
-    if (strings) {
-        delete[] strings;
-        strings = nullptr;
-
-        string_row_index = 0;
-    }
+    rows.clear();
+    string_row_index = 0;
 
     if (game_count) {
         if (m_mission_category == MISSION_CATEGORY_CAMPAIGN && game_file_number > game_count) {
@@ -325,7 +318,7 @@ void GameSetupMenu::LoadMissionDescription() {
         const auto description = missions[mission_index]->GetDescription();
 
         if (description.length() > 0) {
-            strings = Text_SplitText(description.c_str(), rows_per_page * 3, width, &string_row_count);
+            rows = Text_SplitText(description.c_str(), rows_per_page * 3, width);
         }
     }
 }
@@ -385,15 +378,13 @@ void GameSetupMenu::DrawDescriptionPanel() {
 
     row_index_max = string_row_index + rows_per_page;
 
-    if (row_index_max > string_row_count) {
-        row_index_max = string_row_count;
+    if (row_index_max > std::ssize(rows)) {
+        row_index_max = std::ssize(rows);
     }
 
-    if (strings) {
-        for (int32_t row_index = string_row_index; row_index < row_index_max; ++row_index) {
-            Text_Blit(&buffer_position[window->width * (row_index - string_row_index) * Text_GetHeight()],
-                      strings[row_index].GetCStr(), width, window->width, 0xA2);
-        }
+    for (int32_t row_index = string_row_index; row_index < row_index_max; ++row_index) {
+        Text_Blit(&buffer_position[window->width * (row_index - string_row_index) * Text_GetHeight()],
+                  rows[row_index].c_str(), width, window->width, 0xA2);
     }
 
     win_draw_rect(window->id, &bounds);

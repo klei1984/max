@@ -489,97 +489,51 @@ int32_t Text_GetSpacingTTF(void) { return 0; }
 
 int32_t Text_GetSizeTTF(const char* str) { return Text_GetWidth(str) * Text_GetHeight(); }
 
-SmartString* Text_SplitText(const char* text, int32_t max_row_count, int32_t width, int32_t* row_count) {
-    SmartString* string_array{nullptr};
-
-    *row_count = 0;
-
-    if (max_row_count > 0 && text) {
-        const std::vector<std::string> rows = TextWrap_SplitText(text, ResourceManager_GetLanguages().GetLanguage(),
-                                                                 max_row_count, width, Text_GetGlyphWidth);
-
-        string_array = new (std::nothrow) SmartString[rows.size()];
-
-        if (string_array) {
-            for (const std::string& row : rows) {
-                string_array[*row_count] = row.c_str();
-                ++(*row_count);
-            }
-        }
-    }
-
-    return string_array;
+std::vector<std::string> Text_SplitText(const char* text, int32_t max_row_count, int32_t width) {
+    return TextWrap_SplitText(text, ResourceManager_GetLanguages().GetLanguage(), max_row_count, width,
+                              Text_GetGlyphWidth);
 }
 
 void Text_TextBox(uint8_t* buffer, uint16_t length, const char* text, int32_t ulx, int32_t uly, int32_t width,
                   int32_t height, int32_t color, bool horizontal_align, bool vertical_align) {
     int32_t font_height = Text_GetHeight();
-    int32_t row_count;
-    int32_t max_row_count;
-    SmartString* string_array;
 
     if (color & GNW_TEXT_OUTLINE) {
         ++font_height;
     }
 
-    max_row_count = height / font_height;
+    const std::vector<std::string> rows = Text_SplitText(text, height / font_height, width);
 
-    if (max_row_count && text) {
-        string_array = Text_SplitText(text, max_row_count, width, &row_count);
+    if (vertical_align) {
+        uly += ((height + 1) - (font_height * static_cast<int32_t>(rows.size()))) / 2;
+    }
 
-        if (vertical_align) {
-            uly += ((height + 1) - (font_height * row_count)) / 2;
+    for (const std::string& row : rows) {
+        int32_t offset{0};
+
+        if (horizontal_align) {
+            offset = (width - std::min(Text_GetWidth(row.c_str()) + 1, width)) / 2;
         }
 
-        max_row_count = row_count;
+        Text_Blit(&buffer[uly * length + ulx + offset], row.c_str(), width, length, color);
 
-        for (row_count = 0; row_count < max_row_count; ++row_count) {
-            int32_t string_width;
-
-            if (horizontal_align) {
-                string_width = Text_GetWidth(string_array[row_count].GetCStr()) + 1;
-
-                if (string_width > width) {
-                    string_width = width;
-                }
-
-                string_width = (width - string_width) / 2;
-            } else {
-                string_width = 0;
-            }
-
-            Text_Blit(&buffer[(row_count * font_height + uly) * length + ulx + string_width],
-                      string_array[row_count].GetCStr(), width, length, color);
-        }
-
-        delete[] string_array;
+        uly += font_height;
     }
 }
 
 void Text_TextBox(WindowInfo* window, const char* text, int32_t ulx, int32_t uly, int32_t width, int32_t height,
                   bool horizontal_align, bool vertical_align, FontColor color) {
-    int32_t font_height = Text_GetHeight() + 1;
-    int32_t row_count;
-    int32_t max_row_count;
-    SmartString* string_array;
+    const int32_t font_height = Text_GetHeight() + 1;
+    const std::vector<std::string> rows = Text_SplitText(text, height / font_height, width);
 
-    max_row_count = height / font_height;
+    if (vertical_align) {
+        uly += ((height + 1) - (font_height * static_cast<int32_t>(rows.size()))) / 2;
+    }
 
-    if (max_row_count && text) {
-        string_array = Text_SplitText(text, max_row_count, width, &row_count);
+    for (const std::string& row : rows) {
+        Text_TextLine(window, row.c_str(), ulx, uly, width, horizontal_align, color);
 
-        if (vertical_align) {
-            uly += ((height + 1) - (font_height * row_count)) / 2;
-        }
-
-        max_row_count = row_count;
-
-        for (row_count = 0; row_count < max_row_count; ++row_count) {
-            Text_TextLine(window, string_array[row_count].GetCStr(), ulx, row_count * font_height + uly, width,
-                          horizontal_align, color);
-        }
-
-        delete[] string_array;
+        uly += font_height;
     }
 }
 
@@ -699,24 +653,15 @@ void Text_TypeWriter_TextBox(WindowInfo* window, const char* text, int32_t ulx, 
 
 void Text_TypeWriter_TextBoxMultiLineWrapText(WindowInfo* window, const char* text, int32_t ulx, int32_t uly,
                                               int32_t width, int32_t height, int32_t alignment) {
-    int32_t font_height;
-    int32_t max_row_count;
-    int32_t row_count;
-    SmartString* strings;
+    const int32_t font_height = Text_GetHeight() + 1;
+    const std::vector<std::string> rows = Text_SplitText(text, height / font_height, width);
 
-    font_height = Text_GetHeight() + 1;
-    max_row_count = height / font_height;
+    uly += (height + 1 - static_cast<int32_t>(rows.size()) * font_height) / 2;
 
-    if (max_row_count && text) {
-        strings = Text_SplitText(text, max_row_count, width, &row_count);
+    for (const std::string& row : rows) {
+        Text_TypeWriter_TextBox(window, row.c_str(), ulx, uly, width, alignment);
 
-        uly += (height + 1 - row_count * font_height) / 2;
-
-        for (int32_t i = 0; i < row_count; ++i) {
-            Text_TypeWriter_TextBox(window, strings[i].GetCStr(), ulx, uly + i * font_height, width, alignment);
-        }
-
-        delete[] strings;
+        uly += font_height;
     }
 }
 

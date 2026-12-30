@@ -27,10 +27,8 @@
 #include "color.h"
 #include "dialogmenu.hpp"
 #include "game_manager.hpp"
-#include "language.hpp"
 #include "resource_manager.hpp"
 #include "text.hpp"
-#include "textwrap.hpp"
 #include "window_manager.hpp"
 #include "world.hpp"
 
@@ -70,8 +68,7 @@ void MessageManager_WrapText(const std::string& text, const int32_t width, const
     const int32_t text_height = height - 2 * MESSAGE_MANAGER_BOX_MARGIN;
     int32_t row_width{0};
 
-    MessageManager_MessageRows = TextWrap_SplitText(text.c_str(), ResourceManager_GetLanguages().GetLanguage(),
-                                                    text_height / Text_GetHeight(), text_width, Text_GetGlyphWidth);
+    MessageManager_MessageRows = Text_SplitText(text.c_str(), text_height / Text_GetHeight(), text_width);
 
     for (const std::string& row : MessageManager_MessageRows) {
         row_width = std::max(row_width, Text_GetWidth(row.c_str()));

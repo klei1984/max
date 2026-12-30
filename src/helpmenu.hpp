@@ -22,8 +22,10 @@
 #ifndef HELPMENU_HPP
 #define HELPMENU_HPP
 
+#include <string>
+#include <vector>
+
 #include "button.hpp"
-#include "smartstring.hpp"
 #include "window.hpp"
 
 class HelpMenu : public Window {
@@ -40,9 +42,8 @@ class HelpMenu : public Window {
     uint8_t window_id;
     Image* canvas;
     uint16_t rows_per_page;
-    int32_t string_row_count;
     uint16_t string_row_index;
-    SmartString* strings;
+    std::vector<std::string> rows;
 
     void ProcessText(const std::string& string);
     bool ProcessKey(int32_t key);

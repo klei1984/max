@@ -22,10 +22,12 @@
 #ifndef GAMESETUPMENU_HPP
 #define GAMESETUPMENU_HPP
 
+#include <string>
+#include <vector>
+
 #include "button.hpp"
 #include "menu.hpp"
 #include "missionmanager.hpp"
-#include "smartstring.hpp"
 
 #define GAME_SETUP_MENU_ITEM_COUNT 19
 #define GAME_SETUP_MENU_TITLE_COUNT 2
@@ -99,8 +101,7 @@ public:
     int32_t game_index_first_on_page;
     int32_t game_count;
     int32_t game_file_number;
-    SmartString* strings;
-    int32_t string_row_count;
+    std::vector<std::string> rows;
     int16_t string_row_index;
     int16_t rows_per_page;
 

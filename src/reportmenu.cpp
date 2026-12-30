@@ -21,6 +21,10 @@
 
 #include "reportmenu.hpp"
 
+#include <string>
+#include <utility>
+#include <vector>
+
 #include "game_manager.hpp"
 #include "gfx.hpp"
 #include "helpmenu.hpp"
@@ -80,10 +84,10 @@ static const ColorIndex ReportMenu_TeamColors[PLAYER_TEAM_MAX] = {COLOR_RED, COL
 
 class MessageLine : public SmartObject {
     SmartPointer<MessageLogEntry> message;
-    SmartString string;
+    std::string text;
 
 public:
-    MessageLine(MessageLogEntry* message, SmartString string);
+    explicit MessageLine(MessageLogEntry* message, std::string text = "");
     ~MessageLine();
 
     const char* GetCStr() const;
@@ -179,11 +183,11 @@ public:
     void Draw(bool draw_to_screen);
 };
 
-MessageLine::MessageLine(MessageLogEntry* message, SmartString string) : message(message), string(string) {}
+MessageLine::MessageLine(MessageLogEntry* message, std::string text) : message(message), text(std::move(text)) {}
 
 MessageLine::~MessageLine() {}
 
-const char* MessageLine::GetCStr() const { return string.GetCStr(); }
+const char* MessageLine::GetCStr() const { return text.c_str(); }
 
 MessageLogEntry* MessageLine::GetMessage() const { return message.Get(); }
 
@@ -622,8 +626,6 @@ void ReportMenu::UpdateStatistics() {
 
 void ReportMenu::InitMessages() {
     int32_t row_limit;
-    int32_t row_count;
-    SmartString* rows;
     bool skip_new_paragraph;
 
     skip_new_paragraph = true;
@@ -636,28 +638,29 @@ void ReportMenu::InitMessages() {
     for (auto it = MessageManager_TeamMessageLog[GameManager_PlayerTeam].Begin(),
               it_end = MessageManager_TeamMessageLog[GameManager_PlayerTeam].End();
          it != it_end; ++it) {
-        rows = Text_SplitText((*it).GetText().c_str(), 100, report_screen_image->GetWidth() - 95, &row_count);
+        std::vector<std::string> rows =
+            Text_SplitText((*it).GetText().c_str(), 100, report_screen_image->GetWidth() - 95);
 
-        if (rows) {
+        if (!rows.empty()) {
+            const int32_t row_count = std::ssize(rows);
+
             if (!skip_new_paragraph) {
-                message_lines.Insert(new (std::nothrow) MessageLine(nullptr, SmartString()));
+                message_lines.Insert(new (std::nothrow) MessageLine(nullptr));
             }
 
             skip_new_paragraph = false;
 
             for (int32_t i = 0; i < (row_limit - row_count) / 2; ++i) {
-                message_lines.Insert(new (std::nothrow) MessageLine(it->Get(), SmartString()));
+                message_lines.Insert(new (std::nothrow) MessageLine(it->Get()));
             }
 
-            for (int32_t i = 0; i < row_count; ++i) {
-                message_lines.Insert(new (std::nothrow) MessageLine(it->Get(), rows[i]));
+            for (std::string& row : rows) {
+                message_lines.Insert(new (std::nothrow) MessageLine(it->Get(), std::move(row)));
             }
 
             for (int32_t i = ((row_limit - row_count) / 2) + row_count; i < row_limit; ++i) {
-                message_lines.Insert(new (std::nothrow) MessageLine(it->Get(), SmartString()));
+                message_lines.Insert(new (std::nothrow) MessageLine(it->Get()));
             }
-
-            delete[] rows;
         }
     }
 

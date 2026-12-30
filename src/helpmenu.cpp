@@ -44,10 +44,8 @@ HelpMenu::HelpMenu(const std::string& section, int32_t cursor_x, int32_t cursor_
       button_keys(nullptr),
       button_up(nullptr),
       button_down(nullptr),
-      strings(nullptr),
       rows_per_page(0),
       string_row_index(0),
-      string_row_count(0),
       canvas(nullptr),
       event_click_cancel(false),
       event_click_help(false),
@@ -100,22 +98,16 @@ HelpMenu::~HelpMenu() {
     delete button_up;
     delete button_down;
     delete canvas;
-    delete[] strings;
 }
 
 void HelpMenu::ProcessText(const std::string& string) {
-    if (strings) {
-        delete[] strings;
-        strings = nullptr;
-    }
-
     Text_SetFont(GNW_TEXT_FONT_5);
 
     rows_per_page = 160 / Text_GetHeight();
 
-    strings = Text_SplitText(string.c_str(), rows_per_page * 10, 265, &string_row_count);
+    rows = Text_SplitText(string.c_str(), rows_per_page * 10, 265);
 
-    if (string_row_count <= rows_per_page) {
+    if (std::ssize(rows) <= rows_per_page) {
         delete button_up;
         delete button_down;
 
@@ -149,7 +141,7 @@ void HelpMenu::DrawText() {
     canvas->Write(&window);
 
     buffer_position = &window.buffer[window.width * 20 + 20];
-    text_full_height = string_row_count * Text_GetHeight();
+    text_full_height = std::ssize(rows) * Text_GetHeight();
 
     if (text_full_height < 160) {
         buffer_position = &buffer_position[window.width * ((160 - text_full_height) / 2)];
@@ -157,15 +149,15 @@ void HelpMenu::DrawText() {
 
     row_index_max = string_row_index + rows_per_page;
 
-    if (row_index_max > string_row_count) {
-        row_index_max = string_row_count;
+    if (row_index_max > std::ssize(rows)) {
+        row_index_max = std::ssize(rows);
     }
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
     for (int32_t row_index = string_row_index; row_index < row_index_max; ++row_index) {
         Text_Blit(&buffer_position[window.width * (row_index - string_row_index) * Text_GetHeight()],
-                  strings[row_index].GetCStr(), 265, window.width, GNW_TEXT_OUTLINE | 0xFF);
+                  rows[row_index].c_str(), 265, window.width, GNW_TEXT_OUTLINE | 0xFF);
     }
 
     win_draw_rect(window.id, &window.window);
@@ -209,7 +201,7 @@ bool HelpMenu::ProcessKey(int32_t key) {
 
         case 1002:
         case GNW_KB_KEY_PAGEDOWN: {
-            if ((string_row_index + rows_per_page) < string_row_count) {
+            if ((string_row_index + rows_per_page) < std::ssize(rows)) {
                 int32_t row_index;
                 uint64_t time_stamp;
 

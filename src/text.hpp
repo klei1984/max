@@ -22,6 +22,9 @@
 #ifndef TEXT_HPP
 #define TEXT_HPP
 
+#include <string>
+#include <vector>
+
 #include "fonts.hpp"
 #include "gnw.h"
 #include "message.hpp"
@@ -30,7 +33,9 @@
 extern uint32_t Text_TypeWriter_CharacterTimeMs;
 extern uint32_t Text_TypeWriter_BeepTimeMs;
 
-SmartString* Text_SplitText(const char* text, int32_t max_row_count, int32_t width, int32_t* row_count);
+/* The rows of a text in the current font, none without a text.
+ */
+[[nodiscard]] std::vector<std::string> Text_SplitText(const char* text, int32_t max_row_count, int32_t width);
 
 void Text_TextBox(uint8_t* buffer, uint16_t length, const char* text, int32_t ulx, int32_t uly, int32_t width,
                   int32_t height, int32_t color, bool horizontal_align = false, bool vertical_align = true);

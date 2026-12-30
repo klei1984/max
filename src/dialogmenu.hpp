@@ -22,8 +22,10 @@
 #ifndef DIALOGMENU_HPP
 #define DIALOGMENU_HPP
 
+#include <string>
+#include <vector>
+
 #include "button.hpp"
-#include "smartstring.hpp"
 #include "window.hpp"
 
 class DialogMenu : Window {
@@ -32,8 +34,7 @@ class DialogMenu : Window {
     Button* button_up;
     Button* button_down;
     Image* canvas;
-    SmartString* strings;
-    int32_t row_count;
+    std::vector<std::string> rows;
     int32_t max_row_count;
     int32_t row_offset;
     bool event_click_ok;

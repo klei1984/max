@@ -25,6 +25,8 @@
 #include <cctype>
 #include <ctime>
 #include <memory>
+#include <string>
+#include <vector>
 
 #include "button.hpp"
 #include "chooseplayermenu.hpp"
@@ -94,11 +96,10 @@ static struct MenuButton* menu_button_items;
 static int32_t menu_button_items_count;
 uint64_t menu_turn_timer_value;
 
-static SmartString* menu_tips_strings;
+static std::vector<std::string> menu_tips_rows;
 static Button* menu_tips_button_up;
 static Button* menu_tips_button_down;
 static int32_t menu_tips_max_row_count_per_page;
-static int32_t menu_tips_row_count;
 static int32_t menu_tips_current_row_index;
 
 static const ResourceID menu_briefing_backgrounds[] = {ENDGAME1, ENDGAME2, ENDGAME3, ENDGAME4, ENDGAME5,
@@ -1107,7 +1108,7 @@ void menu_draw_main_menu_buttons(MenuButton* button_items, int32_t button_count,
 }
 
 void menu_draw_tips_frame(WindowInfo* window) {
-    if (menu_tips_strings) {
+    if (!menu_tips_rows.empty()) {
         Rect bounds;
         uint8_t* buffer_position;
         int32_t row_index_limit;
@@ -1122,15 +1123,15 @@ void menu_draw_tips_frame(WindowInfo* window) {
         buffer_position = &window->buffer[window->width * bounds.uly + bounds.ulx];
         row_index_limit = menu_tips_current_row_index + menu_tips_max_row_count_per_page;
 
-        if (row_index_limit > menu_tips_row_count) {
-            row_index_limit = menu_tips_row_count;
+        if (row_index_limit > std::ssize(menu_tips_rows)) {
+            row_index_limit = std::ssize(menu_tips_rows);
         }
 
         Text_SetFont(GNW_TEXT_FONT_5);
 
         for (int32_t i = menu_tips_current_row_index; i < row_index_limit; ++i) {
             Text_Blit(&buffer_position[(i - menu_tips_current_row_index) * Text_GetHeight() * window->width],
-                      menu_tips_strings[i].GetCStr(),
+                      menu_tips_rows[i].c_str(),
                       WindowManager_ScaleLrx(window, bounds.lrx, 315) - WindowManager_ScaleUlx(window, 19),
                       window->width, 0xA2);
         }
@@ -1144,7 +1145,7 @@ void menu_draw_tips(WindowInfo* window) {
 
     menu_tips_max_row_count_per_page = 236 / Text_GetHeight();
 
-    menu_tips_strings = Text_SplitText(_(e81f), menu_tips_max_row_count_per_page * 100, 296, &menu_tips_row_count);
+    menu_tips_rows = Text_SplitText(_(e81f), menu_tips_max_row_count_per_page * 100, 296);
 
     menu_tips_current_row_index = 0;
 
@@ -1166,8 +1167,7 @@ void menu_draw_tips(WindowInfo* window) {
 }
 
 void menu_delete_tips() {
-    delete[] menu_tips_strings;
-    menu_tips_strings = nullptr;
+    menu_tips_rows.clear();
 
     delete menu_tips_button_up;
     menu_tips_button_up = nullptr;
@@ -1205,7 +1205,7 @@ void tips_on_click_down(WindowInfo* window) {
 
     page_offset = menu_tips_current_row_index + menu_tips_max_row_count_per_page;
 
-    if (page_offset < menu_tips_row_count) {
+    if (page_offset < std::ssize(menu_tips_rows)) {
         do {
             time_stamp = timer_get();
             ++menu_tips_current_row_index;
