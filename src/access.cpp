@@ -1614,80 +1614,46 @@ bool Access_IsValidNextUnit(UnitInfo* unit) {
     return result;
 }
 
+/* Finds the next ready unit of the team, or the previous one, on one round through all unit lists. The round starts at
+ * the given unit and ends with it, so that its own list comes twice. Without a unit it starts at the first list, or at
+ * the last one.
+ */
 UnitInfo* Access_SeekNextUnit(uint16_t team, UnitInfo* unit, bool seek_direction) {
-    int32_t list_index;
-    int32_t seek_index;
+    const int32_t list_count = std::size(Access_UnitsLists);
+    int32_t list_index = Access_FindUnitInUnitList(unit);
+    int32_t lists_left = list_count;
     SmartList<UnitInfo>::Iterator it;
-    SmartList<UnitInfo>::Iterator it_end;
-    UnitInfo* result;
-
-    list_index = Access_FindUnitInUnitList(unit);
+    UnitInfo* result = nullptr;
 
     if (list_index >= 0) {
         it = Access_UnitsLists[list_index]->Find(*unit);
-        it_end = Access_UnitsLists[list_index]->End();
-
-    } else if (seek_direction) {
-        list_index = 4;
-
-        it = --Access_UnitsLists[list_index]->End();
-        it_end = Access_UnitsLists[list_index]->End();
+        ++lists_left;
 
     } else {
-        list_index = 0;
-
-        it = Access_UnitsLists[list_index]->Begin();
-        it_end = Access_UnitsLists[list_index]->End();
+        list_index = seek_direction ? 0 : list_count - 1;
+        it = Access_UnitsLists[list_index]->End();
     }
 
-    seek_index = list_index;
+    while (lists_left > 0 && result == nullptr) {
+        if (seek_direction) {
+            ++it;
 
-    if (seek_direction) {
-        do {
-            if (it != it_end) {
-                ++it;
-            }
+        } else {
+            --it;
+        }
 
-            do {
-                if (it == it_end) {
-                    ++seek_index;
+        if (it == Access_UnitsLists[list_index]->End()) {
+            list_index = (list_index + (seek_direction ? 1 : list_count - 1)) % list_count;
+            it = Access_UnitsLists[list_index]->End();
+            --lists_left;
 
-                    if (seek_index > 4) {
-                        seek_index = 0;
-                    }
+        } else if (it->Get() == unit) {
+            result = Access_IsValidNextUnit(unit) ? unit : nullptr;
+            lists_left = 0;
 
-                    it = Access_UnitsLists[seek_index]->Begin();
-                    it_end = Access_UnitsLists[seek_index]->End();
-                }
-            } while (seek_index != list_index && it == it_end);
-        } while (it != it_end && it->Get() != unit && ((*it).team != team || !Access_IsValidNextUnit(it->Get())));
-
-    } else {
-        do {
-            if (it != it_end) {
-                --it;
-            }
-
-            do {
-                if (it == it_end) {
-                    --seek_index;
-
-                    if (seek_index < 0) {
-                        seek_index = 4;
-                    }
-
-                    it = --Access_UnitsLists[seek_index]->End();
-                    it_end = Access_UnitsLists[seek_index]->End();
-                }
-            } while (seek_index != list_index && it == it_end);
-        } while (it != it_end && it->Get() != unit && ((*it).team != team || !Access_IsValidNextUnit(it->Get())));
-    }
-
-    if (it != it_end && Access_IsValidNextUnit(it->Get())) {
-        result = it->Get();
-
-    } else {
-        result = nullptr;
+        } else if ((*it).team == team && Access_IsValidNextUnit(it->Get())) {
+            result = it->Get();
+        }
     }
 
     return result;
