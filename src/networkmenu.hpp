@@ -165,10 +165,10 @@ public:
     char is_map_changed;
     char is_multi_scenario;
     std::string player_name;
-    char world_name[30];  // the scenario or the saved game
+    std::string world_name;  // the scenario or the saved game
     char team_in_save_file[TRANSPORT_MAX_TEAM_COUNT];
-    char default_team_names[TRANSPORT_MAX_TEAM_COUNT][30];  // the names that players typed, in the saved game
-    char team_names[TRANSPORT_MAX_TEAM_COUNT][30];          // the names that players typed
+    std::string default_team_names[TRANSPORT_MAX_TEAM_COUNT];  // the names that players typed, in the saved game
+    std::string team_names[TRANSPORT_MAX_TEAM_COUNT];          // the names that players typed
     std::string chat_input;
     std::string chat_message;
 

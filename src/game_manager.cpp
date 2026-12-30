@@ -4135,7 +4135,7 @@ void GameManager_SaveLoadGame(bool save_load_mode) {
             if (OKCancelMenu_Menu(question.c_str())) {
                 if (save_load_mode) {
                     if (Remote_IsNetworkGame) {
-                        Remote_SendNetPacket_16(file_name.c_str(), save_file_info.save_name.c_str());
+                        Remote_SendNetPacket_16(file_name, save_file_info.save_name);
                     }
 
                     SaveLoadMenu_Save(file_name, save_file_info.save_name, true);
@@ -5498,7 +5498,7 @@ void GameManager_ProcessKey() {
                 GameManager_SelectedUnit->SetName(GameManager_UnitName);
 
                 if (Remote_IsNetworkGame) {
-                    Remote_SendNetPacket_43(&*GameManager_SelectedUnit, GameManager_UnitName.c_str());
+                    Remote_SendNetPacket_43(&*GameManager_SelectedUnit, GameManager_UnitName);
                 }
             }
 

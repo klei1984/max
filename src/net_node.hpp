@@ -22,21 +22,23 @@
 #ifndef NET_NODE_HPP
 #define NET_NODE_HPP
 
+#include <string>
+#include <vector>
+
 #include "net_address.hpp"
-#include "smartobjectarray.hpp"
 
 struct NetNode {
     uint16_t entity_id;
     NetAddress address;
-    char name[30];
+    std::string name;
     bool is_host;
 };
 
 class NetNodeArray {
-    SmartObjectArray<NetNode> nodes;
+    std::vector<NetNode> nodes;
 
 public:
-    void Add(NetNode& node) {
+    void Add(const NetNode& node) {
         NetNode* node_address;
 
         node_address = Find(node.address);
@@ -47,45 +49,45 @@ public:
             if (node_address) {
                 *node_address = node;
             } else {
-                nodes.PushBack(&node);
+                nodes.push_back(node);
             }
         }
     }
 
-    NetNode* Find(uint16_t entity_id) const {
-        for (uint32_t i = 0; i < nodes.GetCount(); ++i) {
-            if (nodes[i]->entity_id == entity_id) {
-                return nodes[i];
-            }
-        }
-
-        return nullptr;
-    }
-
-    NetNode* Find(NetAddress& address) const {
-        for (uint32_t i = 0; i < nodes.GetCount(); ++i) {
-            if (nodes[i]->address == address) {
-                return nodes[i];
+    NetNode* Find(uint16_t entity_id) {
+        for (NetNode& node : nodes) {
+            if (node.entity_id == entity_id) {
+                return &node;
             }
         }
 
         return nullptr;
     }
 
-    NetNode* operator[](uint16_t position) const { return nodes.GetCount() > position ? nodes[position] : nullptr; }
+    NetNode* Find(const NetAddress& address) {
+        for (NetNode& node : nodes) {
+            if (node.address == address) {
+                return &node;
+            }
+        }
 
-    void Clear() { nodes.Clear(); }
+        return nullptr;
+    }
+
+    NetNode* operator[](uint16_t position) { return nodes.size() > position ? &nodes[position] : nullptr; }
+
+    void Clear() { nodes.clear(); }
 
     void Remove(uint16_t entity_id) {
-        for (uint32_t i = 0; i < nodes.GetCount(); ++i) {
-            if (nodes[i]->entity_id == entity_id) {
-                nodes.Remove(i);
+        for (size_t i = 0; i < nodes.size(); ++i) {
+            if (nodes[i].entity_id == entity_id) {
+                nodes.erase(nodes.begin() + i);
                 break;
             }
         }
     }
 
-    uint32_t GetCount() const { return nodes.GetCount(); }
+    uint32_t GetCount() const { return static_cast<uint32_t>(nodes.size()); }
 };
 
 #endif /* NET_NODE_HPP */

@@ -326,13 +326,14 @@ void NetworkMenu::Init() {
     }
 
     player_name = ResourceManager_GetSettings()->GetStringValue("player_name");
+    utf8_truncate_code_points(player_name, TextEdit::NameLimit);
 
     for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
         team_nodes[i] = 0;
-        team_names[i][0] = '\0';
+        team_names[i].clear();
         team_jar_in_use[i] = 0;
         team_in_save_file[i] = false;
-        default_team_names[i][0] = '\0';
+        default_team_names[i].clear();
     }
 
     text_edit1 = CreateTextEdit(MENU_CONTROL_NAME_FIELD, player_name, TextEdit::NameLimit);
@@ -530,7 +531,7 @@ void NetworkMenu::EventSetJar() {
             --remote_player_count;
         }
 
-        SDL_utf8strlcpy(team_names[team_index], player_name.c_str(), sizeof(team_names[team_index]));
+        team_names[team_index] = player_name;
         team_nodes[team_index] = player_node;
         team_jar_in_use[team_index] = true;
 
@@ -695,7 +696,7 @@ void NetworkMenu::DrawTextLine(int32_t line_index, const char* text, int32_t hei
 }
 
 void NetworkMenu::ResetJar(int32_t team) {
-    team_names[team][0] = '\0';
+    team_names[team].clear();
     team_nodes[team] = 0;
     team_jar_in_use[team] = false;
 }
@@ -706,19 +707,18 @@ void NetworkMenu::UpdateSaveSettings(struct SaveFileInfo* save_file_info) {
 
         for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
             team_in_save_file[i] = save_file_info->team_type[i] != TEAM_TYPE_NONE;
-            SDL_utf8strlcpy(default_team_names[i], save_file_info->team_names[i].c_str(),
-                            sizeof(default_team_names[i]));
+            default_team_names[i] = save_file_info->team_names[i];
         }
 
         rng_seed = save_file_info->random_seed;
-        SDL_utf8strlcpy(world_name, save_file_info->save_name.c_str(), 30);
+        world_name = save_file_info->save_name;
 
     } else {
         is_multi_scenario = false;
 
         for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
             team_in_save_file[i] = false;
-            default_team_names[i][0] = '\0';
+            default_team_names[i].clear();
         }
     }
 
@@ -830,7 +830,7 @@ int32_t NetworkMenu::SetupScenario(int32_t mode) {
 
         if (mission_category == MISSION_CATEGORY_MULTI) {
             // the host sends the title in its own language
-            SDL_utf8strlcpy(world_name, save_file_info.save_name.c_str(), sizeof(world_name));
+            world_name = save_file_info.save_name;
             NetSync(save_file_info);
 
         } else {
@@ -1221,7 +1221,7 @@ void NetworkMenu::LeaveEditField() {
 
             if (player_team != -1) {
                 images[3 + player_team]->Write(window);
-                SDL_utf8strlcpy(team_names[player_team], player_name.c_str(), sizeof(team_names[player_team]));
+                team_names[player_team] = player_name;
 
                 network_menu_titles[MENU_ITEM_TEXT_WINDOW + player_team].title = GetSeatLabel(player_team);
 

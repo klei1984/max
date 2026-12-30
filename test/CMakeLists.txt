@@ -51,6 +51,9 @@ add_executable(
     messages.cpp
     ../src/message.cpp
     ../src/message_formatter.cpp
+    net_node.cpp
+    net_packet.cpp
+    ../src/net_packet.cpp
     ../src/rpk/rpk_json.cpp
     ../src/rpk/rpk_lua.cpp
     ../src/rpk/rpk_meta.cpp

@@ -267,18 +267,8 @@ NetPacket& operator>>(NetPacket& packet, std::string& string) noexcept {
         return packet;
     }
 
-    char* text_buffer = new (std::nothrow) char[length];
-
-    if (!text_buffer) {
-        packet.SetMalformed();
-
-        return packet;
-    }
-
-    packet.Read(text_buffer, length);
-    string.assign(text_buffer, length);
-
-    delete[] text_buffer;
+    string.resize(length);
+    packet.Read(string.data(), static_cast<int32_t>(length));
 
     return packet;
 }

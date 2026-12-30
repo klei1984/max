@@ -44,10 +44,12 @@
 #include "saveloadmenu.hpp"
 #include "settings.hpp"
 #include "sound_manager.hpp"
+#include "textedit.hpp"
 #include "ticktimer.hpp"
 #include "transport.hpp"
 #include "unit.hpp"
 #include "units_manager.hpp"
+#include "utf8.hpp"
 #include "version.hpp"
 #include "waitmenu.hpp"
 #include "window_manager.hpp"
@@ -172,6 +174,7 @@ static bool Remote_DrawBarrierWaitIndicator(bool is_drawn, uint64_t time_stamp);
 static void Remote_ClearBarrierWaitIndicator(bool is_drawn);
 static void Remote_CreateNetPacket_23(UnitInfo* unit, NetPacket& packet);
 static void Remote_ProcessNetPacket_23(struct Packet23Data& data, NetPacket& packet);
+static std::string Remote_ReadName(NetPacket& packet);
 static void Remote_NetErrorUnknownUnit(uint32_t unit_id);
 static void Remote_NetErrorUnitInfoOutOfSync(UnitInfo* unit, NetPacket& packet);
 
@@ -246,6 +249,17 @@ void Remote_UpdateEntityId(NetAddress& address, uint16_t entity_id) {
     }
 }
 
+/* A name that a player typed, cut to what the field for a name takes. */
+std::string Remote_ReadName(NetPacket& packet) {
+    std::string name;
+
+    packet >> name;
+    name = utf8_nfc(name);
+    utf8_truncate_code_points(name, TextEdit::NameLimit);
+
+    return name;
+}
+
 void Remote_WriteGameSettings(NetPacket& packet, const std::shared_ptr<Mission> mission) {
     SDL_assert(mission);
 
@@ -290,7 +304,11 @@ void Remote_WriteGameSettings(NetPacket& packet, const std::shared_ptr<Mission> 
     packet << Remote_NetworkMenu->is_map_changed;
     packet << Remote_NetworkMenu->is_multi_scenario;
     packet << Remote_NetworkMenu->team_in_save_file;
-    packet << Remote_NetworkMenu->default_team_names;
+
+    for (const std::string& team_name : Remote_NetworkMenu->default_team_names) {
+        packet << team_name;
+    }
+
     packet << Remote_NetworkMenu->rng_seed;
 }
 
@@ -347,21 +365,16 @@ void Remote_ReadGameSettings(NetPacket& packet) {
     packet >> Remote_NetworkMenu->is_map_changed;
     packet >> Remote_NetworkMenu->is_multi_scenario;
     packet >> Remote_NetworkMenu->team_in_save_file;
-    packet >> Remote_NetworkMenu->default_team_names;
-    packet >> Remote_NetworkMenu->rng_seed;
 
-    /* Both name blocks are raw fixed size reads, so the sender is not trusted to terminate them. */
-    Remote_NetworkMenu->world_name[sizeof(Remote_NetworkMenu->world_name) - 1] = '\0';
-
-    for (auto& team_name : Remote_NetworkMenu->default_team_names) {
-        team_name[sizeof(team_name) - 1] = '\0';
+    for (std::string& team_name : Remote_NetworkMenu->default_team_names) {
+        team_name = Remote_ReadName(packet);
     }
+
+    packet >> Remote_NetworkMenu->rng_seed;
 
     /* The host sends the name of a scenario in its own language. */
     if (mission_category == MISSION_CATEGORY_MULTI_PLAYER_SCENARIO && Remote_NetworkMenu->multi_scenario_id) {
-        SDL_utf8strlcpy(Remote_NetworkMenu->world_name,
-                        NetworkMenu_GetScenarioName(Remote_NetworkMenu->multi_scenario_id).c_str(),
-                        sizeof(Remote_NetworkMenu->world_name));
+        Remote_NetworkMenu->world_name = NetworkMenu_GetScenarioName(Remote_NetworkMenu->multi_scenario_id);
     }
 
     /* The world index selects a resource id by arithmetic (SNOW_1 + index), so an out of range
@@ -771,11 +784,7 @@ void Remote_Init() {
     }
 }
 
-static bool Remote_IsValidSaveFileName(const char* const file_name) {
-    if (!file_name) {
-        return false;
-    }
-
+static bool Remote_IsValidSaveFileName(const std::string& file_name) {
     static constexpr std::string_view prefix{"save"};
     static constexpr std::string_view extensions[]{"dta", "tra", "cam", "hot", "mlt", "dmo", "sce", "mps"};
 
@@ -819,17 +828,15 @@ static bool Remote_IsValidSaveFileName(const char* const file_name) {
 static void Remote_WriteNetNode(const NetNode& node, NetPacket& packet) {
     packet << node.entity_id;
     packet << node.address;
-    packet.Write(node.name, sizeof(node.name));
+    packet << node.name;
     packet << node.is_host;
 }
 
 static void Remote_ReadNetNode(NetNode& node, NetPacket& packet) {
     packet >> node.entity_id;
     packet >> node.address;
-    packet.Read(node.name, sizeof(node.name));
+    node.name = Remote_ReadName(packet);
     packet >> node.is_host;
-
-    node.name[sizeof(node.name) - 1] = '\0';
 }
 
 static bool Remote_IsValidTeamIndex(NetPacket& packet, uint32_t index) {
@@ -2124,7 +2131,6 @@ void Remote_SendNetPacket_09(int32_t team) {
 void Remote_ReceiveNetPacket_09(NetPacket& packet) {
     uint16_t entity_id;
     uint32_t gold;
-    std::string team_name;
 
     packet >> entity_id;
 
@@ -2138,9 +2144,12 @@ void Remote_ReceiveNetPacket_09(NetPacket& packet) {
     packet >> UnitsManager_TeamInfo[entity_id].stats_gold_spent_on_upgrades;
     packet >> UnitsManager_TeamInfo[entity_id].research_topics;
     packet >> UnitsManager_TeamInfo[entity_id].enemy_halt;
-    packet >> team_name;
 
-    ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[entity_id], team_name);
+    const std::string team_name = Remote_ReadName(packet);
+
+    if (!packet.IsMalformed()) {
+        ResourceManager_GetSettings()->SetStringValue(menu_team_name_setting[entity_id], team_name);
+    }
 }
 
 void Remote_SendNetPacket_10(int32_t team, ResourceID unit_type) {
@@ -2430,14 +2439,14 @@ void Remote_ReceiveNetPacket_14(NetPacket& packet) {
     QuickBuild_MenuActive = state_backup;
 }
 
-void Remote_SendNetPacket_16(const char* file_name, const char* file_title) {
+void Remote_SendNetPacket_16(const std::string& file_name, const std::string& file_title) {
     NetPacket packet;
 
     packet << static_cast<uint8_t>(REMOTE_PACKET_16);
     packet << static_cast<uint16_t>(0);
 
-    packet << SmartString(file_name);
-    packet << SmartString(file_title);
+    packet << file_name;
+    packet << file_title;
 
     Remote_TransmitPacket(packet, REMOTE_MULTICAST);
 }
@@ -2447,25 +2456,25 @@ void Remote_ReceiveNetPacket_16(NetPacket& packet) {
 
     packet >> entity_id;
 
-    SmartString file_name;
-    SmartString file_title;
+    std::string file_name;
 
     packet >> file_name;
-    packet >> file_title;
+
+    const std::string file_title = Remote_ReadName(packet);
 
     if (packet.IsMalformed()) {
         return;
     }
 
-    if (!Remote_IsValidSaveFileName(file_name.GetCStr())) {
+    if (!Remote_IsValidSaveFileName(file_name)) {
         packet.SetMalformed();
 
-        AILOG(log, "Remote: Rejected packet 16 with unsafe save file name '{}'.\n", file_name.GetCStr());
+        AILOG(log, "Remote: Rejected packet 16 with unsafe save file name '{}'.\n", file_name);
 
         return;
     }
 
-    SaveLoadMenu_Save(file_name.GetCStr(), file_title.GetCStr(), true);
+    SaveLoadMenu_Save(file_name, file_title, true);
 
     MessageManager_DrawMessage(Message(0x87d7), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 }
@@ -2748,8 +2757,8 @@ void Remote_ReceiveNetPacket_17(NetPacket& packet) {
     }
 }
 
-void Remote_SendNetPacket_18(int32_t sender_team, int32_t addresse_team, const char* message) {
-    if (!message || message[0] == '\0' || !Remote_IsNetworkGame) {
+void Remote_SendNetPacket_18(int32_t sender_team, int32_t addresse_team, const std::string& message) {
+    if (message.empty() || !Remote_IsNetworkGame) {
         return;
     }
 
@@ -2772,7 +2781,7 @@ void Remote_SendNetPacket_18(int32_t sender_team, int32_t addresse_team, const c
     packet << static_cast<uint8_t>(REMOTE_PACKET_18);
     packet << static_cast<uint16_t>(sender_team);
 
-    packet << SmartString(message);
+    packet << message;
 
     packet.AddAddress(node->address);
 
@@ -2781,7 +2790,7 @@ void Remote_SendNetPacket_18(int32_t sender_team, int32_t addresse_team, const c
 
 void Remote_ReceiveNetPacket_18(NetPacket& packet) {
     uint16_t entity_id;
-    SmartString text;
+    std::string text;
 
     packet >> entity_id;
 
@@ -2791,7 +2800,11 @@ void Remote_ReceiveNetPacket_18(NetPacket& packet) {
 
     packet >> text;
 
-    const Message message = Message(0x35ca).AddTeam("team", entity_id).AddText("text", text.GetCStr());
+    if (packet.IsMalformed()) {
+        return;
+    }
+
+    const Message message = Message(0x35ca).AddTeam("team", entity_id).AddText("text", text);
 
     MessageManager_DrawMessage(message, MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS, true, false);
     MessageManager_AddMessage(message, LIPS);
@@ -3024,7 +3037,6 @@ void Remote_ReceiveNetPacket_28(NetPacket& packet) {
         NetNode client_node;
         client_node.address = packet.GetAddress(REMOTE_RECEIVED_ADDRESS);
         client_node.entity_id = 0;
-        client_node.name[0] = '\0';
         client_node.is_host = false;
 
         Remote_Clients.Add(client_node);
@@ -3063,7 +3075,6 @@ void Remote_ReceiveNetPacket_29(NetPacket& packet) {
         client_node.address = packet.GetAddress(REMOTE_RECEIVED_ADDRESS);
         client_node.entity_id = Remote_GenerateEntityId();
         client_node.is_host = false;
-        client_node.name[0] = '\0';
 
         Remote_SendNetPacket_47(client_node);
 
@@ -3086,7 +3097,10 @@ void Remote_SendNetPacket_30(NetAddress& address) {
 
         packet << Remote_NetworkMenu->player_node;
         packet << Remote_NetworkMenu->team_nodes;
-        packet << Remote_NetworkMenu->team_names;
+
+        for (const std::string& team_name : Remote_NetworkMenu->team_names) {
+            packet << team_name;
+        }
 
         packet << Remote_Nodes.GetCount();
 
@@ -3118,10 +3132,9 @@ void Remote_ReceiveNetPacket_30(NetPacket& packet) {
         Remote_NetworkMenu->host_node = host_node;
 
         packet >> Remote_NetworkMenu->team_nodes;
-        packet >> Remote_NetworkMenu->team_names;
 
-        for (auto& team_name : Remote_NetworkMenu->team_names) {
-            team_name[sizeof(team_name) - 1] = '\0';
+        for (std::string& team_name : Remote_NetworkMenu->team_names) {
+            team_name = Remote_ReadName(packet);
         }
 
         packet >> node_count;
@@ -3265,9 +3278,14 @@ void Remote_ReceiveNetPacket_33(NetPacket& packet) {
     packet >> entity_id;
 
     if (Remote_GameState == 1 && Remote_NetworkMenu && Remote_NetworkMenu->host_node == entity_id) {
-        packet >> Remote_NetworkMenu->chat_message;
+        std::string chat_message;
 
-        Remote_NetworkMenu->is_gui_update_needed = true;
+        packet >> chat_message;
+
+        if (!packet.IsMalformed()) {
+            Remote_NetworkMenu->chat_message = chat_message;
+            Remote_NetworkMenu->is_gui_update_needed = true;
+        }
     }
 }
 
@@ -3316,7 +3334,6 @@ void Remote_ReceiveNetPacket_35(NetPacket& packet) {
         uint16_t source_node;
         uint8_t team_slot;
         bool ready_state;
-        std::string team_name;
 
         packet >> source_node;
 
@@ -3339,7 +3356,7 @@ void Remote_ReceiveNetPacket_35(NetPacket& packet) {
             return;
         }
 
-        packet >> team_name;
+        const std::string team_name = Remote_ReadName(packet);
 
         if (packet.IsMalformed()) {
             return;
@@ -3348,8 +3365,7 @@ void Remote_ReceiveNetPacket_35(NetPacket& packet) {
         Remote_NetworkMenu->team_nodes[team_slot] = source_node;
         Remote_NetworkMenu->team_jar_in_use[team_slot] = ready_state;
 
-        SDL_utf8strlcpy(Remote_NetworkMenu->team_names[team_slot], team_name.c_str(),
-                        sizeof(Remote_NetworkMenu->team_names[team_slot]));
+        Remote_NetworkMenu->team_names[team_slot] = team_name;
         ++Remote_NetworkMenu->remote_player_count;
 
         Remote_NetworkMenu->is_gui_update_needed = true;
@@ -3370,23 +3386,26 @@ void Remote_SendNetPacket_36() {
 void Remote_ReceiveNetPacket_36(NetPacket& packet) {
     if (Remote_GameState == 1 && Remote_NetworkMenu) {
         uint16_t entity_id;
-        std::string player_name;
         NetNode* host_node;
 
         packet >> entity_id;
-        packet >> player_name;
+
+        const std::string player_name = Remote_ReadName(packet);
+
+        if (packet.IsMalformed()) {
+            return;
+        }
 
         host_node = Remote_Hosts.Find(entity_id);
         if (host_node) {
-            SDL_utf8strlcpy(host_node->name, player_name.c_str(), sizeof(host_node->name));
+            host_node->name = player_name;
 
             Remote_NetworkMenu->is_gui_update_needed = true;
         }
 
         for (int32_t i = 0; i < TRANSPORT_MAX_TEAM_COUNT; ++i) {
             if (Remote_NetworkMenu->team_nodes[i] == entity_id) {
-                SDL_utf8strlcpy(Remote_NetworkMenu->team_names[i], player_name.c_str(),
-                                sizeof(Remote_NetworkMenu->team_names[i]));
+                Remote_NetworkMenu->team_names[i] = player_name;
 
                 Remote_NetworkMenu->is_gui_update_needed = true;
             }
@@ -3603,13 +3622,13 @@ void Remote_ReceiveNetPacket_42(NetPacket& packet) {
     supplies->cargos.Clear();
 }
 
-void Remote_SendNetPacket_43(UnitInfo* unit, const char* name) {
+void Remote_SendNetPacket_43(UnitInfo* unit, const std::string& name) {
     NetPacket packet;
 
     packet << static_cast<uint8_t>(REMOTE_PACKET_43);
     packet << unit->GetId();
 
-    packet << SmartString(name);
+    packet << name;
 
     Remote_TransmitPacket(packet, REMOTE_MULTICAST);
 }
@@ -3622,11 +3641,11 @@ void Remote_ReceiveNetPacket_43(NetPacket& packet) {
     UnitInfo* unit = Hash_UnitHash[entity_id];
 
     if (unit) {
-        SmartString unit_name;
+        const std::string unit_name = Remote_ReadName(packet);
 
-        packet >> unit_name;
-
-        unit->SetName(unit_name.GetCStr());
+        if (!packet.IsMalformed()) {
+            unit->SetName(unit_name);
+        }
 
     } else {
         Remote_NetErrorUnknownUnit(entity_id);
@@ -3659,17 +3678,17 @@ void Remote_ReceiveNetPacket_44(NetPacket& packet) {
             packet >> game_version;
             if (game_version == GAME_VERSION) {
                 NetNode host_node;
-                std::string host_name;
 
-                packet >> host_name;
                 host_node.address = packet.GetAddress(REMOTE_RECEIVED_ADDRESS);
                 host_node.entity_id = entity_id;
-                SDL_utf8strlcpy(host_node.name, host_name.c_str(), sizeof(host_node.name));
+                host_node.name = Remote_ReadName(packet);
                 host_node.is_host = true;
 
-                Remote_Hosts.Add(host_node);
+                if (!packet.IsMalformed()) {
+                    Remote_Hosts.Add(host_node);
 
-                Remote_NetworkMenu->is_gui_update_needed = true;
+                    Remote_NetworkMenu->is_gui_update_needed = true;
+                }
             }
         }
     }

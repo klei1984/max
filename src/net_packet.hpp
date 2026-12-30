@@ -24,6 +24,7 @@
 
 #include <array>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include "net_address.hpp"
@@ -92,18 +93,21 @@ public:
 
     template <typename T>
     friend NetPacket& operator<<(NetPacket& packet, const T& data) noexcept {
+        static_assert(std::is_trivially_copyable_v<T>, "A packet takes the bytes of plain data only");
         packet.Write(&data, sizeof(T));
         return packet;
     }
 
     template <typename T>
     friend NetPacket& operator<<(NetPacket& packet, T& data) noexcept {
+        static_assert(std::is_trivially_copyable_v<T>, "A packet takes the bytes of plain data only");
         packet.Write(&data, sizeof(T));
         return packet;
     }
 
     template <typename T>
     friend NetPacket& operator>>(NetPacket& packet, T& data) noexcept {
+        static_assert(std::is_trivially_copyable_v<T>, "A packet takes the bytes of plain data only");
         packet.Read(&data, sizeof(T));
         return packet;
     }

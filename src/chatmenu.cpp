@@ -154,7 +154,7 @@ bool ChatMenu::ProcessKey(int32_t key) {
                 GameManager_MultiChatTargets[i] = win_button_down(button_team[i]->GetId());
 
                 if (GameManager_MultiChatTargets[i]) {
-                    Remote_SendNetPacket_18(team, i, text.c_str());
+                    Remote_SendNetPacket_18(team, i, text);
                 }
             }
 

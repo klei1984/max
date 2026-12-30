@@ -401,8 +401,7 @@ int32_t SaveLoadMenu_MenuLoop(const MissionCategory mission_category, const bool
                         slots[save_slot_index].AcceptEditedText();
 
                         if (Remote_IsNetworkGame) {
-                            Remote_SendNetPacket_16(slots[save_slot_index].file_name.c_str(),
-                                                    slots[save_slot_index].save_name.c_str());
+                            Remote_SendNetPacket_16(slots[save_slot_index].file_name, slots[save_slot_index].save_name);
                         }
 
                         SaveLoadMenu_Save(slots[save_slot_index].file_name, slots[save_slot_index].save_name, true);
