@@ -124,6 +124,7 @@ class OptionsMenu : public Window {
 
     void Init();
     [[nodiscard]] bool IsControlVisible(int32_t id) const;
+    [[nodiscard]] int32_t DrawCaption(int32_t id, int32_t ulx, int32_t uly, int32_t control_width);
     void InitSliderControl(int32_t id, int32_t ulx, int32_t uly);
     void InitEditControl(int32_t id, int32_t ulx, int32_t uly);
     void InitCheckboxControl(int32_t id, int32_t ulx, int32_t uly);

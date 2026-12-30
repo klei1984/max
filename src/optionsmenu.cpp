@@ -48,6 +48,10 @@ static constexpr int32_t OPTIONS_DIGIT_LIMIT = 9;
 /* The value of the help button. It is no key code, so that the button is told from a typed question mark. */
 static constexpr int32_t OPTIONS_MENU_HELP = 999;
 
+/* The window has two columns. */
+static constexpr int32_t OPTIONS_COLUMN_WIDTH = 185;
+static constexpr int32_t OPTIONS_SECOND_COLUMN = 210;
+
 static bool OptionsMenu_HasPlayersOwnName(const uint16_t team);
 
 /* Whether the team goes by the player's own name. Loading a game names a human's team after the player, except in
@@ -129,6 +133,21 @@ OptionsMenu::~OptionsMenu() {
     }
 }
 
+/* Draws the label of a slider or a field and returns where it ends. The label gets the room that its row leaves beside
+ * the control, what does not fit is cut.
+ */
+int32_t OptionsMenu::DrawCaption(int32_t id, int32_t ulx, int32_t uly, int32_t control_width) {
+    const char* const caption = options_menu_buttons[id].caption;
+    const bool has_neighbor = ulx == OPTIONS_SECOND_COLUMN ||
+                              (id + 1 < button_count && options_menu_buttons[id + 1].ulx == OPTIONS_SECOND_COLUMN);
+    const int32_t row_width = has_neighbor ? OPTIONS_COLUMN_WIDTH : 2 * OPTIONS_COLUMN_WIDTH;
+    const int32_t width = std::min(Text_GetWidth(caption), row_width - control_width);
+
+    Text_TextBox(&window, caption, ulx, uly, width, 20, false, true);
+
+    return ulx + width;
+}
+
 void OptionsMenu::InitSliderControl(int32_t id, int32_t ulx, int32_t uly) {
     struct ImageSimpleHeader* slider_slit_image;
     int32_t prfslit_ulx;
@@ -137,11 +156,10 @@ void OptionsMenu::InitSliderControl(int32_t id, int32_t ulx, int32_t uly) {
     int32_t prfslit_pos_y;
     std::string setting_key = options_menu_buttons[id].setting_key;
 
-    Text_TextBox(&window, options_menu_buttons[id].caption, ulx, uly, 185, 20, false, true);
     slider_slit_image = reinterpret_cast<struct ImageSimpleHeader*>(ResourceManager_LoadResource(PRFSLIT));
     prfslit_ulx = slider_slit_image->width;
 
-    prfslit_pos_x = Text_GetWidth(options_menu_buttons[id].caption) + ulx + 10;
+    prfslit_pos_x = DrawCaption(id, ulx, uly, prfslit_ulx + 20) + 10;
     prfslit_pos_y = uly + (20 - slider_slit_image->height) / 2;
 
     WindowManager_LoadSimpleImage(PRFSLIT, prfslit_pos_x, prfslit_pos_y, 1, &window);
@@ -167,9 +185,6 @@ void OptionsMenu::InitEditControl(int32_t id, int32_t ulx, int32_t uly) {
     int32_t image_uly;
     int32_t image_pos_x;
     int32_t image_pos_y;
-
-    Text_TextBox(&window, options_menu_buttons[id].caption, ulx, uly, 185, 20, false, true);
-
     std::string setting_key = options_menu_buttons[id].setting_key;
 
     switch (options_menu_buttons[id].type) {
@@ -213,7 +228,7 @@ void OptionsMenu::InitEditControl(int32_t id, int32_t ulx, int32_t uly) {
     image_ulx = resource_image->width;
     image_uly = resource_image->height;
 
-    image_pos_x = Text_GetWidth(options_menu_buttons[id].caption) + ulx + 10;
+    image_pos_x = DrawCaption(id, ulx, uly, image_ulx + 10) + 10;
     image_pos_y = uly + (20 - image_uly) / 2;
 
     WindowManager_LoadSimpleImage(resource_id, image_pos_x, image_pos_y, 1, &window);
