@@ -25,6 +25,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <string>
+#include <string_view>
 
 struct CrashContext {
     char phase[48];
@@ -52,6 +53,10 @@ struct CrashContext {
 };
 
 using CrashContextProvider = void (*)(CrashContext& context);
+
+/* Copies as many whole code points of a text as fit into a field of a report. The crash handler may call it.
+ */
+void CrashReporter_CopyText(char* destination, size_t size, std::string_view text);
 
 /**
  * \brief Install the crash handlers and prepare the report path.

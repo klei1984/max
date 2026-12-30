@@ -60,6 +60,7 @@ static uint32_t SaveLoad_TranslateHashKeyToWorldIndex(const std::string hash);
 static std::string SaveLoad_TranslateWorldIndexToHashKey(const uint32_t index);
 static MissionCategory SaveLoad_TranslateSaveFileCategory(const uint32_t save_file_type);
 static void SaveLoad_LoadOptions(SmartFileReader& file, bool mode);
+static std::string SaveLoad_ReadTextV70(SmartFileReader& file);
 static std::string SaveLoad_GetTypedTeamName(const int32_t team, const std::string& name);
 
 void SaveLoad_TeamClearUnitList(SmartList<UnitInfo>& units, uint16_t team) {
@@ -142,6 +143,16 @@ void SaveLoad_LoadOptions(SmartFileReader& file, bool mode) {
     }
 }
 
+/* The title of a V70 file or the name of one of its teams. A text that fills its field has no end mark.
+ */
+std::string SaveLoad_ReadTextV70(SmartFileReader& file) {
+    std::string text(30, '\0');
+
+    file.Read(text.data(), text.size());
+
+    return text.substr(0, text.find('\0'));
+}
+
 /* The name that a player typed for a team of a V70 file. v1.04 writes a default name for a team without one.
  */
 std::string SaveLoad_GetTypedTeamName(const int32_t team, const std::string& name) {
@@ -153,12 +164,12 @@ std::string SaveLoad_GetTypedTeamName(const int32_t team, const std::string& nam
 
 bool SaveLoad_GetSaveFileInfoV70(SmartFileReader& file, struct SaveFileInfo& save_file_info, const bool load_options) {
     std::string mission_hash;
+    std::string save_name;
+    std::string team_names[PLAYER_TEAM_MAX - 1];
     uint32_t save_file_category;
     uint32_t rng_seed;
     uint16_t version;
     uint16_t mission_index;
-    char save_name[30];
-    char team_names[4][30];
     uint8_t save_game_type;
     uint8_t world_index;
     uint8_t team_type[5];
@@ -181,10 +192,14 @@ bool SaveLoad_GetSaveFileInfoV70(SmartFileReader& file, struct SaveFileInfo& sav
             throw std::runtime_error(std::format("Invalid save file category: {}", save_file_category));
         }
 
-        file.Read(save_name);
+        save_name = SaveLoad_ReadTextV70(file);
         file.Read(world_index);
         file.Read(mission_index);
-        file.Read(team_names);
+
+        for (auto& team_name : team_names) {
+            team_name = SaveLoad_ReadTextV70(file);
+        }
+
         file.Read(team_type);
         file.Read(team_clan);
         file.Read(rng_seed);
@@ -229,7 +244,7 @@ bool SaveLoad_GetSaveFileInfoV70(SmartFileReader& file, struct SaveFileInfo& sav
     } catch (const std::exception& e) {
         result = false;
 
-        SDL_Log("Save Format V71 error: %s.", e.what());
+        SDL_Log("Save Format V70 error: %s.", e.what());
     };
 
     return result;
@@ -822,10 +837,10 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
     bool save_load_flag;
     uint16_t version;
     uint8_t save_game_type;
-    char save_name[30];
+    std::string save_name;
     uint8_t world_index;
     uint16_t mission_index;
-    char team_names[4][30];
+    std::string team_names[PLAYER_TEAM_MAX - 1];
     uint8_t team_type[5];
     uint8_t team_clan[5];
     uint32_t rng_seed;
@@ -836,10 +851,14 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
 
     file.Read(version);
     file.Read(save_game_type);
-    file.Read(save_name);
+    save_name = SaveLoad_ReadTextV70(file);
     file.Read(world_index);
     file.Read(mission_index);
-    file.Read(team_names);
+
+    for (auto& team_name : team_names) {
+        team_name = SaveLoad_ReadTextV70(file);
+    }
+
     file.Read(team_type);
     file.Read(team_clan);
     file.Read(rng_seed);

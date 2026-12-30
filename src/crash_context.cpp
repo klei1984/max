@@ -21,7 +21,6 @@
 
 #include "crash_context.hpp"
 
-#include <cstring>
 #include <string>
 
 #include "enums.hpp"
@@ -35,17 +34,6 @@
 #include "settings.hpp"
 
 namespace {
-
-void CrashContext_CopyText(char* destination, const size_t size, const char* text) {
-    if (!text) {
-        destination[0] = '\0';
-
-        return;
-    }
-
-    std::strncpy(destination, text, size - 1u);
-    destination[size - 1u] = '\0';
-}
 
 const char* CrashContext_GetPhase(const uint8_t game_state) {
     const char* phase;
@@ -182,23 +170,23 @@ void CrashContext_FillMission(CrashContext& context) {
 
         const auto category = mission->GetCategory();
 
-        CrashContext_CopyText(context.mission_kind, sizeof(context.mission_kind),
-                              CrashContext_GetMissionKind(category));
+        CrashReporter_CopyText(context.mission_kind, sizeof(context.mission_kind),
+                               CrashContext_GetMissionKind(category));
 
         const auto title = mission->GetTitle();
 
-        CrashContext_CopyText(context.mission, sizeof(context.mission), title.c_str());
+        CrashReporter_CopyText(context.mission, sizeof(context.mission), title);
 
         const auto hashes = mission->GetMissionHashes();
 
         if (!hashes.empty()) {
-            CrashContext_CopyText(context.mission_hash, sizeof(context.mission_hash), hashes.front().c_str());
+            CrashReporter_CopyText(context.mission_hash, sizeof(context.mission_hash), hashes.front());
         }
 
         if (context.save_slot > 0) {
             const auto save_file = SaveLoad_GetSaveFileName(category, static_cast<uint32_t>(context.save_slot));
 
-            CrashContext_CopyText(context.save_file, sizeof(context.save_file), save_file.c_str());
+            CrashReporter_CopyText(context.save_file, sizeof(context.save_file), save_file);
         }
 
     } catch (...) {
@@ -220,9 +208,9 @@ void CrashContext_Fill(CrashContext& context) {
     context.cheater = GameManager_IsCheater;
     context.world_index = -1;
 
-    CrashContext_CopyText(context.phase, sizeof(context.phase), CrashContext_GetPhase(GameManager_GameState));
-    CrashContext_CopyText(context.play_mode_name, sizeof(context.play_mode_name),
-                          CrashContext_GetPlayMode(GameManager_PlayMode));
+    CrashReporter_CopyText(context.phase, sizeof(context.phase), CrashContext_GetPhase(GameManager_GameState));
+    CrashReporter_CopyText(context.play_mode_name, sizeof(context.play_mode_name),
+                           CrashContext_GetPlayMode(GameManager_PlayMode));
 
     try {
         const auto settings = ResourceManager_GetSettings();

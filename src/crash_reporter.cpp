@@ -1133,14 +1133,19 @@ void CrashReporter_PruneOldReports(const std::filesystem::path& directory) {
     }
 }
 
-void CrashReporter_CopyUtf8(char* destination, size_t size, const std::filesystem::path& path) {
-    const auto text = path.string();
-
-    std::strncpy(destination, text.c_str(), size - 1u);
-    destination[size - 1u] = '\0';
-}
-
 }  // namespace
+
+void CrashReporter_CopyText(char* destination, const size_t size, const std::string_view text) {
+    size_t length = std::min(text.size(), size - 1u);
+
+    /* the bytes of a code point after the first one are 80h to BFh */
+    while (length > 0u && length < text.size() && (static_cast<uint8_t>(text[length]) & 0xC0u) == 0x80u) {
+        --length;
+    }
+
+    std::memcpy(destination, text.data(), length);
+    destination[length] = '\0';
+}
 
 bool CrashReporter_Init(const std::filesystem::path& pref_path) {
     std::error_code error;
@@ -1174,12 +1179,12 @@ bool CrashReporter_Init(const std::filesystem::path& pref_path) {
     CrashReporter_ReportPath = (directory / stamp).lexically_normal();
     CrashReporter_SymbolPath = CrashReporter_ResolveSymbolSource(executable);
 
-    CrashReporter_CopyUtf8(CrashReporter_ReportPathUtf8, sizeof(CrashReporter_ReportPathUtf8),
-                           CrashReporter_ReportPath);
-    CrashReporter_CopyUtf8(CrashReporter_SymbolPathUtf8, sizeof(CrashReporter_SymbolPathUtf8),
-                           CrashReporter_SymbolPath);
+    CrashReporter_CopyText(CrashReporter_ReportPathUtf8, sizeof(CrashReporter_ReportPathUtf8),
+                           CrashReporter_ReportPath.string());
+    CrashReporter_CopyText(CrashReporter_SymbolPathUtf8, sizeof(CrashReporter_SymbolPathUtf8),
+                           CrashReporter_SymbolPath.string());
 
-    CrashReporter_CopyUtf8(CrashReporter_ModuleName, sizeof(CrashReporter_ModuleName), executable.filename());
+    CrashReporter_CopyText(CrashReporter_ModuleName, sizeof(CrashReporter_ModuleName), executable.filename().string());
 
     CrashReporter_StartCounter = SDL_GetPerformanceCounter();
 
