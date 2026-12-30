@@ -889,7 +889,7 @@ void DrawMap_RenderMiniMap() {
 }
 
 void DrawMap_RenderUnits() {
-    UnitInfoGroup group;
+    std::vector<UnitInfoGroup> groups;
     WindowInfo* window;
 
     window = WindowManager_GetWindow(WINDOW_MAIN_MAP);
@@ -897,8 +897,10 @@ void DrawMap_RenderUnits() {
     Gfx_MapWindowBuffer = window->buffer;
 
     for (int32_t i = DrawMap_DirtyRectangles.GetCount() - 1; i >= 0; --i) {
-        group.ProcessDirtyZone(DrawMap_DirtyRectangles[i]);
+        groups.emplace_back(*DrawMap_DirtyRectangles[i]);
     }
+
+    UnitInfoGroup::RenderUnits(groups);
 
     if (GameManager_RenderMinimapDisplay) {
         DrawMap_RenderMiniMap();

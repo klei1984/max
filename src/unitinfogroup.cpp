@@ -24,242 +24,68 @@
 #include "drawmap.hpp"
 #include "game_manager.hpp"
 #include "gfx.hpp"
-#include "hash.hpp"
 #include "quickbuild.hpp"
 #include "units_manager.hpp"
 
-UnitInfoArray::UnitInfoArray(uint16_t growth_factor) : array(growth_factor) {}
-
-UnitInfoArray::~UnitInfoArray() {}
-
-void UnitInfoArray::Insert(UnitInfo& unit) {
-    for (uint32_t i = 0, count = array.GetCount(); i < count; ++i) {
-        if (&array[i] == &unit) {
-            return;
-        }
-    }
-
-    array.Insert(&unit, array.GetCount());
+UnitInfoGroup::UnitInfoGroup(const Rect& bounds) : bounds1(bounds) {
+    bounds2.ulx = ((bounds1.ulx << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUlx;
+    bounds2.uly = ((bounds1.uly << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUly;
+    bounds2.lrx = ((((bounds1.lrx - 1) << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUlx) + 1;
+    bounds2.lry = ((((bounds1.lry - 1) << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUly) + 1;
 }
-
-int32_t UnitInfoArray::GetCount() const { return array.GetCount(); }
-
-UnitInfo& UnitInfoArray::operator[](int32_t index) const { return array[index]; }
-
-void UnitInfoArray::Release() { array.Release(); }
-
-UnitInfoGroup::UnitInfoGroup() {}
-
-UnitInfoGroup::~UnitInfoGroup() {}
 
 Rect* UnitInfoGroup::GetBounds1() { return &bounds1; }
 
 Rect* UnitInfoGroup::GetBounds2() { return &bounds2; }
 
-bool UnitInfoGroup::IsRelevant(UnitInfo* unit, UnitInfoGroup* group) {
-    bool result;
-
-    if ((unit->IsVisibleToTeam(GameManager_PlayerTeam) || GameManager_MaxSpy) &&
-        (Gfx_ZoomLevel >= 8 || !(unit->flags & GROUND_COVER)) &&
-        (unit->GetOrder() != ORDER_IDLE || unit == QuickBuild_PreviewUnit)) {
-        result = unit->IsInGroupZone(group);
-    } else {
-        result = false;
-    }
-
-    return result;
+bool UnitInfoGroup::IsRelevant(UnitInfo* unit) {
+    return (unit->IsVisibleToTeam(GameManager_PlayerTeam) || GameManager_MaxSpy) &&
+           (Gfx_ZoomLevel >= 8 || !(unit->flags & GROUND_COVER)) &&
+           (unit->GetOrder() != ORDER_IDLE || unit == QuickBuild_PreviewUnit);
 }
 
-bool UnitInfoGroup::Populate() {
-    bool result;
-    Point point;
-    int32_t unit_count;
-    Rect bounds;
+void UnitInfoGroup::RenderGroundUnit(UnitInfoGroup* group, UnitInfo* unit) { DrawMap_RenderUnit(group, unit); }
 
-    unit_count = UnitsManager_GroundCoverUnits.GetCount() + UnitsManager_MobileLandSeaUnits.GetCount() +
-                 UnitsManager_StationaryUnits.GetCount() + UnitsManager_MobileAirUnits.GetCount() +
-                 UnitsManager_ParticleUnits.GetCount();
+void UnitInfoGroup::RenderAirUnit(UnitInfoGroup* group, UnitInfo* unit) { DrawMap_RenderUnit(group, unit, false); }
 
-    bounds.ulx = std::max(bounds1.ulx / 64 - 2, 0);
-    bounds.uly = std::max(bounds1.uly / 64 - 2, 0);
-    bounds.lrx = std::min((bounds1.lrx + 63) / 64 + 1, static_cast<int32_t>(ResourceManager_MapSize.x));
-    bounds.lry = std::min((bounds1.lry + 63) / 64 + 1, static_cast<int32_t>(ResourceManager_MapSize.y));
+/* An aircraft that stands on the ground follows its shadow at once.
+ */
+void UnitInfoGroup::RenderAirShadow(UnitInfoGroup* group, UnitInfo* unit) {
+    DrawMap_RenderAirShadow(group, unit);
 
-    if ((bounds.lrx - bounds.ulx) * (bounds.lry - bounds.uly) <= (unit_count / 2)) {
-        for (point.y = bounds.uly; point.y < bounds.lry; ++point.y) {
-            for (point.x = bounds.ulx; point.x < bounds.lrx; ++point.x) {
-                const auto units = Hash_MapHash[point];
+    if (!(unit->flags & HOVERING)) {
+        DrawMap_RenderUnit(group, unit, false);
+    }
+}
 
-                if (units) {
-                    // the end node must be cached in case Hash_MapHash.Remove() deletes the list
-                    for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
-                        if (UnitInfoGroup::IsRelevant(it->Get(), this)) {
-                            if ((*it).flags & (MOBILE_SEA_UNIT | MOBILE_LAND_UNIT)) {
-                                sea_land_units.Insert((*it));
-
-                            } else if ((*it).flags & GROUND_COVER) {
-                                switch ((*it).GetUnitType()) {
-                                    case BRIDGE: {
-                                        if ((*it).IsBridgeElevated()) {
-                                            elevated_bridge.Insert((*it));
-
-                                        } else {
-                                            passeable_ground_cover.Insert((*it));
-                                        }
-                                    } break;
-
-                                    case TORPEDO:
-                                    case TRPBUBLE: {
-                                        torpedos.Insert((*it));
-                                    } break;
-
-                                    case SMLSLAB:
-                                    case LRGSLAB:
-                                    case ROAD:
-                                    case WALDO: {
-                                        passeable_ground_cover.Insert((*it));
-                                    } break;
-
-                                    case LANDMINE:
-                                    case SEAMINE: {
-                                        sea_land_mines.Insert((*it));
-                                    } break;
-
-                                    case WTRPLTFM: {
-                                        water_platform.Insert((*it));
-                                    } break;
-
-                                    case SMLRUBLE:
-                                    case LRGRUBLE: {
-                                        land_rubbles.Insert((*it));
-                                    } break;
-
-                                    default: {
-                                        ground_covers.Insert((*it));
-                                    } break;
-                                }
-
-                            } else if ((*it).flags & STATIONARY) {
-                                if ((*it).GetUnitType() == LANDPAD) {
-                                    ground_covers.Insert((*it));
-
-                                } else {
-                                    elevated_bridge.Insert((*it));
-                                }
-
-                            } else if ((*it).flags & MISSILE_UNIT) {
-                                if (((*it).flags & EXPLODING) && (*it).GetUnitType() != RKTSMOKE) {
-                                    air_particles_explosions.Insert((*it));
-
-                                } else {
-                                    rockets.Insert((*it));
-                                }
-
-                            } else if ((*it).flags & MOBILE_AIR_UNIT) {
-                                if (((*it).flags & HOVERING) || (*it).GetOrder() == ORDER_MOVE) {
-                                    air_units_in_air.Insert((*it));
-
-                                } else {
-                                    air_units_on_ground.Insert((*it));
-                                }
-                            }
-                        }
-                    }
-                }
+/* Draws a unit in every area that it touches. This group holds all areas, and most units lie outside of it.
+ */
+void UnitInfoGroup::RenderUnit(std::vector<UnitInfoGroup>& groups, UnitInfo* unit, RenderFunction render) {
+    if (unit->IsInGroupZone(this) && IsRelevant(unit)) {
+        for (auto& group : groups) {
+            if (unit->IsInGroupZone(&group)) {
+                render(&group, unit);
             }
         }
-
-        result = true;
-
-    } else {
-        result = false;
-    }
-
-    return result;
-}
-
-void UnitInfoGroup::RenderGroups() {
-    for (int32_t i = torpedos.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &torpedos[i]);
-    }
-
-    for (int32_t i = water_platform.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &water_platform[i]);
-    }
-
-    for (int32_t i = passeable_ground_cover.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &passeable_ground_cover[i]);
-    }
-
-    for (int32_t i = land_rubbles.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &land_rubbles[i]);
-    }
-
-    for (int32_t i = sea_land_mines.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &sea_land_mines[i]);
-    }
-
-    for (int32_t i = ground_covers.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &ground_covers[i]);
-    }
-
-    for (int32_t i = sea_land_units.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &sea_land_units[i]);
-    }
-
-    for (int32_t i = elevated_bridge.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &elevated_bridge[i]);
-    }
-
-    for (int32_t i = air_units_on_ground.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderAirShadow(this, &air_units_on_ground[i]);
-    }
-
-    for (int32_t i = air_units_on_ground.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &air_units_on_ground[i], false);
-    }
-
-    for (int32_t i = air_units_in_air.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderAirShadow(this, &air_units_in_air[i]);
-    }
-
-    for (int32_t i = rockets.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &rockets[i]);
-    }
-
-    for (int32_t i = air_units_in_air.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &air_units_in_air[i], false);
-    }
-
-    for (int32_t i = air_particles_explosions.GetCount() - 1; i >= 0; --i) {
-        DrawMap_RenderUnit(this, &air_particles_explosions[i]);
     }
 }
 
-void UnitInfoGroup::RenderList(SmartList<UnitInfo>* units) {
+void UnitInfoGroup::RenderList(std::vector<UnitInfoGroup>& groups, SmartList<UnitInfo>* units) {
     for (auto it = units->Begin(), it_end = units->End(); it != it_end; ++it) {
-        if (UnitInfoGroup::IsRelevant(it->Get(), this)) {
-            DrawMap_RenderUnit(this, it->Get());
-        }
+        RenderUnit(groups, it->Get(), RenderGroundUnit);
     }
 }
 
-void UnitInfoGroup::RenderLists() {
-    RenderList(&UnitsManager_GroundCoverUnits);
-    RenderList(&UnitsManager_MobileLandSeaUnits);
-    RenderList(&UnitsManager_StationaryUnits);
+void UnitInfoGroup::RenderLists(std::vector<UnitInfoGroup>& groups) {
+    RenderList(groups, &UnitsManager_GroundCoverUnits);
+    RenderList(groups, &UnitsManager_MobileLandSeaUnits);
+    RenderList(groups, &UnitsManager_StationaryUnits);
     const auto it2_end = UnitsManager_ParticleUnits.End();
     auto it2 = it2_end;
 
     for (auto it = UnitsManager_MobileAirUnits.Begin(), it_end = UnitsManager_MobileAirUnits.End(); it != it_end;
          ++it) {
-        if (IsRelevant(it->Get(), this)) {
-            DrawMap_RenderAirShadow(this, it->Get());
-
-            if (!((*it).flags & HOVERING)) {
-                DrawMap_RenderUnit(this, it->Get(), false);
-            }
-        }
+        RenderUnit(groups, it->Get(), RenderAirShadow);
     }
 
     for (auto it = UnitsManager_ParticleUnits.Begin(), it_end = UnitsManager_ParticleUnits.End(); it != it_end; ++it) {
@@ -268,50 +94,29 @@ void UnitInfoGroup::RenderLists() {
             break;
         }
 
-        if (IsRelevant(it->Get(), this)) {
-            DrawMap_RenderUnit(this, it->Get(), false);
-        }
+        RenderUnit(groups, it->Get(), RenderAirUnit);
     }
 
     for (auto it = UnitsManager_MobileAirUnits.Begin(), it_end = UnitsManager_MobileAirUnits.End(); it != it_end;
          ++it) {
-        if (((*it).flags & HOVERING) && IsRelevant(it->Get(), this)) {
-            DrawMap_RenderUnit(this, it->Get(), false);
+        if ((*it).flags & HOVERING) {
+            RenderUnit(groups, it->Get(), RenderAirUnit);
         }
     }
 
     for (; it2 != it2_end; ++it2) {
-        if (IsRelevant(it2->Get(), this)) {
-            DrawMap_RenderUnit(this, it2->Get(), false);
-        }
+        RenderUnit(groups, it2->Get(), RenderAirUnit);
     }
 }
 
-void UnitInfoGroup::ProcessDirtyZone(Rect* bounds) {
-    bounds1 = *bounds;
+void UnitInfoGroup::RenderUnits(std::vector<UnitInfoGroup>& groups) {
+    if (!groups.empty()) {
+        Rect bounds = groups.front().bounds1;
 
-    bounds2.ulx = ((bounds1.ulx << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUlx;
-    bounds2.uly = ((bounds1.uly << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUly;
-    bounds2.lrx = ((((bounds1.lrx - 1) << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUlx) + 1;
-    bounds2.lry = ((((bounds1.lry - 1) << 16) / Gfx_MapScalingFactor) - Gfx_MapWindowUly) + 1;
+        for (auto& group : groups) {
+            rect_min_bound(&bounds, &group.bounds1, &bounds);
+        }
 
-    if (Populate()) {
-        RenderGroups();
-
-    } else {
-        RenderLists();
+        UnitInfoGroup(bounds).RenderLists(groups);
     }
-
-    torpedos.Release();
-    water_platform.Release();
-    passeable_ground_cover.Release();
-    land_rubbles.Release();
-    sea_land_mines.Release();
-    ground_covers.Release();
-    sea_land_units.Release();
-    elevated_bridge.Release();
-    air_units_in_air.Release();
-    air_units_on_ground.Release();
-    rockets.Release();
-    air_particles_explosions.Release();
 }

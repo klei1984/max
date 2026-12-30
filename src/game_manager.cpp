@@ -244,6 +244,7 @@ uint16_t GameManager_MultiChatTargets[PLAYER_TEAM_MAX - 1];
 #if !defined(NDEBUG)
 static bool GameManager_TimerMode{true};
 static uint64_t GameManager_TimerModeRenderTimeStamp;
+static bool GameManager_RedrawsWholeMap;
 #endif /* !defined(NDEBUG) */
 
 uint32_t GameManager_LastZoomLevel;
@@ -462,6 +463,7 @@ static bool GameManager_IsTickDue();
 static bool GameManager_IsTickRenderDue();
 #if !defined(NDEBUG)
 static void GameManager_ToggleTimerMode();
+static void GameManager_ToggleWholeMapRedraw();
 static void GameManager_LogTurnTimeout();
 #endif /* !defined(NDEBUG) */
 static void GameManager_MenuCreateFlic(ResourceID unit_type, int32_t ulx, int32_t uly);
@@ -5304,6 +5306,17 @@ void GameManager_ToggleTimerMode() {
     }
 }
 
+/* With the whole map drawn at every tick nothing old can stay in the picture. What looks wrong only without it is a
+ * place that was not drawn again.
+ */
+void GameManager_ToggleWholeMapRedraw() {
+    GameManager_RedrawsWholeMap = !GameManager_RedrawsWholeMap;
+
+    MessageManager_DrawMessage(
+        Message(GameManager_RedrawsWholeMap ? "Whole map redraw now ON." : "Whole map redraw now OFF."),
+        MESSAGE_BOX_INFO, MESSAGE_BOX_MODELESS);
+}
+
 /* Logs why a turn of computers alone ran out of time.
  */
 void GameManager_LogTurnTimeout() {
@@ -5360,6 +5373,12 @@ bool GameManager_ProcessTick(bool render_screen) {
         }
 
         if (GameManager_IsTickRenderDue()) {
+#if !defined(NDEBUG)
+            if (GameManager_RedrawsWholeMap) {
+                GameManager_UpdateDrawBounds();
+            }
+#endif /* !defined(NDEBUG) */
+
             GameManager_RenderMap();
         }
 
@@ -5817,6 +5836,10 @@ void GameManager_ProcessKey() {
         case GNW_KB_KEY_CTRL_F3: {
             TacticalOverlay_CycleTeam();
             GameManager_UpdateDrawBounds();
+        } break;
+
+        case GNW_KB_KEY_LALT_F9: {
+            GameManager_ToggleWholeMapRedraw();
         } break;
 #endif /* !defined(NDEBUG) */
 

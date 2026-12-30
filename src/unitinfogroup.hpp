@@ -22,54 +22,36 @@
 #ifndef UNITINFOGROUP_HPP
 #define UNITINFOGROUP_HPP
 
+#include <vector>
+
 #include "unitinfo.hpp"
 
-#define SMARTFILE_OBJECT_ARRAY_DEFAULT_CAPACITY 10
-
-class UnitInfoArray {
-    SmartArray<UnitInfo> array;
-
-public:
-    UnitInfoArray(uint16_t growth_factor = SMARTFILE_OBJECT_ARRAY_DEFAULT_CAPACITY);
-    ~UnitInfoArray();
-
-    void Insert(UnitInfo& unit);
-    int32_t GetCount() const;
-    UnitInfo& operator[](int32_t index) const;
-    void Release();
-};
-
+/* An area of the map that gets refreshed, on the map and in the window.
+ */
 class UnitInfoGroup {
+    using RenderFunction = void (*)(UnitInfoGroup* group, UnitInfo* unit);
+
     Rect bounds1;
     Rect bounds2;
 
-    UnitInfoArray torpedos;
-    UnitInfoArray water_platform;
-    UnitInfoArray passeable_ground_cover;
-    UnitInfoArray land_rubbles;
-    UnitInfoArray sea_land_mines;
-    UnitInfoArray ground_covers;
-    UnitInfoArray sea_land_units;
-    UnitInfoArray elevated_bridge;
-    UnitInfoArray air_units_on_ground;
-    UnitInfoArray air_units_in_air;
-    UnitInfoArray air_particles_explosions;
-    UnitInfoArray rockets;
-
-    static bool IsRelevant(UnitInfo* unit, UnitInfoGroup* group);
-    bool Populate();
-    void RenderGroups();
-    void RenderList(SmartList<UnitInfo>* units);
-    void RenderLists();
+    static bool IsRelevant(UnitInfo* unit);
+    static void RenderGroundUnit(UnitInfoGroup* group, UnitInfo* unit);
+    static void RenderAirUnit(UnitInfoGroup* group, UnitInfo* unit);
+    static void RenderAirShadow(UnitInfoGroup* group, UnitInfo* unit);
+    void RenderUnit(std::vector<UnitInfoGroup>& groups, UnitInfo* unit, RenderFunction render);
+    void RenderList(std::vector<UnitInfoGroup>& groups, SmartList<UnitInfo>* units);
+    void RenderLists(std::vector<UnitInfoGroup>& groups);
 
 public:
-    UnitInfoGroup();
-    ~UnitInfoGroup();
+    explicit UnitInfoGroup(const Rect& bounds);
 
     Rect* GetBounds1();
     Rect* GetBounds2();
 
-    void ProcessDirtyZone(Rect* bounds);
+    /* Draws the units of all areas from the ground up. This is the only order, so a place looks the same whatever the
+     * size of its area is. The lists hold thousands of units in a late game, so they are walked once for all areas.
+     */
+    static void RenderUnits(std::vector<UnitInfoGroup>& groups);
 };
 
 #endif /* UNITINFOGROUP_HPP */
