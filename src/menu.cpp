@@ -55,6 +55,7 @@
 #include "version.hpp"
 #include "window_manager.hpp"
 #include "winloss.hpp"
+#include "world.hpp"
 
 struct MenuButton {
     Button* button;
@@ -641,9 +642,59 @@ void ReadFile(FILE* fp, T* buffer, uint32_t size) {
     }
 }
 
-int32_t Menu_LoadPlanetMinimap(int32_t planet_index, uint8_t* buffer, int32_t width) {
-    auto fp{ResourceManager_OpenFileResource(static_cast<ResourceID>(SNOW_1 + planet_index), ResourceType_GameData)};
-    int32_t result;
+bool Menu_IsPlanetPlayable(int32_t planet_index) {
+    const World world(static_cast<ResourceID>(SNOW_1 + planet_index));
+    const auto file = world.GetFileName();
+    std::string message;
+
+    switch (world.GetFault()) {
+        case WorldFileFault::NONE: {
+        } break;
+
+        case WorldFileFault::UNREADABLE: {
+            message = Text_Format(Message(0x20ff).AddText("file", file));
+        } break;
+
+        case WorldFileFault::INCOMPLETE: {
+            message = Text_Format(Message(0xa1f1).AddText("file", file));
+        } break;
+
+        case WorldFileFault::LAYER_COUNT: {
+            message = Text_Format(Message(0x3ae4).AddText("file", file));
+        } break;
+
+        case WorldFileFault::MAP_SIZE: {
+            message = Text_Format(Message(0x1e58)
+                                      .AddText("file", file)
+                                      .AddInteger("width", world.GetMapSize().x)
+                                      .AddInteger("height", world.GetMapSize().y)
+                                      .AddInteger("smallest", WORLDFILE_SMALLEST_MAP)
+                                      .AddInteger("largest", WORLDFILE_LARGEST_MAP));
+        } break;
+
+        case WorldFileFault::TILE_NUMBER: {
+            message = Text_Format(Message(0xa998).AddText("file", file));
+        } break;
+
+        case WorldFileFault::SURFACE_TYPE: {
+            message = Text_Format(Message(0x2449).AddText("file", file));
+        } break;
+    }
+
+    if (!message.empty()) {
+        DialogMenu_Menu(message.c_str());
+    }
+
+    return message.empty();
+}
+
+void Menu_LoadPlanetMinimap(int32_t planet_index, uint8_t* buffer, int32_t width) {
+    const auto resource_id = static_cast<ResourceID>(SNOW_1 + planet_index);
+    FILE* fp{nullptr};
+
+    if (World(resource_id).GetFault() == WorldFileFault::NONE) {
+        fp = ResourceManager_OpenFileResource(resource_id, ResourceType_GameData);
+    }
 
     if (fp) {
         char map_type[5];
@@ -733,15 +784,8 @@ int32_t Menu_LoadPlanetMinimap(int32_t planet_index, uint8_t* buffer, int32_t wi
             }
         }
 
-        result = true;
-
         fclose(fp);
-
-    } else {
-        result = false;
     }
-
-    return result;
 }
 
 void menu_draw_mission_story_screen(const Mission::Story& story) {

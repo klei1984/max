@@ -613,6 +613,28 @@
 		"bbcb": {},
 		"ba99": {},
 		"f7c8": {},
+		"20ff": {
+			"file": "text"
+		},
+		"a1f1": {
+			"file": "text"
+		},
+		"3ae4": {
+			"file": "text"
+		},
+		"1e58": {
+			"file": "text",
+			"width": "integer",
+			"height": "integer",
+			"smallest": "integer",
+			"largest": "integer"
+		},
+		"a998": {
+			"file": "text"
+		},
+		"2449": {
+			"file": "text"
+		},
 		"67bc": {},
 		"9d35": {},
 		"8a8d": {},
@@ -1448,6 +1470,24 @@
 		},
 		"df14": {
 			"note": "Shown in the first turn when computers have left the game, as they found no place to land. landed: how many of them landed, total: how many the game had, always more than landed."
+		},
+		"20ff": {
+			"note": "A game cannot begin, because the file of its map is missing or cannot be read. file: the name of the map file, such as SNOW_1.WRL."
+		},
+		"a1f1": {
+			"note": "The file of a map ends too early. file: the name of the map file, such as SNOW_1.WRL."
+		},
+		"3ae4": {
+			"note": "For makers of maps. A layer is a table of all squares, and the game reads only one. file: the name of the map file, such as SNOW_1.WRL."
+		},
+		"1e58": {
+			"note": "The map in a file is too small or too large for the game. width, height: its size in squares, smallest, largest: the limits for each side. file: the name of the map file, such as SNOW_1.WRL."
+		},
+		"a998": {
+			"note": "For makers of maps. A map file has the pictures of its terrain as tiles, and each square of the map names one of them. file: the name of the map file, such as SNOW_1.WRL."
+		},
+		"2449": {
+			"note": "For makers of maps. The type of surface tells whether a tile is land, water, coast, or blocked. file: the name of the map file, such as SNOW_1.WRL."
 		}
 	},
 	"retired": [

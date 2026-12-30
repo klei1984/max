@@ -29,6 +29,7 @@ set(LOCAL_GAME_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/gamesetup.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/resource_manager.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/world.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/worldfile.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/menulandingsequence.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/resource_allocator.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/game_manager.cpp

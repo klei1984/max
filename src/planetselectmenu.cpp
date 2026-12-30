@@ -21,12 +21,15 @@
 
 #include "planetselectmenu.hpp"
 
+#include <vector>
+
 #include "helpmenu.hpp"
 #include "menu.hpp"
 #include "randomizer.hpp"
 #include "resource_manager.hpp"
 #include "settings.hpp"
 #include "window_manager.hpp"
+#include "world.hpp"
 
 void PlanetSelectMenu::ButtonInit(int32_t index) {
     struct PlanetSelectMenuControlItem* control = &planet_select_menu_controls[index];
@@ -66,28 +69,26 @@ void PlanetSelectMenu::DrawMaps(int32_t draw_to_screen) {
     world_first = (world / 6) * 6;
     world_last = world_first + 6;
 
-    menu_item_index = 0;
-
     for (int32_t i = world_first; i < world_last; ++i) {
+        const int32_t slot = i % PLANET_SELECT_MENU_MAP_SLOT_COUNT;
+
         process_bk();
 
-        minimap_bg_images[i % PLANET_SELECT_MENU_MAP_SLOT_COUNT]->Write(window);
+        minimap_bg_images[slot]->Write(window);
 
-        const Rect* const bounds = &planet_select_menu_controls[menu_item_index].bounds;
+        const Rect* const bounds = &planet_select_menu_controls[slot].bounds;
 
         buffer_position = &window->buffer[WindowManager_ScaleOffset(window, bounds->ulx, bounds->uly)];
 
-        if (Menu_LoadPlanetMinimap(i, buffer_position, window->width)) {
-            ++menu_item_index;
+        Menu_LoadPlanetMinimap(i, buffer_position, window->width);
 
-            if (draw_to_screen) {
-                Rect refresh_bounds = {WindowManager_ScaleUlx(window, bounds->ulx),
-                                       WindowManager_ScaleUly(window, bounds->uly),
-                                       WindowManager_ScaleLrx(window, bounds->ulx, bounds->lrx),
-                                       WindowManager_ScaleLry(window, bounds->uly, bounds->lry)};
+        if (draw_to_screen) {
+            Rect refresh_bounds = {WindowManager_ScaleUlx(window, bounds->ulx),
+                                   WindowManager_ScaleUly(window, bounds->uly),
+                                   WindowManager_ScaleLrx(window, bounds->ulx, bounds->lrx),
+                                   WindowManager_ScaleLry(window, bounds->uly, bounds->lry)};
 
-                win_draw_rect(window->id, &refresh_bounds);
-            }
+            win_draw_rect(window->id, &refresh_bounds);
         }
     }
 
@@ -293,11 +294,9 @@ void PlanetSelectMenu::Deinit() {
 }
 
 void PlanetSelectMenu::EventPlanet() {
-    if (key < menu_item_index) {
-        world = ((world / 6) * 6) + key;
+    world = ((world / 6) * 6) + key;
 
-        DrawTexts();
-    }
+    DrawTexts();
 }
 
 void PlanetSelectMenu::EventWorld() {
@@ -335,12 +334,23 @@ void PlanetSelectMenu::EventWorld() {
 }
 
 void PlanetSelectMenu::EventRandom() {
-    world = Randomizer_Generate(24);
-    event_click_done = true;
+    std::vector<int16_t> worlds;
+
+    for (int16_t i = 0; i < 24; ++i) {
+        if (World(static_cast<ResourceID>(SNOW_1 + i)).GetFault() == WorldFileFault::NONE) {
+            worlds.push_back(i);
+        }
+    }
+
+    if (!worlds.empty()) {
+        world = worlds[Randomizer_Generate(worlds.size())];
+    }
+
+    EventDone();
 }
 
 void PlanetSelectMenu::EventCancel() { event_click_cancel = true; }
 
 void PlanetSelectMenu::EventHelp() { HelpMenu_Menu("PLANET_SETUP", WINDOW_MAIN_WINDOW); }
 
-void PlanetSelectMenu::EventDone() { event_click_done = true; }
+void PlanetSelectMenu::EventDone() { event_click_done = Menu_IsPlanetPlayable(world); }

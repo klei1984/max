@@ -1193,7 +1193,11 @@ void ResourceManager_InitMainmapResources() {
                                                 4);
 }
 
-void ResourceManager_InitInGameAssets(int32_t world) {
+bool ResourceManager_InitInGameAssets(int32_t world) {
+    if (!Menu_IsPlanetPlayable(world)) {
+        return false;
+    }
+
     WindowInfo* window = WindowManager_GetWindow(WINDOW_MAIN_WINDOW);
     int32_t progress_bar_value;
     uint16_t map_layer_count = 0;
@@ -1268,6 +1272,8 @@ void ResourceManager_InitInGameAssets(int32_t world) {
     ResourceManager_MinimapWindowSize = ResourceManager_ActiveWorld->GetMinimapWindowSize();
     ResourceManager_MinimapWindowOffset = ResourceManager_ActiveWorld->GetMinimapWindowOffset();
     ResourceManager_MinimapWindowScale = ResourceManager_ActiveWorld->GetMinimapWindowScale();
+
+    return true;
 }
 
 void ResourceManager_SetClanUpgradesFromClans(const std::string& clan_id, ResourceID unit_type,

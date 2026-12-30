@@ -108,7 +108,6 @@ public:
     uint32_t event_click_done;
     uint32_t event_click_cancel;
     int16_t world;
-    uint16_t menu_item_index;
     uint32_t key;
     Image* image1;
     Image* image2;

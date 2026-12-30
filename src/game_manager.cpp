@@ -3108,7 +3108,9 @@ bool GameManager_InitGame() {
         ResourceManager_InitTeamInfo();
     }
 
-    ResourceManager_InitInGameAssets(ResourceManager_GetSettings()->GetNumericValue("world"));
+    if (!ResourceManager_InitInGameAssets(ResourceManager_GetSettings()->GetNumericValue("world"))) {
+        return false;
+    }
 
     for (int32_t i = PLAYER_TEAM_RED; i < PLAYER_TEAM_MAX - 1; ++i) {
         UnitsManager_TeamInfo[i].team_type =
@@ -4160,17 +4162,8 @@ void GameManager_SaveLoadGame(bool save_load_mode) {
                     SaveLoadMenu_Save(file_name, save_file_info.save_name, true);
                     MessageManager_DrawMessage(Message(0xf640), MESSAGE_BOX_NOTICE, MESSAGE_BOX_MODELESS);
 
-                } else {
-                    Color* palette_buffer;
-
-                    palette_buffer = GameManager_MenuFadeOut();
-
-                    if (SaveLoad_LoadSlotMission(save_file_category, SaveLoadMenu_SaveSlot)) {
-                        GameManager_LoadGame(SaveLoadMenu_SaveSlot, palette_buffer);
-
-                    } else {
-                        GameManager_LoadGame(0, palette_buffer);
-                    }
+                } else if (SaveLoad_LoadSlotMission(save_file_category, SaveLoadMenu_SaveSlot)) {
+                    GameManager_LoadGame(SaveLoadMenu_SaveSlot, GameManager_MenuFadeOut());
                 }
             }
 

@@ -54,6 +54,8 @@ add_executable(
     net_node.cpp
     net_packet.cpp
     ../src/net_packet.cpp
+    worldfile.cpp
+    ../src/worldfile.cpp
     ../src/rpk/rpk_json.cpp
     ../src/rpk/rpk_lua.cpp
     ../src/rpk/rpk_meta.cpp

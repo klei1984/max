@@ -45,7 +45,13 @@ void menu_draw_menu_title(WindowInfo* window, MenuTitleItem* menu_item, int32_t 
 
 void menu_draw_logo(ResourceID resource_id, uint64_t time_limit);
 
-int32_t Menu_LoadPlanetMinimap(int32_t planet_index, uint8_t* buffer, int32_t width);
+/* Whether the map of a planet can be played. Otherwise a dialog names its file and tells what is wrong with it.
+ */
+bool Menu_IsPlanetPlayable(int32_t planet_index);
+
+/* Draws the minimap of a planet. The place of a map that cannot be played stays empty.
+ */
+void Menu_LoadPlanetMinimap(int32_t planet_index, uint8_t* buffer, int32_t width);
 
 int32_t menu_clan_select_menu_loop(int32_t team);
 

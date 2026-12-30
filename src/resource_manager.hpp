@@ -123,7 +123,9 @@ FILE* ResourceManager_OpenFileResource(const std::string& string, const Resource
                                        const char* const mode = "rb", std::filesystem::path* path = nullptr);
 FILE* ResourceManager_OpenFileResource(const ResourceID id, const ResourceType type, const char* const mode = "rb",
                                        std::filesystem::path* path = nullptr);
-void ResourceManager_InitInGameAssets(int32_t world);
+/* Loads the map and the screen of a game. A map that cannot be played is refused before anything changes.
+ */
+[[nodiscard]] bool ResourceManager_InitInGameAssets(int32_t world);
 std::string ResourceManager_StringToUpperCase(const std::string& string);
 std::string ResourceManager_StringToLowerCase(const std::string& string);
 void ResourceManager_FreeResources();

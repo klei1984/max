@@ -386,14 +386,15 @@ bool SaveLoad_GetSaveFileInfo(const std::filesystem::path& filepath, struct Save
 }
 
 /* Makes the mission a save was written in the current one, set to load that save. A save whose mission is not
- * available leaves the current mission as it is.
+ * available or whose map cannot be played leaves the current mission as it is.
  */
 bool SaveLoad_LoadSlotMission(const MissionCategory save_file_category, const int32_t save_slot) {
     const auto mission_manager = ResourceManager_GetMissionManager();
     SaveFileInfo save_file_info;
     bool result{false};
 
-    if (SaveLoad_GetSaveFileInfo(save_file_category, save_slot, save_file_info)) {
+    if (SaveLoad_GetSaveFileInfo(save_file_category, save_slot, save_file_info) &&
+        Menu_IsPlanetPlayable(SaveLoad_TranslateHashKeyToWorldIndex(save_file_info.world))) {
         switch (save_file_info.version) {
             case static_cast<uint32_t>(SmartFileFormat::V70): {
                 const auto mission_category = static_cast<MissionCategory>(save_file_info.save_file_category);
@@ -875,14 +876,16 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
     uint16_t selected_unit_ids[PLAYER_TEAM_MAX];
     uint16_t game_state;
 
+    if (!ResourceManager_InitInGameAssets(world_index)) {
+        return false;
+    }
+
     /* The players of a multiplayer scenario come from the menu, their names as well as their types. */
     if (!is_remote_game && file_kind != MISSION_CATEGORY_MULTI_PLAYER_SCENARIO) {
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
             settings->SetStringValue(menu_team_name_setting[team], SaveLoad_GetTypedTeamName(team, team_names[team]));
         }
     }
-
-    ResourceManager_InitInGameAssets(world_index);
 
     opponent = settings->GetNumericValue("opponent");
     turn_timer_time = settings->GetNumericValue("timer");
@@ -1218,14 +1221,16 @@ bool SaveLoad_LoadFormatV71(SmartFileReader& file, const MissionCategory file_ki
     int32_t backup_alien_derelicts;
     uint32_t selected_unit_ids[PLAYER_TEAM_MAX];
 
+    if (!ResourceManager_InitInGameAssets(SaveLoad_TranslateHashKeyToWorldIndex(world))) {
+        return false;
+    }
+
     /* The players of a multiplayer scenario come from the menu, their names as well as their types. */
     if (!is_remote_game && file_kind != MISSION_CATEGORY_MULTI_PLAYER_SCENARIO) {
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
             settings->SetStringValue(menu_team_name_setting[team], team_names[team].c_str());
         }
     }
-
-    ResourceManager_InitInGameAssets(SaveLoad_TranslateHashKeyToWorldIndex(world));
 
     opponent = settings->GetNumericValue("opponent");
     turn_timer_time = settings->GetNumericValue("timer");

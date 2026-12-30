@@ -35,6 +35,7 @@
 
 World::World(ResourceID resource_id)
     : m_resource_id(resource_id),
+      m_fault(WorldFileFault::UNREADABLE),
       m_is_fully_loaded(false),
       m_tile_count(0),
       m_layer_count(0),
@@ -75,16 +76,28 @@ World::World(ResourceID resource_id)
         }
     }
 
+    m_fault = WorldFile_Check(m_file_path, m_map_size);
+
+    if (m_fault != WorldFileFault::NONE) {
+        SDL_Log("World: Refused WRL file: %s, fault %d.", m_file_path.string().c_str(), static_cast<int32_t>(m_fault));
+
+        return;
+    }
+
     FILE* fp = fopen(m_file_path.string().c_str(), "rb");
 
     if (!fp) {
         SDL_Log("World: Failed to open WRL file: %s.", m_file_path.string().c_str());
+
+        m_fault = WorldFileFault::UNREADABLE;
 
         return;
     }
 
     if (!ParseWrlFilePreview(fp)) {
         SDL_Log("World: Failed to parse WRL preview: %s.", m_file_path.string().c_str());
+
+        m_fault = WorldFileFault::INCOMPLETE;
     }
 
     fclose(fp);
@@ -103,6 +116,12 @@ bool World::LoadFullMap(DrawLoadBar* load_bar) {
         SDL_Log("World: LoadFullMap called but map already fully loaded.");
 
         return true;
+    }
+
+    if (m_fault != WorldFileFault::NONE) {
+        SDL_Log("World: LoadFullMap called for a refused WRL file.");
+
+        return false;
     }
 
     FILE* fp = fopen(m_file_path.string().c_str(), "rb");

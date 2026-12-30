@@ -32,6 +32,7 @@
 #include "point.hpp"
 #include "resourcetable.hpp"
 #include "timer.h"
+#include "worldfile.hpp"
 
 class DrawLoadBar;
 
@@ -173,6 +174,11 @@ public:
      */
     [[nodiscard]] uint8_t GetGridOverlayColor(uint8_t surface_type) const;
 
+    /* What is wrong with the file of the map. A map with a fault cannot be loaded.
+     */
+    [[nodiscard]] WorldFileFault GetFault() const { return m_fault; }
+    [[nodiscard]] std::string GetFileName() const { return m_file_path.filename().string(); }
+
     [[nodiscard]] ResourceID GetResourceId() const { return m_resource_id; }
     [[nodiscard]] const Point& GetMapSize() const { return m_map_size; }
     [[nodiscard]] const uint16_t* GetTileIds() const { return m_tile_ids.get(); }
@@ -198,6 +204,7 @@ private:
 
     ResourceID m_resource_id;
     std::filesystem::path m_file_path;
+    WorldFileFault m_fault;
     bool m_is_fully_loaded;
 
     Point m_map_size;
