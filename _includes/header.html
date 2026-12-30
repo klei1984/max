@@ -1,6 +1,6 @@
 <header class="site-header" role="banner">
   <div class="wrapper">
-    {%- assign header_pages = site.header_pages -%}
+    {%- assign header_pages = site.data.header_pages -%}
     <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
 
     {%- if header_pages -%}

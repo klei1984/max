@@ -1,0 +1,20 @@
+# Menu of the site header, used by _includes/header.html.
+# Unlike _config.yml, data files are read again on every rebuild of `jekyll serve`.
+"About": about.md
+"Roadmap": roadmap.md
+"Articles ▼":
+  - "Lore of the M.A.X. Universe": lore.md
+  - "Evolution": evolution.md
+  - "Installation Guideline": install.md
+  - "Frequently Asked Questions": faq.md
+  - "Build Instructions": build.md
+  - "Scripting Manual": scripting.md
+  - "Patching Up MS-DOS Versions": fixdos.md
+  - "Development Environments": devenv.md
+  - "Documentation": documentation.md
+  - "Save File Format": save.md
+  - "Networking": network.md
+  - "M.A.X. 2 Defects": defects2.md
+"License": license.md
+"Defects": defects.md
+"Download": download.md
