@@ -5706,7 +5706,8 @@ int32_t UnitsManager_GetReactionDamage(UnitInfo* reactor, UnitInfo* target) {
     return shots * UnitsManager_GetAttackDamage(reactor, target, 0);
 }
 
-/* Every grid cell of the unit type's footprint at a site, given by its upper left grid cell, is free for the type.
+/* Every grid cell of the unit type's footprint at a site, given by its upper left grid cell, is free for the type, and
+ * the hidden units on the site of a building have cells to move to.
  */
 bool UnitsManager_IsAccessible(uint16_t team, ResourceID unit_type, int32_t grid_x, int32_t grid_y, uint32_t flags) {
     const int32_t unit_size = (ResourceManager_GetUnit(unit_type).GetFlags() & BUILDING) ? 2 : 1;
@@ -5724,7 +5725,7 @@ bool UnitsManager_IsAccessible(uint16_t team, ResourceID unit_type, int32_t grid
         }
     }
 
-    return true;
+    return UnitInfo_IsSiteClearable(unit_type, Point(grid_x, grid_y));
 }
 
 bool UnitsManager_IssueBuildOrder(UnitInfo* unit, int16_t* grid_x, int16_t* grid_y, ResourceID unit_type) {

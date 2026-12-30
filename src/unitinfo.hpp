@@ -680,6 +680,10 @@ int32_t UnitInfo_GetAttackRange(UnitValues* values);
 int32_t UnitInfo_GetNormalRateBuildCost(ResourceID unit_type, uint32_t flags, UnitValues* values);
 bool UnitInfo_IsStealthy(ResourceID unit_type, Point position);
 
+/* Whether each hidden unit on the site of a building has a cell to move to when the building starts.
+ */
+bool UnitInfo_IsSiteClearable(ResourceID unit_type, Point site);
+
 /* Whether units of the type operate hidden and step aside, unseen, from a mover that runs into them: infiltrators,
  * submarines and personnel carriers.
  */

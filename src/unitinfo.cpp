@@ -21,6 +21,7 @@
 
 #include "unitinfo.hpp"
 
+#include <algorithm>
 #include <cmath>
 
 #include "access.hpp"
@@ -4335,45 +4336,66 @@ void UnitInfo::Regenerate() {
     damaged_this_turn = false;
 }
 
-void UnitInfo::StepMoveUnit(Point position) {
-    ++position.y;
+/* Finds the nearest open cell around the site of a building for a hidden unit on it. The cells that other units of the
+ * site move to are left out.
+ */
+static bool UnitInfo_FindCellBesideSite(UnitInfo* unit, Point site, const std::vector<Point>& taken_cells,
+                                        Point* cell) {
+    const int32_t farthest_edge =
+        std::max<int32_t>({site.x, ResourceManager_MapSize.x - site.x, site.y, ResourceManager_MapSize.y - site.y});
 
-    for (int32_t range_limit = 3;; range_limit += 2) {
-        --position.x;
-        ++position.y;
+    ++site.y;
+
+    for (int32_t range_limit = 3; range_limit <= 2 * farthest_edge + 1; range_limit += 2) {
+        --site.x;
+        ++site.y;
 
         for (int32_t direction = 0; direction < 8; direction += 2) {
             for (int32_t i = 0; i < range_limit; ++i) {
-                position += DIRECTION_OFFSETS[direction];
-                if (position.x >= 0 && position.x < ResourceManager_MapSize.x && position.y >= 0 &&
-                    position.y < ResourceManager_MapSize.y &&
-                    Access_IsAccessible(unit_type, team, position.x, position.y,
+                site += DIRECTION_OFFSETS[direction];
+
+                if (site.x >= 0 && site.x < ResourceManager_MapSize.x && site.y >= 0 &&
+                    site.y < ResourceManager_MapSize.y &&
+                    std::find(taken_cells.begin(), taken_cells.end(), site) == taken_cells.end() &&
+                    Access_IsAccessible(unit->GetUnitType(), unit->team, site.x, site.y,
                                         AccessModifier_IgnoreVisibility | AccessModifier_SameClassBlocks)) {
-                    SmartPointer<UnitInfo> unit_copy = MakeCopy();
+                    *cell = site;
 
-                    RemoveInTransitUnitFromMapHash();
-
-                    Hash_MapHash.Remove(this);
-
-                    RefreshScreen();
-
-                    grid_x = position.x;
-                    grid_y = position.y;
-
-                    Hash_MapHash.Add(this);
-
-                    Redraw();
-
-                    Access_UpdateMapStatus(this, true);
-                    Access_UpdateMapStatus(&*unit_copy, false);
-
-                    if (HasMoveOrder()) {
-                        BlockedOnPathRequest();
-                    }
-
-                    return;
+                    return true;
                 }
             }
+        }
+    }
+
+    return false;
+}
+
+/* Moves a hidden unit off the site of a building. A unit without an open cell stays where it is.
+ */
+void UnitInfo::StepMoveUnit(Point position) {
+    Point cell;
+
+    if (UnitInfo_FindCellBesideSite(this, position, {}, &cell)) {
+        SmartPointer<UnitInfo> unit_copy = MakeCopy();
+
+        RemoveInTransitUnitFromMapHash();
+
+        Hash_MapHash.Remove(this);
+
+        RefreshScreen();
+
+        grid_x = cell.x;
+        grid_y = cell.y;
+
+        Hash_MapHash.Add(this);
+
+        Redraw();
+
+        Access_UpdateMapStatus(this, true);
+        Access_UpdateMapStatus(&*unit_copy, false);
+
+        if (HasMoveOrder()) {
+            BlockedOnPathRequest();
         }
     }
 }
@@ -4398,6 +4420,25 @@ static void UnitInfo_GetUnitsToDisplace(Point position, uint32_t unit_flags, Sma
             }
         }
     }
+}
+
+bool UnitInfo_IsSiteClearable(ResourceID unit_type, Point site) {
+    SmartList<UnitInfo> units;
+    std::vector<Point> cells;
+
+    UnitInfo_GetUnitsToDisplace(site, ResourceManager_GetUnit(unit_type).GetFlags(), &units);
+
+    for (auto it = units.Begin(), it_end = units.End(); it != it_end; ++it) {
+        Point cell;
+
+        if (!UnitInfo_FindCellBesideSite(it->Get(), site, cells, &cell)) {
+            return false;
+        }
+
+        cells.push_back(cell);
+    }
+
+    return true;
 }
 
 static bool UnitInfo_IsSiteEngaged(UnitInfo* builder, ResourceID unit_type) {
