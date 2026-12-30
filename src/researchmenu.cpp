@@ -22,7 +22,6 @@
 #include "researchmenu.hpp"
 
 #include <cmath>
-#include <format>
 #include <string>
 
 #include "cursor.hpp"
@@ -375,9 +374,10 @@ void ResearchControl::Init(ResearchMenu* menu, uint8_t research_topic_index, uin
                                     &window);
 
     const int32_t level = UnitsManager_TeamInfo[research_menu->GetTeam()].research_topics[topic_index].research_level;
-    const std::string gain = std::format("+{}%", level * 10);
+    const std::string gain = Text_Format(Message(0xcb13).AddInteger("percent", level * 10));
+    const int32_t gain_width = Text_GetWidth(gain.c_str());
 
-    Text_Blit(&window.buffer[(278 + (uly_slider + 3) * window.width) - Text_GetWidth(gain.c_str())], gain.c_str(), 40,
+    Text_Blit(&window.buffer[(278 + (uly_slider + 3) * window.width) - gain_width], gain.c_str(), gain_width,
               window.width, 0xA2);
 
     RefreshScreen(false);

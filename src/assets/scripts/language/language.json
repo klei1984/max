@@ -861,6 +861,9 @@
 		"5857": {},
 		"920c": {},
 		"dbae": {},
+		"cb13": {
+			"percent": "integer"
+		},
 		"df4f": {},
 		"5426": {},
 		"63e7": {},
@@ -1427,6 +1430,9 @@
 		},
 		"8c45": {
 			"note": "The button in the options window that changes the language of the game. language: the name of a language as its speakers write it."
+		},
+		"cb13": {
+			"note": "What a topic of research has gained so far, in a field of 40 pixels of the research window. percent: the gain, in steps of 10."
 		}
 	},
 	"retired": [
