@@ -1088,7 +1088,7 @@ bool Remote_UiProcessTick(bool mode) {
 
     Remote_ProcessNetPackets();
 
-    if (!TickTimer_HaveTimeToThink(TIMER_FPS_TO_MS(24))) {
+    if (Frame_IsTickDue()) {
         Remote_Synchronize(mode);
 
         Frame_CountTick();

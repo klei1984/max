@@ -25,7 +25,6 @@
 #include <cstdint>
 
 [[nodiscard]] bool TickTimer_HaveTimeToThink() noexcept;
-[[nodiscard]] bool TickTimer_HaveTimeToThink(uint64_t milliseconds) noexcept;
 void TickTimer_RequestTimeLimitUpdate() noexcept;
 void TickTimer_UpdateTimeLimit() noexcept;
 [[nodiscard]] uint64_t TickTimer_GetElapsedTime() noexcept;

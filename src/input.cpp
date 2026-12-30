@@ -28,6 +28,7 @@
 #include <unordered_map>
 
 #include "cursor.hpp"
+#include "frame.hpp"
 #include "gnw.h"
 #include "remote.hpp"
 #include "resource_manager.hpp"
@@ -333,6 +334,8 @@ void GNW_process_key(SDL_KeyboardEvent* key_data) {
 int32_t get_input(void) {
     int32_t result;
     int32_t input;
+
+    Frame_BeginRound();
 
     GNW_process_message();
 

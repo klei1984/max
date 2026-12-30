@@ -22,9 +22,24 @@
 #ifndef FRAME_HPP
 #define FRAME_HPP
 
-/* Ticks and pictures over time. Debug builds count both and show them once per second in the title of the window and
- * once per turn in ai_log.txt. The figures come from the clock, so no rule of the game may use them. Release builds
- * compile every hook to nothing.
+/* Ticks and pictures over time. The clock decides when a tick may start, never what it computes, so no rule of the game
+ * may use a time or a figure of this module.
+ */
+
+/* Begins a round of a loop that waits for input. The time of a loop that runs no ticks is not made up.
+ */
+void Frame_BeginRound();
+
+/* Whether the next of the 24 ticks per second is due. A yes moves their schedule on, so a loop asks once per round.
+ */
+[[nodiscard]] bool Frame_IsTickDue();
+
+/* Starts the schedule of the ticks anew, the next one is due a period from now.
+ */
+void Frame_RestartTicks();
+
+/* Debug builds count ticks and pictures and show both once per second in the title of the window and once per turn in
+ * ai_log.txt. Release builds compile these hooks to nothing.
  */
 
 #if !defined(NDEBUG)

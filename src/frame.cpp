@@ -21,10 +21,11 @@
 
 #include "frame.hpp"
 
-#if !defined(NDEBUG)
-
 #include <SDL3/SDL.h>
 
+#include "pacing.hpp"
+
+#if !defined(NDEBUG)
 #include <algorithm>
 #include <cstdint>
 #include <format>
@@ -33,6 +34,17 @@
 #include "ailog.hpp"
 #include "game_manager.hpp"
 #include "svga.h"
+#endif /* !defined(NDEBUG) */
+
+static TickSchedule Frame_TickSchedule;
+
+void Frame_BeginRound() { Frame_TickSchedule.BeginRound(SDL_GetTicksNS()); }
+
+bool Frame_IsTickDue() { return Frame_TickSchedule.IsTickDue(SDL_GetTicksNS()); }
+
+void Frame_RestartTicks() { Frame_TickSchedule.Restart(SDL_GetTicksNS()); }
+
+#if !defined(NDEBUG)
 
 /* What was counted since a moment, all times in nanoseconds.
  */

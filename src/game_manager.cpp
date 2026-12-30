@@ -52,6 +52,7 @@
 #include "movie.hpp"
 #include "order_gate.hpp"
 #include "order_log.hpp"
+#include "pacing.hpp"
 #include "paths.hpp"
 #include "paths_manager.hpp"
 #include "production_manager.hpp"
@@ -174,8 +175,6 @@ SmartList<UnitInfo> GameManager_LockedUnits;
 int32_t GameManager_TurnCounter;
 uint32_t GameManager_ArrowKeyFlags;
 int32_t GameManager_TurnTimerValue;
-
-static constexpr int32_t GameManager_TicksPerSecond = 24;
 
 // the longest turn of computers alone in seconds of the game, several times what the largest armies need
 int32_t GameManager_DemoTurnTime = 3600;
@@ -2004,6 +2003,7 @@ void GameManager_GameSetup(int32_t game_state) {
     mouse_show();
 
     GameManager_LogGameStart();
+    Frame_RestartTicks();
 }
 
 /* Marks a new or loaded game in the AI log, starts its order log game and its frame figures.
@@ -3460,6 +3460,8 @@ bool GameManager_LoadGame(int32_t save_slot, Color* palette_buffer) {
 
     GameManager_DrawTurnCounter(GameManager_TurnCounter);
     GameManager_DrawTurnTimer(GameManager_TurnTimerValue);
+
+    Frame_RestartTicks();
 
     return load_successful;
 }
@@ -5179,9 +5181,9 @@ bool GameManager_SyncTurnTimer() {
         int32_t seconds_elapsed;
 
         if (GameManager_IsWaitingForComputers()) {
-            seconds_elapsed = GameManager_TurnTimerTicks / GameManager_TicksPerSecond;
+            seconds_elapsed = GameManager_TurnTimerTicks / TickSchedule::TicksPerSecond;
 
-            GameManager_TurnTimerTicks %= GameManager_TicksPerSecond;
+            GameManager_TurnTimerTicks %= TickSchedule::TicksPerSecond;
             Remote_PauseTimeStamp = time_stamp;
 
         } else {
@@ -5255,18 +5257,23 @@ void GameManager_ProcessState(bool process_tick, bool clear_mouse_events) {
     }
 }
 
+/* Whether the next tick may start. Without the timer, which only debug builds can switch off, a tick waits for path
+ * jobs alone, and for those no longer than for a tick of the schedule.
+ */
 bool GameManager_IsTickDue() {
-    if (!TickTimer_HaveTimeToThink(TIMER_FPS_TO_MS(GameManager_TicksPerSecond))) {
-        return true;
-    }
+    bool result = Frame_IsTickDue();
 
 #if !defined(NDEBUG)
-    if (!GameManager_TimerMode && !Remote_IsNetworkGame && !ResourceManager_GetPathsManager().HasDispatchedJobs()) {
-        return true;
+    if (!GameManager_TimerMode && !Remote_IsNetworkGame) {
+        result = result || !ResourceManager_GetPathsManager().HasDispatchedJobs();
+
+        if (result) {
+            Frame_RestartTicks();
+        }
     }
 #endif /* !defined(NDEBUG) */
 
-    return false;
+    return result;
 }
 
 bool GameManager_IsTickRenderDue() {

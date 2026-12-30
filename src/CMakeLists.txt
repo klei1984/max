@@ -196,6 +196,7 @@ set(LOCAL_GAME_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/aiplayer.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/ticktimer.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/frame.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/pacing.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/scripter.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/maxregistryhandler.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/mission.cpp

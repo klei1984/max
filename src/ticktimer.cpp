@@ -38,10 +38,6 @@ static uint64_t TickTimer_TimeBenchmarkValues[TICKTIMER_BENCHMARK_ARRAY_SIZE];
 
 bool TickTimer_HaveTimeToThink() noexcept { return (timer_get() - TickTimer_LastTimeStamp) <= TickTimer_TimeLimit; }
 
-bool TickTimer_HaveTimeToThink(uint64_t milliseconds) noexcept {
-    return (timer_get() - TickTimer_LastTimeStamp) <= milliseconds;
-}
-
 void TickTimer_RequestTimeLimitUpdate() noexcept { TickTimer_RequestUpdate = true; }
 
 void TickTimer_UpdateTimeLimit() noexcept {
