@@ -39,29 +39,31 @@ if team == MAX_TEAM.RED
 then
     if team_status ~= MAX_VICTORY_STATE.LOST
     then
-        local red_team_alien_mobile_units_count = max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.ALNPLANE) +
-              max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.ALNTANK) +
-              max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.ALNASGUN) +
-              max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.JUGGRNT)
-
-        local green_team_alien_mobile_units_count = max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.ALNPLANE) +
-              max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.ALNTANK) +
-              max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.ALNASGUN) +
-              max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.JUGGRNT)
-
-        if (red_team_alien_mobile_units_count + green_team_alien_mobile_units_count) < 4
+        if max_count_casualties(MAX_TEAM.RED, MAX_UNIT.RESEARCH) > 0
         then
             team_status = MAX_VICTORY_STATE.LOST
         else
-            if red_team_alien_mobile_units_count > 3
+            local red_team_alien_mobile_units_count = max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.ALNPLANE) +
+                  max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.ALNTANK) +
+                  max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.ALNASGUN) +
+                  max_count_ready_units(MAX_TEAM.RED, MAX_UNIT.JUGGRNT)
+
+            local green_team_alien_mobile_units_count = max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.ALNPLANE) +
+                  max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.ALNTANK) +
+                  max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.ALNASGUN) +
+                  max_count_ready_units(MAX_TEAM.GREEN, MAX_UNIT.JUGGRNT)
+
+            if (red_team_alien_mobile_units_count + green_team_alien_mobile_units_count) < 4
             then
-                team_status = MAX_VICTORY_STATE.GENERIC
+                team_status = MAX_VICTORY_STATE.LOST
             else
-                if MAX_REGISTRY.TeamTurnValue >= MAX_REGISTRY.TeamTurnVictoryLimit
+                local is_last_turn = MAX_REGISTRY.TeamTurnValue >= MAX_REGISTRY.TeamTurnVictoryLimit
+
+                if red_team_alien_mobile_units_count > 3
                 then
-                    team_status = MAX_VICTORY_STATE.LOST
+                    team_status = is_last_turn and MAX_VICTORY_STATE.WON or MAX_VICTORY_STATE.GENERIC
                 else
-                    team_status = MAX_VICTORY_STATE.PENDING
+                    team_status = is_last_turn and MAX_VICTORY_STATE.LOST or MAX_VICTORY_STATE.PENDING
                 end
             end
         end
