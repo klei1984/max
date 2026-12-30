@@ -4300,15 +4300,13 @@ bool AiPlayer::SelectStrategy() {
     strategy = AI_STRATEGY_RANDOM;
 
     {
-        char strategy_string[80];
+        const std::string strategy_string =
+            ResourceManager_GetSettings()->GetStringValue(menu_team_strategy_setting[player_team]);
         const char* strategy_strings[AI_STRATEGY_MAX] = {"random",        "defensive",   "missiles",   "air",
                                                          "sea",           "scout horde", "tank horde", "fast attack",
                                                          "combined arms", "espionage"};
 
-        SDL_utf8strlcpy(strategy_string,
-                        ResourceManager_GetSettings()->GetStringValue(menu_team_strategy_setting[player_team]).c_str(),
-                        sizeof(strategy_string));
-        if (strategy_string[0] != '\0') {
+        if (!strategy_string.empty()) {
             for (int32_t i = 0; i < AI_STRATEGY_MAX; ++i) {
                 if (TextCase_IsEqual(strategy_string, strategy_strings[i])) {
                     if (strategy_scores[i] == 0) {

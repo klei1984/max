@@ -21,6 +21,8 @@
 
 #include "repairshopmenu.hpp"
 
+#include <string>
+
 #include "access.hpp"
 #include "cargo.hpp"
 #include "cursor.hpp"
@@ -1074,7 +1076,6 @@ void RepairShopMenu::DrawCargoBar(bool draw_to_screen) {
     WindowInfo window;
     int32_t bar_height;
     uint8_t* buffer;
-    char text[50];
 
     FillWindowInfo(&window);
     repairshop->GetComplex()->GetCargoInfo(materials, capacity);
@@ -1096,9 +1097,7 @@ void RepairShopMenu::DrawCargoBar(bool draw_to_screen) {
 
     Text_SetFont(GNW_TEXT_FONT_5);
 
-    sprintf(text, "%i", materials.raw);
-
-    Text_TextBox(window.buffer, window.width, text, raw_material_value_area->GetULX(),
+    Text_TextBox(window.buffer, window.width, std::to_string(materials.raw).c_str(), raw_material_value_area->GetULX(),
                  raw_material_value_area->GetULY(), raw_material_value_area->GetWidth(),
                  raw_material_value_area->GetHeight(), 0xA2, true);
 

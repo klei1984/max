@@ -22,6 +22,8 @@
 #include "researchmenu.hpp"
 
 #include <cmath>
+#include <format>
+#include <string>
 
 #include "cursor.hpp"
 #include "game_manager.hpp"
@@ -321,7 +323,6 @@ uint16_t ResearchControl::GetValue() const { return topic_value; }
 
 void ResearchControl::Init(ResearchMenu* menu, uint8_t research_topic_index, uint16_t research_topic_value) {
     WindowInfo window;
-    SmartString string;
     int32_t uly_slider;
     uint8_t* icon;
     struct ImageSimpleHeader* image;
@@ -373,11 +374,11 @@ void ResearchControl::Init(ResearchMenu* menu, uint8_t research_topic_index, uin
     WindowManager_DecodeSimpleImage(image, 170 - (image->width / 2), (uly_slider + 7) - (image->height / 2), true,
                                     &window);
 
-    string.Sprintf(10, "+%i%%",
-                   UnitsManager_TeamInfo[research_menu->GetTeam()].research_topics[topic_index].research_level * 10);
+    const int32_t level = UnitsManager_TeamInfo[research_menu->GetTeam()].research_topics[topic_index].research_level;
+    const std::string gain = std::format("+{}%", level * 10);
 
-    Text_Blit(&window.buffer[(278 + (uly_slider + 3) * window.width) - Text_GetWidth(string.GetCStr())],
-              string.GetCStr(), 40, window.width, 0xA2);
+    Text_Blit(&window.buffer[(278 + (uly_slider + 3) * window.width) - Text_GetWidth(gain.c_str())], gain.c_str(), 40,
+              window.width, 0xA2);
 
     RefreshScreen(false);
 }

@@ -24,11 +24,11 @@
 #include <SDL3/SDL.h>
 
 #include <atomic>
-#include <cctype>
 #include <string>
 
 #include "resource_manager.hpp"
 #include "settings.hpp"
+#include "textcase.hpp"
 
 enum {
     GAMESETUP_DIALOG_PENDING,
@@ -114,14 +114,10 @@ static void GameSetup_MigrateSaveFiles(const std::filesystem::path& game_data_pa
             continue;
         }
 
-        auto extension = entry.path().extension().string();
-
-        for (auto& character : extension) {
-            character = std::toupper(static_cast<unsigned char>(character));
-        }
+        const auto extension = entry.path().extension().string();
 
         for (const auto* candidate : extensions) {
-            if (extension == candidate) {
+            if (TextCase_IsEqual(extension, candidate)) {
                 std::error_code copy_ec;
 
                 if (std::filesystem::copy_file(entry.path(),

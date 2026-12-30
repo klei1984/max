@@ -1528,11 +1528,11 @@ std::string ResourceManager_Sha256(const ResourceID world) {
     constexpr size_t BLOCK_SIZE{4096};
 
     auto fp{ResourceManager_OpenFileResource(static_cast<ResourceID>(world), ResourceType_GameData)};
-    char hex_digest[SHA256_DIGEST_SIZE * 2 + sizeof('\0')];
     uint8_t data[BLOCK_SIZE];
     uint8_t digest[SHA256_DIGEST_SIZE];
     sha256_ctx ctx;
     size_t data_read;
+    std::string result;
 
     if (!fp) {
         ResourceManager_ExitGame(EXIT_CODE_WRL_FILE_OPEN_ERROR);
@@ -1546,15 +1546,13 @@ std::string ResourceManager_Sha256(const ResourceID world) {
 
     sha256_final(&ctx, digest);
 
-    for (size_t i = 0; i < sizeof(digest); ++i) {
-        sprintf(hex_digest + (i * 2), "%02x", digest[i]);
+    for (const uint8_t byte : digest) {
+        result += std::format("{:02x}", byte);
     }
-
-    hex_digest[sizeof(hex_digest) - 1] = '\0';
 
     fclose(fp);
 
-    return hex_digest;
+    return result;
 }
 
 /* The player's languages by preference, as ICU locale IDs.

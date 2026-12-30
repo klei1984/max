@@ -21,6 +21,7 @@
 
 #include "abstractupgrademenu.hpp"
 
+#include <string>
 #include <utility>
 
 #include "builder.hpp"
@@ -493,17 +494,15 @@ void AbstractUpgradeMenu::DrawUnitStats(ResourceID unit_type) {
     }
 
     {
-        char text[20];
+        const std::string text = std::to_string(team_gold);
         uint8_t* buffer;
         int32_t length;
 
-        snprintf(text, sizeof(text), "%i", team_gold);
-
-        length = Text_GetWidth(text);
+        length = Text_GetWidth(text.c_str());
         buffer = &dialog_window.buffer[dialog_window.width * gold_background->GetULY() + gold_background->GetULX() +
                                        (gold_background->GetWidth() - length) / 2];
 
-        Text_Blit(buffer, text, length, dialog_window.width, COLOR_CHROME_YELLOW);
+        Text_Blit(buffer, text.c_str(), length, dialog_window.width, COLOR_CHROME_YELLOW);
     }
 
     win_draw(dialog_window.id);

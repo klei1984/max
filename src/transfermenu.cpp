@@ -22,6 +22,8 @@
 #include "transfermenu.hpp"
 
 #include <algorithm>
+#include <cstdlib>
+#include <string>
 
 #include "cargo.hpp"
 #include "cursor.hpp"
@@ -73,23 +75,20 @@ void TransferMenu_GetUnitCargoInfo(UnitInfo* source_unit, UnitInfo* destination_
 }
 
 void TransferMenu::UpdateIndicators() {
-    char total[8];
-    char source[8];
-    char target[8];
+    const std::string total = std::to_string(std::abs(total_materials_transferred));
+    const std::string source = std::to_string(std::abs(source_unit_materials - total_materials_transferred));
+    const std::string target = std::to_string(std::abs(target_unit_materials + total_materials_transferred));
 
     Text_SetFont(GNW_TEXT_FONT_5);
-    snprintf(total, sizeof(total), "%ld", labs(total_materials_transferred));
-    snprintf(source, sizeof(source), "%ld", labs(source_unit_materials - total_materials_transferred));
-    snprintf(target, sizeof(target), "%ld", labs(target_unit_materials + total_materials_transferred));
 
     xfer_amount->Write(&window);
-    Text_TextBox(window.buffer, window.width, total, 141, 15, 29, 20, 0xFF, true);
+    Text_TextBox(window.buffer, window.width, total.c_str(), 141, 15, 29, 20, 0xFF, true);
 
     source_cargo->Write(&window);
-    Text_TextBox(window.buffer, window.width, source, 28, 28, 60, 16, 0xFF, true);
+    Text_TextBox(window.buffer, window.width, source.c_str(), 28, 28, 60, 16, 0xFF, true);
 
     target_cargo->Write(&window);
-    Text_TextBox(window.buffer, window.width, target, 223, 28, 60, 16, 0xFF, true);
+    Text_TextBox(window.buffer, window.width, target.c_str(), 223, 28, 60, 16, 0xFF, true);
 
     button_arrow->Enable();
     button_arrow->SetRestState(total_materials_transferred >= 0);

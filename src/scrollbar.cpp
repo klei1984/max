@@ -22,8 +22,8 @@
 #include "scrollbar.hpp"
 
 #include <algorithm>
-#include <cstdio>
 #include <new>
+#include <string>
 
 #include "resource_manager.hpp"
 #include "sound_manager.hpp"
@@ -217,17 +217,16 @@ void Scrollbar::RefreshScreen() {
     }
 
     if (scaling_factor) {
-        char text[20];
-
-        sprintf(text, "%i", scaling_factor * value);
+        const std::string text = std::to_string(scaling_factor * value);
+        const int32_t text_width = Text_GetWidth(text.c_str());
 
         SDL_assert(xfer_amount_background != nullptr);
 
         buffer = &win.buffer[xfer_amount_background->GetULX() + xfer_amount_background->GetULY() * win.width];
 
         buffer = &buffer[((xfer_amount_background->GetHeight() - Text_GetHeight()) / 2) * win.width];
-        buffer = &buffer[(xfer_amount_background->GetWidth() - Text_GetWidth(text)) / 2];
-        Text_Blit(buffer, text, Text_GetWidth(text), win.width, 0xFF);
+        buffer = &buffer[(xfer_amount_background->GetWidth() - text_width) / 2];
+        Text_Blit(buffer, text.c_str(), text_width, win.width, 0xFF);
     }
 
     r.ulx = xfer_slider->GetULX();

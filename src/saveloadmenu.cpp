@@ -26,6 +26,7 @@
 #include <algorithm>
 #include <ctime>
 #include <filesystem>
+#include <string>
 #include <vector>
 
 #include "access.hpp"
@@ -155,7 +156,6 @@ void SaveLoadMenu_Init(const MissionCategory mission_category, SaveSlot* slots, 
     ImageSimpleHeader* image_down;
     int32_t image_up_size;
     int32_t image_down_size;
-    char text_slot_index[8];
     WindowInfo slot_window;
     std::vector<ButtonID> button_list(num_buttons);
 
@@ -207,17 +207,17 @@ void SaveLoadMenu_Init(const MissionCategory mission_category, SaveSlot* slots, 
         memcpy(slots[i].image_up, &image_up->transparent_color, image_up_size);
         memcpy(slots[i].image_down, &image_down->transparent_color, image_down_size);
 
-        Text_SetFont(GNW_TEXT_FONT_1);
+        const std::string slot_number = std::to_string(first_slot_on_page + i);
 
-        snprintf(text_slot_index, sizeof(text_slot_index), "%d", first_slot_on_page + i);
+        Text_SetFont(GNW_TEXT_FONT_1);
 
         slot_window.buffer = slots[i].image_up;
         slot_window.width = image_up->width;
-        Text_TextBox(&slot_window, text_slot_index, 0, 0, 40, 70, true, true, FontColor(165, 177, 199));
+        Text_TextBox(&slot_window, slot_number.c_str(), 0, 0, 40, 70, true, true, FontColor(165, 177, 199));
 
         slot_window.buffer = slots[i].image_down;
         slot_window.width = image_down->width;
-        Text_TextBox(&slot_window, text_slot_index, 0, 0, 40, 70, true, true, FontColor(5, 58, 199));
+        Text_TextBox(&slot_window, slot_number.c_str(), 0, 0, 40, 70, true, true, FontColor(5, 58, 199));
 
         Text_SetFont(GNW_TEXT_FONT_5);
 

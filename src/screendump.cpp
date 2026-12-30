@@ -21,10 +21,11 @@
 
 #include "screendump.h"
 
+#include <format>
+
 #include "cursor.hpp"
 #include "resource_manager.hpp"
 #include "settings.hpp"
-#include "smartstring.hpp"
 #include "svga.h"
 
 int32_t screendump_key;
@@ -56,16 +57,16 @@ static int32_t screendump_default(int32_t width, int32_t length, uint8_t* buffer
 
 static std::filesystem::path screendump_get_file_path(const char* extension) {
     int32_t file_index;
-    SmartString filename;
     std::filesystem::path filepath;
     std::error_code ec;
 
     file_index = 0;
 
     do {
-        filename.Sprintf(20, "MAX%4.4i.%s", file_index, extension);
+        const std::string filename = std::format("MAX{:04}.{}", file_index, extension);
+
         ++file_index;
-        filepath = (ResourceManager_FilePathGamePref / filename.GetCStr()).lexically_normal();
+        filepath = (ResourceManager_FilePathGamePref / filename).lexically_normal();
     } while (std::filesystem::exists(filepath, ec));
 
     return filepath;

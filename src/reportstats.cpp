@@ -21,6 +21,9 @@
 
 #include "reportstats.hpp"
 
+#include <format>
+#include <string>
+
 #include "cargo.hpp"
 #include "game_manager.hpp"
 #include "gfx.hpp"
@@ -218,7 +221,6 @@ void ReportStats_DrawRow(const char* text, WinID id, Rect* bounds, ResourceID ic
     int32_t height;
     int32_t color;
     int32_t size;
-    char string[10];
 
     width = bounds->lrx - bounds->ulx;
     height = bounds->lry - bounds->uly;
@@ -258,7 +260,8 @@ void ReportStats_DrawRow(const char* text, WinID id, Rect* bounds, ResourceID ic
         }
 
         Text_SetFont(GNW_TEXT_FONT_2);
-        sprintf(string, "%i/%i", current_value, base_value);
+
+        const std::string values = std::format("{}/{}", current_value, base_value);
 
         if (icon_normal == SI_FUEL || icon_normal == SI_GOLD) {
             size = 20;
@@ -270,7 +273,7 @@ void ReportStats_DrawRow(const char* text, WinID id, Rect* bounds, ResourceID ic
             factor = (base_value + size - 1) / size;
         }
 
-        Text_TextBox(window.buffer, window.width, string, 0, 0, 45, height, color, true);
+        Text_TextBox(window.buffer, window.width, values.c_str(), 0, 0, 45, height, color, true);
 
         current_value = (current_value + factor - 1) / factor;
         base_value = (base_value + factor - 1) / factor;

@@ -24,6 +24,8 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
+#include <format>
+#include <string>
 
 #include "access.hpp"
 #include "ai.hpp"
@@ -218,17 +220,9 @@ void TacticalOverlay_Render() {
         for (int32_t grid_y = grid_uly; grid_y < grid_lry; ++grid_y) {
             const uint32_t value = TacticalOverlay_GetCellValue(grid_x, grid_y, TacticalOverlay_Mode);
 
-            // Format value as string
-            char text[32];
+            const std::string text = use_hex ? std::format("0x{:X}", value) : std::to_string(value);
 
-            if (use_hex) {
-                SDL_snprintf(text, sizeof(text), "0x%X", value);
-
-            } else {
-                SDL_snprintf(text, sizeof(text), "%u", value);
-            }
-
-            TacticalOverlay_RenderGridCellValue(window, grid_x, grid_y, text);
+            TacticalOverlay_RenderGridCellValue(window, grid_x, grid_y, text.c_str());
         }
     }
 }

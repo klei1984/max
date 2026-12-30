@@ -32,6 +32,7 @@
 #include <atomic>
 #include <deque>
 #include <mutex>
+#include <string>
 #include <system_error>
 #include <thread>
 #include <utility>
@@ -90,10 +91,10 @@ enum {
 };
 
 struct UpnpDevice {
-    SmartString ControlUrl;
-    SmartString ServiceType;
-    SmartString HostAddress;
-    SmartString ExternalAddress;
+    std::string ControlUrl;
+    std::string ServiceType;
+    std::string HostAddress;
+    std::string ExternalAddress;
     int8_t Status;
 };
 
@@ -871,8 +872,8 @@ void TransportUdpDefault_UpnpInit(struct TransportUdpDefault_Context* const cont
         struct UPNPUrls UpnpUrls;
         struct IGDdatas UpnpIgdData;
 
-        char lan_address[64];
-        char wan_address[64];
+        char lan_address[64]{'\0'};
+        char wan_address[64]{'\0'};
 
         SDL_memset(&UpnpUrls, 0, sizeof(struct UPNPUrls));
         SDL_memset(&UpnpIgdData, 0, sizeof(struct IGDdatas));
@@ -895,8 +896,8 @@ void TransportUdpDefault_UpnpInit(struct TransportUdpDefault_Context* const cont
                     context->UpnpDevice.Status = TRANSPORT_IGDSTATUS_ERROR;
                 }
 
-                if (UPNPCOMMAND_SUCCESS == UPNP_GetExternalIPAddress(context->UpnpDevice.ControlUrl.GetCStr(),
-                                                                     context->UpnpDevice.ServiceType.GetCStr(),
+                if (UPNPCOMMAND_SUCCESS == UPNP_GetExternalIPAddress(context->UpnpDevice.ControlUrl.c_str(),
+                                                                     context->UpnpDevice.ServiceType.c_str(),
                                                                      wan_address)) {
                     context->UpnpDevice.ExternalAddress = wan_address;
                 }
@@ -935,24 +936,21 @@ bool TransportUdpDefault_UpnpAddPortMapping(struct UpnpDevice& device, ENetAddre
     bool result{true};
 
     if (device.Status == TRANSPORT_IGDSTATUS_OK) {
-        SmartString port;
+        const std::string port = std::to_string(host_address.port);
         char reserved_port[6]{'\0'};
-
-        port.Sprintf(10, "%i", host_address.port);
 
         // If a control point uses the value 0 to indicate an infinite lease time mapping, it is REQUIRED that
         // gateway uses the maximum value instead (e.g. 604800 seconds) according to
         // WANIPConnection service 2.0 for UPnP Version 1.0.
 
-        if (UPNP_AddAnyPortMapping(device.ControlUrl.GetCStr(), device.ServiceType.GetCStr(), port.GetCStr(),
-                                   port.GetCStr(), device.HostAddress.GetCStr(), "M.A.X.", "UDP", nullptr, "0",
+        if (UPNP_AddAnyPortMapping(device.ControlUrl.c_str(), device.ServiceType.c_str(), port.c_str(), port.c_str(),
+                                   device.HostAddress.c_str(), "M.A.X.", "UDP", nullptr, "0",
                                    reserved_port) == UPNPCOMMAND_SUCCESS) {
             host_address.port = std::strtol(reserved_port, nullptr, 10);
 
         } else {
-            if (UPNP_AddPortMapping(device.ControlUrl.GetCStr(), device.ServiceType.GetCStr(), port.GetCStr(),
-                                    port.GetCStr(), device.HostAddress.GetCStr(), "M.A.X.", "UDP", nullptr,
-                                    "0") != UPNPCOMMAND_SUCCESS) {
+            if (UPNP_AddPortMapping(device.ControlUrl.c_str(), device.ServiceType.c_str(), port.c_str(), port.c_str(),
+                                    device.HostAddress.c_str(), "M.A.X.", "UDP", nullptr, "0") != UPNPCOMMAND_SUCCESS) {
                 device.Status = TRANSPORT_IGDSTATUS_ERROR;
 
                 result = false;
@@ -967,11 +965,9 @@ bool TransportUdpDefault_UpnpRemovePortMapping(struct UpnpDevice& device, ENetAd
     bool result{true};
 
     if (device.Status == TRANSPORT_IGDSTATUS_OK) {
-        SmartString port;
+        const std::string port = std::to_string(host_address.port);
 
-        port.Sprintf(10, "%i", host_address.port);
-
-        if (UPNP_DeletePortMapping(device.ControlUrl.GetCStr(), device.ServiceType.GetCStr(), port.GetCStr(), "UDP",
+        if (UPNP_DeletePortMapping(device.ControlUrl.c_str(), device.ServiceType.c_str(), port.c_str(), "UDP",
                                    nullptr) != UPNPCOMMAND_SUCCESS) {
             result = false;
         }

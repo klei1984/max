@@ -334,7 +334,7 @@ static void GameManager_GameLoopCleanup();
 static uint16_t GameManager_EvaluateWinner();
 static void GameManager_AnnounceWinner(uint16_t team);
 static void GameManager_DrawTurnCounter(int32_t turn_count);
-static void GameManager_DrawTimer(char* text, int32_t color);
+static void GameManager_DrawTimer(const char* text, int32_t color);
 static bool GameManager_ProcessTextInput(int32_t key);
 static bool GameManager_DebugDelayedEndTurn(SmartList<UnitInfo>& units);
 static void GameManager_ProcessKey();
@@ -2190,14 +2190,10 @@ void GameManager_AnnounceWinner(uint16_t team) {
 }
 
 void GameManager_DrawTurnCounter(int32_t turn_count) {
-    char text[10];
-
-    sprintf(text, "%i", turn_count);
-
-    GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_TURN_COUNTER, text, 0xA2);
+    GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_TURN_COUNTER, std::to_string(turn_count).c_str(), 0xA2);
 }
 
-void GameManager_DrawTimer(char* text, int32_t color) {
+void GameManager_DrawTimer(const char* text, int32_t color) {
     Rect bounds;
     WindowInfo window;
     Image* turn_timer_image;
@@ -2250,8 +2246,8 @@ void GameManager_DrawTimer(char* text, int32_t color) {
 }
 
 void GameManager_DrawTurnTimer(int32_t turn_time, bool mode) {
+    const std::string text = std::format("{:02}:{:02}", turn_time / 60, turn_time % 60);
     int32_t color;
-    char text[10];
 
     if (turn_time <= 20) {
         if (GameManager_IsTurnTimerActive && GameManager_PlayerTeam == GameManager_ActiveTurnTeam) {
@@ -2271,13 +2267,11 @@ void GameManager_DrawTurnTimer(int32_t turn_time, bool mode) {
         color = 0xA2;
     }
 
-    sprintf(text, "%2.2i:%2.2i", turn_time / 60, turn_time % 60);
-
     if (mode) {
-        GameManager_DrawTimer(text, color);
+        GameManager_DrawTimer(text.c_str(), color);
 
     } else {
-        GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_TURN_TIMER, text, color);
+        GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_TURN_TIMER, text.c_str(), color);
     }
 }
 
@@ -4208,10 +4202,7 @@ void GameManager_MenuInitDisplayControls() {
 }
 
 void GameManager_DrawMouseCoordinates(int32_t x, int32_t y) {
-    char text[10];
-
-    sprintf(text, "%3.3i-%3.3i", x, y);
-    GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_COORDINATES, text, 0xA2, 21);
+    GameManager_DrawDisplayPanel(MENU_DISPLAY_CONTROL_COORDINATES, std::format("{:03}-{:03}", x, y).c_str(), 0xA2, 21);
 }
 
 bool GameManager_HandleProximityOverlaps() {
@@ -7491,7 +7482,6 @@ void GameManager_DrawInfoDisplayRow(const char* label, int32_t window_id, Resour
     int32_t height;
     int32_t color;
     int32_t size;
-    char text[50];
 
     window = WindowManager_GetWindow(window_id);
 
@@ -7535,9 +7525,8 @@ void GameManager_DrawInfoDisplayRow(const char* label, int32_t window_id, Resour
             factor = (size + base_value - 1) / size;
         }
 
-        sprintf(text, "%i/%i", current_value, base_value);
-
-        Text_TextBox(window->buffer, window->width, text, 0, 0, 45, height, color, true, true);
+        Text_TextBox(window->buffer, window->width, std::format("{}/{}", current_value, base_value).c_str(), 0, 0, 45,
+                     height, color, true, true);
 
         current_value = (factor + current_value - 1) / factor;
         base_value = (factor + base_value - 1) / factor;

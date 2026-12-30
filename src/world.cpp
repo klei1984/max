@@ -23,6 +23,8 @@
 
 #include <SDL3/SDL.h>
 
+#include <format>
+
 #include "color.h"
 #include "drawloadbar.hpp"
 #include "gfx.hpp"
@@ -975,11 +977,11 @@ std::string World::ComputeHash() const {
         return "";
     }
 
-    char hex_digest[SHA256_DIGEST_SIZE * 2 + sizeof('\0')];
     uint8_t data[BLOCK_SIZE];
     uint8_t digest[SHA256_DIGEST_SIZE];
     sha256_ctx ctx;
     size_t data_read;
+    std::string result;
 
     sha256_init(&ctx);
 
@@ -989,15 +991,13 @@ std::string World::ComputeHash() const {
 
     sha256_final(&ctx, digest);
 
-    for (size_t i = 0; i < sizeof(digest); ++i) {
-        sprintf(hex_digest + (i * 2), "%02x", digest[i]);
+    for (const uint8_t byte : digest) {
+        result += std::format("{:02x}", byte);
     }
-
-    hex_digest[sizeof(hex_digest) - 1] = '\0';
 
     fclose(fp);
 
-    return hex_digest;
+    return result;
 }
 
 void World::GetMessageBoxWarningTintParameters(uint8_t& r_level, uint8_t& g_level, uint8_t& b_level,

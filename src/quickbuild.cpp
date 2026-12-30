@@ -21,6 +21,7 @@
 
 #include "quickbuild.hpp"
 
+#include <string>
 #include <vector>
 
 #include "access.hpp"
@@ -78,11 +79,8 @@ static void QuickBuild_MenuDrawPortraits(WindowInfo* window, const std::vector<R
 static void QuickBuild_DrawTeamIndicator(WindowInfo* window);
 
 void QuickBuild_DrawTeamIndicator(WindowInfo* window) {
-    char team_text[2];
+    const std::string team_text = std::to_string(QuickBuild_SelectedTeam);
     int32_t text_color;
-
-    team_text[0] = '0' + QuickBuild_SelectedTeam;
-    team_text[1] = '\0';
 
     switch (QuickBuild_SelectedTeam) {
         case 0: {
@@ -114,7 +112,7 @@ void QuickBuild_DrawTeamIndicator(WindowInfo* window) {
         } break;
     }
 
-    win_print(window->id, team_text, 20, 260, 330, text_color | GNW_TEXT_REFRESH_WINDOW);
+    win_print(window->id, team_text.c_str(), 20, 260, 330, text_color | GNW_TEXT_REFRESH_WINDOW);
 }
 
 void QuickBuild_MenuDrawPortraits(WindowInfo* window, const std::vector<ResourceID>& valid_units, int32_t start_index,
