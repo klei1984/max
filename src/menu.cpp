@@ -642,13 +642,21 @@ void ReadFile(FILE* fp, T* buffer, uint32_t size) {
     }
 }
 
-bool Menu_IsPlanetPlayable(int32_t planet_index) {
+bool Menu_IsPlanetPlayable(int32_t planet_index, const Point& needed_size) {
     const World world(static_cast<ResourceID>(SNOW_1 + planet_index));
     const auto file = world.GetFileName();
     std::string message;
 
     switch (world.GetFault()) {
         case WorldFileFault::NONE: {
+            if (needed_size != Point() && needed_size != world.GetMapSize()) {
+                message = Text_Format(Message(0x171b)
+                                          .AddText("file", file)
+                                          .AddInteger("width", world.GetMapSize().x)
+                                          .AddInteger("height", world.GetMapSize().y)
+                                          .AddInteger("neededwidth", needed_size.x)
+                                          .AddInteger("neededheight", needed_size.y));
+            }
         } break;
 
         case WorldFileFault::UNREADABLE: {

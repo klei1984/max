@@ -33,6 +33,7 @@ struct SaveFileInfo {
     std::vector<uint8_t> script;
     std::string mission;
     std::string world;
+    Point map_size;         // zero if the file does not tell it
     std::string save_name;  // the title as the lists of saves show it
     std::string file_name;
     std::string team_names[PLAYER_TEAM_MAX];

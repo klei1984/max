@@ -506,6 +506,7 @@
 		"a1f1": "Map file {file} is incomplete.",
 		"3ae4": "Map file {file} must have exactly one layer.",
 		"1e58": "Map file {file} has {width}x{height} squares. Maps must have {smallest}x{smallest} to {largest}x{largest} squares.",
+		"171b": "Map file {file} has {width}x{height} squares. A map of {neededwidth}x{neededheight} squares is needed here.",
 		"a998": "Map file {file} uses a terrain tile that it does not contain.",
 		"2449": "Map file {file} has a terrain tile with an unknown surface type.",
 		"67bc": "Random",

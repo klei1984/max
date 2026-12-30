@@ -1193,8 +1193,8 @@ void ResourceManager_InitMainmapResources() {
                                                 4);
 }
 
-bool ResourceManager_InitInGameAssets(int32_t world) {
-    if (!Menu_IsPlanetPlayable(world)) {
+bool ResourceManager_InitInGameAssets(int32_t world, const Point& needed_size) {
+    if (!Menu_IsPlanetPlayable(world, needed_size)) {
         return false;
     }
 

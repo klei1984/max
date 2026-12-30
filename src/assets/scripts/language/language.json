@@ -629,6 +629,13 @@
 			"smallest": "integer",
 			"largest": "integer"
 		},
+		"171b": {
+			"file": "text",
+			"width": "integer",
+			"height": "integer",
+			"neededwidth": "integer",
+			"neededheight": "integer"
+		},
 		"a998": {
 			"file": "text"
 		},
@@ -1488,6 +1495,9 @@
 		},
 		"2449": {
 			"note": "For makers of maps. The type of surface tells whether a tile is land, water, coast, or blocked. file: the name of the map file, such as SNOW_1.WRL."
+		},
+		"171b": {
+			"note": "A mission cannot begin, because the player replaced its map by one of another size. width, height: the size of the map in the file, neededwidth, neededheight: the size that the mission needs, both in squares. file: the name of the map file, such as SNOW_1.WRL."
 		}
 	},
 	"retired": [

@@ -546,6 +546,7 @@
 		"a1f1": "Le fichier de carte {file} est incomplet.",
 		"3ae4": "Le fichier de carte {file} doit avoir une seule couche.",
 		"1e58": "La carte du fichier {file} a {width}x{height} cases. Les cartes doivent avoir de {smallest}x{smallest} à {largest}x{largest} cases.",
+		"171b": "La carte du fichier {file} a {width}x{height} cases. Il faut ici une carte de {neededwidth}x{neededheight} cases.",
 		"a998": "Le fichier de carte {file} utilise une tuile de terrain qu’il ne contient pas.",
 		"2449": "Le fichier de carte {file} contient une tuile de terrain dont le type de surface est inconnu.",
 		"67bc": "Au hasard",

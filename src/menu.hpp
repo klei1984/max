@@ -45,9 +45,10 @@ void menu_draw_menu_title(WindowInfo* window, MenuTitleItem* menu_item, int32_t 
 
 void menu_draw_logo(ResourceID resource_id, uint64_t time_limit);
 
-/* Whether the map of a planet can be played. Otherwise a dialog names its file and tells what is wrong with it.
+/* Whether the map of a planet can be played. Otherwise a dialog names its file and tells what is wrong with it. Some
+ * games need a map of a certain size.
  */
-bool Menu_IsPlanetPlayable(int32_t planet_index);
+bool Menu_IsPlanetPlayable(int32_t planet_index, const Point& needed_size = Point());
 
 /* Draws the minimap of a planet. The place of a map that cannot be played stays empty.
  */

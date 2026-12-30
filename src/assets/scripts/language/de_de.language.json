@@ -538,6 +538,7 @@
 		"a1f1": "Die Kartendatei {file} ist unvollständig.",
 		"3ae4": "Die Kartendatei {file} muss genau eine Ebene haben.",
 		"1e58": "Die Karte in der Datei {file} hat {width}x{height} Felder. Karten müssen {smallest}x{smallest} bis {largest}x{largest} Felder haben.",
+		"171b": "Die Karte in der Datei {file} hat {width}x{height} Felder. Hier wird eine Karte mit {neededwidth}x{neededheight} Feldern gebraucht.",
 		"a998": "Die Kartendatei {file} verwendet eine Geländekachel, die sie nicht enthält.",
 		"2449": "Die Kartendatei {file} enthält eine Geländekachel mit unbekannter Oberflächenart.",
 		"67bc": "Zufall",

@@ -546,6 +546,7 @@
 		"a1f1": "El archivo de mapa {file} está incompleto.",
 		"3ae4": "El archivo de mapa {file} debe tener una sola capa.",
 		"1e58": "El mapa del archivo {file} tiene {width}x{height} casillas. Los mapas deben tener de {smallest}x{smallest} a {largest}x{largest} casillas.",
+		"171b": "El mapa del archivo {file} tiene {width}x{height} casillas. Aquí se necesita un mapa de {neededwidth}x{neededheight} casillas.",
 		"a998": "El archivo de mapa {file} usa una loseta de terreno que no contiene.",
 		"2449": "El archivo de mapa {file} contiene una loseta de terreno con un tipo de superficie desconocido.",
 		"67bc": "Al azar",

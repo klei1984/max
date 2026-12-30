@@ -40,6 +40,9 @@
 #include "units_manager.hpp"
 #include "world.hpp"
 
+/* All maps of v1.04 have this size, so V70 files do not tell it. */
+static constexpr Point SaveLoad_MapSizeV70{112, 112};
+
 /// \todo
 extern uint16_t SaveLoadMenu_TurnTimer;
 extern uint8_t SaveLoadMenu_GameState;
@@ -223,6 +226,7 @@ bool SaveLoad_GetSaveFileInfoV70(SmartFileReader& file, struct SaveFileInfo& sav
         save_file_info.save_name = save_name;
         save_file_info.mission = SaveLoad_TranslateMissionIndexToHashKey(save_game_type, mission_index - 1);
         save_file_info.world = SaveLoad_TranslateWorldIndexToHashKey(world_index);
+        save_file_info.map_size = SaveLoad_MapSizeV70;
 
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX - 1; ++team) {
             save_file_info.team_names[team] = SaveLoad_GetTypedTeamName(team, team_names[team]);
@@ -326,6 +330,7 @@ bool SaveLoad_GetSaveFileInfoV71(SmartFileReader& file, struct SaveFileInfo& sav
         save_file_info.save_file_category = save_file_category;
         save_file_info.save_name = is_auto_save ? Text_Format(Message(0x263f).AddIndex("turn", save_turn)) : save_name;
         save_file_info.world = world;
+        save_file_info.map_size = Point();
 
         for (int32_t team = PLAYER_TEAM_RED; team < PLAYER_TEAM_MAX; ++team) {
             save_file_info.team_names[team] = team_names[team];
@@ -394,7 +399,7 @@ bool SaveLoad_LoadSlotMission(const MissionCategory save_file_category, const in
     bool result{false};
 
     if (SaveLoad_GetSaveFileInfo(save_file_category, save_slot, save_file_info) &&
-        Menu_IsPlanetPlayable(SaveLoad_TranslateHashKeyToWorldIndex(save_file_info.world))) {
+        Menu_IsPlanetPlayable(SaveLoad_TranslateHashKeyToWorldIndex(save_file_info.world), save_file_info.map_size)) {
         switch (save_file_info.version) {
             case static_cast<uint32_t>(SmartFileFormat::V70): {
                 const auto mission_category = static_cast<MissionCategory>(save_file_info.save_file_category);
@@ -876,7 +881,7 @@ bool SaveLoad_LoadFormatV70(SmartFileReader& file, const MissionCategory file_ki
     uint16_t selected_unit_ids[PLAYER_TEAM_MAX];
     uint16_t game_state;
 
-    if (!ResourceManager_InitInGameAssets(world_index)) {
+    if (!ResourceManager_InitInGameAssets(world_index, SaveLoad_MapSizeV70)) {
         return false;
     }
 
