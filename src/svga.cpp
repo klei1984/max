@@ -37,9 +37,13 @@ static void Svga_CorrectAspectRatio(SDL_DisplayMode* display_mode);
 static bool Svga_CreateRenderer(void);
 static bool Svga_CreateTexture(void);
 static void Svga_ConvertPicture(void);
+static void Svga_ShowPicture(void);
 
 /* the frame code reads and writes 32 bit 0xAARRGGBB pixels */
 static const SDL_PixelFormat SVGA_FRAME_PIXEL_FORMAT = SDL_PIXELFORMAT_ARGB8888;
+
+/* a window with one of these flags cannot be seen */
+static const SDL_WindowFlags SVGA_UNSEEN_WINDOW_FLAGS = SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN | SDL_WINDOW_OCCLUDED;
 
 static SDL_Window* sdlWindow;
 static SDL_Renderer* sdlRenderer;
@@ -453,35 +457,47 @@ void Svga_BlitFinalize(uint32_t dstX, uint32_t dstY, uint32_t width, uint32_t he
     svga_stage_rgb_to_texture(&bounds);
 }
 
-/* Shows the picture when it is time for the next one. The drawing is done before the call that a limiter can hold.
+/* The drawing is done before the call that a limiter can hold.
+ */
+void Svga_ShowPicture(void) {
+    if (Svga_NeedsConversion) {
+        Svga_ConvertPicture();
+    }
+
+    // a present leaves the window's buffer invalid, and the clear also blacks the borders beside the picture
+    if (!SDL_RenderClear(sdlRenderer)) {
+        SDL_Log("SDL_RenderClear failed: %s.", SDL_GetError());
+    }
+
+    // Ensure the current texture state is rendered before presenting
+    if (!SDL_RenderTexture(sdlRenderer, sdlTexture, nullptr, nullptr)) {
+        SDL_Log("SDL_RenderTexture failed: %s.", SDL_GetError());
+    }
+
+    if (!SDL_FlushRenderer(sdlRenderer)) {
+        SDL_Log("SDL_FlushRenderer failed: %s.", SDL_GetError());
+    }
+
+    Frame_BeginPresent();
+
+    if (!SDL_RenderPresent(sdlRenderer)) {
+        SDL_Log("SDL_RenderPresent failed: %s.", SDL_GetError());
+    }
+
+    Frame_EndPresent();
+}
+
+/* Shows the picture when it is time for the next one. While nobody can see the window nothing is shown, the whole
+ * picture follows when the window comes back.
  */
 void Svga_BackgroundProcess(void) {
     if (Frame_BeginPicture()) {
-        if (Svga_NeedsConversion) {
-            Svga_ConvertPicture();
+        if (SDL_GetWindowFlags(sdlWindow) & SVGA_UNSEEN_WINDOW_FLAGS) {
+            Svga_NeedsConversion = true;
+
+        } else {
+            Svga_ShowPicture();
         }
-
-        // a present leaves the window's buffer invalid, and the clear also blacks the borders beside the picture
-        if (!SDL_RenderClear(sdlRenderer)) {
-            SDL_Log("SDL_RenderClear failed: %s.", SDL_GetError());
-        }
-
-        // Ensure the current texture state is rendered before presenting
-        if (!SDL_RenderTexture(sdlRenderer, sdlTexture, nullptr, nullptr)) {
-            SDL_Log("SDL_RenderTexture failed: %s.", SDL_GetError());
-        }
-
-        if (!SDL_FlushRenderer(sdlRenderer)) {
-            SDL_Log("SDL_FlushRenderer failed: %s.", SDL_GetError());
-        }
-
-        Frame_BeginPresent();
-
-        if (!SDL_RenderPresent(sdlRenderer)) {
-            SDL_Log("SDL_RenderPresent failed: %s.", SDL_GetError());
-        }
-
-        Frame_EndPresent();
     }
 }
 
