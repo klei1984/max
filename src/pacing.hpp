@@ -23,6 +23,7 @@
 #define PACING_HPP
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 
 /* The schedules of the ticks and of the pictures. They read no clock, the caller gives the times in nanoseconds.
