@@ -22,11 +22,13 @@
 #ifndef PACING_HPP
 #define PACING_HPP
 
+#include <array>
 #include <cstdint>
 
-/* The schedule of the ticks. It reads no clock, the caller gives the time in nanoseconds.
- *
- * A tick that starts late does not move the schedule, so the ticks after it make the lost time up, but of a long stop
+/* The schedules of the ticks and of the pictures. They read no clock, the caller gives the times in nanoseconds.
+ */
+
+/* A tick that starts late does not move the schedule, so the ticks after it make the lost time up, but of a long stop
  * only the last quarter of a second. The schedule rests while a loop runs no ticks, as in a menu that stops the game.
  */
 class TickSchedule {
@@ -49,6 +51,39 @@ public:
     /* Whether a tick is due. A yes moves the schedule on, so a loop asks once per round.
      */
     [[nodiscard]] bool IsTickDue(const uint64_t now);
+};
+
+/* A frame limiter or a forced vsync holds the call that hands a picture to the display until its next slot, and the
+ * whole game waits with it. So the interval of the slots is learned from the gaps between the calls, and each call is
+ * made right before its slot. A gap is never shorter than the interval, but it can be longer for other reasons, so only
+ * a call that was held may lengthen what was learned. After a late start the gap is long in any case and a call can
+ * take a few milliseconds by itself, so there it must have been held for longer.
+ */
+class PictureSchedule {
+    std::array<uint64_t, 8> m_gaps;
+    size_t m_gap_index{0};
+    size_t m_early_pictures{0};
+    uint64_t m_shortest_interval;
+    uint64_t m_interval;
+    uint64_t m_last_call_end{0};
+    uint64_t m_next_picture{0};
+    uint64_t m_next_probe{0};
+
+public:
+    static constexpr uint64_t HeldCall{1'000'000};
+    static constexpr uint64_t HeldLateCall{5'000'000};
+    static constexpr uint64_t HeadStart{1'500'000};
+    static constexpr uint64_t ProbePeriod{2'000'000'000};
+
+    /* The pictures follow each other no faster than at this interval, that of the display or of the player's limit.
+     */
+    explicit PictureSchedule(const uint64_t shortest_interval);
+
+    [[nodiscard]] bool IsPictureDue(const uint64_t now) const;
+
+    /* Takes in when the drawing of a picture and the call that handed it over began, and when that call returned.
+     */
+    void AddPicture(const uint64_t start, const uint64_t call_start, const uint64_t call_end);
 };
 
 #endif /* PACING_HPP */

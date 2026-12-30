@@ -37,12 +37,9 @@
 #endif /* !defined(NDEBUG) */
 
 static TickSchedule Frame_TickSchedule;
-
-void Frame_BeginRound() { Frame_TickSchedule.BeginRound(SDL_GetTicksNS()); }
-
-bool Frame_IsTickDue() { return Frame_TickSchedule.IsTickDue(SDL_GetTicksNS()); }
-
-void Frame_RestartTicks() { Frame_TickSchedule.Restart(SDL_GetTicksNS()); }
+static PictureSchedule Frame_PictureSchedule{0};
+static uint64_t Frame_PictureStart;
+static uint64_t Frame_PresentStart;
 
 #if !defined(NDEBUG)
 
@@ -59,7 +56,6 @@ struct Frame_Figures {
 static Frame_Figures Frame_Second;
 static Frame_Figures Frame_Turn;
 static int32_t Frame_TurnNumber;
-static uint64_t Frame_PresentStart;
 static std::string Frame_WindowTitle;
 
 static double Frame_GetSeconds(const Frame_Figures& figures, const uint64_t now) {
@@ -112,11 +108,32 @@ void Frame_CountTick() {
     ++Frame_Turn.ticks;
 }
 
+#endif /* !defined(NDEBUG) */
+
+void Frame_BeginRound() { Frame_TickSchedule.BeginRound(SDL_GetTicksNS()); }
+
+bool Frame_IsTickDue() { return Frame_TickSchedule.IsTickDue(SDL_GetTicksNS()); }
+
+void Frame_RestartTicks() { Frame_TickSchedule.Restart(SDL_GetTicksNS()); }
+
+void Frame_StartPictures(const float rate) {
+    Frame_PictureSchedule = PictureSchedule(static_cast<uint64_t>(SDL_NS_PER_SECOND / rate));
+}
+
+bool Frame_BeginPicture() {
+    Frame_PictureStart = SDL_GetTicksNS();
+
+    return Frame_PictureSchedule.IsPictureDue(Frame_PictureStart);
+}
+
 void Frame_BeginPresent() { Frame_PresentStart = SDL_GetTicksNS(); }
 
 void Frame_EndPresent() {
     const uint64_t now = SDL_GetTicksNS();
 
+    Frame_PictureSchedule.AddPicture(Frame_PictureStart, Frame_PresentStart, now);
+
+#if !defined(NDEBUG)
     Frame_CountPicture(Frame_Second, now - Frame_PresentStart);
     Frame_CountPicture(Frame_Turn, now - Frame_PresentStart);
 
@@ -126,6 +143,5 @@ void Frame_EndPresent() {
         Frame_Second = {};
         Frame_Second.start = now;
     }
-}
-
 #endif /* !defined(NDEBUG) */
+}

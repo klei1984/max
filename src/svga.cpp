@@ -47,10 +47,8 @@ static SDL_Surface* sdlWindowSurface;
 static SDL_Surface* sdlPaletteSurface;
 static SDL_Texture* sdlTexture;
 static uint64_t Svga_RenderTimer;
-static uint64_t Svga_BackgroundTimer;
 static int32_t sdl_win_init_flag;
 static bool Svga_PaletteChanged;
-static bool Svga_RenderDirty;
 
 static int32_t Svga_ScreenWidth;
 static int32_t Svga_ScreenHeight;
@@ -58,7 +56,7 @@ static int32_t Svga_ScreenMode;
 static int32_t Svga_ScaleQuality;
 static int32_t Svga_DisplayIndex;
 static SDL_DisplayID Svga_DisplayID;
-static int32_t Svga_DisplayRefreshRate;
+static float Svga_DisplayRefreshRate;
 
 Rect scr_size;
 ScreenBlitFunc scr_blit;
@@ -101,8 +99,11 @@ Uint32 Svga_SetupDisplayMode(SDL_Rect* bounds) {
         if (max_frame_rate > 0) {
             Svga_DisplayRefreshRate = max_frame_rate;
 
-        } else {
+        } else if (display_mode.refresh_rate > 0) {
             Svga_DisplayRefreshRate = display_mode.refresh_rate;
+
+        } else {
+            Svga_DisplayRefreshRate = SVGA_DEFAULT_REFRESH_RATE;
         }
     }
 
@@ -287,7 +288,8 @@ int32_t Svga_Init(void) {
 
     if (sdlWindowSurface && sdlTexture && sdlPaletteSurface) {
         sdl_win_init_flag = 1;
-        Svga_BackgroundTimer = timer_get();
+
+        Frame_StartPictures(Svga_DisplayRefreshRate);
 
         return 0;
 
@@ -376,9 +378,6 @@ static inline void svga_stage_rgb_to_texture(const SDL_Rect* bounds) {
     }
 }
 
-// Stage 4: Mark render as dirty (actual rendering happens in BackgroundProcess).
-static inline void svga_stage_render(void) { Svga_RenderDirty = true; }
-
 void Svga_Blit(uint8_t* srcBuf, uint32_t srcW, uint32_t srcH, uint32_t subX, uint32_t subY, uint32_t subW,
                uint32_t subH, uint32_t dstX, uint32_t dstY) {
     SDL_assert(sdlPaletteSurface && SDL_BYTESPERPIXEL(sdlPaletteSurface->format) == sizeof(uint8_t));
@@ -390,7 +389,6 @@ void Svga_Blit(uint8_t* srcBuf, uint32_t srcW, uint32_t srcH, uint32_t subX, uin
 
     svga_stage_palette_to_rgb(&bounds);
     svga_stage_rgb_to_texture(&bounds);
-    svga_stage_render();
 }
 
 void Svga_BlitIndex8ToRGB(uint8_t* srcBuf, uint32_t srcW, uint32_t srcH, uint32_t subX, uint32_t subY, uint32_t subW,
@@ -433,7 +431,6 @@ void Svga_BlitRGBA(uint32_t* srcBuf, uint32_t srcW, uint32_t srcH, uint32_t subX
                        static_cast<int32_t>(finalizeW), static_cast<int32_t>(finalizeH)};
 
     svga_stage_rgb_to_texture(&bounds);
-    svga_stage_render();
 }
 
 void Svga_BlitFinalize(uint32_t dstX, uint32_t dstY, uint32_t width, uint32_t height) {
@@ -441,17 +438,12 @@ void Svga_BlitFinalize(uint32_t dstX, uint32_t dstY, uint32_t width, uint32_t he
                        static_cast<int32_t>(height)};
 
     svga_stage_rgb_to_texture(&bounds);
-    svga_stage_render();
 }
 
+/* Shows the picture when it is time for the next one. The drawing is done before the call that a limiter can hold.
+ */
 void Svga_BackgroundProcess(void) {
-    uint32_t elapsed = timer_elapsed_time(Svga_BackgroundTimer);
-    bool should_present = Svga_RenderDirty || elapsed >= TIMER_FPS_TO_MS(Svga_DisplayRefreshRate);
-
-    if (should_present) {
-        Svga_BackgroundTimer = timer_get();
-        Svga_RenderDirty = false;
-
+    if (Frame_BeginPicture()) {
         // a present leaves the window's buffer invalid, and the clear also blacks the borders beside the picture
         if (!SDL_RenderClear(sdlRenderer)) {
             SDL_Log("SDL_RenderClear failed: %s.", SDL_GetError());
@@ -460,6 +452,10 @@ void Svga_BackgroundProcess(void) {
         // Ensure the current texture state is rendered before presenting
         if (!SDL_RenderTexture(sdlRenderer, sdlTexture, nullptr, nullptr)) {
             SDL_Log("SDL_RenderTexture failed: %s.", SDL_GetError());
+        }
+
+        if (!SDL_FlushRenderer(sdlRenderer)) {
+            SDL_Log("SDL_FlushRenderer failed: %s.", SDL_GetError());
         }
 
         Frame_BeginPresent();
@@ -503,7 +499,6 @@ bool Svga_RestoreRenderer(bool device_lost) {
         SDL_Rect bounds = {0, 0, sdlWindowSurface->w, sdlWindowSurface->h};
 
         svga_stage_rgb_to_texture(&bounds);
-        svga_stage_render();
     }
 
     return result;
@@ -563,7 +558,7 @@ int32_t Svga_GetScreenWidth(void) { return Svga_ScreenWidth; }
 
 int32_t Svga_GetScreenHeight(void) { return Svga_ScreenHeight; }
 
-int32_t Svga_GetScreenRefreshRate(void) { return Svga_DisplayRefreshRate; }
+float Svga_GetScreenRefreshRate(void) { return Svga_DisplayRefreshRate; }
 
 bool Svga_IsFullscreen(void) { return (sdlWindow && (SDL_GetWindowFlags(sdlWindow) & (SDL_WINDOW_FULLSCREEN))); }
 

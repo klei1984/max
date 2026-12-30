@@ -48,3 +48,45 @@ bool TickSchedule::IsTickDue(const uint64_t now) {
 
     return result;
 }
+
+PictureSchedule::PictureSchedule(const uint64_t shortest_interval)
+    : m_shortest_interval(shortest_interval), m_interval(shortest_interval) {
+    m_gaps.fill(shortest_interval);
+}
+
+bool PictureSchedule::IsPictureDue(const uint64_t now) const { return now >= m_next_picture; }
+
+/* Pictures come early as long as one of the last calls was held. Now and then a picture comes at the shortest interval,
+ * so that a limit which is gone gets noticed.
+ */
+void PictureSchedule::AddPicture(const uint64_t start, const uint64_t call_start, const uint64_t call_end) {
+    const uint64_t gap = call_end - m_last_call_end;
+    const bool is_late = start - std::max(m_next_picture, m_last_call_end) > HeadStart;
+
+    m_last_call_end = call_end;
+    m_gaps[m_gap_index] = gap;
+    m_gap_index = (m_gap_index + 1) % m_gaps.size();
+
+    if (call_end - call_start > (is_late ? HeldLateCall : HeldCall)) {
+        m_interval = *std::min_element(m_gaps.begin(), m_gaps.end());
+        m_early_pictures = m_gaps.size();
+
+    } else {
+        m_interval = std::min(m_interval, gap);
+        m_early_pictures -= m_early_pictures > 0 ? 1 : 0;
+    }
+
+    m_interval = std::max(m_interval, m_shortest_interval);
+
+    if (m_early_pictures > 0) {
+        m_next_picture = call_end + m_interval - (call_start - start) - HeadStart;
+
+    } else {
+        m_next_picture = start + m_interval;
+    }
+
+    if (call_end >= m_next_probe) {
+        m_next_probe = call_end + ProbePeriod;
+        m_next_picture = std::min(m_next_picture, start + m_shortest_interval);
+    }
+}

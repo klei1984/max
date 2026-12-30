@@ -38,6 +38,20 @@ void Frame_BeginRound();
  */
 void Frame_RestartTicks();
 
+/* Starts the schedule of the pictures, which follow each other no faster than at the given rate per second.
+ */
+void Frame_StartPictures(const float rate);
+
+/* Whether it is time for the next picture, whose drawing then begins.
+ */
+[[nodiscard]] bool Frame_BeginPicture();
+
+/* Stand around the call that hands a picture to the display. A frame limiter or a forced vsync holds that call, and the
+ * schedule of the pictures learns from the time that it takes.
+ */
+void Frame_BeginPresent();
+void Frame_EndPresent();
+
 /* Debug builds count ticks and pictures and show both once per second in the title of the window and once per turn in
  * ai_log.txt. Release builds compile these hooks to nothing.
  */
@@ -52,17 +66,10 @@ void Frame_StartGame();
  */
 void Frame_CountTick();
 
-/* Stand around the call that hands a picture to the display, count the picture and measure how long the call was held.
- */
-void Frame_BeginPresent();
-void Frame_EndPresent();
-
 #else
 
 inline void Frame_StartGame() {}
 inline void Frame_CountTick() {}
-inline void Frame_BeginPresent() {}
-inline void Frame_EndPresent() {}
 
 #endif /* !defined(NDEBUG) */
 

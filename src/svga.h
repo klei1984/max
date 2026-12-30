@@ -56,7 +56,7 @@ void Svga_SetPalette(SDL_Palette* palette);
 SDL_Palette* Svga_GetPalette(void);
 int32_t Svga_GetScreenWidth(void);
 int32_t Svga_GetScreenHeight(void);
-int32_t Svga_GetScreenRefreshRate(void);
+float Svga_GetScreenRefreshRate(void);
 bool Svga_IsFullscreen(void);
 bool Svga_GetWindowFlags(uint32_t* flags);
 SDL_Window* Svga_GetWindow(void);
